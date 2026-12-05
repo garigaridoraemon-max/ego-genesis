@@ -115,6 +115,7 @@ const BX2 = {
   '107': ['黒薔薇の投げナイフ', 'Black Rose Knives', ['rand', 0.65, 4], '盗みの極意', 'Art of Thievery', ['spUp', 2]],
   '110': ['毒刃の連撃', 'Venom Blade Flurry', ['combo', 0.55, 4], '毒の開花', 'Venom Bloom', ['detonate', 1.5]],
   '111': ['黒羽連斬', 'Black Feather Flurry', ['combo', 0.6, 4], '月蝕の羽墜', 'Eclipse Featherfall', ['detonate', 1.6], '堕天剣姫・ミッドナイトフォール', 'Fallen Sword Princess: Midnight Fall', ['all', 3.5, 1, 'mark', 'slow', 'brk']],
+  '112': ['ひざまずけ', 'Kneel', ['weak', 0.6, 'all'], '血の契約', 'Blood Covenant', ['detonate', 1.6], '魔帝降臨・ヴァーミリオンエンド', 'Demon Empress Descends: Vermilion End', ['all', 3.6, 1, 'curse', 'weak', 'brk']],
   '108': ['焔刃の連舞', 'Flame Blade Dance', ['combo', 0.55, 5], '剣舞の終幕', 'Dance Finale', ['detonate', 1.5]],
   S01: ['観測不能', 'Unobservable', ['evade', 0.35], '時間崩壊', 'Time Collapse', ['detonate', 1.8], '終焉観測・オメガポイント', 'Omega Point', ['all', 4.0, 1, 'stun:1', 'mark', 'exec:0.25']],
   S02: ['舞踏の誘い', 'Dance Invitation', ['combo', 0.6, 4], '零時の鐘', 'Midnight Bell', ['sleep', 0.6, 'one'], '永夜舞踏・ラストワルツ', 'Last Waltz', ['all', 3.8, 1, 'sleep', 'drain', 'curse']],

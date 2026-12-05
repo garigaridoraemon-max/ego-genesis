@@ -132,8 +132,9 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.06.9';
+const GAME_VER = '2026.12.06.10';
 const NEWS = [
+  { v: '2026.12.06.10', ja: ['新たな英霊「ネフィラ・ヴァーミリオン」（No.112・LEGEND・血×闇）が降臨。深淵の紅玉座に君臨する魔族の女帝。血の支配と魔帝の魅惑、2つの奥義は血・闇・魅了の専用エフェクトと効果音つき'], en: ['A new Spirit arrives: Nephira Vermilion (No.112, LEGEND, Blood × Shadow), the demon empress of the Abyss’s Ruby Throne. Her skills and both finishers have their own blood, shadow and charm effects and sounds'] },
   { v: '2026.12.06.9', ja: ['新たな英霊「クロウリア・ルナフェザー」（No.111・LEGEND・闇×月）が降臨。天界を追われた鴉翼の剣姫。黒羽の剣閃と鴉羽の嵐、2つの奥義は刃・闇・月の専用エフェクトと効果音つき'], en: ['A new Spirit arrives: Crowlia Lunafeather (No.111, LEGEND, Shadow × Moon), the Raven-Winged Sword Princess cast out of Celestium. Her skills and both finishers have their own blade, shadow and moon effects and sounds'] },
   { v: '2026.12.06.8', ja: ['新たな英霊「セルペンティナ・ヴェイル」（No.110・EPIC・毒×夜）が降臨。翠毒の刃と月下の処刑で敵を追い詰める暗殺女帝。スキルは毒・月・刃の専用エフェクトと効果音つき'], en: ['A new Spirit arrives: Serpentina Veil (No.110, EPIC, Venom × Night), the Emerald-Venom Queen of Assassins. Her skills have their own venom, moon and blade effects and sounds'] },
   { v: '2026.12.06.7', ja: ['エフェクト素材を16種類追加：花吹雪・音の波紋・黄金の剣・稲妻の柱・魔法陣・氷の閃光・桃色の渦・気の爆発など。花・音・月・魂・結晶・恋などのテーマが専用の演出に', '効果音を51種類追加：属性ごとの魔法音、聖なる光、重力、地割れ、ハープ、鈴、振り子時計、コイン、心音、居合など。テーマごとに「詠唱の音」「命中の音」「奥義のフィニッシュ音」をすべて専用に', '一部の効果音（炎・氷・電撃・刀など約20種）が鳴っていなかった不具合を修正', 'エフェクトが重なっても白く飛ばず、色が残るように調整'],
@@ -168,8 +169,11 @@ const NEWS = [
     en: ['Resume a Reading midway / data transfer code ("Transfer" at the top right of the title)',
       'Battle: finishing slow-mo, MVP & rank results, boss awakening, ×2 speed',
       'Richer tap and summoning sounds'] }];
+// compare versions part by part as numbers ('2026.12.06.10' is newer than '2026.12.06.9')
+function verGT(a, b) { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0; } return false; }
 function newsHTML(since) {
-  const J = lang === 'ja', list = NEWS.filter(n => !since || n.v > since).slice(0, 3);
+  const J = lang === 'ja', list = NEWS.filter(n => !since || verGT(n.v, since)).slice(0, 3);
   return `<p class="kick">${J ? 'アップデートのお知らせ' : 'Update notes'}</p><p class="nw-ver">ver ${esc(GAME_VER)}</p>` +
     list.map(n => `<div class="nw-box"><b>${esc(n.v)}</b><ul>${(J ? n.ja : n.en).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('') +
     `<button class="btn-main" id="nw-ok"><span>OK</span></button>`;

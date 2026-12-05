@@ -2191,6 +2191,25 @@ const CHARS = [
    {n:{ja:'鴉羽の嵐',en:'Raven Feather Storm'},d:{ja:'黒い羽根の嵐を巻き起こし、敵全体を切り裂く。',en:'Whips up a storm of black feathers that cuts every foe.'}},
   ],
  },
+ {
+  id:'112', rarity:'LEGEND', element:{ja:'血 × 闇',en:'Blood × Shadow'}, race:{ja:'魔族',en:'Demon'},
+  name:{ja:'ネフィラ・ヴァーミリオン',en:'Nephira Vermilion'},
+  title:{ja:'紅玉座の魔帝',en:'Demon Empress of the Ruby Throne'},
+  art:'assets/chars/112.webp', thumb:'assets/chars/112_s.webp', artPos:'50% 4%',
+  palette:['#ffe6d8','#e0203c','#f0c050','#120814'],
+  profile:{pa:82,se:40,em:30,lo:62,im:56,di:58,fr:70,ha:28,am:96,in:44,cu:48,de:34},
+  stats:{atk:9,hp:8,cost:9},
+  quote:{ja:'ひざまずくのは恥じゃないわ。私の前ではね。……さあ、その顔をよく見せて？',
+         en:'Kneeling is no shame — not before me. …Now, let me see that face a little closer.'},
+  personality:{ja:'自信に満ち、どんな相手も退屈そうな笑みで見下ろす。気まぐれで欲しいものは必ず手に入れるが、一度配下にした者は最後まで守る。強い者には敬意を払い、自分に挑んでくる勇者をむしろ歓迎する。',
+               en:'Brimming with confidence, she looks down on anyone with a bored smile. Fickle, she always gets what she wants, yet she protects anyone she has taken under her rule to the very end. She respects strength, and actually welcomes heroes who come to challenge her.'},
+  story:{ja:'深淵の底にそびえる紅玉の城を治める魔族の女帝。千の軍勢を言葉ひとつで従わせ、玉座から一歩も動かずに三つの国を手に入れたという。白いヴェールの侍女たちは、彼女に救われた元囚われの娘たち。暗殺者ギルド「翠の牙」とは古くからの取引相手で、女帝セルペンティナとは、互いに背中を預けない程度の友人である。',
+         en:'The demon empress who rules a ruby castle rising from the depths of the Abyss. It is said she bends an army of a thousand with a single word, and took three kingdoms without ever leaving her throne. Her white-veiled attendants are once-captive girls she rescued. She has long traded with the assassins’ guild “Emerald Fang,” and is friends with its empress Serpentina — just not enough for either to turn her back on the other.'},
+  skills:[
+   {n:{ja:'血の支配',en:'Dominion of Blood'},d:{ja:'敵1体の血を奪ってダメージを与え、その分だけ自分の体力を回復する。',en:'Drains the blood of one foe to deal damage, healing herself by that much.'}},
+   {n:{ja:'魔帝の魅惑',en:'Empress’s Allure'},d:{ja:'妖しい微笑みで敵1体を魅了し、行動を乱す。',en:'Charms one foe with a bewitching smile, throwing its actions into disarray.'}},
+  ],
+ },
 ];
 
 // every spirit in the Codex (secret spirits, ids 'S..', are added later and never counted)
