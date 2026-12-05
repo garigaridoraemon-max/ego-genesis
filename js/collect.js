@@ -162,7 +162,7 @@ function afterSummon(ch, wasNew, extra) {
   const rewards = checkRewards();
   const fk = FAC_OF[ch.id];
   let h = `<div class="sum-res"><div class="sum-card r-${ch.rarity}">${cardHTML(ch)}<i class="holo"></i></div>${wasNew ? `<p class="sum-new">${esc(t('sNew'))}</p>` : ''}
-    <p class="gild" style="font-size:24px;font-weight:800;margin:4px 0 0">${esc(L(ch.name))}</p><p style="margin:2px 0 8px">${esc(L(ch.title))}</p>
+    <p class="gild nmw" style="font-size:24px;font-weight:800;margin:4px 0 0">${escNm(L(ch.name))}</p><p style="margin:2px 0 8px">${esc(L(ch.title))}</p>
     <p class="sum-meta"><span style="color:${RAR_C[ch.rarity]}">${esc(ch.rarity)}</span>　${esc(FAC_NAME(fk))}</p>
     <p class="sum-line">${esc(wasNew ? t('sNewText') : T[lang].sDup(gain))}</p>
     ${wasNew ? '' : `<div class="shg"><span>${esc(t('hShards'))}</span><b id="shg-n">✦ ${sh0}</b><i><em id="shg-bar" style="transform:scaleX(${(sh0 % 10) / 10})"></em></i></div>`}

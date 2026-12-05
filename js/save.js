@@ -132,8 +132,9 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.06.16';
+const GAME_VER = '2026.12.06.17';
 const NEWS = [
+  { v: '2026.12.06.17', ja: ['英霊どうしの絆を調整：リリスとクロウリア、ネフィラとセルペンティナが図鑑の「絆」でつながるように', '長い名前（ノワール・アッシュフォードなど）が単語の途中で改行されないように。区切りの「・」で折り返します', '細かな不具合の修正'], en: ['Bonds tuned: Lilith and Crowlia, and Nephira and Serpentina, are now linked as bonds in the Codex', 'Long names (such as Noir Ashford) no longer break mid-word; they wrap at the "・" between names', 'Minor fixes'] },
   { v: '2026.12.06.16', ja: ['新たな英霊「ノワール・アッシュフォード」（No.116・EPIC・機×紅）が降臨。機界の国境を守る紅鏃隊の大尉。紅鏃の連射と照準固定、奥義は鋼と炎の専用エフェクトと効果音つき'], en: ['A new Spirit arrives: Noir Ashford (No.116, EPIC, Machine × Crimson), captain of the Crimson Arrowheads guarding the Machine Realm. Her skills and finisher have their own steel and fire effects and sounds'] },
   { v: '2026.12.06.15', ja: ['新たな英霊「リリス・エクリプス」（No.109・LEGEND・闇×聖）が降臨。人に恋をして天を堕ちた六枚翼の熾天使。堕天の福音と黒羽の再誕、2つの奥義は光と闇がまじる専用エフェクトと効果音つき'], en: ['A new Spirit arrives: Lilith Eclipse (No.109, LEGEND, Shadow × Holy), the six-winged seraph who fell for love of a human. Her skills and both finishers have their own effects and sounds of mingled light and shadow'] },
   { v: '2026.12.06.14', ja: ['新たな英霊「リゼット・クリムゾン」（No.115・EPIC・風×紅糸）が降臨。天空都市生まれの元気な細剣使い。紅糸の三段突きと追い風のステップ、奥義は風と紅い糸の専用エフェクトと効果音つき'], en: ['A new Spirit arrives: Lizette Crimson (No.115, EPIC, Wind × Crimson Thread), a cheerful fencer born in a sky city. Her skills and finisher have their own wind and crimson-thread effects and sounds'] },
@@ -187,7 +188,7 @@ function newsHTML(since) {
 (function newsOnStart() {
   const seen = store.get('eg_seenver', null);
   let played = false; try { played = !!(localStorage.getItem('eg_result') || localStorage.getItem('eg_owned') || localStorage.getItem('eg_qprog')); } catch (e) {}
-  if (seen === GAME_VER) return;
+  if (seen === GAME_VER || (seen && !verGT(GAME_VER, seen))) return;   // an older cached build after a newer one: nothing new to show
   if (!played) { store.set('eg_seenver', GAME_VER); return; }          // brand-new players have nothing to compare with
   let tries = 0; const iv = setInterval(() => {
     if (++tries > 240) { clearInterval(iv); return; }

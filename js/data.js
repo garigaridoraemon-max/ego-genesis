@@ -2165,8 +2165,8 @@ const CHARS = [
          en:'Say, is sin really such a bad thing? …Mm. With you, I wouldn’t mind falling all over again.'},
   personality:{ja:'甘く無邪気な笑顔で、誰の心にもするりと入り込む。天の掟より自分の気持ちを信じ、好きになったものはとことん愛する。寂しがり屋で、ひとりの夜は壊れた輪を指でなぞって過ごしている。',
                en:'With a sweet, innocent smile, she slips easily into anyone’s heart. She trusts her own feelings over the laws of heaven, and loves whatever she grows fond of with everything she has. She gets lonely easily, and spends solitary nights tracing her broken halo with a fingertip.'},
-  story:{ja:'かつて天界の最上位にいた六枚翼の熾天使。地上の人間に恋をし、天の掟を破ってその人のもとへ降りたため、翼は黒く染まり光輪にはひびが入った。恋した人はとうに天寿を全うしたが、彼女は今も崩れた大聖堂で、その人が好きだった赤い薔薇を育て続けている。同じく天を追われたクロウリアとは、互いの過去を語らない静かな友人。',
-         en:'Once a six-winged seraph at the very summit of Celestium. She fell in love with a human on the earth below and broke heaven’s law to go to them, so her wings turned black and her halo cracked. The one she loved has long since lived out their days, yet she still tends the red roses they loved in a ruined cathedral. With Crowlia, also cast out of the heavens, she shares a quiet friendship in which neither speaks of her past.'},
+  story:{ja:'かつて天界の最上位にいた六枚翼の熾天使。地上の人間に恋をし、天の掟を破ってその人のもとへ降りたため、翼は黒く染まり光輪にはひびが入った。恋した人はとうに天寿を全うしたが、彼女は今も崩れた大聖堂で、その人が好きだった赤い薔薇を育て続けている。同じく天を追われたクロウリア・ルナフェザーとは、互いの過去を語らない静かな友人。',
+         en:'Once a six-winged seraph at the very summit of Celestium. She fell in love with a human on the earth below and broke heaven’s law to go to them, so her wings turned black and her halo cracked. The one she loved has long since lived out their days, yet she still tends the red roses they loved in a ruined cathedral. With Crowlia Lunafeather, also cast out of the heavens, she shares a quiet friendship in which neither speaks of her past.'},
   skills:[
    {n:{ja:'堕天の福音',en:'Gospel of the Fallen'},d:{ja:'光と闇がまじる聖歌を響かせ、敵全体に大ダメージを与える。',en:'Sings a hymn of mingled light and shadow, dealing heavy damage to every foe.'}},
    {n:{ja:'黒羽の再誕',en:'Black-Feather Rebirth'},d:{ja:'黒い羽根で倒れた味方を包み込み、よみがえらせる。',en:'Wraps a fallen ally in black feathers and brings them back to life.'}},
@@ -2222,8 +2222,8 @@ const CHARS = [
          en:'Kneeling is no shame — not before me. …Now, let me see that face a little closer.'},
   personality:{ja:'自信に満ち、どんな相手も退屈そうな笑みで見下ろす。気まぐれで欲しいものは必ず手に入れるが、一度配下にした者は最後まで守る。強い者には敬意を払い、自分に挑んでくる勇者をむしろ歓迎する。',
                en:'Brimming with confidence, she looks down on anyone with a bored smile. Fickle, she always gets what she wants, yet she protects anyone she has taken under her rule to the very end. She respects strength, and actually welcomes heroes who come to challenge her.'},
-  story:{ja:'深淵の底にそびえる紅玉の城を治める魔族の女帝。千の軍勢を言葉ひとつで従わせ、玉座から一歩も動かずに三つの国を手に入れたという。白いヴェールの侍女たちは、彼女に救われた元囚われの娘たち。暗殺者ギルド「翠の牙」とは古くからの取引相手で、女帝セルペンティナとは、互いに背中を預けない程度の友人である。',
-         en:'The demon empress who rules a ruby castle rising from the depths of the Abyss. It is said she bends an army of a thousand with a single word, and took three kingdoms without ever leaving her throne. Her white-veiled attendants are once-captive girls she rescued. She has long traded with the assassins’ guild “Emerald Fang,” and is friends with its empress Serpentina — just not enough for either to turn her back on the other.'},
+  story:{ja:'深淵の底にそびえる紅玉の城を治める魔族の女帝。千の軍勢を言葉ひとつで従わせ、玉座から一歩も動かずに三つの国を手に入れたという。白いヴェールの侍女たちは、彼女に救われた元囚われの娘たち。暗殺者ギルド「翠の牙」とは古くからの取引相手で、女帝セルペンティナ・ヴェイルとは、互いに背中を預けない程度の友人である。',
+         en:'The demon empress who rules a ruby castle rising from the depths of the Abyss. It is said she bends an army of a thousand with a single word, and took three kingdoms without ever leaving her throne. Her white-veiled attendants are once-captive girls she rescued. She has long traded with the assassins’ guild “Emerald Fang,” and is friends with its empress Serpentina Veil — just not enough for either to turn her back on the other.'},
   skills:[
    {n:{ja:'血の支配',en:'Dominion of Blood'},d:{ja:'敵1体の血を奪ってダメージを与え、その分だけ自分の体力を回復する。',en:'Drains the blood of one foe to deal damage, healing herself by that much.'}},
    {n:{ja:'魔帝の魅惑',en:'Empress’s Allure'},d:{ja:'妖しい微笑みで敵1体を魅了し、行動を乱す。',en:'Charms one foe with a bewitching smile, throwing its actions into disarray.'}},

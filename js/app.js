@@ -5,6 +5,8 @@ const $ = s => document.querySelector(s);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const ROMAN = n => { const m = [[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]; let s = ''; for (const [v, r] of m) while (n >= v) { s += r; n -= v; } return s; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+// a spirit's name for headings: break only at the ・ between given and family name, never mid-word
+const escNm = s => esc(s).replace(/・/g, '・<wbr>');
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
                 set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
@@ -329,7 +331,7 @@ function renderResult() {
     <div class="res-card"><div class="tilt" id="tilt">${cardHTML(ch)}</div></div>${ch.art ? `<p class="art-note">${esc(t('viewArt'))}</p>` : ''}
     ${ch.art ? '' : `<p class="art-note">${esc(t('artNote'))}</p>`}
     <div class="res-head"><p class="kicker">${esc(L(ch.race))} ・ ${esc(L(ch.element))}</p>
-      <h2 class="gild" style="font-size:${Math.min(40, Math.floor(330 / Math.max(1, [...L(ch.name)].reduce((s, c) => s + (c.charCodeAt(0) > 255 ? 1 : 0.6), 0))))}px">${esc(L(ch.name))}</h2><p class="en">${esc(L(ch.title))}</p></div>
+      <h2 class="gild nmw" style="font-size:${Math.min(40, Math.floor(330 / Math.max(1, [...L(ch.name)].reduce((s, c) => s + (c.charCodeAt(0) > 255 ? 1 : 0.6), 0))))}px">${escNm(L(ch.name))}</h2><p class="en">${esc(L(ch.title))}</p></div>
     <blockquote class="quote">${esc(L(ch.quote))}</blockquote>
     <section class="panel"><h3>${esc(t('resonance'))}</h3><div class="reso"><b class="gild">${result.pct}</b><span>%</span></div>${whyHTML(ch, sc)}</section>
     <section class="panel"><h3>${esc(t('yourSoul'))}</h3>
@@ -382,7 +384,7 @@ function renderDex() {
     else h += `<div class="dx" aria-label="${esc(t('dexLocked'))}"><em>?</em><span>No.${id}</span></div>`; }
   $('#dexgrid').innerHTML = h; hydrate($('#dexgrid'));
   $('#dexgrid').querySelectorAll('.dx.own').forEach(b => b.onclick = () => { SFX.select(0); const ch = CHARS.find(c => c.id === b.dataset.id);
-    openModal(`<div style="width:min(78vw,320px)">${cardHTML(ch)}</div><p class="gild" style="font-size:22px;font-weight:800">${esc(L(ch.name))}</p><p>${esc(L(ch.personality))}</p><button class="btn-ghost" id="mclose">${esc(t('close'))}</button>`); });
+    openModal(`<div style="width:min(78vw,320px)">${cardHTML(ch)}</div><p class="gild nmw" style="font-size:22px;font-weight:800">${escNm(L(ch.name))}</p><p>${esc(L(ch.personality))}</p><button class="btn-ghost" id="mclose">${esc(t('close'))}</button>`); });
 }
 
 // ---------- CHARACTER DETAIL (codex / bonds) ----------
@@ -391,7 +393,7 @@ function charDetailHTML(ch, extra = '') {
     <div class="cdx-card" id="cdx-card">${cardHTML(ch)}</div>
     <p class="cdx-hint">${esc(t('viewArt'))}</p>
     <p class="kicker">${esc(L(ch.race))} ・ ${esc(L(ch.element))} ・ ${esc(ch.rarity)}</p>
-    <h2 class="gild cdx-name">${esc(L(ch.name))}</h2><p class="cdx-title">${esc(L(ch.title))}</p>
+    <h2 class="gild cdx-name nmw">${escNm(L(ch.name))}</h2><p class="cdx-title">${esc(L(ch.title))}</p>
     <blockquote class="quote">${esc(L(ch.quote))}</blockquote>
     <section class="panel"><h3>${esc(t('personality'))}</h3><p>${esc(L(ch.personality))}</p></section>
     <section class="panel"><h3>${esc(t('story'))}</h3><p>${esc(L(ch.story))}</p></section>
