@@ -113,6 +113,7 @@ const BX2 = {
   '105': ['熱砂の旋回', 'Hot Sand Whirl', ['aoe', 1.0], '砂漠の蜃気楼', 'Desert Mirage', ['evade', 0.3]],
   '106': ['泡沫の矢', 'Foam Arrows', ['rand', 0.6, 3], '深海の水圧', 'Deep Sea Pressure', ['detonate', 1.4]],
   '107': ['黒薔薇の投げナイフ', 'Black Rose Knives', ['rand', 0.65, 4], '盗みの極意', 'Art of Thievery', ['spUp', 2]],
+  '110': ['毒刃の連撃', 'Venom Blade Flurry', ['combo', 0.55, 4], '毒の開花', 'Venom Bloom', ['detonate', 1.5]],
   '108': ['焔刃の連舞', 'Flame Blade Dance', ['combo', 0.55, 5], '剣舞の終幕', 'Dance Finale', ['detonate', 1.5]],
   S01: ['観測不能', 'Unobservable', ['evade', 0.35], '時間崩壊', 'Time Collapse', ['detonate', 1.8], '終焉観測・オメガポイント', 'Omega Point', ['all', 4.0, 1, 'stun:1', 'mark', 'exec:0.25']],
   S02: ['舞踏の誘い', 'Dance Invitation', ['combo', 0.6, 4], '零時の鐘', 'Midnight Bell', ['sleep', 0.6, 'one'], '永夜舞踏・ラストワルツ', 'Last Waltz', ['all', 3.8, 1, 'sleep', 'drain', 'curse']],

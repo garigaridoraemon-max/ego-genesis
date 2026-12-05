@@ -119,6 +119,7 @@ const BT = (() => {
     '106': [a('weak', 0.5, 'all'), a('charm')],
     '107': [a('dispel', 1.5), p('dodge', 0.3)],
     '108': [a('hit', 1.05, 2), a('blaze', 1.6)],
+    '110': [a('poison', 0.8), a('execute', 1.7, 0.3)],
   };
   // cooldowns (in own turns) of each active kind
   const CD = { hit: 3, pierce: 3, cleave: 3, aoe: 4, burn: 4, poison: 3, rand: 3, blood: 3, execute: 4, gamble: 4, drain: 3, stun: 4, stunAll: 6, freeze: 6,

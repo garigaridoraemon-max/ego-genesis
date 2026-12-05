@@ -2153,6 +2153,25 @@ const CHARS = [
    {n:{ja:'篝火の大旋舞',en:'Great Brazier Whirl'},d:{ja:'炎をまとって斬りつけ、敵を燃やして継続ダメージを与える。',en:'Strikes wreathed in flame, setting the foe ablaze for damage over time.'}},
   ],
  },
+  {
+  id:'110', rarity:'EPIC', element:{ja:'毒 × 夜',en:'Venom × Night'}, race:{ja:'人間',en:'Human'},
+  name:{ja:'セルペンティナ・ヴェイル',en:'Serpentina Veil'},
+  title:{ja:'翠毒の暗殺女帝',en:'Emerald-Venom Queen of Assassins'},
+  art:'assets/chars/110.webp', thumb:'assets/chars/110_s.webp', artPos:'50% 8%',
+  palette:['#f2e6ff','#2ee08a','#a01848','#0c0a18'],
+  profile:{pa:60,se:72,em:26,lo:84,im:48,di:74,fr:66,ha:30,am:88,in:76,cu:54,de:38},
+  stats:{atk:6,hp:4,cost:5},
+  quote:{ja:'あら、もう効いてきた？　大丈夫、痛いのは最初だけ。……次に目を覚ますのは、夢の中よ。',
+         en:'Oh, is it working already? Don’t worry — it only hurts at first. …The next time you wake, it’ll be in a dream.'},
+  personality:{ja:'冷静で計算高く、どんな場面でも微笑みを崩さない。依頼は必ず果たし、報酬の交渉では一歩も引かない。他人を信じないが、自分の配下だけは決して見捨てない。頬のほくろを指でなぞるのは、獲物を決めたときの癖。',
+               en:'Cool and calculating, she never loses her smile in any situation. She always completes a contract and never yields an inch when negotiating her fee. She trusts no one, yet she never abandons her own people. Tracing the mole on her cheek with a fingertip is her habit when she has chosen her prey.'},
+  story:{ja:'深淵に近い夜の都で、暗殺者ギルド「翠の牙」を束ねる女帝。深淵の蛇と契約して得た翠の毒は、一滴で巨人さえ眠らせるという。月の夜、ガーゴイルの並ぶ屋根の上に彼女が立てば、その街の誰かが朝を迎えられない――そう噂されている。黒薔薇の怪盗ヴァネッサ・ノワールとは、同じ獲物の屋敷で何度も鉢合わせした宿敵で、今では互いの腕を認め合う奇妙な仲。永夜の吸血姫ノクターナ・ブラッドローズは、彼女の毒を「最高の葡萄酒」と呼ぶ上客である。',
+         en:'The empress who commands the assassins’ guild “Emerald Fang” in a city of night near the Abyss. The emerald venom she gained from a pact with a serpent of the Abyss is said to put even a giant to sleep with a single drop. On moonlit nights, when she stands on the rooftops among the gargoyles, someone in that city will not see the morning — or so the rumor goes. Vanessa Noir, the Black Rose thief, is her rival; they have run into each other in the same target’s mansion again and again, and now share a strange respect for each other’s skill. Nocturna Bloodrose, the Princess of Eternal Night, is a valued client who calls her venom “the finest wine.”'},
+  skills:[
+   {n:{ja:'翠毒の刃',en:'Emerald Venom Blade'},d:{ja:'毒を塗った短剣で敵1体を斬り、毒で継続ダメージを与える。',en:'Slashes one foe with a venom-coated dagger, poisoning it for damage over time.'}},
+   {n:{ja:'月下の処刑',en:'Execution Under the Moon'},d:{ja:'弱った敵1体にとどめを刺す。敵の体力が少ないほど威力が上がる。',en:'Finishes off a weakened foe. The lower its HP, the stronger the blow.'}},
+  ],
+ },
 ];
 
 // every spirit in the Codex (secret spirits, ids 'S..', are added later and never counted)

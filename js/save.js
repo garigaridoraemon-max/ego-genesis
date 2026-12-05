@@ -132,8 +132,9 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.06.7';
+const GAME_VER = '2026.12.06.8';
 const NEWS = [
+  { v: '2026.12.06.8', ja: ['新たな英霊「セルペンティナ・ヴェイル」（No.110・EPIC・毒×夜）が降臨。翠毒の刃と月下の処刑で敵を追い詰める暗殺女帝。スキルは毒・月・刃の専用エフェクトと効果音つき'], en: ['A new Spirit arrives: Serpentina Veil (No.110, EPIC, Venom × Night), the Emerald-Venom Queen of Assassins. Her skills have their own venom, moon and blade effects and sounds'] },
   { v: '2026.12.06.7', ja: ['エフェクト素材を16種類追加：花吹雪・音の波紋・黄金の剣・稲妻の柱・魔法陣・氷の閃光・桃色の渦・気の爆発など。花・音・月・魂・結晶・恋などのテーマが専用の演出に', '効果音を51種類追加：属性ごとの魔法音、聖なる光、重力、地割れ、ハープ、鈴、振り子時計、コイン、心音、居合など。テーマごとに「詠唱の音」「命中の音」「奥義のフィニッシュ音」をすべて専用に', '一部の効果音（炎・氷・電撃・刀など約20種）が鳴っていなかった不具合を修正', 'エフェクトが重なっても白く飛ばず、色が残るように調整'],
     en: ['16 new effect sprites: flower storms, sound ripples, golden swords, lightning pillars, mandalas, ice flashes and more, so flower, sound, moon, spirit, crystal and love themes get their own visuals', '51 new sound effects: per-element magic, holy light, gravity, quakes, harp, bells, pendulum clock, coins, heartbeat, iaido and more; every theme now has its own cast, impact and Ultimate finisher sounds', 'Fixed about 20 sound effects (flame, ice, electric, katana…) that were not playing', 'Stacked effects keep their colour instead of washing out to white'] },
   { v: '2026.12.06.6', ja: ['スキル・奥義の「技名」ごとにテーマを設定：雷の技は雷、氷の技は氷、星の技は星…と、エフェクトの色・形・効果音がすべて技の内容に合うように（約700の技を1つずつ割り当て）', '雷の技なのに炎が出る、といった食い違いをなくしました', 'スキル発動カットインの「でぇーん」というラッパ音を削除し、シャープな効果音に変更'],
