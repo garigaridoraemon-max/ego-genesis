@@ -204,7 +204,7 @@ async function runAnalysis() {
   const res = analyze(); show('s-analyze'); FX.setTint('#8b6cff');
   const box = $('#an-radar'), cur = {}; AXES.forEach(a => cur[a.k] = 0);
   const t0 = performance.now(), D = 2600;
-  await new Promise(done => { const step = now => { const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
+  await new Promise(done => { const step = now => { const k = Math.max(0, Math.min(1, (now - t0) / D)), e = 1 - Math.pow(1 - k, 3);
     AXES.forEach((a, i) => cur[a.k] = Math.round(res.sc[a.k] * Math.min(1, e * 1.3 - i * 0.02)));
     box.innerHTML = radarSVG(cur, { labels: false });
     $('#an-axis').textContent = AXES[Math.floor(k * 11.99)][lang === 'ja' ? 'ja' : 'en'].toUpperCase();

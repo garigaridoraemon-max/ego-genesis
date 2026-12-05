@@ -132,8 +132,10 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.06.6';
+const GAME_VER = '2026.12.06.7';
 const NEWS = [
+  { v: '2026.12.06.7', ja: ['エフェクト素材を16種類追加：花吹雪・音の波紋・黄金の剣・稲妻の柱・魔法陣・氷の閃光・桃色の渦・気の爆発など。花・音・月・魂・結晶・恋などのテーマが専用の演出に', '効果音を51種類追加：属性ごとの魔法音、聖なる光、重力、地割れ、ハープ、鈴、振り子時計、コイン、心音、居合など。テーマごとに「詠唱の音」「命中の音」「奥義のフィニッシュ音」をすべて専用に', '一部の効果音（炎・氷・電撃・刀など約20種）が鳴っていなかった不具合を修正', 'エフェクトが重なっても白く飛ばず、色が残るように調整'],
+    en: ['16 new effect sprites: flower storms, sound ripples, golden swords, lightning pillars, mandalas, ice flashes and more, so flower, sound, moon, spirit, crystal and love themes get their own visuals', '51 new sound effects: per-element magic, holy light, gravity, quakes, harp, bells, pendulum clock, coins, heartbeat, iaido and more; every theme now has its own cast, impact and Ultimate finisher sounds', 'Fixed about 20 sound effects (flame, ice, electric, katana…) that were not playing', 'Stacked effects keep their colour instead of washing out to white'] },
   { v: '2026.12.06.6', ja: ['スキル・奥義の「技名」ごとにテーマを設定：雷の技は雷、氷の技は氷、星の技は星…と、エフェクトの色・形・効果音がすべて技の内容に合うように（約700の技を1つずつ割り当て）', '雷の技なのに炎が出る、といった食い違いをなくしました', 'スキル発動カットインの「でぇーん」というラッパ音を削除し、シャープな効果音に変更'],
     en: ['Every skill and Ultimate now has its own theme chosen from its name: thunder skills look and sound like thunder, ice like ice, stars like stars (about 700 skills assigned one by one)', 'No more mismatches such as a thunder skill throwing fire', 'Removed the brassy trumpet sting from skill cut-ins and replaced it with a sharper sound'] },
   { v: '2026.12.06.5', ja: ['スキルのエフェクトを技の種類ごとに個別化：審判は光の十字架、魅了はキスとハート、加速は時計の魔法陣、賭けはコイン、夢はお菓子、吸収は血の棘など、40種類以上それぞれ専用の演出に', 'さらに英霊ごとに、絵の色に合わせてエフェクトの色・形・角度が変わるので、同じ技でも英霊によって見た目が違います', '奥義は英霊ごとに専用の組み合わせ（魔法陣→連撃→大爆発）に。2回目の奥義はさらに豪華に', '効果音も技の種類ごとに専用の音を用意し、英霊ごとに音の高さ・重ねる音・短いメロディが変わるようにしました。奥義には英霊ごとの専用サウンドが鳴ります'],

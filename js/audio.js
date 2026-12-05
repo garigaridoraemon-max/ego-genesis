@@ -248,7 +248,7 @@ const SFX = (() => {
     const go = async d => { for (const k in d) { const bin = atob(d[k]), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
       const b = await decode(u8.buffer); if (b) { const g = k.replace(/\d+$/, ''); (SMP[g] = SMP[g] || []).push(b); } } };
     const load = (src, key) => { if (window[key]) { go(window[key]); return; } const sc = document.createElement('script'); sc.src = src; sc.async = true; sc.onload = () => window[key] && go(window[key]); document.head.appendChild(sc); };
-    load('audio/sfx.js', 'SFX_DATA'); load('audio/sfx2.js', 'SFX2_DATA'); load('audio/sfx3.js', 'SFX3_DATA'); load('audio/sfx4.js', 'SFX4_DATA'); }
+    load('audio/sfx.js', 'SFX_DATA'); load('audio/sfx2.js', 'SFX2_DATA'); load('audio/sfx3.js', 'SFX3_DATA'); load('audio/sfx4.js', 'SFX4_DATA'); load('audio/sfx5.js', 'SFX5_DATA'); }
   function smp(name, vol = 0.6, { t = 0, rate = 1, p = 0, wet = 0.25 } = {}) { const l = SMP[name]; if (!l || !l.length || !ctx) return false;
     const src = ctx.createBufferSource(); src.buffer = l[Math.floor(Math.random() * l.length)]; src.playbackRate.value = rate * (0.97 + Math.random() * 0.06);
     const g = ctx.createGain(); g.gain.value = vol; src.connect(g); out(pan(g, p), wet); src.start(t || ctx.currentTime); return g; }
@@ -542,7 +542,7 @@ const SFX = (() => {
     aoe: [['k_bomb', .45, .05], ['@', .35, 0]], burn: [['k_flame', .45, 0], ['e_fire', .35, .15]], poison: [['b_poison', .5, 0], ['k_grav', .25, .1, 1.3]],
     rand: [['b_hit', .4, 0], ['b_hit', .38, .11, 1.1], ['b_hit', .38, .22, .92], ['k_blow', .35, .3]], blood: [['b_sah', .45, 0], ['b_drain', .4, .12]],
     nova: [['k_bexp', .45, .05], ['k_shine', .35, 0]], execute: [['b_sam', .45, 0], ['k_punch', .5, .25], ['k_ti', .35, .3]],
-    gamble: [['u_chest', .45, 0], ['u_kira', .4, .2, 1.15]], drain: [['b_drain', .48, 0], ['k_eye', .3, .15, .9]], dream: [['u_kira2', .4, 0, .8], ['k_shine', .3, .1, .85]],
+    gamble: [['u_chest', .45, 0], ['u_kira', .4, .2, 1.15]], drain: [['b_drain', .48, 0], ['k_eye', .3, .15, .9]], dream: [['u_twinkle', .4, 0, .8], ['k_shine', .3, .1, .85]],
     stun: [['k_elec', .5, 0]], stunAll: [['e_thunder', .45, 0], ['k_elec', .42, .1]], freeze: [['k_ice', .48, 0], ['e_freeze', .35, .15]],
     weak: [['k_grav', .48, 0]], silence: [['k_stcure', .42, 0, .75]], mark: [['u_eye', .45, 0], ['k_eye', .35, .1]],
     charm: [['u_kira', .45, 0, 1.2], ['u_bell', .3, .1, 1.25]], judge: [['k_solemn', .45, 0], ['e_light', .35, .2]], blind: [['k_shine', .45, 0], ['e_dark', .3, .1]],
@@ -555,7 +555,7 @@ const SFX = (() => {
     bulwark: [['b_shield', .5, 0], ['k_punch', .38, .08]], flash: [['k_shine', .45, 0], ['e_light', .38, .05]], erode: [['e_earth', .45, 0], ['k_grav', .35, .1]],
   };
   // samples that carry an element's colour: with a skill theme (SKTH) they are replaced by the theme's own sounds
-  const ELEM = new Set(['@', 'k_flame', 'e_fire', 'k_elec', 'e_thunder', 'k_ice', 'e_freeze', 'e_water', 'k_wind', 'e_wind', 'e_earth', 'e_light', 'e_dark', 'k_shine', 'u_kira', 'u_kira2']);
+  const ELEM = new Set(['@', 'k_flame', 'e_fire', 'k_elec', 'e_thunder', 'k_ice', 'e_freeze', 'e_water', 'k_wind', 'e_wind', 'e_earth', 'e_light', 'e_dark', 'k_shine', 'u_kira', 'u_twinkle']);
   function motif(el, r, n, t0, vol, step) { const E = ELS[EL(el)], sc = E.sc, start = Math.floor(r() * 3), dir = r() < 0.5 ? 1 : -1, type = ['triangle', 'sine', 'triangle'][Math.floor(r() * 3)];
     for (let i = 0; i < n; i++) { const k = (start + dir * i * (1 + (r() < 0.3 ? 1 : 0)) + sc.length * 4) % sc.length; tone(mf(E.r + 12 + sc[k]), t0 + i * step, 0.5, { type, vol: vol * (1 - i * 0.08), att: 0.005, wet: 0.6 }); } }
   // skill: the kind's mechanic sound + the theme's own sound (炎→flame, 雷→electric, 氷→ice …), never another element's
@@ -574,13 +574,15 @@ const SFX = (() => {
     if (th) { UST[Math.floor(r() * UST.length)].forEach(([n, v, d]) => X(n) && smp(n, v, { t: t + d, rate, wet: 0.35 }));
       (th.sn || []).forEach((n, j) => X(n) && smp(n, j ? 0.3 : 0.4, { t: t + 0.25 + j * 0.15, rate, wet: 0.4 }));
       motif(th.el, r, two ? 6 : 4, t + 0.1, 0.06, 0.09);
-      const F = UFT[th.se] || UFT.light; F.forEach((n, j) => X(n) && smp(n, j ? 0.32 : 0.42, { t: hit + j * 0.05, rate: rate * 0.95, wet: 0.3 }));
+      const F = th.uf || UFT[th.se] || UFT.light; if (th.cs && X(th.cs)) smp(th.cs, 0.4, { t: t + 0.05, rate, wet: 0.35 }); F.forEach((n, j) => X(n) && smp(n, j ? 0.32 : 0.42, { t: hit + j * 0.05, rate: rate * 0.95, wet: 0.3 }));
       if (two && th.sn && X(th.sn[0])) smp(th.sn[0], 0.38, { t: t + ms / 1000 * 0.9, rate: rate * 0.9, wet: 0.35 }); return; }
     US[Math.floor(r() * US.length)].forEach(([n, v, d]) => X(n) && smp(n, v, { t: t + d, rate, wet: 0.35 }));
     smp('e_' + EL(el), 0.34, { t: t + 0.25, rate, wet: 0.4 });
     motif(el, r, two ? 6 : 4, t + 0.1, 0.06, 0.09);
     const f = UF[Math.floor(r() * UF.length)]; if (X(f)) smp(f, 0.42, { t: hit, rate: rate * 0.95, wet: 0.3 });
     if (two) { const f2 = UF[(UF.indexOf(f) + 2) % UF.length]; if (X(f2)) smp(f2, 0.38, { t: t + ms / 1000 * 0.9, rate, wet: 0.3 }); } };
+  // cast: the element tone + the skill theme's own casting sound (雷→放電, 時→振り子時計, 恋→きらめき …)
+  const C5 = api.cast; api.cast = function (el = 'light', big = false, th = null) { C5(el, big); if (th && th.cs && X(th.cs)) smp(th.cs, big ? 0.46 : 0.38, { wet: 0.35 }); };
   return api;
 })();
 

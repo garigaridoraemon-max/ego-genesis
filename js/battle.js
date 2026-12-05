@@ -379,7 +379,7 @@ async function play(u, ev, awake) {
     ev.slice(1).forEach(e => { if (!e.u || e.self) return; if (e.u.side !== u.side && e.t === 'dmg') tgs.add(e.u); else if (e.u.side === u.side && /heal|shield|buff|revive|gup|critup|rgn|eva|ugup/.test(e.t)) als.add(e.u); });
     if (!als.size && !tgs.size) als.add(u);
     const pos = l => [...l].map(m => elOf(m)).filter(Boolean).map(center), rowR = $(foe ? '#tw-p' : '#tw-e');
-    SFX.cast(TH ? TH.se : u.attr, true); const ms = SIGFX.ult(u, { c: [sx, sy], T: pos(tgs), A: pos(als), row: rowR.getBoundingClientRect(), thm: TH, sig: TH && TH.sig }, two);
+    SFX.cast(TH ? TH.se : u.attr, true, TH); const ms = SIGFX.ult(u, { c: [sx, sy], T: pos(tgs), A: pos(als), row: rowR.getBoundingClientRect(), thm: TH, sig: TH && TH.sig }, two);
     await bw(fast ? ms * 0.6 : ms); ultTotal(ev.filter(e => e.t === 'dmg' && e.u.side !== u.side).reduce((a, e) => a + e.v, 0), TH ? TH.sig : SIGFX.sig(u.ch)); FX.flash(0.42, TH ? TH.pal[2] : SIGFX.sig(u.ch).c[2]); FX.shake(16); SFX.ultBoom(TH ? TH.se : u.attr, foe); if (two) setTimeout(() => { SFX.ultBoom(TH ? TH.se : u.attr, foe); FX.shake(20); zoomPunch(); }, 260); hitstop(true); zoomPunch(); letterbox(false, lb);
   }
   else if (use.a === 'guard') { log(`${unitName(u)}${lang === 'ja' ? 'は身を守っている' : ' guards'}`); SFX.shield(); }
@@ -390,7 +390,7 @@ async function play(u, ev, awake) {
     TW.fx.mode = SPELLY.test(sk.k) ? 'spell' : 'support'; TW.fx.wide = wide; TW.fx.hs = TH && TH.hs;
     if (!foe || u.tag === 'boss' || awake) await skillCut(u, L(sk.s.n), awake, fast);
     log(`${awake ? '✦' : ''}${unitName(u)}${lang === 'ja' ? 'の' : ': '}「${L(sk.s.n)}」${lang === 'ja' ? '！' : '!'}`);
-    src.classList.add('cast'); SFX.cast(TH ? TH.se : u.attr, !!awake); BFX.charge(sx, sy, TK, awake ? 40 : 26);
+    src.classList.add('cast'); SFX.cast(TH ? TH.se : u.attr, !!awake, TH); BFX.charge(sx, sy, TK, awake ? 40 : 26);
     if (awake) { SFX.impact(); FX.shake(10); }
     await bw(fast ? 260 : 420);
     const tgs = new Set(), als = new Set();
