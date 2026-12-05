@@ -317,13 +317,13 @@ async function skillCut(u, name, awake, fast) {
 }
 // personal Ultimate cut-in: the spirit's art fills the screen with its name
 async function ultCut(u, fast, two) {
-  const S = SIGFX.sig(u.ch), foe = u.side === 'e', ul = two ? u.ul2 : u.ul, ci = document.createElement('div'); ci.className = `ultcut ${foe ? 'foe' : ''} ${two ? 'two' : ''}`;
+  const TH = typeof SKTH !== 'undefined' ? SKTH.ult(u, two) : null, S = TH ? TH.sig : SIGFX.sig(u.ch), foe = u.side === 'e', ul = two ? u.ul2 : u.ul, ci = document.createElement('div'); ci.className = `ultcut ${foe ? 'foe' : ''} ${two ? 'two' : ''}`;
   ci.style.setProperty('--u1', `rgb(${S.c[0]})`); ci.style.setProperty('--u2', `rgb(${S.c[1]})`); ci.style.setProperty('--u3', `rgb(${S.dark})`);
   const gl = S.gl.join(' ');
   ci.innerHTML = `<div class="uc-bg"></div><div class="uc-gl">${esc((gl + ' ').repeat(14))}</div>
     <div class="uc-art">${u.ch.art ? `<img src="${esc(u.ch.art)}" alt="" style="object-position:${esc(u.ch.artPos || '50% 10%')}">` : ''}</div>
     <div class="uc-txt"><small>${foe ? '⚠ ' : '✦ '}${esc(unitName(u))}${foe ? ' ⚠' : ' ✦'}</small>${two ? `<em class="uc-two">${lang === 'ja' ? '真 奥 義' : 'TRUE ULTIMATE'}</em>` : ''}<b>${esc(L(ul.n))}</b></div><i class="uc-flash"></i>`;
-  $('#s-battle').appendChild(ci); SFX.ultCut(u.attr, foe, two); FX.flash(0.4, S.c[2]); FX.shake(two ? 10 : 6);
+  $('#s-battle').appendChild(ci); SFX.ultCut(TH ? TH.se : u.attr, foe, two); FX.flash(0.4, S.c[2]); FX.shake(two ? 10 : 6);
   await bw(fast ? 700 : two ? 1900 : 1500); ci.classList.add('out'); SFX.whoosh(); setTimeout(() => ci.remove(), 450);
 }
 const RXN = { vapor: ['蒸発', 'VAPORIZE', '255,150,90'], wildfire: ['延焼', 'WILDFIRE', '255,120,40'], magma: ['溶岩', 'MAGMA', '255,90,30'], frost: ['凍結', 'FREEZE', '150,225,255'],
@@ -372,24 +372,25 @@ async function play(u, ev, awake) {
     await bw(700); FX.flash(0.7, '255,240,210'); FX.shake(18); SFX.ultBoom('light');
   }
   else if (use.a === 'ult' || use.a === 'ult2') { const two = use.a === 'ult2', ul = use.ul || u.ul;
-    TW.fx.mode = 'custom'; TW.fx.attr = SIGFX.sig(u.ch).key; if (!foe && TW.st) TW.st.ult++;
+    const TH = typeof SKTH !== 'undefined' ? SKTH.ult(u, two) : null; TW.fx.mode = 'custom'; TW.fx.attr = TH ? TH.key : SIGFX.sig(u.ch).key; TW.fx.hs = TH && TH.hs; if (!foe && TW.st) TW.st.ult++;
     log(`${unitName(u)}${lang === 'ja' ? (two ? 'の真奥義' : 'の奥義') : (two ? '’s TRUE Ultimate' : '’s Ultimate')}「${L(ul.n)}」${lang === 'ja' ? '！' : '!'}`);
     src.classList.add('cast'); const lb = letterbox(true); await ultCut(u, fast, two);
     const tgs = new Set(), als = new Set();
     ev.slice(1).forEach(e => { if (!e.u || e.self) return; if (e.u.side !== u.side && e.t === 'dmg') tgs.add(e.u); else if (e.u.side === u.side && /heal|shield|buff|revive|gup|critup|rgn|eva|ugup/.test(e.t)) als.add(e.u); });
     if (!als.size && !tgs.size) als.add(u);
     const pos = l => [...l].map(m => elOf(m)).filter(Boolean).map(center), rowR = $(foe ? '#tw-p' : '#tw-e');
-    SFX.cast(u.attr, true); const ms = SIGFX.ult(u, { c: [sx, sy], T: pos(tgs), A: pos(als), row: rowR.getBoundingClientRect() }, two);
-    await bw(fast ? ms * 0.6 : ms); ultTotal(ev.filter(e => e.t === 'dmg' && e.u.side !== u.side).reduce((a, e) => a + e.v, 0), SIGFX.sig(u.ch)); FX.flash(0.42, SIGFX.sig(u.ch).c[2]); FX.shake(16); SFX.ultBoom(u.attr, foe); if (two) setTimeout(() => { SFX.ultBoom(u.attr, foe); FX.shake(20); zoomPunch(); }, 260); hitstop(true); zoomPunch(); letterbox(false, lb);
+    SFX.cast(TH ? TH.se : u.attr, true); const ms = SIGFX.ult(u, { c: [sx, sy], T: pos(tgs), A: pos(als), row: rowR.getBoundingClientRect(), thm: TH, sig: TH && TH.sig }, two);
+    await bw(fast ? ms * 0.6 : ms); ultTotal(ev.filter(e => e.t === 'dmg' && e.u.side !== u.side).reduce((a, e) => a + e.v, 0), TH ? TH.sig : SIGFX.sig(u.ch)); FX.flash(0.42, TH ? TH.pal[2] : SIGFX.sig(u.ch).c[2]); FX.shake(16); SFX.ultBoom(TH ? TH.se : u.attr, foe); if (two) setTimeout(() => { SFX.ultBoom(TH ? TH.se : u.attr, foe); FX.shake(20); zoomPunch(); }, 260); hitstop(true); zoomPunch(); letterbox(false, lb);
   }
   else if (use.a === 'guard') { log(`${unitName(u)}${lang === 'ja' ? 'は身を守っている' : ' guards'}`); SFX.shield(); }
   else if (use.a === 'atk') { log(`${unitName(u)}${lang === 'ja' ? 'の攻撃！' : ' attacks!'}`); src.classList.add(foe ? 'lunge-d' : 'lunge-u'); SFX.swing(TW.B.turn); await bw(200); }
   else {
     const sk = use.sk, wide = WIDE.test(sk.k);
-    TW.fx.mode = SPELLY.test(sk.k) ? 'spell' : 'support'; TW.fx.wide = wide;
+    const TH = typeof SKTH !== 'undefined' ? SKTH.sk(u, sk) : null, TK = TH ? TH.key : u.attr;
+    TW.fx.mode = SPELLY.test(sk.k) ? 'spell' : 'support'; TW.fx.wide = wide; TW.fx.hs = TH && TH.hs;
     if (!foe || u.tag === 'boss' || awake) await skillCut(u, L(sk.s.n), awake, fast);
     log(`${awake ? '✦' : ''}${unitName(u)}${lang === 'ja' ? 'の' : ': '}「${L(sk.s.n)}」${lang === 'ja' ? '！' : '!'}`);
-    src.classList.add('cast'); SFX.cast(u.attr, !!awake); BFX.charge(sx, sy, u.attr, awake ? 40 : 26);
+    src.classList.add('cast'); SFX.cast(TH ? TH.se : u.attr, !!awake); BFX.charge(sx, sy, TK, awake ? 40 : 26);
     if (awake) { SFX.impact(); FX.shake(10); }
     await bw(fast ? 260 : 420);
     const tgs = new Set(), als = new Set();
@@ -397,16 +398,16 @@ async function play(u, ev, awake) {
     if (!tgs.size && TW.fx.mode === 'spell') BT.alive(foe ? TW.B.p : TW.B.e).slice(0, 1).forEach(x => tgs.add(x));
     if (!als.size && TW.fx.mode !== 'spell') als.add(u);
     const pos = l => [...l].map(m => elOf(m)).filter(Boolean).map(center), rowR = $(foe ? '#tw-p' : '#tw-e'), mineR = $(foe ? '#tw-e' : '#tw-p');
-    if (rowR && mineR && !SKFX.has(sk.k)) { const sg = SIGFX.sig(u.ch); SIGFX.skill(u, u.sk.indexOf(sk), { c: [sx, sy], T: pos(tgs), A: pos(als) }); TW.fx.attr = sg.key; }
+    if (rowR && mineR && !SKFX.has(sk.k)) { const sg = SIGFX.sig(u.ch); SIGFX.skill(u, u.sk.indexOf(sk), { c: [sx, sy], T: pos(tgs), A: pos(als), thm: TH, sig: TH && TH.sig }); TW.fx.attr = TH ? TK : sg.key; }
     if (SKFX.has(sk.k) && rowR && mineR) {
       TW.fx.mode = 'custom';
-      const sg = SIGFX.sig(u.ch), cx = { c: [sx, sy], T: pos(tgs), A: pos(als), row: rowR.getBoundingClientRect(), mine: mineR.getBoundingClientRect(), el: sk.el ? u.attr : sg.key, big: !!awake, v: sk.v };
+      const sg = SIGFX.sig(u.ch), cx = { c: [sx, sy], T: pos(tgs), A: pos(als), row: rowR.getBoundingClientRect(), mine: mineR.getBoundingClientRect(), el: TH ? TK : sk.el ? u.attr : sg.key, big: !!awake, v: sk.v, thm: TH, sig: TH && TH.sig };
       TW.fx.attr = cx.el; const ms = SKFX.run(sk.k, cx); SIGFX.skill(u, u.sk.indexOf(sk), cx);
       if (WIDE.test(sk.k)) FX.flash(0.3, '255,230,190'); await bw(ms);
     }
     else if (TW.fx.mode === 'spell') {
-      if (wide) { const row = $(foe ? '#tw-p' : '#tw-e'); if (row) { const r = row.getBoundingClientRect(); BFX.burstRing(r.left + r.width / 2, r.top + r.height * 0.5, u.attr, 200); } FX.flash(0.3, '255,230,190'); }
-      else { const d = ev.find(e => e.t === 'dmg' && e.u.side !== u.side); const te = d && elOf(d.u); if (te) { const [tx, ty] = center(te); BFX.bolt(sx, sy, tx, ty, u.attr); await bw(200); } }
+      if (wide) { const row = $(foe ? '#tw-p' : '#tw-e'); if (row) { const r = row.getBoundingClientRect(); BFX.burstRing(r.left + r.width / 2, r.top + r.height * 0.5, TK, 200); } FX.flash(0.3, '255,230,190'); }
+      else { const d = ev.find(e => e.t === 'dmg' && e.u.side !== u.side); const te = d && elOf(d.u); if (te) { const [tx, ty] = center(te); BFX.bolt(sx, sy, tx, ty, TK); await bw(200); } }
     }
   }
   const big = await events(ev.slice(1), ev.length > 4);
@@ -433,7 +434,7 @@ async function events(list, fast) {
       else if (C && C.mode === 'custom') { BFX.impact(x, y, at, strong); if (strong) BFX.sparks(x, y, 20, at, 520); }
       else if (C && (C.mode === 'spell' || C.mode === 'ougi')) { if (!C.seen.has(e.u)) { C.seen.add(e.u); if (C.mode === 'spell') BFX.spell(at, x, y, strong || C.wide); } BFX.impact(x, y, at, strong); }
       else { BFX.slash(x, y, C ? at : 'red', C ? C.seen.size : 0); if (C) C.seen.add(e.u); BFX.impact(x, y, C ? at : 'red', strong); }
-      if (e.dot) SFX.hit(false); else SFX.elHit(C && C.u ? C.u.attr : (e.by === 'e' ? 'dark' : null), strong, e.crit, e.hits || 0); if (strong && !e.dot) { FX.shake(e.crit ? 12 : 7); hitstop(e.crit); big = big || e.crit; } }
+      if (e.dot) SFX.hit(false); else SFX.elHit(C && C.hs ? C.hs : C && C.u ? C.u.attr : (e.by === 'e' ? 'dark' : null), strong, e.crit, e.hits || 0); if (strong && !e.dot) { FX.shake(e.crit ? 12 : 7); hitstop(e.crit); big = big || e.crit; } }
     else if (e.t === 'heal') { num(e.u, '+' + e.v, 'heal'); BFX.heal(x, y); SFX.heal(); }
     else if (e.t === 'shield') { num(e.u, '🛡', 'sh'); BFX.barrier(x, y); SFX.shield(); }
     else if (e.t === 'buff') { num(e.u, '⬆', 'buff'); BFX.buff(x, y); SFX.buff(); }

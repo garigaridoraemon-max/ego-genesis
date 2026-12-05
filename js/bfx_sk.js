@@ -8,6 +8,11 @@
 const SKFX = (() => {
   const { part, shape, glow, R, pick, jag, ease } = BFX, PAL = BFX.PAL;
   const col = (ctx, i = 0) => (PAL[ctx.el] || PAL.gold)[i];
+  // skill theme (SKTH): its palette replaces the fixed element colours, its shape replaces the fixed element forms
+  const tp = (ctx, d) => (ctx.thm && ctx.thm.pal) || PAL[d] || PAL.gold;
+  const ef = (ctx, d, x, y, big) => ctx.thm ? BFX.spell(ctx.thm.key, x, y, big) : BFX[d](x, y, big);
+  const emb = ctx => ctx.thm && ctx.thm.el !== 'fire' ? 'dot' : 'ember';
+  const isT = (ctx, k) => !ctx.thm || ctx.thm.list.includes(k);
   const mid = r => [r.left + r.width / 2, r.top + r.height / 2];
   const draw = (fn, max, o = {}) => shape(Object.assign({ t: 'draw', fn, max }, o));
 
@@ -83,55 +88,56 @@ const SKFX = (() => {
     hit(ctx) { ctx.T.forEach(([x, y], i) => { BFX.slash(x, y, ctx.el, 0); setTimeout(() => BFX.slash(x, y, ctx.el, 1), 90); setTimeout(() => { shape({ t: 'flare', x, y, s: 90, c: col(ctx), max: 0.4, spin: 1 }); BFX.sparks(x, y, 22, ctx.el, 480); }, 170); }); return 260; },
     pierce(ctx) { ctx.T.forEach(([x, y]) => { spear(ctx.c[0], ctx.c[1], x, y, col(ctx), 12); for (let j = 0; j < 4; j++) shape({ t: 'ring', x: ctx.c[0] + (x - ctx.c[0]) * j / 4, y: ctx.c[1] + (y - ctx.c[1]) * j / 4, r0: 6, r1: 40, w: 3, c: col(ctx, 1), max: 0.4, delay: j * 0.05 }); }); return 230; },
     cleave(ctx) { const [x, y] = mid(ctx.row); shape({ t: 'slash', x, y, r: ctx.row.width * 0.62, sq: 0.18, a0: Math.PI * 1.1, a1: Math.PI * 1.9, w: 26, c: col(ctx), max: 0.45 }); speedLines(x, y, col(ctx, 1), 0.4); return 200; },
-    aoe(ctx) { const [x, y] = mid(ctx.row); shape({ t: 'circle', x, y: ctx.row.top - 10, r: ctx.row.width * 0.48, sq: 0.35, c: col(ctx), max: 1.2, spin: 2 }); orbRain(ctx.row, PAL[ctx.el] || PAL.gold, 20);
-      if (ctx.v && ctx.v[1] === 'holy') ctx.T.forEach(([tx, ty]) => shape({ t: 'beam', x: tx, y: ty + 20, w: 34, c: PAL.light[1], max: 0.8, delay: 0.25 })); return 520; },
-    burn(ctx) { const r = ctx.row; for (let i = 0; i < 70; i++) part({ x: r.left + R(0, r.width), y: r.bottom - R(0, 20), vx: R(-20, 20), vy: R(-340, -120), t: 'ember', s: R(5, 11), c: pick(PAL.fire), max: R(0.6, 1.1), drag: 1.2, delay: R(0, 0.25) });
-      shape({ t: 'ring', x: mid(r)[0], y: r.bottom, r0: 20, r1: r.width * 0.7, sq: 0.18, w: 10, c: PAL.fire[0], max: 0.7, fill: true }); return 380; },
+    aoe(ctx) { const [x, y] = mid(ctx.row); shape({ t: 'circle', x, y: ctx.row.top - 10, r: ctx.row.width * 0.48, sq: 0.35, c: col(ctx), max: 1.2, spin: 2 }); orbRain(ctx.row, PAL[ctx.el] || tp(ctx, 'gold'), 20);
+      if (ctx.v && ctx.v[1] === 'holy') ctx.T.forEach(([tx, ty]) => shape({ t: 'beam', x: tx, y: ty + 20, w: 34, c: tp(ctx, 'light')[1], max: 0.8, delay: 0.25 })); return 520; },
+    burn(ctx) { const r = ctx.row; for (let i = 0; i < 70; i++) part({ x: r.left + R(0, r.width), y: r.bottom - R(0, 20), vx: R(-20, 20), vy: R(-340, -120), t: emb(ctx), s: R(5, 11), c: pick(tp(ctx, 'fire')), max: R(0.6, 1.1), drag: 1.2, delay: R(0, 0.25) });
+      shape({ t: 'ring', x: mid(r)[0], y: r.bottom, r0: 20, r1: r.width * 0.7, sq: 0.18, w: 10, c: tp(ctx, 'fire')[0], max: 0.7, fill: true }); return 380; },
     poison(ctx) { ctx.T.forEach(([x, y]) => { bubbles(x, y, '160,255,120', 20); bubbles(x, y, '200,120,255', 10); smoke(x, y, '60,120,40', 8); BFX.sparks(x, y, 14, 'heal', 260); }); return 380; },
     rand(ctx) { const n = Math.max(3, ctx.T.length * 2); for (let i = 0; i < n; i++) { const [x, y] = pick(ctx.T); setTimeout(() => { BFX.bolt(ctx.c[0] + R(-30, 30), ctx.c[1], x + R(-12, 12), y + R(-12, 12), ctx.el); }, i * 70); } return 300; },
-    blood(ctx) { shape({ t: 'flare', x: ctx.c[0], y: ctx.c[1], s: 70, c: PAL.red[0], max: 0.5 }); ctx.T.forEach(([x, y]) => { shape({ t: 'slash', x, y, r: 60, sq: 0.7, a0: -2.8, a1: 0.2, w: 22, c: PAL.red[2], max: 0.45 });
-      for (let i = 0; i < 26; i++) part({ x, y, vx: R(-260, 260), vy: R(-300, 50), gr: 900, t: 'dot', s: R(2, 4.5), c: pick(PAL.red), max: R(0.5, 0.9), drag: 0.8 }); }); return 230; },
+    blood(ctx) { shape({ t: 'flare', x: ctx.c[0], y: ctx.c[1], s: 70, c: tp(ctx, 'red')[0], max: 0.5 }); ctx.T.forEach(([x, y]) => { shape({ t: 'slash', x, y, r: 60, sq: 0.7, a0: -2.8, a1: 0.2, w: 22, c: tp(ctx, 'red')[2], max: 0.45 });
+      for (let i = 0; i < 26; i++) part({ x, y, vx: R(-260, 260), vy: R(-300, 50), gr: 900, t: 'dot', s: R(2, 4.5), c: pick(tp(ctx, 'red')), max: R(0.5, 0.9), drag: 0.8 }); }); return 230; },
     nova(ctx) { const [x, y] = ctx.c; shape({ t: 'flare', x, y, s: 160, c: col(ctx), max: 0.7, spin: 2 }); screenWave(x, y, col(ctx)); speedLines(x, y, col(ctx, 1), 0.6, 50); BFX.vignette('255,255,255', 0.25, 0.5); return 330; },
-    execute(ctx) { ctx.T.forEach(([x, y]) => { reticle(x, y, PAL.red[0], 0.6); setTimeout(() => { guillotine(x, y, PAL.red[0]); BFX.vignette('120,0,0', 0.6, 0.8); }, 380); }); return 520; },
-    gamble(ctx) { const [x, y] = ctx.T[0] || ctx.c; coin(x, y); for (let i = 0; i < 18; i++) part({ x: x + R(-50, 50), y: y - R(40, 120), vy: R(40, 160), gr: 400, t: 'star', s: R(3, 5), c: pick(PAL.gold), max: 0.9, drag: 0.5 }); return 650; },
-    drain(ctx) { ctx.T.forEach(([x, y]) => { BFX.dark(x, y); setTimeout(() => stream(x, y, ctx.c[0], ctx.c[1], PAL.red[0], 30), 250); }); return 300; },
+    execute(ctx) { ctx.T.forEach(([x, y]) => { reticle(x, y, tp(ctx, 'red')[0], 0.6); setTimeout(() => { guillotine(x, y, tp(ctx, 'red')[0]); BFX.vignette('120,0,0', 0.6, 0.8); }, 380); }); return 520; },
+    gamble(ctx) { const [x, y] = ctx.T[0] || ctx.c; coin(x, y); for (let i = 0; i < 18; i++) part({ x: x + R(-50, 50), y: y - R(40, 120), vy: R(40, 160), gr: 400, t: 'star', s: R(3, 5), c: pick(tp(ctx, 'gold')), max: 0.9, drag: 0.5 }); return 650; },
+    drain(ctx) { ctx.T.forEach(([x, y]) => { ef(ctx, 'dark', x, y, false); setTimeout(() => stream(x, y, ctx.c[0], ctx.c[1], tp(ctx, 'red')[0], 30), 250); }); return 300; },
     dream(ctx) { ctx.T.forEach(([x, y]) => { draw((g, f) => { const a = f < 0.7 ? 1 : 1 - (f - 0.7) / 0.3; g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; g.fillStyle = 'rgba(220,180,255,1)'; g.beginPath(); g.arc(x, y - 70, 30, 0.6, 5.7); g.arc(x + 14, y - 74, 24, 5.3, 1.0, true); g.fill(); }, 1);
-      for (let i = 0; i < 20; i++) part({ x: x + R(-50, 50), y: y + R(-50, 30), vx: R(-30, 30), vy: R(-60, -10), t: 'star', s: R(2.5, 5), c: pick(PAL.dark), max: R(0.8, 1.2), drag: 1 }); bubbles(x, y, '230,200,255', 10); }); return 420; },
-    stun(ctx) { ctx.T.forEach(([x, y]) => { for (let i = 0; i < 3; i++) setTimeout(() => { BFX.zap(x + R(-30, 30), -20, x + R(-8, 8), y, 'light'); FX.flash(0.15, '255,250,200'); }, i * 90); BFX.sparks(x, y, 18, 'light', 380); }); return 300; },
-    stunAll(ctx) { ctx.T.forEach(([x, y], i) => { setTimeout(() => { chains(x, y, '255,230,150'); BFX.zap(x, -20, x, y, 'light'); }, i * 90); }); BFX.vignette('255,240,180', 0.25, 0.8); return 420; },
-    freeze(ctx) { ctx.T.forEach(([x, y]) => { spikes(x, y - 10, PAL.water[1], 7, 1, 46); shape({ t: 'ring', x, y: y + 34, r0: 10, r1: 90, sq: 0.3, w: 5, c: '200,240,255', max: 0.6, fill: true });
+      for (let i = 0; i < 20; i++) part({ x: x + R(-50, 50), y: y + R(-50, 30), vx: R(-30, 30), vy: R(-60, -10), t: 'star', s: R(2.5, 5), c: pick(tp(ctx, 'dark')), max: R(0.8, 1.2), drag: 1 }); bubbles(x, y, '230,200,255', 10); }); return 420; },
+    stun(ctx) { ctx.T.forEach(([x, y]) => { if (!isT(ctx, 'thunder')) { ef(ctx, 'light', x, y, false); BFX.sparks(x, y, 18, ctx.el, 380); return; }
+      for (let i = 0; i < 3; i++) setTimeout(() => { BFX.zap(x + R(-30, 30), -20, x + R(-8, 8), y, ctx.thm ? ctx.el : 'light'); FX.flash(0.15, '255,250,200'); }, i * 90); BFX.sparks(x, y, 18, ctx.thm ? ctx.el : 'light', 380); }); return 300; },
+    stunAll(ctx) { ctx.T.forEach(([x, y], i) => { setTimeout(() => { chains(x, y, tp(ctx, 'gold')[1]); if (isT(ctx, 'thunder')) BFX.zap(x, -20, x, y, ctx.thm ? ctx.el : 'light'); else ef(ctx, 'light', x, y, false); }, i * 90); }); BFX.vignette(tp(ctx, 'gold')[3], 0.25, 0.8); return 420; },
+    freeze(ctx) { ctx.T.forEach(([x, y]) => { spikes(x, y - 10, tp(ctx, 'water')[1], 7, 1, 46); shape({ t: 'ring', x, y: y + 34, r0: 10, r1: 90, sq: 0.3, w: 5, c: '200,240,255', max: 0.6, fill: true });
       for (let i = 0; i < 16; i++) part({ x: x + R(-40, 40), y: y + R(-50, 20), vy: R(10, 40), t: 'star', s: R(2, 4), c: '220,245,255', max: 1, drag: 1 }); }); BFX.vignette('150,210,255', 0.35, 0.9); return 360; },
-    weak(ctx) { ctx.T.forEach(([x, y]) => { chains(x, y, PAL.dark[0], 0.8); BFX.debuff(x, y); BFX.debuff(x + 20, y - 20); }); return 330; },
-    silence(ctx) { ctx.T.forEach(([x, y]) => seal(x, y, PAL.dark[3])); return 480; },
-    mark(ctx) { ctx.T.forEach(([x, y]) => reticle(x, y, PAL.red[0])); return 420; },
+    weak(ctx) { ctx.T.forEach(([x, y]) => { chains(x, y, tp(ctx, 'dark')[0], 0.8); BFX.debuff(x, y); BFX.debuff(x + 20, y - 20); }); return 330; },
+    silence(ctx) { ctx.T.forEach(([x, y]) => seal(x, y, tp(ctx, 'dark')[3])); return 480; },
+    mark(ctx) { ctx.T.forEach(([x, y]) => reticle(x, y, tp(ctx, 'red')[0])); return 420; },
     charm(ctx) { ctx.T.forEach(([x, y]) => { hearts(x, y, 16); shape({ t: 'circle', x, y, r: 50, sq: 0.9, c: '255,130,210', max: 0.8, spin: 4 }); }); return 480; },
-    judge(ctx) { const [x, y] = ctx.T[0] || ctx.c; scales(x, y); setTimeout(() => { shape({ t: 'beam', x, y: y + 20, w: 60, c: PAL.gold[0], max: 0.7 }); FX.flash(0.4, '255,240,200'); }, 560); return 760; },
-    blind(ctx) { ctx.T.forEach(([x, y]) => { smoke(x, y, '20,10,30', 16); for (let i = 0; i < 10; i++) part({ x, y, vx: R(-200, 200), vy: R(-200, 200), t: 'dot', s: 3, c: PAL.dark[1], max: 0.6 }); }); return 300; },
+    judge(ctx) { const [x, y] = ctx.T[0] || ctx.c; scales(x, y); setTimeout(() => { shape({ t: 'beam', x, y: y + 20, w: 60, c: tp(ctx, 'gold')[0], max: 0.7 }); FX.flash(0.4, '255,240,200'); }, 560); return 760; },
+    blind(ctx) { ctx.T.forEach(([x, y]) => { smoke(x, y, '20,10,30', 16); for (let i = 0; i < 10; i++) part({ x, y, vx: R(-200, 200), vy: R(-200, 200), t: 'dot', s: 3, c: tp(ctx, 'dark')[1], max: 0.6 }); }); return 300; },
     heal(ctx) { ctx.A.forEach(([x, y]) => { BFX.heal(x, y); feathers(x, y, '200,255,220', 8); }); return 200; },
     healAll(ctx) { const [x, y] = mid(ctx.mine); shape({ t: 'circle', x, y: ctx.mine.bottom - 20, r: ctx.mine.width * 0.5, sq: 0.3, c: PAL.heal[0], max: 1.3, spin: 1.4 });
       for (let i = 0; i < 50; i++) part({ x: ctx.mine.left + R(0, ctx.mine.width), y: ctx.mine.bottom - R(0, 30), vx: R(-20, 20), vy: R(-180, -60), t: i % 3 ? 'dot' : 'star', s: R(2.5, 5), c: pick(PAL.heal), max: R(0.8, 1.3), drag: 0.8, delay: R(0, 0.3) }); return 260; },
     full(ctx) { ctx.A.forEach(([x, y]) => { shape({ t: 'beam', x, y: y + 30, w: 50, c: PAL.heal[0], max: 1 }); feathers(x, y, '255,250,220', 16); BFX.heal(x, y); }); return 300; },
-    ward(ctx) { ctx.A.forEach(([x, y]) => hexDome(x, y, PAL.guard[0], 58)); return 220; },
-    ward1(ctx) { ctx.A.forEach(([x, y]) => { hexDome(x, y, PAL.gold[0], 66); shape({ t: 'flare', x, y, s: 70, c: PAL.gold[1], max: 0.6 }); }); return 220; },
-    ark(ctx) { wall(ctx.mine, PAL.gold[0], 1.2); ctx.A.forEach(([x, y]) => hexDome(x, y, PAL.gold[1], 60)); return 280; },
-    halve(ctx) { wall(ctx.mine, PAL.guard[0], 1.1); return 260; },
-    taunt(ctx) { const [x, y] = ctx.c; for (let i = 0; i < 4; i++) shape({ t: 'ring', x, y, r0: 20, r1: 150, w: 6, c: PAL.red[0], max: 0.6, delay: i * 0.12 }); hexDome(x, y, PAL.red[1], 60); return 260; },
-    buffAll(ctx) { ctx.A.forEach(([x, y]) => { for (let i = 0; i < 24; i++) part({ x: x + R(-34, 34), y: y + R(0, 50), vy: R(-260, -140), t: 'ember', s: R(3, 6), c: pick(PAL.gold), max: R(0.6, 0.9), drag: 0.8 }); shape({ t: 'ring', x, y: y + 40, r0: 10, r1: 60, sq: 0.3, w: 4, c: PAL.gold[0], max: 0.6 }); }); return 240; },
-    buff1(ctx) { ctx.A.forEach(([x, y]) => { for (let i = 0; i < 34; i++) part({ x: x + R(-34, 34), y: y + R(0, 50), vy: R(-300, -160), t: 'streak', s: 3, len: 0.1, c: pick(PAL.gold), max: 0.7, drag: 0.6 }); shape({ t: 'flare', x, y: y - 40, s: 70, c: PAL.gold[0], max: 0.6 }); }); return 240; },
-    rage(ctx) { const [x, y] = ctx.c; for (let i = 0; i < 40; i++) part({ x: x + R(-34, 34), y: y + R(-10, 50), vy: R(-320, -160), t: 'ember', s: R(4, 8), c: pick(PAL.red), max: R(0.6, 1), drag: 0.8 }); BFX.vignette('160,0,0', 0.4, 0.8); FX.shake(8); return 260; },
+    ward(ctx) { ctx.A.forEach(([x, y]) => hexDome(x, y, tp(ctx, 'guard')[0], 58)); return 220; },
+    ward1(ctx) { ctx.A.forEach(([x, y]) => { hexDome(x, y, tp(ctx, 'gold')[0], 66); shape({ t: 'flare', x, y, s: 70, c: tp(ctx, 'gold')[1], max: 0.6 }); }); return 220; },
+    ark(ctx) { wall(ctx.mine, tp(ctx, 'gold')[0], 1.2); ctx.A.forEach(([x, y]) => hexDome(x, y, tp(ctx, 'gold')[1], 60)); return 280; },
+    halve(ctx) { wall(ctx.mine, tp(ctx, 'guard')[0], 1.1); return 260; },
+    taunt(ctx) { const [x, y] = ctx.c; for (let i = 0; i < 4; i++) shape({ t: 'ring', x, y, r0: 20, r1: 150, w: 6, c: tp(ctx, 'red')[0], max: 0.6, delay: i * 0.12 }); hexDome(x, y, tp(ctx, 'red')[1], 60); return 260; },
+    buffAll(ctx) { ctx.A.forEach(([x, y]) => { for (let i = 0; i < 24; i++) part({ x: x + R(-34, 34), y: y + R(0, 50), vy: R(-260, -140), t: emb(ctx), s: R(3, 6), c: pick(tp(ctx, 'gold')), max: R(0.6, 0.9), drag: 0.8 }); shape({ t: 'ring', x, y: y + 40, r0: 10, r1: 60, sq: 0.3, w: 4, c: tp(ctx, 'gold')[0], max: 0.6 }); }); return 240; },
+    buff1(ctx) { ctx.A.forEach(([x, y]) => { for (let i = 0; i < 34; i++) part({ x: x + R(-34, 34), y: y + R(0, 50), vy: R(-300, -160), t: 'streak', s: 3, len: 0.1, c: pick(tp(ctx, 'gold')), max: 0.7, drag: 0.6 }); shape({ t: 'flare', x, y: y - 40, s: 70, c: tp(ctx, 'gold')[0], max: 0.6 }); }); return 240; },
+    rage(ctx) { const [x, y] = ctx.c; for (let i = 0; i < 40; i++) part({ x: x + R(-34, 34), y: y + R(-10, 50), vy: R(-320, -160), t: emb(ctx), s: R(4, 8), c: pick(tp(ctx, 'red')), max: R(0.6, 1), drag: 0.8 }); BFX.vignette('160,0,0', 0.4, 0.8); FX.shake(8); return 260; },
     recharge(ctx) { clock(ctx.c[0], ctx.c[1], '140,230,255'); ctx.A.forEach(([x, y]) => setTimeout(() => stream(ctx.c[0], ctx.c[1], x, y, '140,230,255', 14, 0.5), 300)); return 500; },
     haste(ctx) { speedLines(ctx.c[0], ctx.c[1], '255,255,255', 0.6, 46); ctx.T.forEach(([x, y]) => { for (let i = 0; i < 3; i++) setTimeout(() => BFX.slash(x, y, ctx.el, i), i * 80); }); return 300; },
-    revive(ctx) { const d = ctx.A[0] || ctx.c; shape({ t: 'beam', x: d[0], y: d[1] + 30, w: 64, c: PAL.gold[1], max: 1.2 }); feathers(d[0], d[1], '255,220,150', 26); for (let i = 0; i < 40; i++) part({ x: d[0] + R(-30, 30), y: d[1] + 40, vx: R(-120, 120), vy: R(-360, -160), t: 'ember', s: R(4, 8), c: pick(PAL.fire), max: R(0.8, 1.2), drag: 1 }); FX.flash(0.4, '255,240,210'); return 500; },
-    vanish(ctx) { smoke(ctx.c[0], ctx.c[1], '40,30,60', 16); for (let i = 0; i < 4; i++) draw((g, f) => { g.globalCompositeOperation = 'lighter'; g.globalAlpha = (1 - f) * 0.5; g.drawImage(glow(PAL.dark[0]), ctx.c[0] - 50 + i * 26 * f, ctx.c[1] - 60, 100, 120); }, 0.6); ctx.T.forEach(([x, y]) => setTimeout(() => BFX.slash(x, y, 'dark', 1), 260)); return 360; },
-    dispel(ctx) { ctx.T.forEach(([x, y]) => { BFX.shatter(x, y); setTimeout(() => stream(x, y, ctx.c[0], ctx.c[1], PAL.gold[0], 22), 200); }); return 280; },
-    foresee(ctx) { eye(mid(ctx.mine)[0], ctx.mine.top - 40, PAL.light[0]); ctx.A.forEach(([x, y]) => shape({ t: 'ring', x, y, r0: 20, r1: 70, w: 3, c: PAL.light[1], max: 0.8, delay: 0.3 })); return 450; },
+    revive(ctx) { const d = ctx.A[0] || ctx.c; shape({ t: 'beam', x: d[0], y: d[1] + 30, w: 64, c: tp(ctx, 'gold')[1], max: 1.2 }); feathers(d[0], d[1], '255,220,150', 26); for (let i = 0; i < 40; i++) part({ x: d[0] + R(-30, 30), y: d[1] + 40, vx: R(-120, 120), vy: R(-360, -160), t: emb(ctx), s: R(4, 8), c: pick(tp(ctx, 'fire')), max: R(0.8, 1.2), drag: 1 }); FX.flash(0.4, '255,240,210'); return 500; },
+    vanish(ctx) { smoke(ctx.c[0], ctx.c[1], '40,30,60', 16); for (let i = 0; i < 4; i++) draw((g, f) => { g.globalCompositeOperation = 'lighter'; g.globalAlpha = (1 - f) * 0.5; g.drawImage(glow(tp(ctx, 'dark')[0]), ctx.c[0] - 50 + i * 26 * f, ctx.c[1] - 60, 100, 120); }, 0.6); ctx.T.forEach(([x, y]) => setTimeout(() => BFX.slash(x, y, 'dark', 1), 260)); return 360; },
+    dispel(ctx) { ctx.T.forEach(([x, y]) => { BFX.shatter(x, y); setTimeout(() => stream(x, y, ctx.c[0], ctx.c[1], tp(ctx, 'gold')[0], 22), 200); }); return 280; },
+    foresee(ctx) { eye(mid(ctx.mine)[0], ctx.mine.top - 40, tp(ctx, 'light')[0]); ctx.A.forEach(([x, y]) => shape({ t: 'ring', x, y, r0: 20, r1: 70, w: 3, c: tp(ctx, 'light')[1], max: 0.8, delay: 0.3 })); return 450; },
     // element forms
-    blaze(ctx) { ctx.T.forEach(([x, y]) => { cyclone(x, y, PAL.fire[0], 190); for (let i = 0; i < 40; i++) part({ x: x + R(-26, 26), y: y + 40, vx: R(-40, 40), vy: R(-420, -160), t: 'ember', s: R(5, 10), c: pick(PAL.fire), max: R(0.6, 1), drag: 1.2 }); }); return 380; },
-    tide(ctx) { ctx.A.forEach(([x, y]) => { cyclone(x, y, PAL.water[0], 140, 0.9); BFX.water(x, y, true); }); return 300; },
-    gale(ctx) { const [x, y] = mid(ctx.row); cyclone(x, y, PAL.wind[0], 240, 1.1); speedLines(x, y, PAL.wind[1], 0.6, 40); ctx.T.forEach(([tx, ty]) => BFX.wind(tx, ty, true)); return 380; },
-    bulwark(ctx) { const [x, y] = ctx.c; spikes(x, y - 20, PAL.earth[0], 9, 1.1, 70); BFX.earth(x, y, true); hexDome(x, y, PAL.earth[2], 60); return 300; },
-    flash(ctx) { ctx.T.forEach(([x, y]) => { shape({ t: 'beam', x, y: y + 20, w: 70, c: PAL.light[1], max: 0.9 }); setTimeout(() => { shape({ t: 'flare', x, y, s: 180, c: PAL.light[0], max: 0.7, spin: 3 }); FX.flash(0.55, '255,250,230'); screenWave(x, y, PAL.light[1], 0.6); }, 160); }); return 330; },
-    erode(ctx) { ctx.T.forEach(([x, y]) => { BFX.dark(x, y, true); seal(x, y, PAL.dark[0], 0.8); }); return 420; },
+    blaze(ctx) { ctx.T.forEach(([x, y]) => { cyclone(x, y, tp(ctx, 'fire')[0], 190); for (let i = 0; i < 40; i++) part({ x: x + R(-26, 26), y: y + 40, vx: R(-40, 40), vy: R(-420, -160), t: emb(ctx), s: R(5, 10), c: pick(tp(ctx, 'fire')), max: R(0.6, 1), drag: 1.2 }); }); return 380; },
+    tide(ctx) { ctx.A.forEach(([x, y]) => { cyclone(x, y, tp(ctx, 'water')[0], 140, 0.9); ef(ctx, 'water', x, y, true); }); return 300; },
+    gale(ctx) { const [x, y] = mid(ctx.row); cyclone(x, y, tp(ctx, 'wind')[0], 240, 1.1); speedLines(x, y, tp(ctx, 'wind')[1], 0.6, 40); ctx.T.forEach(([tx, ty]) => ef(ctx, 'wind', tx, ty, true)); return 380; },
+    bulwark(ctx) { const [x, y] = ctx.c; spikes(x, y - 20, tp(ctx, 'earth')[0], 9, 1.1, 70); ef(ctx, 'earth', x, y, true); hexDome(x, y, tp(ctx, 'earth')[2], 60); return 300; },
+    flash(ctx) { ctx.T.forEach(([x, y]) => { shape({ t: 'beam', x, y: y + 20, w: 70, c: tp(ctx, 'light')[1], max: 0.9 }); setTimeout(() => { shape({ t: 'flare', x, y, s: 180, c: tp(ctx, 'light')[0], max: 0.7, spin: 3 }); FX.flash(0.55, '255,250,230'); screenWave(x, y, tp(ctx, 'light')[1], 0.6); }, 160); }); return 330; },
+    erode(ctx) { ctx.T.forEach(([x, y]) => { ef(ctx, 'dark', x, y, true); seal(x, y, tp(ctx, 'dark')[0], 0.8); }); return 420; },
   };
   // camera punch toward the action
   function camera(x, y, s = 1.06) { const f = document.querySelector('#tw .tw-field'); if (!f) return; const r = f.getBoundingClientRect();

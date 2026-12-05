@@ -67,7 +67,7 @@ const SIGFX = (() => {
     (t, S, r, d) => { shape({ t: 'beam', x: t[0], y: t[1] + 20, w: 26, c: S.c[0], max: 0.55, delay: d }); for (let i = 0; i < 6; i++) glyph({ x: t[0] + R(-18, 18), y: t[1] + 30, vy: R(-260, -160), ch: pick(r, S.gl), c: S.c[1], max: 0.7, delay: d + 0.05 }); }, // pillar
   ];
   function skill(u, idx, ctx) {
-    const S = sig(u.ch), r = rng(hash(u.ch.id) * 7 + idx * 131 + 17), ci = Math.floor(r() * CAST.length), li = Math.floor(r() * LAND.length);
+    const S = ctx.sig || sig(u.ch), r = rng(hash(u.ch.id) * 7 + idx * 131 + 17), ci = Math.floor(r() * CAST.length), li = Math.floor(r() * LAND.length);
     CAST[ci](ctx.c, S, r);
     const pts = ctx.T.length ? ctx.T : ctx.A; pts.forEach((t, i) => LAND[(li + (ctx.T.length ? 0 : 2)) % LAND.length](t, S, r, 0.12 + i * 0.06));
     return 0;
@@ -82,7 +82,7 @@ const SIGFX = (() => {
     (t, S, r, d) => { for (let i = 0; i < 24; i++) { const a = i / 24 * 6.283; glyph({ x: t[0] + Math.cos(a) * 160, y: t[1] + Math.sin(a) * 110, to: t, sp: 380, swirl: 900, ch: pick(r, S.gl), c: pick(r, S.c), max: 0.55, s: R(5, 8), delay: d, drag: 3 }); } }, // vortex
   ];
   function ult(u, ctx, two) {
-    const S = sig(u.ch), r = rng(hash(u.ch.id) * 13 + (two ? 7741 : 991)), row = ctx.row, cx = row.left + row.width / 2, cy = row.top + row.height / 2;
+    const S = ctx.sig || sig(u.ch), r = rng(hash(u.ch.id) * 13 + (two ? 7741 : 991)), row = ctx.row, cx = row.left + row.width / 2, cy = row.top + row.height / 2;
     BFX.vignette(S.dark, 0.85, 2.6);
     sigil(cx, cy + 20, S, r, Math.min(190, row.width * 0.48), 2.2);
     sigil(ctx.c[0], ctx.c[1] + 30, S, r, 90, 1.6);
@@ -102,7 +102,7 @@ const SIGFX = (() => {
         gr.addColorStop(0, `rgba(255,255,255,${a})`); gr.addColorStop(0.25, `rgba(${i % 2 ? rc : S.c[0]},${a * 0.7})`); gr.addColorStop(1, `rgba(${S.c[1]},0)`);
         g.fillStyle = gr; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, L, an - w, an + w); g.closePath(); g.fill(); } } });
     (two ? [0, 0.1, 0.2, 0.32, 0.46] : [0, 0.12, 0.26]).forEach((d, i) => shape({ t: 'ring', x: cx, y: cy, r0: 10, r1: Math.hypot(W, H) * (0.55 + i * 0.2), w: 22 - i * 6, c: i === 1 ? '255,255,255' : S.c[i % S.c.length], max: 0.9 + i * 0.15, delay: 1.25 + d }));
-    for (let i = 0; i < (two ? 160 : 70); i++) { const a = R(0, 6.283), sp = R(260, two ? 1200 : 900); part({ t: i % 3 ? 'star' : 'streak', x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp * 0.75, s: R(3, 7), c: i % 4 ? '255,214,120' : pick(r, S.c), max: R(0.9, 1.7), drag: 1.6, gr: 120, delay: 1.3 + R(0, 0.15) }); }
+    for (let i = 0; i < (two ? 160 : 70); i++) { const a = R(0, 6.283), sp = R(260, two ? 1200 : 900); part({ t: i % 3 ? 'star' : 'streak', x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp * 0.75, s: R(3, 7), c: i % 4 ? (ctx.sig ? S.c[i % 2] : '255,214,120') : pick(r, S.c), max: R(0.9, 1.7), drag: 1.6, gr: 120, delay: 1.3 + R(0, 0.15) }); }
     const fi = Math.floor(r() * FIN.length), tg = ctx.T.length ? ctx.T : ctx.A;
     tg.forEach((t, i) => { FIN[fi](t, S, r, 0.9 + i * 0.12); FIN[(fi + 2) % FIN.length](t, S, r, 1.15 + i * 0.12);
       if (two) { FIN[(fi + 1) % FIN.length](t, S, r, 1.35 + i * 0.1); FIN[(fi + 3) % FIN.length](t, S, r, 1.55 + i * 0.1); FIN[(fi + 4) % FIN.length](t, S, r, 1.7 + i * 0.1); } });

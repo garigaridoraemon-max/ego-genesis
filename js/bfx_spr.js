@@ -17,7 +17,7 @@ const SPR = (() => {
     "w_fl1":[10,192,5],"w_fl2":[10,192,5],"w_fl3":[10,192,5],"w_fl4":[10,192,5],"w_orb":[10,160,5],"w_vsl":[6,192,6],"w_star":[15,144,5],"w_heart":[20,128,5],"w_spark":[10,160,5],
     "x_cross2":[10,224,5],"x_cross3":[10,224,5],"x_cross4":[10,224,5],"x_kiss":[15,224,5],"x_spike":[10,224,5],"x_clk1":[15,200,5],"x_clk2":[20,200,5],"x_clk3":[15,200,5],"x_candy":[15,224,5],"x_coin":[10,128,5]};
   const ELS = ['fire', 'water', 'wind', 'earth', 'light', 'dark'];
-  const IMG = {}, TINT = new Map(), L = [];
+  const IMG = {}, TINT = new Map(), L = []; let GA = 1;
   let cv, g, W = 0, H = 0, D = 1, on = false, loading = false;
   function load() { if (loading) return; loading = true;
     Object.keys(SPEC).forEach((k, i) => setTimeout(() => { const im = new Image(); im.decoding = 'async'; im.onload = () => { IMG[k] = im; }; im.src = 'assets/fx/' + k + '.webp'; }, i * 45)); }
@@ -33,7 +33,7 @@ const SPR = (() => {
   // play(name, x, y, {size, dur, rot, flip, delay, a, sy, tint:'r,g,b', over:true})
   function play(name, x, y, o = {}) { const sp = SPEC[name]; if (!sp) return; init(); load(); if (!IMG[name]) return;
     const src = o.tint ? tinted(name, o.tint) : IMG[name]; if (!src) return;
-    L.push({ src, x, y, sp, size: o.size || sp[1], dur: o.dur || 0.5, rot: o.rot || 0, flip: !!o.flip, t0: performance.now() / 1000 + (o.delay || 0), a: o.a == null ? 1 : o.a, sy: o.sy || 1, over: !!o.over });
+    L.push({ src, x, y, sp, size: o.size || sp[1], dur: o.dur || 0.5, rot: o.rot || 0, flip: !!o.flip, t0: performance.now() / 1000 + (o.delay || 0), a: (o.a == null ? 1 : o.a) * GA, sy: o.sy || 1, over: !!o.over });
     if (!on) { on = true; requestAnimationFrame(frame); } }
   function frame(now) { const t = now / 1000; g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H);
     for (let i = 0; i < L.length; i++) { const s = L[i], f = (t - s.t0) / s.dur; if (f < 0 || f >= 1) continue;
@@ -52,11 +52,11 @@ const SPR = (() => {
   const FL = ['w_fl1', 'w_fl2', 'w_fl3', 'w_fl4'];
   const BIG = { fire: 'u_fire', water: 'u_water', wind: 'u_wind', earth: 'u_earth', light: 'u_light', dark: 'u_dark' };
 
-  // ---- per-spirit style: colours from its art palette (SIGFX), shapes seeded by its id
-  function style(u, idx) { const S = (typeof SIGFX !== 'undefined' && u && u.ch) ? SIGFX.sig(u.ch) : null, el = elk(u && u.attr) || 'light';
+  // ---- per-skill style: colours from the skill's theme (SKTH), shapes seeded by spirit id + skill
+  function style(u, idx, th) { const S = !th && typeof SIGFX !== 'undefined' && u && u.ch ? SIGFX.sig(u.ch) : null, el = (th && th.el) || elk(u && u.attr) || 'light';
     const r = rng(hash(u && u.ch ? u.ch.id : 'x') * 31 + (idx || 0) * 977 + 5);
-    const c = S ? S.c : ['255,220,140', '255,245,210', '255,255,255', '255,255,255'];
-    return { r, el, c0: c[0], c1: c[1], fl: pk(r, FL), fl2: pk(r, FL), rot: (r() - 0.5) * 1.2, flip: r() < 0.5, sz: 0.9 + r() * 0.3, big: BIG[el] }; }
+    const c = th ? th.pal : S ? S.c : ['255,220,140', '255,245,210', '255,255,255', '255,255,255'];
+    return { r, el, th, c, c0: c[0], c1: c[1], fl: pk(r, FL), fl2: pk(r, FL), rot: (r() - 0.5) * 1.2, flip: r() < 0.5, sz: 0.9 + r() * 0.3, big: BIG[el] }; }
   const pts = ctx => ctx.T && ctx.T.length ? ctx.T : ctx.A || [];
   const each = (P, fn) => P.forEach((p, i) => fn(p[0], p[1], i));
   const fl = (st, x, y, d = 0, k = 1, c) => play(st.fl, x, y, { size: 200 * st.sz * k, dur: 0.6, rot: st.rot, flip: st.flip, delay: d, tint: c || st.c0 });
@@ -64,83 +64,91 @@ const SPR = (() => {
   const spark = (st, x, y, d = 0, k = 1, c) => play('w_spark', x, y, { size: 170 * k, dur: 0.7, delay: d, tint: c || st.c1 });
   const starB = (st, x, y, d = 0, k = 1, c) => play('w_star', x, y, { size: 150 * k, dur: 0.65, delay: d, tint: c || st.c1 });
   const vsl = (st, x, y, d = 0, rot = 0, k = 1, c) => play('w_vsl', x, y, { size: 200 * k, dur: 0.32, rot, delay: d, tint: c || st.c0 });
-  const clk = (n, x, y, d = 0, k = 1, a = 0.85) => play(n, x, y, { size: 170 * k, dur: 0.95, delay: d, a, sy: 0.9 });
-  // one recipe per skill kind (ctx: c caster, T foes, A allies, row / mine rects, big)
-  const K = {
-    hit: (st, c) => each(pts(c), (x, y, i) => { vsl(st, x, y, 0.1 + i * 0.05, st.rot); orb(st, x, y, 0.16 + i * 0.05); }),
-    pierce: (st, c) => each(pts(c), (x, y, i) => { vsl(st, x, y, 0.1 + i * 0.05, 1.571, 1.25); spark(st, x, y, 0.18 + i * 0.05); }),
-    cleave: (st, c) => each(pts(c), (x, y, i) => { play('s_' + st.el, x, y, { size: 200, dur: 0.32, delay: 0.08 + i * 0.04, rot: st.rot }); play('s_' + st.el, x, y, { size: 200, dur: 0.32, delay: 0.16 + i * 0.04, rot: -st.rot, flip: true }); orb(st, x, y, 0.2, 0.8); }),
-    rand: (st, c) => { const P = pts(c); for (let k = 0; k < 4; k++) { const p = P[k % P.length]; if (!p) return; vsl(st, p[0] + R(-14, 14), p[1] + R(-14, 14), 0.08 + k * 0.1, R(-1, 1), 0.9); orb(st, p[0], p[1], 0.12 + k * 0.1, 0.7); } },
-    aoe: (st, c) => { each(pts(c), (x, y, i) => fl(st, x, y, 0.1 + i * 0.07)); },
-    nova: (st, c) => { each(pts(c), (x, y, i) => { play(st.big, x, y, { size: 230, dur: 0.6, delay: 0.1 + i * 0.06 }); starB(st, x, y, 0.2 + i * 0.06); }); },
-    blaze: (st, c) => each(pts(c), (x, y, i) => { fl(st, x, y, 0.1 + i * 0.07, 1.1, '255,130,50'); fl(st, x, y + 10, 0.22 + i * 0.07, 0.9, st.c0); }),
-    burn: (st, c) => each(pts(c), (x, y, i) => { play('u_fire', x, y, { size: 200, dur: 0.6, delay: 0.1 + i * 0.06, rot: st.rot, flip: st.flip }); orb(st, x, y, 0.2, 0.7, '255,150,60'); }),
-    tide: (st, c) => each(pts(c), (x, y, i) => { play('u_water', x, y, { size: 220, dur: 0.6, delay: 0.1 + i * 0.06, tint: st.c0 }); fl(st, x, y + 8, 0.2 + i * 0.06, 0.8, '120,200,255'); }),
-    gale: (st, c) => each(pts(c), (x, y, i) => { play('u_wind', x, y, { size: 220, dur: 0.55, delay: 0.1 + i * 0.06, flip: i % 2 === 1, tint: st.c0 }); }),
-    erode: (st, c) => each(pts(c), (x, y, i) => { fl(st, x, y, 0.1 + i * 0.06, 1, '235,180,95'); play('x_spike', x, y + 10, { size: 170, dur: 0.6, delay: 0.18 + i * 0.06, a: 1 }); }),
-    flash: (st, c) => each(pts(c), (x, y, i) => { play('u_light', x, y, { size: 220, dur: 0.55, delay: 0.1 + i * 0.05 }); starB(st, x, y, 0.15); }),
-    poison: (st, c) => each(pts(c), (x, y, i) => { orb(st, x, y, 0.1 + i * 0.06, 1, '170,110,255'); orb(st, x, y - 10, 0.25 + i * 0.06, 0.7, '140,240,110'); }),
-    blood: (st, c) => each(pts(c), (x, y, i) => { play('x_spike', x, y, { size: 210, dur: 0.6, delay: 0.1 + i * 0.06 }); vsl(st, x, y, 0.15 + i * 0.06, st.rot, 1, '255,70,90'); }),
-    drain: (st, c) => { each(pts(c), (x, y, i) => { play('x_spike', x, y, { size: 190, dur: 0.6, delay: 0.1 + i * 0.06 }); orb(st, x, y, 0.12 + i * 0.06, 0.9, '255,60,100'); }); if (c.c) orb(st, c.c[0], c.c[1], 0.45, 1, '255,90,120'); },
-    execute: (st, c) => each(pts(c), (x, y, i) => { play('x_spike', x, y, { size: 250, dur: 0.6, delay: 0.08 + i * 0.06 }); orb(st, x, y, 0.1 + i * 0.06, 1.2, '255,60,80'); vsl(st, x, y, 0.2, 0.7, 1.4); vsl(st, x, y, 0.28, -0.7, 1.4); }),
-    gamble: (st, c) => each(pts(c), (x, y, i) => { for (let k = 0; k < 3; k++) play('x_coin', x + (k - 1) * 30, y - 10 - k * 8, { size: 90, over: true, dur: 0.6, delay: 0.08 + k * 0.08 + i * 0.05 }); starB(st, x, y, 0.3, 1, '255,220,120'); }),
-    dream: (st, c) => each(pts(c), (x, y, i) => { play('x_candy', x, y, { size: 200, over: true, dur: 0.9, delay: 0.1 + i * 0.07, a: 0.9 }); }),
-    stun: (st, c) => each(pts(c), (x, y, i) => { play('u_light', x, y, { size: 200, dur: 0.5, delay: 0.1 + i * 0.05 }); }),
-    stunAll: (st, c) => each(pts(c), (x, y, i) => { play('u_light', x, y, { size: 220, dur: 0.5, delay: 0.06 + i * 0.08 }); spark(st, x, y, 0.2); }),
-    freeze: (st, c) => each(pts(c), (x, y, i) => { play('u_water', x, y, { size: 220, dur: 0.65, delay: 0.1 + i * 0.06 }); }),
-    weak: (st, c) => each(pts(c), (x, y, i) => { play('x_spike', x, y + 10, { size: 170, dur: 0.55, delay: 0.1 + i * 0.05 }); orb(st, x, y, 0.12 + i * 0.05, 0.8, '160,90,255'); }),
-    silence: (st, c) => each(pts(c), (x, y, i) => { orb(st, x, y, 0.1 + i * 0.05, 0.9, '150,120,220'); spark(st, x, y, 0.2, 0.8, '200,190,255'); }),
-    mark: (st, c) => each(pts(c), (x, y, i) => { starB(st, x, y, 0.1 + i * 0.05, 1.2); clk('x_clk2', x, y, 0.05 + i * 0.05, 0.9, 0.7); }),
-    blind: (st, c) => each(pts(c), (x, y, i) => { play('u_light', x, y, { size: 190, dur: 0.45, delay: 0.1 + i * 0.05, a: 0.8 }); orb(st, x, y, 0.25, 0.8, '120,90,200'); }),
-    charm: (st, c) => each(pts(c), (x, y, i) => { play('x_kiss', x, y, { size: 220, dur: 0.85, delay: 0.08 + i * 0.06 }); play('w_heart', x, y - 10, { size: 140, over: true, dur: 0.85, delay: 0.15 + i * 0.06, tint: st.c0 }); }),
-    judge: (st, c) => each(pts(c), (x, y, i) => { play('x_cross2', x, y - 10, { size: 230, dur: 0.8, delay: 0.08 + i * 0.07 }); }),
-    heal: (st, c) => each(pts(c), (x, y, i) => { play('heal', x, y - 10, { size: 180, dur: 0.75, delay: 0.08 + i * 0.05, a: 0.85 }); spark(st, x, y, 0.15, 1, '140,255,180'); }),
-    healAll: (st, c) => each(pts(c), (x, y, i) => { play('x_cross3', x, y, { size: 200, dur: 0.85, delay: 0.06 + i * 0.07 }); spark(st, x, y, 0.2, 1, '140,255,180'); }),
-    full: (st, c) => each(pts(c), (x, y, i) => { play('x_cross4', x, y, { size: 220, dur: 0.9, delay: 0.06 + i * 0.07 }); }),
-    revive: (st, c) => each(pts(c), (x, y, i) => { play('x_cross3', x, y, { size: 240, dur: 0.95, delay: 0.05 }); play('x_cross4', x, y - 20, { size: 200, dur: 0.9, delay: 0.25 }); }),
-    dispel: (st, c) => each(pts(c), (x, y, i) => { play('x_cross4', x, y, { size: 180, dur: 0.7, delay: 0.08 + i * 0.05, a: 0.85 }); spark(st, x, y, 0.15); }),
-    ward: (st, c) => each(pts(c), (x, y, i) => clk('x_clk3', x, y, 0.05 + i * 0.06, 0.95)),
-    bulwark: (st, c) => each(pts(c), (x, y, i) => { clk('x_clk3', x, y, 0.05 + i * 0.06, 1.05); spark(st, x, y, 0.2); }),
-    ark: (st, c) => { const r = c.mine; if (r) clk('x_clk3', r.left + r.width / 2, r.top + r.height / 2, 0.05, 2.1, 0.8); each(pts(c), (x, y, i) => spark(st, x, y, 0.25 + i * 0.05)); },
-    halve: (st, c) => each(pts(c), (x, y, i) => { play('x_spike', x, y, { size: 200, dur: 0.6, delay: 0.1 + i * 0.05 }); orb(st, x, y, 0.2, 1, '200,160,255'); }),
-    taunt: (st, c) => { if (c.c) { orb(st, c.c[0], c.c[1], 0.05, 1.3, '255,90,90'); play('s_phys', c.c[0], c.c[1], { size: 180, dur: 0.3, delay: 0.1 }); } },
-    buffAll: (st, c) => each(pts(c), (x, y, i) => { fl(st, x, y + 10, 0.06 + i * 0.06, 0.8, st.c1); spark(st, x, y - 10, 0.15 + i * 0.06); }),
-    rage: (st, c) => { if (c.c) { fl(st, c.c[0], c.c[1], 0.02, 1.3, '255,80,60'); fl(st, c.c[0], c.c[1], 0.15, 1.1, st.c0); } },
-    recharge: (st, c) => each(pts(c), (x, y, i) => { clk('x_clk1', x, y, 0.05 + i * 0.06, 1); }),
-    haste: (st, c) => each(pts(c), (x, y, i) => { clk('x_clk1', x, y, 0.04 + i * 0.05, 0.9); play('u_wind', x, y, { size: 180, dur: 0.5, delay: 0.15, tint: st.c0, a: 0.8 }); }),
-    foresee: (st, c) => { const r = c.mine; if (r) clk('x_clk2', r.left + r.width / 2, r.top + r.height / 2, 0.05, 2, 0.8); },
-    vanish: (st, c) => { if (c.c) { spark(st, c.c[0], c.c[1], 0.02, 1.3); starB(st, c.c[0], c.c[1], 0.1, 1.1); } },
+  const clk = (n, x, y, d = 0, k = 1, a = 0.85, tint) => play(n, x, y, { size: 170 * k, dur: 0.95, delay: d, a, sy: 0.9, tint });
+  // ---- one landing per THEME: what a skill of that theme looks like where it lands (k = size, P = theme palette)
+  const TL = {
+    fire: (st, x, y, d, k) => { play('u_fire', x, y, { size: 210 * k, dur: 0.6, delay: d, rot: st.rot * 0.4, flip: st.flip }); orb(st, x, y, d + 0.08, 0.6 * k, '255,150,60'); },
+    'fire:v': (st, x, y, d, k, P) => { fl(st, x, y, d, 1.05 * k, P[0]); fl(st, x, y + 8, d + 0.1, 0.8 * k, P[1]); },
+    ice: (st, x, y, d, k) => { play('u_water', x, y, { size: 220 * k, dur: 0.65, delay: d }); spark(st, x, y, d + 0.12, 0.8 * k, '210,245,255'); },
+    water: (st, x, y, d, k, P) => { play('b_water', x, y, { size: 200 * k, dur: 0.5, delay: d }); spark(st, x, y, d + 0.1, 0.8 * k, P[1]); },
+    thunder: (st, x, y, d, k) => { play('u_light', x, y, { size: 220 * k, dur: 0.55, delay: d }); vsl(st, x, y - 10, d, 1.571, 1.2 * k, '255,240,120'); spark(st, x, y, d + 0.1, 0.8 * k, '255,250,190'); },
+    wind: (st, x, y, d, k, P) => { play('u_wind', x, y, { size: 220 * k, dur: 0.55, delay: d, flip: st.flip, tint: P[0] }); },
+    earth: (st, x, y, d, k) => { play('b_earth', x, y, { size: 200 * k, dur: 0.5, delay: d }); fl(st, x, y + 10, d + 0.1, 0.8 * k, '235,180,95'); },
+    holy: (st, x, y, d, k) => { play('x_cross4', x, y - 6, { size: 200 * k, dur: 0.8, delay: d }); play('b_light', x, y, { size: 150 * k, dur: 0.45, delay: d + 0.08 }); },
+    star: (st, x, y, d, k, P) => { starB(st, x, y, d, 1.2 * k, P[0]); spark(st, x, y, d + 0.08, 0.9 * k, P[1]); play('star', x, y, { size: 160 * k, dur: 0.65, delay: d + 0.14, a: 0.85 }); },
+    moon: (st, x, y, d, k) => { play('u_wind', x, y, { size: 210 * k, dur: 0.6, delay: d, tint: '255,236,160', a: 0.85 }); starB(st, x, y, d + 0.12, 0.8 * k, '210,215,255'); },
+    rainbow: (st, x, y, d, k, P) => { P.forEach((c, j) => starB(st, x + (j - 1.5) * 16 * k, y - j * 6, d + j * 0.06, 0.8 * k, c)); spark(st, x, y, d + 0.2, 0.9 * k, P[1]); },
+    dark: (st, x, y, d, k) => { play('u_dark', x, y, { size: 210 * k, dur: 0.6, delay: d, rot: st.rot * 0.4 }); play('b_dark', x, y, { size: 150 * k, dur: 0.45, delay: d + 0.1 }); },
+    void: (st, x, y, d, k, P) => { orb(st, x, y, d, 1.3 * k, P[2]); orb(st, x, y, d + 0.1, 0.9 * k, P[0]); orb(st, x, y, d + 0.18, 0.6 * k, P[1]); },
+    spirit: (st, x, y, d, k, P) => { fl(st, x, y, d, 0.95 * k, P[0]); spark(st, x, y - 10, d + 0.12, 0.9 * k, P[1]); },
+    blood: (st, x, y, d, k) => { play('x_spike', x, y, { size: 200 * k, dur: 0.6, delay: d }); orb(st, x, y, d + 0.06, 0.9 * k, '255,50,80'); },
+    poison: (st, x, y, d, k) => { orb(st, x, y, d, 1 * k, '170,110,255'); orb(st, x, y - 10, d + 0.15, 0.7 * k, '140,240,110'); },
+    dream: (st, x, y, d, k, P) => { play('x_candy', x, y, { size: 190 * k, over: true, dur: 0.9, delay: d, a: 0.9 }); starB(st, x, y - 16, d + 0.15, 0.8 * k, P[1]); },
+    love: (st, x, y, d, k, P) => { play('x_kiss', x, y, { size: 210 * k, dur: 0.85, delay: d }); play('w_heart', x, y - 10, { size: 130 * k, over: true, dur: 0.85, delay: d + 0.08, tint: P[0] }); },
+    sound: (st, x, y, d, k, P) => { starB(st, x, y, d, 0.9 * k, P[0]); spark(st, x, y, d + 0.1, 1 * k, P[1]); clk('x_clk2', x, y, d, 0.7 * k, 0.45, P[1]); },
+    time: (st, x, y, d, k) => { clk('x_clk1', x, y, d, 1 * k); },
+    money: (st, x, y, d, k) => { for (let j = 0; j < 3; j++) play('x_coin', x + (j - 1) * 28 * k, y - 10 - j * 8, { size: 86 * k, over: true, dur: 0.6, delay: d + j * 0.08 }); starB(st, x, y, d + 0.2, 0.9 * k, '255,220,120'); },
+    crystal: (st, x, y, d, k, P) => { play('u_water', x, y, { size: 210 * k, dur: 0.65, delay: d, tint: P[0] }); spark(st, x, y, d + 0.12, 0.9 * k, P[1]); },
+    flower: (st, x, y, d, k, P) => { fl(st, x, y, d, 0.95 * k, P[0]); spark(st, x, y - 8, d + 0.12, 0.9 * k, P[1]); },
+    nature: (st, x, y, d, k, P) => { fl(st, x, y, d, 0.95 * k, P[0]); spark(st, x, y - 8, d + 0.12, 0.9 * k, P[1]); },
+    steel: (st, x, y, d, k) => { play('s_phys', x, y, { size: 190 * k, dur: 0.32, delay: d, rot: st.rot }); vsl(st, x, y, d + 0.08, -st.rot, 1 * k, '220,235,255'); },
+    ki: (st, x, y, d, k) => { orb(st, x, y, d, 1.2 * k, '255,210,110'); spark(st, x, y, d + 0.1, 1 * k, '255,250,220'); },
+    sword: (st, x, y, d, k, P) => { const e = elk(st.u && st.u.attr) || 'phys'; play('s_' + e, x, y, { size: 190 * k, dur: 0.32, delay: d, rot: st.rot }); vsl(st, x, y, d + 0.08, -st.rot - 0.6, 1 * k, P[0]); },
+    shield: (st, x, y, d, k) => { clk('x_clk3', x, y, d, 1 * k, 0.9); },
+    heal: (st, x, y, d, k) => { play('heal', x, y - 10, { size: 180 * k, dur: 0.75, delay: d, a: 0.85 }); spark(st, x, y, d + 0.12, 0.9 * k, '140,255,180'); },
   };
-  function skill(u, idx, ctx) { if (!u || !ctx) return; const sk = (u.sk || [])[idx], kind = sk && sk.k, st = style(u, idx);
-    const fn = K[kind] || (st.r() < 0.5 ? K.aoe : K.hit); fn(st, ctx);
+  TL['fire:b'] = TL['fire:g'] = TL['fire:v'];
+  const MAGIC = /^(holy|star|moon|rainbow|dark|void|spirit|dream|love|sound|time|money|crystal|shield|heal)$/;
+  // land a theme object (from SKTH.make) at x,y: primary full size, secondary smaller and a beat later
+  function land(th, x, y, d = 0, k = 1, st, am = 1) { if (!th) return; st = st || style(null, 0, th); const g0 = GA;
+    try { const [a, b] = th.list; GA = g0 * am; (TL[a] || TL.holy)(st, x, y, d, k, th.th[0].pal);
+      GA = g0 * am * 0.75; if (b && b !== a && TL[b]) TL[b](st, x + 6, y - 6, d + 0.12, k * 0.65, th.th[1].pal); } finally { GA = g0; } }
+  // small kind accents that keep the mechanic readable — always drawn in the skill's theme colours
+  const KA = {
+    pierce: (st, c) => each(pts(c), (x, y, i) => vsl(st, x, y, 0.08 + i * 0.05, 1.571, 1.25)),
+    cleave: (st, c) => each(pts(c), (x, y, i) => { vsl(st, x, y, 0.06 + i * 0.04, 0.8, 1.2); vsl(st, x, y, 0.14 + i * 0.04, -0.8, 1.2, st.c1); }),
+    rand: (st, c) => { const P = pts(c); for (let k = 0; k < 4; k++) { const p = P[k % P.length]; if (!p) return; vsl(st, p[0] + R(-14, 14), p[1] + R(-14, 14), 0.08 + k * 0.1, R(-1, 1), 0.85); } },
+    execute: (st, c) => each(pts(c), (x, y, i) => { vsl(st, x, y, 0.3, 0.7, 1.4); vsl(st, x, y, 0.38, -0.7, 1.4, st.c1); }),
+    ark: (st, c) => { const r = c.mine; if (r) clk('x_clk3', r.left + r.width / 2, r.top + r.height / 2, 0.05, 2.1, 0.55, st.c0); },
+    ward: (st, c) => { if (!st.th || !st.th.list.includes('shield')) each(pts(c), (x, y, i) => clk('x_clk3', x, y, 0.2 + i * 0.05, 0.75, 0.5, st.c0)); },
+    revive: (st, c) => each(pts(c), (x, y) => play('x_cross4', x, y - 20, { size: 190, dur: 0.9, delay: 0.3, tint: st.c0 })),
+  };
+  KA.bulwark = KA.ward; KA.halve = KA.ark;
+  function skill(u, idx, ctx) { if (!u || !ctx) return; const sk = (u.sk || [])[idx], kind = sk && sk.k;
+    const th = ctx.thm || (typeof SKTH !== 'undefined' ? SKTH.sk(u, sk) : null), st = style(u, idx, th); st.u = u;
+    if (th) each(pts(ctx), (x, y, i) => land(th, x, y, 0.1 + i * 0.07, 1, st, 0.85));
+    if (KA[kind]) KA[kind](st, ctx);
     if (ctx.big && ctx.c) fl(st, ctx.c[0], ctx.c[1], 0, 0.9, st.c1); }
-  // Ultimate: a seeded rune clock under the foe row, a flurry on every target, then a giant burst in the spirit's own colours
-  function ult(u, ctx, two, ms) { if (!u || !ctx || !ctx.row) return; const st = style(u, two ? 99 : 77), r = st.r, row = ctx.row, cx = row.left + row.width / 2, cy = row.top + row.height / 2, T = pts(ctx), z = Math.min(W || innerWidth, 440);
-    const ms1 = (ms || 1350) / 1000;
-    play(pk(r, ['x_clk1', 'x_clk2', 'x_clk3', 'circle']), cx, cy + 10, { size: z * 1.0, dur: ms1 * 0.9, a: 0.7, sy: 0.85 });
+  // Ultimate: (magic themes) a rune clock under the foe row, a flurry of the theme on every target, then a giant burst of it
+  function ult(u, ctx, two, ms) { if (!u || !ctx || !ctx.row) return;
+    const th = ctx.thm || (typeof SKTH !== 'undefined' ? SKTH.ult(u, two) : null), st = style(u, two ? 99 : 77, th), r = st.r; st.u = u;
+    const row = ctx.row, cx = row.left + row.width / 2, cy = row.top + row.height / 2, T = pts(ctx), z = Math.min(W || innerWidth, 440), ms1 = (ms || 1350) / 1000;
+    const a = th ? th.list[0] : 'holy';
+    if (MAGIC.test(a)) play(a === 'time' ? 'x_clk1' : a === 'shield' ? 'x_clk3' : pk(r, ['x_clk2', 'circle']), cx, cy + 10, { size: z * 1.0, dur: ms1 * 0.9, a: 0.6, sy: 0.85, tint: st.c0 });
     if (ctx.c) fl(st, ctx.c[0], ctx.c[1], 0.05, 1.2, st.c1);
-    const fin = Math.floor(r() * 4);
-    each(T, (x, y, i) => { const d = 0.55 + i * 0.09;
-      if (fin === 0) { vsl(st, x, y, d, 0.7, 1.4); vsl(st, x, y, d + 0.08, -0.7, 1.4); }
-      else if (fin === 1) fl(st, x, y, d, 1.2);
-      else if (fin === 2) play('x_cross2', x, y - 10, { size: 230, dur: 0.75, delay: d });
-      else { orb(st, x, y, d, 1.3); starB(st, x, y, d + 0.1, 1.2); } });
-    const boom = pk(r, ['big', 'fl', 'tint']), bd = ms1 * 0.78;
-    if (boom === 'big') play(st.big, cx, cy, { size: z * 1.25, dur: 0.95, delay: bd });
-    else if (boom === 'fl') { fl(st, cx, cy, bd, z / 140); fl(st, cx, cy, bd + 0.1, z / 170, st.c1); }
-    else play(pk(r, ['u_water', 'u_wind']), cx, cy, { size: z * 1.25, dur: 0.95, delay: bd, tint: st.c0 });
-    starB(st, cx, cy, bd + 0.05, z / 110); spark(st, cx, cy, bd + 0.15, z / 120);
-    if (two) { play(st.big, cx, cy, { size: z * 1.5, dur: 1.1, delay: bd + 0.3 }); each(T, (x, y, i) => { fl(st, x, y, bd + 0.2 + i * 0.07, 1.3, st.c1); }); play('x_cross4', cx, cy, { size: z * 0.9, dur: 1, delay: bd + 0.45, a: 0.8 }); } }
+    each(T, (x, y, i) => land(th, x, y, 0.55 + i * 0.09, 1.1, st));
+    const bd = ms1 * 0.78; land(th, cx, cy, bd, z / 170, st);
+    starB(st, cx, cy, bd + 0.05, z / 130); spark(st, cx, cy, bd + 0.15, z / 130);
+    if (two) { land(th, cx, cy, bd + 0.3, z / 140, st); each(T, (x, y, i) => land(th, x, y, bd + 0.2 + i * 0.07, 1.25, st)); } }
+  // theme of a coded-effect key ('t_…' keys come from SKTH)
+  const thOf = el => typeof el === 'string' && el[0] === 't' && el[1] === '_' && typeof SKTH !== 'undefined' ? SKTH.get(el) : null;
+  const BASE = /^(fire|water|wind|earth|dark|holy)$/;
   const api = {
-    SPEC, play, load, init, skill, ult,
-    slash(x, y, el, i = 0) { const k = elk(el); play('s_' + (k || 'phys'), x, y, { size: 168, dur: 0.3, rot: R(-0.5, 0.5) + (i % 3 === 2 ? 1.2 : 0), flip: i % 2 === 1, a: k ? 1 : 0.9 }); },
-    hit(x, y, el, big) { const k = elk(el) || (el === 'red' ? 'fire' : null);
+    SPEC, play, load, init, skill, ult, land,
+    slash(x, y, el, i = 0) { const th = thOf(el), k = th ? th.el : elk(el), tint = th && !BASE.test(th.list[0]) ? th.pal[0] : undefined;
+      play('s_' + (k || 'phys'), x, y, { size: 168, dur: 0.3, rot: R(-0.5, 0.5) + (i % 3 === 2 ? 1.2 : 0), flip: i % 2 === 1, a: k ? 1 : 0.9, tint }); },
+    hit(x, y, el, big) { const th = thOf(el);
+      if (th) { const st = style(null, 0, th); if (big) land(th, x + R(-6, 6), y + R(-6, 6), 0, 0.7, st, 0.55); else { orb(st, x + R(-6, 6), y + R(-6, 6), 0, 0.8); spark(st, x, y, 0.03, 0.55); } return; }
+      const k = elk(el) || (el === 'red' ? 'fire' : null);
       if (!k) { const P = typeof BFX !== 'undefined' && BFX.PAL[el]; if (P) { play('w_orb', x + R(-6, 6), y + R(-6, 6), { size: big ? 180 : 120, dur: big ? 0.5 : 0.4, tint: P[0] }); if (big) play('w_star', x, y, { size: 150, dur: 0.55, delay: 0.05, tint: P[1] }); } return; }
       play('b_' + k, x + R(-6, 6), y + R(-6, 6), { size: big ? 190 : 130, dur: big ? 0.5 : 0.4, a: el === 'red' ? 0.7 : 1 });
       if (big) play('star', x, y, { size: 150, dur: 0.55, a: 0.8, delay: 0.05 }); },
-    spell(el, x, y, big) { const k = elk(el); if (!k) return; play('u_' + k, x, y - (k === 'earth' ? 0 : 6), { size: big ? 300 : 220, dur: big ? 0.75 : 0.6, rot: k === 'fire' || k === 'dark' || k === 'earth' ? R(-0.3, 0.2) : 0 }); },
+    spell(el, x, y, big) { const th = thOf(el); if (th) { land(th, x, y - 6, 0, big ? 1.3 : 1.05, null, 0.7); return; }
+      const k = elk(el); if (!k) return; play('u_' + k, x, y - (k === 'earth' ? 0 : 6), { size: big ? 300 : 220, dur: big ? 0.75 : 0.6, rot: k === 'fire' || k === 'dark' || k === 'earth' ? R(-0.3, 0.2) : 0 }); },
     heal(x, y, big) { play('heal', x, y - 10, { size: big ? 220 : 160, dur: 0.75, a: 0.85 }); },
-    wide(x, y, el) { const k = elk(el); if (!k) return; play('u_' + k, x, y, { size: Math.min(W || innerWidth, 420) * 1.05, dur: 0.85 });
+    wide(x, y, el) { const th = thOf(el), z = Math.min(W || innerWidth, 420);
+      if (th) { land(th, x, y, 0, z / 200); land(th, x - 80, y + 10, 0.12, 1); land(th, x + 80, y + 10, 0.2, 1); return; }
+      const k = elk(el); if (!k) return; play('u_' + k, x, y, { size: z * 1.05, dur: 0.85 });
       play('u_' + k, x - 80, y + 10, { size: 220, dur: 0.7, delay: 0.12, flip: true }); play('u_' + k, x + 80, y + 10, { size: 220, dur: 0.7, delay: 0.2 }); },
   };
   // hook into the coded effects so every existing call gets the sprite layer too
@@ -149,17 +157,20 @@ const SPR = (() => {
     BFX.init = (...a) => { o.init(...a); init(); setTimeout(load, 2500); };
     BFX.slash = (x, y, el, i) => { o.slash(x, y, el, i); api.slash(x, y, el, i); };
     BFX.impact = (x, y, el, big) => { o.impact(x, y, el, big); api.hit(x, y, el, big); };
-    BFX.spell = (el, x, y, big) => { o.spell(el, x, y, big); api.spell(el, x, y, big); };
+    // a themed key draws the theme's coded element shape in the theme's colours (a thunder skill never borrows fire)
+    BFX.spell = (el, x, y, big, P) => { const th = thOf(el); if (th) o.spell(th.el, x, y, big, th.pal); else o.spell(el, x, y, big, P); api.spell(el, x, y, big); };
     BFX.heal = (x, y) => { o.heal(x, y); api.heal(x, y); };
     BFX.shatter = (x, y) => { o.shatter(x, y); play('u_light', x, y, { size: 260, dur: 0.6, a: 0.9 }); play('star', x, y, { size: 200, dur: 0.7, delay: 0.1 }); };
     BFX.burstRing = (x, y, el, r1) => { o.burstRing(x, y, el, r1); api.wide(x, y, el); };
   }
-  // per-skill and per-Ultimate layers (sprites + recorded voices), riding on the spirit choreography of bfx_sig.js
+  // per-skill and per-Ultimate layers (sprites + sounds), riding on the spirit choreography of bfx_sig.js
   if (typeof SIGFX !== 'undefined') {
-    const os = SIGFX.skill, ou = SIGFX.ult;
-    SIGFX.skill = (u, idx, ctx) => { const v = os(u, idx, ctx); try { skill(u, idx, ctx); const sk = (u.sk || [])[idx];
-      if (typeof SFX !== 'undefined' && SFX.skillK) SFX.skillK(sk && sk.k, u.ch.id, u.attr, idx, !!(ctx && ctx.big)); } catch (e) {} return v; };
-    SIGFX.ult = (u, ctx, two) => { const ms = ou(u, ctx, two); try { ult(u, ctx, two, ms); if (typeof SFX !== 'undefined' && SFX.ultSig) SFX.ultSig(u.ch.id, u.attr, !!two, ms); } catch (e) {} return ms; };
+    const os = SIGFX.skill, ou = SIGFX.ult, HAS = typeof SKTH !== 'undefined';
+    SIGFX.skill = (u, idx, ctx) => { const sk = (u.sk || [])[idx]; if (HAS && ctx && !ctx.thm) { ctx.thm = SKTH.sk(u, sk); ctx.sig = ctx.thm.sig; }
+      const v = os(u, idx, ctx); try { skill(u, idx, ctx);
+      if (typeof SFX !== 'undefined' && SFX.skillK) SFX.skillK(sk && sk.k, u.ch.id, u.attr, idx, !!(ctx && ctx.big), ctx && ctx.thm); } catch (e) {} return v; };
+    SIGFX.ult = (u, ctx, two) => { if (HAS && ctx && !ctx.thm) { ctx.thm = SKTH.ult(u, two); ctx.sig = ctx.thm.sig; }
+      const ms = ou(u, ctx, two); try { ult(u, ctx, two, ms); if (typeof SFX !== 'undefined' && SFX.ultSig) SFX.ultSig(u.ch.id, u.attr, !!two, ms, ctx && ctx.thm); } catch (e) {} return ms; };
   }
   return api;
 })();

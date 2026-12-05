@@ -241,6 +241,7 @@ const SFX = (() => {
   // per-element root note + scale colour (fire: lydian brass, water: pentatonic, wind: sus, earth: low dorian, light: major 9, dark: phrygian)
   const ELS = { fire: { r: 62, sc: [0, 4, 6, 7, 11, 14] }, water: { r: 64, sc: [0, 2, 4, 7, 9, 12] }, wind: { r: 66, sc: [0, 5, 7, 10, 12, 17] },
     earth: { r: 57, sc: [0, 3, 5, 7, 10, 12] }, light: { r: 69, sc: [0, 4, 7, 11, 14, 16] }, dark: { r: 60, sc: [0, 1, 5, 7, 8, 13] } };
+  ELS.thunder = ELS.light; ELS.freeze = ELS.water;
   // ---------- recorded CC0 samples (OpenGameArt; see audio/CREDITS.txt), layered over the synth ----------
   const SMP = {}; let smpReq = false;
   function loadSmp() { if (smpReq || !ctx) return; smpReq = true;
@@ -462,8 +463,8 @@ const SFX = (() => {
     if (s >= 2) smp('shine', 0.25 + s * 0.08, { wet: 0.7 }); if (s >= 3) { smp('boomx', 0.5, { wet: 0.3 }); smp('gong', 0.45, { wet: 0.8 }); }
     [0, 4, 7, 12].forEach((d, j) => bell(root + d + 12, t + j * 0.045, 0.035 + s * 0.008, 1 + s * 0.3)); };
   api.cutin = function (big) { if (!X('smite')) return S0.cutin(big); const t = ctx.currentTime;
-    smp('smite', big ? 0.7 : 0.5, { wet: 0.4 }); smp('boomx', big ? 0.7 : 0.45, { t: t + 0.3 }); smp('gong', big ? 0.45 : 0.3, { t: t + 0.32, wet: 0.8 });
-    if (big) { smp('orch', 0.6, { t: t + 0.3, wet: 0.35 }); smp('shine', 0.35, { t: t + 0.4, wet: 0.7 }); } };
+    smp('smite', big ? 0.6 : 0.42, { wet: 0.4 }); smp('boomx', big ? 0.6 : 0.38, { t: t + 0.3 });
+    if (big) smp('shine', 0.35, { t: t + 0.4, wet: 0.7 }); };
   api.fanfare = function (r) { if (!X('won')) return S0.fanfare(r); const t = ctx.currentTime + 0.02;
     if (r === 'RARE') { smp('shine', 0.55, { wet: 0.6 }); [74, 78, 81, 86].forEach((m, j) => bell(m, t + j * 0.08, 0.05)); return; }
     if (r === 'EPIC') { smp('ach', 0.8, { wet: 0.35 }); smp('shine', 0.4, { wet: 0.7 }); smp('boomx', 0.4); return; }
@@ -474,14 +475,14 @@ const SFX = (() => {
   api.cast = function (el = 'light', big = false) { B0.cast(el, big); if (X('spell')) smp(big ? 'spellb' : 'spell', big ? 0.42 : 0.26, { wet: 0.4 }); };
   api.ultCut = function (el = 'light', foe = false, two = false) { if (!X('smite')) return B0.ultCut(el, foe, two); const t = ctx.currentTime, E = ELS[el] || ELS.light, r = foe ? E.r - 1 : E.r; api.duck(0.22, two ? 4.4 : 3.4);
     smp('smite', 0.7, { wet: 0.4 }); E.sc.forEach((sd, j) => bell(r + 12 + sd, t + j * 0.1, 0.025, 0.8));
-    const h = t + 0.72; smp('orch', foe ? 0.55 : 0.7, { t: h, wet: 0.35, rate: foe ? 0.85 : 1 }); smp('boomx', 0.7, { t: h }); smp('gong', 0.4, { t: h, wet: 0.7 });
+    const h = t + 0.72; smp('boomx', 0.7, { t: h }); if (X('k_ti')) smp('k_ti', foe ? 0.45 : 0.55, { t: h, wet: 0.3, rate: foe ? 0.88 : 1 }); if (X('k_eye')) smp('k_eye', 0.4, { t: h + 0.05, wet: 0.5 });
     tone(N(r - 36), h, 2.2, { vol: 0.3, att: 0.004, glide: 0.55, wet: 0.15 });
     if (two) { smp('fimp', 0.5, { t: t + 1.25 }); smp('shine', 0.5, { t: t + 1.3, wet: 0.8 }); }
     for (let j = 0; j < 12; j++) bell(r + 24 + E.sc[j % E.sc.length] + 12 * (j >> 3), h + 0.1 + j * 0.05, 0.016, 1.2); };
   api.ultBoom = function (el = 'light', foe = false) { B0.ultBoom(el, foe); if (X('fimp')) { smp('fimp', 0.5, { wet: 0.3 }); if (el === 'fire') smp('firec', 0.45); else smp('mecha', 0.35); } };
   api.finish = function (big) { if (!X('orch')) return B0.finish(big); const t = ctx.currentTime; api.duck(0.2, big ? 5 : 3);
     smp('fimp', 0.6, { wet: 0.3 }); smp('boomx', 0.8); smp('mecha', 0.45); tone(N(26), t, 2.2, { vol: 0.35, att: 0.004, glide: 0.55, wet: 0.15 });
-    smp('orch', big ? 0.8 : 0.6, { t: t + 0.45, wet: 0.4 }); smp('shine', 0.45, { t: t + 0.7, wet: 0.8 }); };
+    if (X('k_bexp')) smp('k_bexp', big ? 0.5 : 0.38, { t: t + 0.4, wet: 0.35 }); smp('shine', 0.45, { t: t + 0.7, wet: 0.8 }); };
   api.brk = function () { B0.brk(); if (X('mecha')) smp('mecha', 0.5); };
   api.hit = function (big) { B0.hit(big); if (big && X('mecha')) smp('mecha', 0.25); };
   api.rank = function (r) { B0.rank(r); if (r === 'S' && X('won')) smp('won', 0.6, { t: ctx.currentTime + 0.1, wet: 0.35 }); else if (r === 'A' && X('ach')) smp('ach', 0.55, { wet: 0.35 }); };
@@ -497,7 +498,7 @@ const SFX = (() => {
   api.open = function () { if (!R()) return L0.open(); smp('u_open', 0.26, { wet: 0.2 }); };
   api.close = function () { if (!R()) return L0.close(); smp('u_close', 0.28, { wet: 0.1 }); };
   api.reveal = function () { L0.reveal(); if (R()) smp('u_kira', 0.35, { wet: 0.4 }); };
-  api.stamp = function () { L0.stamp(); if (R()) smp('u_jean', 0.5, { wet: 0.25 }); };
+  api.stamp = function () { L0.stamp(); if (R()) smp(X('k_ti') ? 'k_ti' : 'b_hv', 0.45, { wet: 0.25 }); };
   api.swing = function (k = 0) { if (!X('b_sl')) return L0.swing(k); smp('b_sl', 0.5, { p: k % 2 ? 0.3 : -0.3, wet: 0.15 }); };
   api.elHit = function (el, strong, crit, n = 0) { if (!X('b_hit')) return L0.elHit(el, strong, crit, n); const t = ctx.currentTime, gap = t - lastHit; lastHit = t;
     const k = gap < 0.06 ? 0.55 : 1, p = ((n * 0.37) % 1.2) - 0.6;
@@ -524,7 +525,7 @@ const SFX = (() => {
   // gacha: magic-circle deploy under the build-up, a brighter chime per rarity step, "skill" stinger on the confirmed cut-in, classic fanfares on reveal
   api.riser = function (dur = 3.2) { L0.riser(dur); if (R()) smp('u_circle', 0.38, { wet: 0.4 }); };
   api.tease = function (s) { L0.tease(s); if (R()) smp(['u_kira', 'u_eye', 'u_shakin', 'u_shakin', 'u_shakin'][s] || 'u_kira', 0.3 + s * 0.06, { wet: 0.35, rate: 1 + s * 0.03 }); };
-  api.cutin = function (big) { L0.cutin(big); if (R()) smp(big ? 'b_sam' : 'u_jean', 0.5, { wet: 0.3 }); };
+  api.cutin = function (big) { L0.cutin(big); if (!R()) return; smp(big ? 'b_sam' : 'u_shakin', big ? 0.5 : 0.36, { wet: 0.3 }); if (big && X('k_eye')) smp('k_eye', 0.38, { t: ctx.currentTime + 0.3, wet: 0.5 }); };
   api.fanfare = function (r) { L0.fanfare(r); if (!R()) return; const t = ctx.currentTime;
     if (r === 'RARE') { smp('u_kira', 0.45, { wet: 0.4 }); smp('u_chest', 0.35); }
     else if (r === 'EPIC') smp('u_lvup', 0.5, { wet: 0.3 });
@@ -553,23 +554,32 @@ const SFX = (() => {
     blaze: [['k_flame', .45, 0], ['k_bomb', .4, .15]], tide: [['e_water', .45, 0], ['k_ice', .3, .1, .8]], gale: [['k_wind', .48, 0], ['e_wind', .35, .1]],
     bulwark: [['b_shield', .5, 0], ['k_punch', .38, .08]], flash: [['k_shine', .45, 0], ['e_light', .38, .05]], erode: [['e_earth', .45, 0], ['k_grav', .35, .1]],
   };
-  const EXTRA = ['k_shine', 'u_kira', 'k_eye', 'u_shakin', 'k_ti', 'k_qi', 'b_charge', 'u_kira2'];
+  // samples that carry an element's colour: with a skill theme (SKTH) they are replaced by the theme's own sounds
+  const ELEM = new Set(['@', 'k_flame', 'e_fire', 'k_elec', 'e_thunder', 'k_ice', 'e_freeze', 'e_water', 'k_wind', 'e_wind', 'e_earth', 'e_light', 'e_dark', 'k_shine', 'u_kira', 'u_kira2']);
   function motif(el, r, n, t0, vol, step) { const E = ELS[EL(el)], sc = E.sc, start = Math.floor(r() * 3), dir = r() < 0.5 ? 1 : -1, type = ['triangle', 'sine', 'triangle'][Math.floor(r() * 3)];
     for (let i = 0; i < n; i++) { const k = (start + dir * i * (1 + (r() < 0.3 ? 1 : 0)) + sc.length * 4) % sc.length; tone(mf(E.r + 12 + sc[k]), t0 + i * step, 0.5, { type, vol: vol * (1 - i * 0.08), att: 0.005, wet: 0.6 }); } }
-  api.skillK = function (kind, id, el, idx = 0, big = false) { if (!X('k_ti') && !X('b_hit')) return; const r = sr(hsh(id) * 7 + idx * 131 + 17), t = ctx.currentTime, rate = 0.9 + r() * 0.22;
-    const L = KS[kind] || [['@', .45, 0], ['b_hit', .35, .05]];
+  // skill: the kind's mechanic sound + the theme's own sound (炎→flame, 雷→electric, 氷→ice …), never another element's
+  api.skillK = function (kind, id, el, idx = 0, big = false, th = null) { if (!X('k_ti') && !X('b_hit')) return; const r = sr(hsh(id) * 7 + idx * 131 + 17), t = ctx.currentTime, rate = 0.92 + r() * 0.16;
+    let L = KS[kind] || [['@', .45, 0], ['b_hit', .35, .05]];
+    if (th) { L = L.filter(([n]) => !ELEM.has(n)); (th.sn || []).forEach((n, j) => L.push([n, j ? .3 : .45, j ? .12 : .02])); }
     L.forEach(([n, v, d, rt = 1]) => { const nm = n === '@' ? 'e_' + EL(el) : n; if (X(nm)) smp(nm, v * (big ? 1.12 : 1), { t: t + d, rate: rt * rate, wet: 0.3, p: (r() - 0.5) * 0.4 }); });
-    const ex = EXTRA[Math.floor(r() * EXTRA.length)]; if (X(ex)) smp(ex, 0.18, { t: t + 0.08 + r() * 0.12, rate: rate * (0.9 + r() * 0.3), wet: 0.45 });
-    motif(el, r, big ? 3 : 2, t + 0.02, 0.05, 0.07); };
-  // Ultimate: one of several seeded styles, played in the spirit's own key, plus a 4–6 note personal motif and a finisher on the blast
-  const US = [[['orch', .42, 0], ['u_timp', .35, .1]], [['k_solemn', .42, 0], ['u_bell', .3, .3]], [['u_hero', .4, 0], ['u_trump', .32, .2]], [['k_ti', .42, 0], ['k_bexp', .38, .2]],
+    motif(th ? th.el : el, r, big ? 3 : 2, t + 0.02, 0.05, 0.07); };
+  // Ultimate: a seeded opening, the theme's own sound layers, a motif in the theme's key, and a finisher of the theme's element
+  const US = [[['b_sam', .42, 0], ['u_timp', .32, .1]], [['k_solemn', .42, 0], ['u_bell', .3, .3]], [['k_eye', .4, 0], ['k_shine', .32, .2]], [['k_ti', .42, 0], ['k_bexp', .38, .2]],
     [['u_circle', .4, 0], ['k_shine', .35, .1]], [['k_elec', .42, 0], ['e_thunder', .35, .15]], [['k_qi', .45, 0], ['b_gogo', .32, .1]], [['spell', .4, 0], ['k_stup', .32, .2]]];
+  const UST = [[['b_sam', .42, 0], ['u_timp', .32, .1]], [['k_solemn', .4, 0]], [['k_ti', .42, 0], ['k_eye', .3, .2]], [['u_circle', .4, 0]], [['spell', .4, 0], ['k_stup', .32, .2]]];
   const UF = ['k_bexp', 'b_exp', 'k_bomb', 'k_ti', 'fimp', 'boomx'];
-  api.ultSig = function (id, el, two = false, ms = 1350) { if (!X('k_ti') && !X('orch')) return; const r = sr(hsh(id) * 13 + (two ? 7741 : 991)), t = ctx.currentTime, rate = 0.88 + r() * 0.24;
+  const UFT = { fire: ['k_bexp', 'e_fire'], thunder: ['e_thunder', 'k_elec'], freeze: ['e_freeze', 'glass'], water: ['e_water', 'k_bomb'], wind: ['e_wind', 'boomx'], earth: ['k_bomb', 'e_earth'], light: ['boomx', 'e_light'], dark: ['b_exp', 'e_dark'] };
+  api.ultSig = function (id, el, two = false, ms = 1350, th = null) { if (!X('k_ti') && !X('orch')) return; const r = sr(hsh(id) * 13 + (two ? 7741 : 991)), t = ctx.currentTime, rate = 0.9 + r() * 0.2, hit = t + ms / 1000 * 0.75;
+    if (th) { UST[Math.floor(r() * UST.length)].forEach(([n, v, d]) => X(n) && smp(n, v, { t: t + d, rate, wet: 0.35 }));
+      (th.sn || []).forEach((n, j) => X(n) && smp(n, j ? 0.3 : 0.4, { t: t + 0.25 + j * 0.15, rate, wet: 0.4 }));
+      motif(th.el, r, two ? 6 : 4, t + 0.1, 0.06, 0.09);
+      const F = UFT[th.se] || UFT.light; F.forEach((n, j) => X(n) && smp(n, j ? 0.32 : 0.42, { t: hit + j * 0.05, rate: rate * 0.95, wet: 0.3 }));
+      if (two && th.sn && X(th.sn[0])) smp(th.sn[0], 0.38, { t: t + ms / 1000 * 0.9, rate: rate * 0.9, wet: 0.35 }); return; }
     US[Math.floor(r() * US.length)].forEach(([n, v, d]) => X(n) && smp(n, v, { t: t + d, rate, wet: 0.35 }));
     smp('e_' + EL(el), 0.34, { t: t + 0.25, rate, wet: 0.4 });
     motif(el, r, two ? 6 : 4, t + 0.1, 0.06, 0.09);
-    const f = UF[Math.floor(r() * UF.length)]; if (X(f)) smp(f, 0.42, { t: t + ms / 1000 * 0.75, rate: rate * 0.95, wet: 0.3 });
+    const f = UF[Math.floor(r() * UF.length)]; if (X(f)) smp(f, 0.42, { t: hit, rate: rate * 0.95, wet: 0.3 });
     if (two) { const f2 = UF[(UF.indexOf(f) + 2) % UF.length]; if (X(f2)) smp(f2, 0.38, { t: t + ms / 1000 * 0.9, rate, wet: 0.3 }); } };
   return api;
 })();

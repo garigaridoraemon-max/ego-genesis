@@ -124,24 +124,24 @@ const BFX = (() => {
       part({ x: x0 + (x1 - x0) * f, y: y0 + (y1 - y0) * f - Math.sin(Math.PI * f) * 40, delay: f * 0.18, t: 'dot', s: 7 - f * 3, c: c[0], max: 0.28, drag: 1 });
       part({ x: x0 + (x1 - x0) * f, y: y0 + (y1 - y0) * f - Math.sin(Math.PI * f) * 40, delay: f * 0.18, t: 'dot', s: 3, c: '255,255,255', max: 0.2, drag: 1 }); } },
     // element spells landing on a target
-    fire(x, y, big) { for (let i = 0; i < (big ? 46 : 28); i++) part({ x: x + R(-26, 26), y: y + R(0, 30), vx: R(-40, 40), vy: R(-260, -90), t: 'ember', s: R(4, 9), c: pick(PAL.fire), max: R(0.5, 0.95), drag: 1.4 });
+    fire(x, y, big, P = PAL.fire) { for (let i = 0; i < (big ? 46 : 28); i++) part({ x: x + R(-26, 26), y: y + R(0, 30), vx: R(-40, 40), vy: R(-260, -90), t: 'ember', s: R(4, 9), c: pick(P), max: R(0.5, 0.95), drag: 1.4 });
       for (let i = 0; i < 8; i++) part({ x: x + R(-20, 20), y: y + R(-10, 20), vx: R(-20, 20), vy: R(-80, -30), t: 'smoke', s: R(10, 16), c: '60,30,20', max: 1.1, drag: 1 });
-      shape({ t: 'ring', x, y: y + 30, r0: 10, r1: big ? 120 : 80, sq: 0.32, w: 6, c: PAL.fire[0], max: 0.5, fill: true }); fx.sparks(x, y, 16, 'fire', 420, { up: 120 }); },
-    water(x, y, big) { for (let i = 0; i < (big ? 40 : 26); i++) { const a = R(-3.0, -0.15); part({ x, y: y + 10, vx: Math.cos(a) * R(120, 340), vy: Math.sin(a) * R(160, 380), gr: 900, t: 'dot', s: R(2.5, 5), c: pick(PAL.water), max: R(0.5, 0.9), drag: 0.6 }); }
-      for (let j = 0; j < 3; j++) shape({ t: 'ring', x, y: y + 28, r0: 6, r1: 70 + j * 26, sq: 0.3, w: 3, c: PAL.water[j % 2], max: 0.7, delay: j * 0.1 });
-      for (let i = 0; i < 10; i++) part({ x: x + R(-30, 30), y: y + R(0, 30), vy: R(-90, -40), t: 'dot', s: R(1.5, 3), c: PAL.water[3], max: 1, drag: 0.5 }); },
-    wind(x, y, big) { for (let j = 0; j < (big ? 5 : 3); j++) { const a0 = R(-3.1, 0); shape({ t: 'slash', x: x + R(-14, 14), y: y + R(-14, 14), r: R(36, 56), sq: R(0.3, 0.7), a0, a1: a0 + (Math.random() < 0.5 ? 2.4 : -2.4), w: 9, c: pick(PAL.wind), max: 0.32, delay: j * 0.07 }); }
-      for (let i = 0; i < 26; i++) { const a = R(0, 6.283); part({ x: x + Math.cos(a) * 50, y: y + Math.sin(a) * 30, vx: -Math.sin(a) * 320, vy: Math.cos(a) * 200 - 60, t: 'leaf', s: R(2, 4), c: pick(PAL.wind), max: R(0.5, 0.8), drag: 1.5 }); } },
-    earth(x, y, big) { shape({ t: 'crack', x, y: y + 34, c: PAL.earth[0], max: 0.9 }); shape({ t: 'ring', x, y: y + 34, r0: 10, r1: big ? 140 : 96, sq: 0.28, w: 8, c: PAL.earth[2], max: 0.55 });
-      for (let i = 0; i < (big ? 30 : 20); i++) part({ x: x + R(-30, 30), y: y + 30, vx: R(-160, 160), vy: R(-420, -180), gr: 1100, t: 'shard', s: R(3, 7), c: pick(PAL.earth), max: R(0.6, 0.9), drag: 0.4 });
+      shape({ t: 'ring', x, y: y + 30, r0: 10, r1: big ? 120 : 80, sq: 0.32, w: 6, c: P[0], max: 0.5, fill: true }); fx.sparks(x, y, 16, 'fire', 420, { up: 120 }); },
+    water(x, y, big, P = PAL.water) { for (let i = 0; i < (big ? 40 : 26); i++) { const a = R(-3.0, -0.15); part({ x, y: y + 10, vx: Math.cos(a) * R(120, 340), vy: Math.sin(a) * R(160, 380), gr: 900, t: 'dot', s: R(2.5, 5), c: pick(P), max: R(0.5, 0.9), drag: 0.6 }); }
+      for (let j = 0; j < 3; j++) shape({ t: 'ring', x, y: y + 28, r0: 6, r1: 70 + j * 26, sq: 0.3, w: 3, c: P[j % 2], max: 0.7, delay: j * 0.1 });
+      for (let i = 0; i < 10; i++) part({ x: x + R(-30, 30), y: y + R(0, 30), vy: R(-90, -40), t: 'dot', s: R(1.5, 3), c: P[3], max: 1, drag: 0.5 }); },
+    wind(x, y, big, P = PAL.wind) { for (let j = 0; j < (big ? 5 : 3); j++) { const a0 = R(-3.1, 0); shape({ t: 'slash', x: x + R(-14, 14), y: y + R(-14, 14), r: R(36, 56), sq: R(0.3, 0.7), a0, a1: a0 + (Math.random() < 0.5 ? 2.4 : -2.4), w: 9, c: pick(P), max: 0.32, delay: j * 0.07 }); }
+      for (let i = 0; i < 26; i++) { const a = R(0, 6.283); part({ x: x + Math.cos(a) * 50, y: y + Math.sin(a) * 30, vx: -Math.sin(a) * 320, vy: Math.cos(a) * 200 - 60, t: 'leaf', s: R(2, 4), c: pick(P), max: R(0.5, 0.8), drag: 1.5 }); } },
+    earth(x, y, big, P = PAL.earth) { shape({ t: 'crack', x, y: y + 34, c: P[0], max: 0.9 }); shape({ t: 'ring', x, y: y + 34, r0: 10, r1: big ? 140 : 96, sq: 0.28, w: 8, c: P[2], max: 0.55 });
+      for (let i = 0; i < (big ? 30 : 20); i++) part({ x: x + R(-30, 30), y: y + 30, vx: R(-160, 160), vy: R(-420, -180), gr: 1100, t: 'shard', s: R(3, 7), c: pick(P), max: R(0.6, 0.9), drag: 0.4 });
       for (let i = 0; i < 6; i++) part({ x: x + R(-40, 40), y: y + 30, vx: R(-40, 40), vy: R(-40, -10), t: 'smoke', s: R(12, 18), c: '120,90,60', max: 1, drag: 1 }); },
-    light(x, y, big) { shape({ t: 'beam', x, y: y + 20, w: big ? 46 : 32, c: PAL.light[1], max: 0.7 }); shape({ t: 'flare', x, y, s: big ? 110 : 70, c: PAL.light[0], max: 0.6, spin: 1, delay: 0.08 });
-      for (let i = 0; i < (big ? 30 : 18); i++) part({ x: x + R(-30, 30), y: y + R(-50, 30), vy: R(-140, -40), t: 'star', s: R(3, 6), c: pick(PAL.light), max: R(0.5, 0.9), drag: 1.5, delay: 0.1 }); },
-    dark(x, y, big) { for (let i = 0; i < (big ? 44 : 30); i++) { const a = R(0, 6.283), d = R(60, 110); part({ x: x + Math.cos(a) * d, y: y + Math.sin(a) * d * 0.8, to: [x, y], sp: 220, swirl: 520, drag: 3.5, t: 'dot', s: R(2.5, 5), c: pick(PAL.dark), max: 0.5 }); }
-      shape({ t: 'circle', x, y, r: 56, sq: 0.9, c: PAL.dark[0], max: 0.6, spin: -5 });
-      setTimeout(() => { shape({ t: 'flare', x, y, s: big ? 100 : 66, c: PAL.dark[2], max: 0.45 }); fx.sparks(x, y, 22, 'dark', 440); shape({ t: 'ring', x, y, r0: 6, r1: 90, w: 5, c: PAL.dark[0], max: 0.45 }); }, 300); },
+    light(x, y, big, P = PAL.light) { shape({ t: 'beam', x, y: y + 20, w: big ? 46 : 32, c: P[1], max: 0.7 }); shape({ t: 'flare', x, y, s: big ? 110 : 70, c: P[0], max: 0.6, spin: 1, delay: 0.08 });
+      for (let i = 0; i < (big ? 30 : 18); i++) part({ x: x + R(-30, 30), y: y + R(-50, 30), vy: R(-140, -40), t: 'star', s: R(3, 6), c: pick(P), max: R(0.5, 0.9), drag: 1.5, delay: 0.1 }); },
+    dark(x, y, big, P = PAL.dark) { for (let i = 0; i < (big ? 44 : 30); i++) { const a = R(0, 6.283), d = R(60, 110); part({ x: x + Math.cos(a) * d, y: y + Math.sin(a) * d * 0.8, to: [x, y], sp: 220, swirl: 520, drag: 3.5, t: 'dot', s: R(2.5, 5), c: pick(P), max: 0.5 }); }
+      shape({ t: 'circle', x, y, r: 56, sq: 0.9, c: P[0], max: 0.6, spin: -5 });
+      setTimeout(() => { shape({ t: 'flare', x, y, s: big ? 100 : 66, c: P[2], max: 0.45 }); fx.sparks(x, y, 22, 'dark', 440); shape({ t: 'ring', x, y, r0: 6, r1: 90, w: 5, c: P[0], max: 0.45 }); }, 300); },
     zap(x0, y0, x1, y1, el = 'light') { shape({ t: 'zap', x0, y0, x1, y1, w: 2.4, c: (PAL[el] || PAL.light)[0], max: 0.4 }); },
-    spell(el, x, y, big) { (fx[el] || fx.light)(x, y, big); },
+    spell(el, x, y, big, P) { (fx[el] || fx.light)(x, y, big, P); },
     heal(x, y) { for (let i = 0; i < 22; i++) { const a = i / 22 * 6.283 * 2; part({ x: x + Math.cos(a) * 34, y: y + 40 - i * 3, vx: -Math.sin(a) * 60, vy: R(-130, -70), t: i % 3 ? 'dot' : 'star', s: R(2.5, 4.5), c: pick(PAL.heal), max: R(0.7, 1.1), drag: 1, delay: i * 0.012 }); }
       shape({ t: 'circle', x, y: y + 40, r: 46, c: PAL.heal[0], max: 0.9, spin: 1.6 }); },
     barrier(x, y) { shape({ t: 'ring', x, y, r0: 30, r1: 62, w: 5, c: PAL.guard[0], max: 0.6, fill: true }); shape({ t: 'flare', x, y: y - 30, s: 40, c: PAL.guard[1], max: 0.45 });

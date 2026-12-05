@@ -132,8 +132,10 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.06.5';
+const GAME_VER = '2026.12.06.6';
 const NEWS = [
+  { v: '2026.12.06.6', ja: ['スキル・奥義の「技名」ごとにテーマを設定：雷の技は雷、氷の技は氷、星の技は星…と、エフェクトの色・形・効果音がすべて技の内容に合うように（約700の技を1つずつ割り当て）', '雷の技なのに炎が出る、といった食い違いをなくしました', 'スキル発動カットインの「でぇーん」というラッパ音を削除し、シャープな効果音に変更'],
+    en: ['Every skill and Ultimate now has its own theme chosen from its name: thunder skills look and sound like thunder, ice like ice, stars like stars (about 700 skills assigned one by one)', 'No more mismatches such as a thunder skill throwing fire', 'Removed the brassy trumpet sting from skill cut-ins and replaced it with a sharper sound'] },
   { v: '2026.12.06.5', ja: ['スキルのエフェクトを技の種類ごとに個別化：審判は光の十字架、魅了はキスとハート、加速は時計の魔法陣、賭けはコイン、夢はお菓子、吸収は血の棘など、40種類以上それぞれ専用の演出に', 'さらに英霊ごとに、絵の色に合わせてエフェクトの色・形・角度が変わるので、同じ技でも英霊によって見た目が違います', '奥義は英霊ごとに専用の組み合わせ（魔法陣→連撃→大爆発）に。2回目の奥義はさらに豪華に', '効果音も技の種類ごとに専用の音を用意し、英霊ごとに音の高さ・重ねる音・短いメロディが変わるようにしました。奥義には英霊ごとの専用サウンドが鳴ります'],
     en: ['Skill effects are now unique per skill type: crosses of light for judgement, kisses and hearts for charm, clockwork circles for haste, coins for gambles, sweets for dreams, thorns of blood for drains and more — over 40 kinds', 'Every spirit also tints and shapes its effects in the colours of its own art, so the same skill looks different on each spirit', 'Each spirit\'s Ultimate now has its own layered sequence (rune circle → flurry → giant burst); the second Ultimate is even bigger', 'New sounds for every skill type, played in each spirit\'s own pitch with its own extra layer and a short motif; each Ultimate has its own signature sound'] },
   { v: '2026.12.06.4', ja: ['エフェクトを作り直し：属性ごとの斬撃・ヒット爆発、スキル/奥義の大技エフェクト、回復の光の十字、召喚の時計仕掛けの魔法陣など、手描きアニメーション素材を追加しました', 'タップ・決定・ページ切替・宝箱・レベルアップ風の音など、ボタンや画面の効果音をソシャゲ風に一新', '斬撃・打撃・属性魔法・回復・バフ・状態異常・覚醒・ボス警告の効果音も録音素材で作り直しました'],
