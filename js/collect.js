@@ -9,14 +9,14 @@
 Object.assign(T.ja, {
   hall: '召喚の間', hallShort: '召喚の間', readShort: '魂の診断', dexShort: '英霊図鑑', cpShort: '相性診断',
   hTitle: '称号', hNext: (n, ttl) => `あと${n}体で称号「${ttl}」`, hDone: '全ての英霊と契約しました',
-  hDaily: '今日の召喚', hDailyText: '三つの問いに答えると、今日のあなたの魂に響く英霊が一体、召喚に応えます。',
-  hDailyBtn: '今日の問いに答える', hDailyDone: '今日の召喚は済みました。', hNextIn: (h, m) => `次の召喚まで あと${h}時間${m}分`,
+  hDaily: '今日の占い', hDailyText: '今日だけの三つの問いに答えると、星があなたの「今日」を占い、守護英霊が一体降りてきます。守護英霊は今日中、試練の塔で力が増します。',
+  hDailyBtn: '今日を占う', hDailyDone: '今日の占いは済みました。', hNextIn: (h, m) => `次の占いまで あと${h}時間${m}分`,
   hStreak: n => `連続 ${n} 日目`, hStreakHint: '3日目・7日目に「召喚の鍵」が届きます。',
   hMore: '追加の召喚', hKeys: '召喚の鍵', hKeyBtn: '鍵を使って召喚', hShards: '星の欠片',
   hShardSummon: '欠片10個で召喚', hShardPick: '欠片50個で指名契約', hPity: n => `LEGEND以上 確定まで あと${n}回`,
   hRates: '出現率　GENESIS 3% ／ LEGEND 12% ／ EPIC 35% ／ RARE 50%（未契約の英霊ほど出やすい）',
   hShardHint: 'すでに契約している英霊が出ると、星の欠片に変わります。',
-  todayQ: '今日の問い', moodLine: ax => `今日のあなたの魂は、「${ax}」の位相が強く揺らいでいる。`,
+  todayQ: '今日の占い', moodLine: ax => `今日のあなたの魂は、「${ax}」の位相が強く揺らいでいる。`,
   sNew: 'NEW', sNewText: '新たな英霊と契約しました！', sDup: n => `契約済みの英霊 ― 星の欠片 +${n}`,
   sAgainKey: n => `続けて召喚（召喚の鍵 残り${n}）`, sToHall: '召喚の間へ', sToDex: '図鑑で見る',
   giftTitle: '創世の祝福', giftText: 'ようこそ、召喚の間へ。はじまりの贈り物として「召喚の鍵」を3本授けます。',
@@ -27,7 +27,7 @@ Object.assign(T.ja, {
   pickTitle: '指名契約', pickText: '星の欠片50個で、まだ契約していない英霊を一体選んで召喚できます（GENESIS・SECRETは指名できません）。', pickConfirm: n => `${n}を召喚する`,
   dexAll: 'すべて', dexBonds: n => `伝承の縁 ${n}`, dexBondList: '伝承の縁', dexHidden: '？？？', dexHint: '伝承によれば、この英霊の肩書きは――',
   dexBondHint: (n) => `契約済みの英霊のうち${n}体と、伝承の縁がある。`,
-  dexSilNote: '診断・今日の召喚・相性診断で契約できます。',
+  dexSilNote: '診断・今日の占い・相性診断で契約できます。',
   bkTitle: '引き継ぎコード', bkText: '図鑑と星の欠片・召喚の鍵の記録です。メモやスクリーンショットで保存しておくと、データが消えても元に戻せます。',
   bkIn: '引き継ぎコードを入力して復元', bkGo: '復元する', bkOk: n => `復元しました（契約 ${n}体）`, bkBad: 'コードが読み取れませんでした。',
   bondGet: '絆の契約', bondNew: n => `相手の英霊「${n}」が、あなたの図鑑に加わりました！`, bondHave: n => `相手の英霊「${n}」とは、すでに契約しています。`,
@@ -38,14 +38,14 @@ Object.assign(T.ja, {
 Object.assign(T.en, {
   hall: 'Summoning Hall', hallShort: 'Hall', readShort: 'Reading', dexShort: 'Codex', cpShort: 'Compatibility',
   hTitle: 'Title', hNext: (n, ttl) => `${n} more to earn “${ttl}”`, hDone: 'You have bound every Spirit',
-  hDaily: 'Today’s Summon', hDailyText: 'Answer three questions, and a Spirit that resonates with your soul today will answer your call.',
-  hDailyBtn: 'Answer today’s questions', hDailyDone: 'Today’s summon is complete.', hNextIn: (h, m) => `Next summon in ${h}h ${m}m`,
+  hDaily: 'Today’s Fortune', hDailyText: 'Answer three questions about today. The stars read your day and a Guardian Spirit descends — stronger in the Tower until midnight.',
+  hDailyBtn: 'Read my day', hDailyDone: 'Today’s fortune has been read.', hNextIn: (h, m) => `Next fortune in ${h}h ${m}m`,
   hStreak: n => `Day ${n} in a row`, hStreakHint: 'On day 3 and day 7, Summon Keys arrive.',
   hMore: 'Extra Summons', hKeys: 'Summon Keys', hKeyBtn: 'Use a key to summon', hShards: 'Star Shards',
   hShardSummon: 'Summon for 10 shards', hShardPick: 'Choose a Spirit for 50', hPity: n => `LEGEND or higher guaranteed in ${n}`,
   hRates: 'Rates  GENESIS 3% / LEGEND 12% / EPIC 35% / RARE 50% (unbound Spirits appear more often)',
   hShardHint: 'A Spirit you already have turns into Star Shards.',
-  todayQ: 'TODAY’S QUESTIONS', moodLine: ax => `Today, the ${ax} phase of your soul is stirring strongly.`,
+  todayQ: 'TODAY’S FORTUNE', moodLine: ax => `Today, the ${ax} phase of your soul is stirring strongly.`,
   sNew: 'NEW', sNewText: 'A new Spirit has been bound!', sDup: n => `Already bound — Star Shards +${n}`,
   sAgainKey: n => `Summon again (${n} key${n === 1 ? '' : 's'} left)`, sToHall: 'Back to the Hall', sToDex: 'View in Codex',
   giftTitle: 'Blessing of Genesis', giftText: 'Welcome to the Summoning Hall. As a first gift, you receive three Summon Keys.',
@@ -56,7 +56,7 @@ Object.assign(T.en, {
   pickTitle: 'Chosen Pact', pickText: 'Spend 50 Star Shards to summon any one Spirit you have not yet bound (GENESIS and SECRET spirits cannot be chosen).', pickConfirm: n => `Summon ${n}`,
   dexAll: 'All', dexBonds: n => `Legend bonds ${n}`, dexBondList: 'Bonds in Legend', dexHidden: '???', dexHint: 'Legend names this Spirit —',
   dexBondHint: (n) => `Bound in legend to ${n} of your Spirits.`,
-  dexSilNote: 'Bind it through a Reading, Today’s Summon, or Soul Compatibility.',
+  dexSilNote: 'Bind it through a Reading, Today’s Fortune, or Soul Compatibility.',
   bkTitle: 'Backup Code', bkText: 'A record of your Codex, Star Shards and Summon Keys. Save it as a note or screenshot to restore your data if it is ever lost.',
   bkIn: 'Enter a backup code to restore', bkGo: 'Restore', bkOk: n => `Restored (${n} Spirits bound)`, bkBad: 'That code could not be read.',
   bondGet: 'Bond Pact', bondNew: n => `Their Spirit, ${n}, has joined your Codex!`, bondHave: n => `You are already bound to their Spirit, ${n}.`,
@@ -166,7 +166,7 @@ function afterSummon(ch, wasNew, extra) {
     <p class="sum-meta"><span style="color:${RAR_C[ch.rarity]}">${esc(ch.rarity)}</span>　${esc(FAC_NAME(fk))}</p>
     <p class="sum-line">${esc(wasNew ? t('sNewText') : T[lang].sDup(gain))}</p>
     ${wasNew ? '' : `<div class="shg"><span>${esc(t('hShards'))}</span><b id="shg-n">✦ ${sh0}</b><i><em id="shg-bar" style="transform:scaleX(${(sh0 % 10) / 10})"></em></i></div>`}
-    ${extra.mood ? `<p class="sum-mood">${esc(T[lang].moodLine(extra.mood))}${extra.star ? `<br><small>${esc(lang === 'ja' ? `今日の宿星：「${extra.star}」` : `Today's guiding star: ${extra.star}`)}</small>` : ''}</p>` : ''}
+    ${extra.fort ? fortuneHTML(extra.fort) : ''}${extra.mood ? `<p class="sum-mood">${esc(T[lang].moodLine(extra.mood))}${extra.star ? `<br><small>${esc(lang === 'ja' ? `今日の宿星：「${extra.star}」` : `Today's guiding star: ${extra.star}`)}</small>` : ''}</p>` : ''}
     ${rewardsHTML(rewards)}</div>
     <div class="sum-btns">${col.keys > 0 ? `<button class="btn-main" id="sm-again"><span>${esc(T[lang].sAgainKey(col.keys))}</span></button>` : ''}
     <button class="btn-ghost" id="sm-hall">${esc(t('sToHall'))}</button><button class="btn-ghost" id="sm-dex">${esc(t('sToDex'))}</button></div>`;
@@ -213,8 +213,9 @@ function ritualDone() {
   const k = col.streak === 3 ? 1 : (col.streak % 7 === 0 ? 2 : 0);
   if (k) { col.keys += k; pendingRewards.push(T[lang].rStreak(col.streak, k)); }
   saveCol(); newQuiz(); qi = 0;
-  const id = rollSpirit(mood, null, { daily: true }); col.recent = [id, ...(col.recent || [])].slice(0, 6); saveCol();
-  doSummon(id, { mood: top[lang], star: star[lang] });
+  const id = rollSpirit(mood, null, { daily: true }); col.recent = [id, ...(col.recent || [])].slice(0, 6);
+  col.fort = { d: today, id, ax: top.k, star: star.k, usual: result ? result.order[0] : top.k }; saveCol();
+  doSummon(id, { fort: col.fort });
 }
 
 // ---------- rewards ----------
@@ -286,7 +287,7 @@ function renderHall() {
       <p class="hall-next">${esc(next ? T[lang].hNext(next.n - n, next[lang]) : t('hDone'))}</p></section>
     <section class="panel hall-daily ${dailyReady() ? 'ready' : ''}"><h3>${esc(t('hDaily'))}</h3>
       ${dailyReady() ? `<p>${esc(t('hDailyText'))}</p><div class="res-actions" style="margin-top:16px"><button class="btn-main" id="h-daily"><span>${esc(t('hDailyBtn'))}</span></button></div>`
-        : `<p>${esc(t('hDailyDone'))}<br><span class="dim">${esc(T[lang].hNextIn(hh, mm))}</span></p>`}
+        : `<p>${esc(t('hDailyDone'))}<br><span class="dim">${esc(T[lang].hNextIn(hh, mm))}</span></p>${guardId() ? `<p class="ft-mini">⚔ ${esc(lang === 'ja' ? '今日の守護英霊' : 'Today’s Guardian')}：<b>${esc(L(CHARS.find(c => c.id === guardId()).name))}</b></p><div class="res-actions" style="margin-top:10px"><button class="btn-ghost" id="h-fort">${esc(lang === 'ja' ? '今日の占いを見る' : 'See today’s fortune')}</button></div>` : ''}`}
       <p class="hall-streak">${streakAlive() ? `${esc(T[lang].hStreak(col.streak))}　` : ''}<span class="dim">${esc(t('hStreakHint'))}</span></p></section>
     <section class="panel"><h3>${esc(t('hMore'))}</h3>
       <div class="hall-res"><div><span>${esc(t('hKeys'))}</span><b>🗝 ${col.keys}</b></div><div><span>${esc(t('hShards'))}</span><b>✦ ${col.shards}</b></div></div>
@@ -297,6 +298,7 @@ function renderHall() {
       <p class="dim small">${esc(t('hShardHint'))}<br>${esc(t('hRates'))}</p></section>
     <p class="res-note">${esc(t('disclaimer'))}</p>`;
   if ($('#h-daily')) $('#h-daily').onclick = () => { SFX.select(2); startRitual(); };
+  if ($('#h-fort')) $('#h-fort').onclick = () => { SFX.tap(); openModal(`${fortuneHTML(col.fort)}<button class="btn-ghost" id="mclose">${esc(t('close'))}</button>`); };
   $('#h-key').onclick = () => { SFX.select(2); useKey(); };
   $('#h-sh').onclick = () => { SFX.select(2); useShards(); };
   $('#h-pick').onclick = () => { SFX.tap(); openPick(); };

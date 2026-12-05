@@ -128,6 +128,7 @@ function renderPrep() {
     <section class="panel"><h3>${esc(t('twTeam'))}</h3>
       <div class="tw-row">${[0, 1, 2].map(i => team[i] ? unitHTML(BT.unit(team[i], 'p', twBonus()), true, i) : guest[i - team.length] ? unitHTML(BT.unit(guest[i - team.length], 'p', 1, 'helper'), true) : `<div class="bu empty"><em>＋</em></div>`).join('')}</div>
       <p class="tw-bonus">${esc(T[lang].twBonus(Math.round((twBonus() - 1) * 100)))}</p>
+      ${guardId() && owned.has(guardId()) ? `<p class="tw-guard">⚔ ${esc(lang === 'ja' ? (TW.team.includes(guardId()) ? `今日の守護英霊 ${L(CHARS.find(c => c.id === guardId()).name)} が力を貸しています（HP・攻撃 +20%、奥義ゲージ +30）` : `今日の守護英霊 ${L(CHARS.find(c => c.id === guardId()).name)} を編成すると、HP・攻撃 +20%、奥義ゲージ +30`) : (TW.team.includes(guardId()) ? `Today’s Guardian ${L(CHARS.find(c => c.id === guardId()).name)} lends its power (HP & ATK +20%, ult +30)` : `Add today’s Guardian ${L(CHARS.find(c => c.id === guardId()).name)} for HP & ATK +20% and ult +30`))}</p>` : ''}
       <p class="dim small">${esc(t('twBonusHint'))}${need ? '<br>' + esc(t('twHelperHint')) : ''}</p>
       <div class="res-actions" style="margin-top:16px"><button class="btn-main" id="tw-go" ${team.length || guest.length ? '' : 'disabled'}><span>${esc(t('twStart'))}</span></button></div></section>
     <p class="dim small tw-hint">${esc(t('twPickHint'))}</p>
@@ -149,16 +150,19 @@ function renderPrep() {
 function unitHTML(u, still, slot) {
   const foe = u.side === 'e', known = !foe || owned.has(u.ch.id), pct = Math.round(u.hp / u.max * 100);
   return `<div class="bu ${foe ? 'foe' : 'ally'} ${known ? '' : 'unk'} ${u.tag}" data-cid="${u.ch.id}" style="--rc:${RAR_C[u.ch.rarity]}" ${still ? '' : `data-k="${u.side}${(foe ? TW.B.e : TW.B.p).indexOf(u)}"`}>
-    ${foe && !still ? '<p class="bu-int"></p>' : ''}<div class="bu-art"><span class="bu-at at-${u.attr}">${BT.ATTR_L[u.attr][2]}</span><span class="bu-aim"></span>${u.ch.thumb ? `<img src="${esc(u.ch.thumb)}" alt="" style="object-position:${esc(u.ch.artPos || '50% 10%')}">` : ''}${u.tag === 'boss' ? `<span class="bu-tag boss">${esc(t('twBoss'))}</span>` : u.tag === 'helper' ? `<span class="bu-tag">${esc(t('twHelper'))}</span>` : ''}<div class="bu-st"></div></div>
+    ${foe && !still ? '<p class="bu-int"></p>' : ''}<div class="bu-art"><span class="bu-at at-${u.attr}">${BT.ATTR_L[u.attr][2]}</span><span class="bu-aim"></span>${u.ch.thumb ? `<img src="${esc(u.ch.thumb)}" alt="" style="object-position:${esc(u.ch.artPos || '50% 10%')}">` : ''}${u.side === 'p' && guardId() === u.ch.id && u.tag !== 'helper' ? `<span class="bu-guard">${lang === 'ja' ? '守護' : 'GUARD'}</span>` : ''}${u.tag === 'boss' ? `<span class="bu-tag boss">${esc(t('twBoss'))}</span>` : u.tag === 'helper' ? `<span class="bu-tag">${esc(t('twHelper'))}</span>` : ''}<div class="bu-st"></div></div>
     <p class="bu-name">${esc(unitName(u))}</p>
     <div class="bu-hp"><i style="width:${pct}%"></i><b style="width:0"></b></div><div class="bu-brk"><i style="width:0"></i></div><div class="bu-ug"><i style="width:${Math.round(u.ug)}%"></i></div><p class="bu-hpn">${u.hp}<small>/${u.max}</small></p></div>`;
 }
 
 // ---------- battle ----------
+// today's Guardian Spirit (from Today's Fortune): HP & ATK +20%, ult gauge +30 until midnight
+function bless(list) { const g = guardId(); list.forEach(u => { if (g && u.ch.id === g && u.tag !== 'helper') {
+  u.blessed = true; u.max = Math.round(u.max * 1.2); u.hp = u.max; u.atk *= 1.2; u.ug = Math.min(u.ugMax || 100, u.ug + 30); } }); return list; }
 function startBattle() {
   const team = TW.team.map(id => BT.unit(CHARS.find(c => c.id === id), 'p', twBonus()));
   if (owned.size < 3) helpers(3 - team.length).forEach(c => team.push(BT.unit(c, 'p', 1, 'helper')));
-  TW.B = BT.battle(team, BT.foesOf(TW.floor, CHARS)); TW.target = null; TW.gauge = 0; TW.st = { dmg: new Map(), hits: 0, rx: 0, crit: 0, ult: 0, last: null };
+  TW.B = BT.battle(team, BT.foesOf(TW.floor, CHARS)); bless(TW.B.p); TW.target = null; TW.gauge = 0; TW.st = { dmg: new Map(), hits: 0, rx: 0, crit: 0, ult: 0, last: null };
   SFX.bgm(BT.isBoss(TW.floor) ? 'boss' : 'battle');
   $('#tw-h').textContent = T[lang].twFloor(TW.floor) + (BT.isBoss(TW.floor) ? '　' + t('twBoss') : ''); paintAuto();
   $('#tw').innerHTML = `<div class="tw-field">
@@ -173,7 +177,9 @@ function startBattle() {
   else { banner('start', 'BATTLE START', T[lang].twFloor(TW.floor)); SFX.cutin(false); }
   FX.flash(0.25, boss ? '255,60,80' : '255,200,160');
   if (TW.B.bond) setTimeout(() => { banner('bond', '絆 LINK', T[lang].twBond(TW.B.bond)); SFX.sparkle(); TW.B.p.forEach(m => { const e = elOf(m); if (e) { const [x, y] = center(e); BFX.heal(x, y); } }); }, boss ? 1600 : 1050);
-  setTimeout(() => playerPhase(), (boss ? 1700 : 1150) + (TW.B.bond ? 1300 : 0));
+  const gu = TW.B.p.find(u => u.blessed), gd = (boss ? 1600 : 1050) + (TW.B.bond ? 1300 : 0);
+  if (gu) setTimeout(() => { banner('bond', lang === 'ja' ? '守護 BLESSING' : 'GUARDIAN', lang === 'ja' ? `今日の守護英霊 ${L(gu.ch.name)} の力が高まる` : `${L(gu.ch.name)}, today’s Guardian, grows stronger`); SFX.sparkle(); const e = elOf(gu); if (e) { const [x, y] = center(e); BFX.heal(x, y); } }, gd);
+  setTimeout(() => playerPhase(), gd + 100 + (gu ? 1300 : 0));
 }
 const uOf = el => { const k = el.dataset.k; return (k[0] === 'e' ? TW.B.e : TW.B.p)[+k.slice(1)]; };
 const elOf = u => $(`#tw [data-k="${u.side}${(u.side === 'e' ? TW.B.e : TW.B.p).indexOf(u)}"]`);

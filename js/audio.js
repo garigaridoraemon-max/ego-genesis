@@ -1,6 +1,7 @@
 /* EGO GENESIS — synthesized audio (Web Audio, no external files) */
 'use strict';
 const SFX = (() => {
+  const MV = 0.62; // master volume, leaves headroom so stacked effects never clip
   let ctx = null, master = null, verb = null, muted = false, pendingBgm = false;
   try { muted = localStorage.getItem('eg_mute') === '1'; } catch (e) {}
 
@@ -14,10 +15,10 @@ const SFX = (() => {
     if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     ctx = new AC();
-    master = ctx.createGain(); master.gain.value = muted ? 0 : 0.8;
-    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4;
-    const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -2; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.12;
-    const air = ctx.createBiquadFilter(); air.type = 'highshelf'; air.frequency.value = 9000; air.gain.value = 2.5;
+    master = ctx.createGain(); master.gain.value = muted ? 0 : MV;
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -20; comp.knee.value = 12; comp.ratio.value = 3; comp.attack.value = 0.008; comp.release.value = 0.3;
+    const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -5; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.25;
+    const air = ctx.createBiquadFilter(); air.type = 'highshelf'; air.frequency.value = 9000; air.gain.value = 1;
     master.connect(comp); comp.connect(air); air.connect(lim); lim.connect(ctx.destination);
     verb = ctx.createConvolver(); verb.buffer = impulse(4.2, 2.4);
     const vg = ctx.createGain(); vg.gain.value = 0.45; verb.connect(vg); vg.connect(master);
@@ -184,7 +185,7 @@ const SFX = (() => {
     if (broken) { rebuild(); return; }
     if (ctx.state !== 'running') { const p = ctx.resume(); if (p && p.then) p.then(check, () => { broken = true; }); } }, true));
   // ---------- composed tracks (user-made, loaded as script files so they work in any sandbox) ----------
-  const TRACKS = { title: 'audio/title.js', hall: 'audio/hall.js', quiz: 'audio/quiz.js', result: 'audio/result.js', battle: 'audio/battle.js', boss: 'audio/boss.js' }, FILE_VOL = 0.5, VOL = { quiz: 0.36 };
+  const TRACKS = { title: 'audio/title.js', hall: 'audio/hall.js', quiz: 'audio/quiz.js', result: 'audio/result.js', battle: 'audio/battle.js', boss: 'audio/boss.js' }, FILE_VOL = 0.64, VOL = { quiz: 0.46 };
   const fvol = m => VOL[m] || FILE_VOL;
   const trk = {}, bufs = {}, failed = {}; let fileNow = null;
   function loadTrack(m) { if (!trk[m]) trk[m] = new Promise(res => { const s = document.createElement('script'); s.src = TRACKS[m]; s.async = true;
@@ -220,11 +221,10 @@ const SFX = (() => {
     g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.03); g.gain.setTargetAtTime(vol * 0.7, t0 + 0.1, 0.2); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     o1.connect(lp); o2.connect(lp); lp.connect(g); out(g, 0.5); [o1, o2].forEach(o => { o.start(t0); o.stop(t0 + dur + 0.05); }); }
   const bell = (m, t0, vol = 0.07, dur = 1.4) => { tone(N(m), t0, dur, { vol, type: 'sine', att: 0.003, wet: 0.6 }); tone(N(m) * 2.76, t0, dur * 0.4, { vol: vol * 0.25, att: 0.002, wet: 0.6 }); };
-  function choir(notes, t0, dur, vol = 0.05) { notes.forEach((m, j) => { const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + Math.min(0.5, dur * 0.3)); g.gain.setTargetAtTime(0.0001, t0 + dur * 0.7, dur * 0.15);
-    [[800, 6], [1150, 7], [2900, 8]].forEach(([f, q], k) => { const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = q; const fg = ctx.createGain(); fg.gain.value = [1, 0.6, 0.25][k]; bp.connect(fg); fg.connect(g);
-      [-8, 7].forEach(dt => { const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = N(m); o.detune.value = dt + j * 2; o.connect(bp); o.start(t0); o.stop(t0 + dur + 0.6); }); }); out(g, 0.9); }); }
+  function choir(notes, t0, dur, vol = 0.05) { notes.forEach((m, j) => { const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol * 0.55, t0 + Math.min(0.35, dur * 0.25)); g.gain.setTargetAtTime(0.0001, t0 + dur * 0.6, dur * 0.15);
+    [[1, 'sine', 1, -5], [1, 'sine', 1, 5], [2, 'triangle', 0.18, 0]].forEach(([h, ty, a, dt]) => { const o = ctx.createOscillator(), og = ctx.createGain(); o.type = ty; o.frequency.value = N(m) * h; o.detune.value = dt; og.gain.value = a; o.connect(og); og.connect(g); o.start(t0); o.stop(t0 + dur + 0.6); }); out(g, 0.9); }); }
   const timp = (t0, vol = 0.5, m = 38) => { tone(N(m), t0, 1.4, { vol, att: 0.004, glide: 0.92, wet: 0.4 }); noise(t0, 0.08, { vol: vol * 0.3, f0: 500, f1: 200, q: 1, wet: 0.2, hit: true }); };
-  const crash = (t0, vol = 0.25, dur = 2.2) => noise(t0, dur, { vol, f0: 9000, f1: 3000, q: 0.4, wet: 0.7 });
+  const crash = (t0, vol = 0.25, dur = 2.2) => noise(t0, Math.min(dur, 1.1), { vol: vol * 0.45, f0: 7000, f1: 3500, q: 0.5, wet: 0.5 });
   // fast filtered noise from the shared buffer (no per-call allocation); sw = swept (rise to peak), hit = instant attack
   let lastHit = 0, shaper = null;
   function nz(t0, dur, { vol = 0.1, f0 = 800, f1 = 4000, q = 1, wet = 0.4, p = 0, hit = 0, sw = 0, type = 'bandpass' } = {}) {
@@ -233,7 +233,7 @@ const SFX = (() => {
     if (hit || !sw) { g.gain.setValueAtTime(vol, t0); } else { g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + dur * 0.7); }
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur); n.connect(fl); fl.connect(g); out(pan(g, p), wet); n.start(t0, Math.random() * 0.4); n.stop(t0 + dur + 0.02); }
   // saturated low-mid thump for the really big moments
-  function crunch(t0, dur, vol) { if (!shaper) { shaper = ctx.createWaveShaper(); const c = new Float32Array(1024); for (let i = 0; i < 1024; i++) { const x = i / 511.5 - 1; c[i] = Math.tanh(x * 6); } shaper.curve = c; const sg = ctx.createGain(); sg.gain.value = 0.5; shaper.connect(sg); out(sg, 0.3); }
+  function crunch(t0, dur, vol) { if (!shaper) { shaper = ctx.createWaveShaper(); const c = new Float32Array(1024); for (let i = 0; i < 1024; i++) { const x = i / 511.5 - 1; c[i] = Math.tanh(x * 1.3) / Math.tanh(1.3); } shaper.curve = c; const sg = ctx.createGain(); sg.gain.value = 0.5; shaper.connect(sg); out(sg, 0.3); }
     const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(140, t0); o.frequency.exponentialRampToValueAtTime(38, t0 + dur); g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur + 0.2);
     o.connect(g); g.connect(shaper); o.start(t0); o.stop(t0 + dur + 0.25);
     const n = ctx.createBufferSource(); n.buffer = nbuf; const ng = ctx.createGain(), lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2500; ng.gain.setValueAtTime(vol * 0.6, t0); ng.gain.exponentialRampToValueAtTime(0.0001, t0 + dur * 0.6);
@@ -257,7 +257,7 @@ const SFX = (() => {
     get smpN() { return Object.keys(SMP).length; },
     get track() { return fileNow && fileNow.src ? fileNow.mode : null; },
     toggle() { muted = !muted; try { localStorage.setItem('eg_mute', muted ? '1' : '0'); } catch (e) {}
-      if (master) master.gain.setTargetAtTime(muted ? 0 : 0.8, ctx.currentTime, 0.05); return muted; },
+      if (master) master.gain.setTargetAtTime(muted ? 0 : MV, ctx.currentTime, 0.05); return muted; },
     // premium crystal tap: glass transient + bell pair on a pentatonic step (never the same twice in a row) + air
     tap() { if (!ctx) return; const t = ctx.currentTime; if (t - (api._tt || 0) < 0.035) return; api._tt = t;
       const P = [0, 2, 4, 7, 9]; let k; do { k = Math.floor(Math.random() * 5); } while (k === api._tk); api._tk = k; const m = 86 + P[k];
@@ -283,7 +283,7 @@ const SFX = (() => {
       smp('glass', 0.16 + s * 0.08, { rate: 1 + s * 0.15, wet: 0.6 }); if (s >= 1) smp('cast', 0.25 + s * 0.08, { rate: 0.9 + s * 0.1, wet: 0.6 });
       if (s >= 2) smp('light', 0.3 + s * 0.08, { wet: 0.7 }); if (s >= 3) { smp('gong', 0.5, { wet: 0.8 }); smp('boom', 0.35, { rate: 0.85 }); }
       [0, 4, 7, 12].forEach((d, j) => bell(root + d + 12, t + j * 0.045, 0.06 + s * 0.012, 1 + s * 0.3));
-      kick(t, 0.25 + s * 0.12, master); if (s) { noise(t, 0.5, { vol: 0.08 + s * 0.04, f0: 2000, f1: 10000, q: 0.6, hit: true }); }
+      kick(t, 0.25 + s * 0.12, master); if (s) { noise(t, 0.3, { vol: 0.03 + s * 0.015, f0: 3000, f1: 8000, q: 0.6, hit: true }); }
       if (s >= 3) { tone(N(26), t, 2.5, { vol: 0.4, att: 0.005, glide: 0.6, wet: 0.3 }); for (let j = 0; j < 12; j++) bell(86 + [0, 2, 4, 7, 9, 12][j % 6] + (j > 5 ? 12 : 0), t + 0.15 + j * 0.04, 0.035, 0.9); } },
     roll(dur = 1.4) { if (!ctx) return; const t = ctx.currentTime; smp('swish', 0.2, { rate: 0.7, wet: 0.5 }); smp('swish', 0.25, { t: t + dur * 0.7, rate: 1.2, wet: 0.5 }); let x = 0; for (let k = 0; k < 40; k++) { x += 0.11 * Math.pow(0.93, k); if (x > dur) break; hiss(t + x, 0.08, 0.06 + k * 0.004, 1400, 'bandpass', master); } },
     fanfare(r) { if (!ctx) return; const t = ctx.currentTime + 0.02;
@@ -301,8 +301,8 @@ const SFX = (() => {
         [66, 69, 74, 78].forEach(m => { brass(N(m), t + 2.4, 2.4, 0.04); tone(N(m + 12), t + 2.4, 3.2, { vol: 0.035, att: 0.5, wet: 0.9 }); });
         choir([66, 69, 74, 78, 81], t + 2.4, 3.6, 0.05); timp(t + 2.4, 0.8, 26);
         tone(N(26), t + 2.4, 3, { vol: 0.45, att: 0.005, glide: 0.6, wet: 0.3 }); crash(t + 2.4, 0.3, 3.4); kick(t + 2.4, 0.7, master); } },
-    cutin(big) { if (!ctx) return; const t = ctx.currentTime; smp('swish', 0.45, { rate: 0.8 }); smp('gong', big ? 0.6 : 0.45, { t: t + 0.35, wet: 0.8 }); smp('boom', big ? 0.6 : 0.4, { t: t + 0.35 }); if (big) smp('light', 0.5, { t: t + 0.4, wet: 0.8 });
-      noise(t, 0.5, { vol: 0.35, f0: 600, f1: 9000, q: 0.7, wet: 0.4 }); timp(t + 0.35, 0.8, 26); crash(t + 0.35, 0.3, 3);
+    cutin(big) { if (!ctx) return; const t = ctx.currentTime; smp('gong', big ? 0.55 : 0.4, { t: t + 0.35, wet: 0.7 }); smp('boom', big ? 0.5 : 0.35, { t: t + 0.35 }); if (big) smp('light', 0.4, { t: t + 0.4, wet: 0.7 });
+      [74, 78, 81, 86, 90, 93].forEach((m, j) => bell(m, t + j * 0.05, 0.035, 0.7)); timp(t + 0.35, 0.7, 26);
       [1, 2.76, 5.4, 8.9].forEach((h, j) => tone(N(38) * h, t + 0.35, 3.5 - j * 0.6, { vol: 0.12 / (j + 1), att: 0.003, wet: 0.8 }));
       choir(big ? [62, 66, 69, 74, 78] : [62, 69, 74], t + 0.35, big ? 2.6 : 2, 0.05);
       brass(N(big ? 74 : 69), t + 0.35, 1.6, 0.07); brass(N(62), t + 0.35, 1.6, 0.06); },
@@ -323,20 +323,19 @@ const SFX = (() => {
     heart(k = 1) { if (!ctx) return; const t = ctx.currentTime; tone(N(31), t, 0.16, { type: 'sine', vol: 0.32 * k, att: 0.004, glide: 0.6 }); tone(N(29), t + 0.2, 0.2, { type: 'sine', vol: 0.24 * k, att: 0.004, glide: 0.6 }); },
     coin(k = 0) { if (!ctx) return; const t = ctx.currentTime, b = 83 + k * 2; tone(N(b), t, 0.12, { vol: 0.07, type: 'triangle', att: 0.002, wet: 0.3 }); tone(N(b + 5), t + 0.08, 0.6, { vol: 0.07, type: 'triangle', att: 0.002, wet: 0.4 }); bell(b + 17, t + 0.08, 0.03, 0.8); },
     riser(dur = 3.2) { if (!ctx) return; const t = ctx.currentTime;
-      smp('cast', 0.45, { rate: 0.6, wet: 0.8 }); smp('wind', 0.28, { rate: 0.75, wet: 0.6 }); smp('cast', 0.4, { t: t + dur * 0.5, rate: 0.9, wet: 0.8 }); smp('light', 0.45, { t: t + dur - 0.7, rate: 1.1, wet: 0.8 }); noise(t, dur, { vol: 0.22, f0: 200, f1: 7000, q: 2.5 });
-      tone(N(38), t, dur, { type: 'sawtooth', vol: 0.06, att: dur * 0.9, glide: 4, wet: 0.3 });
-      for (let i = 0; i < 10; i++) tone(N(72 + i * 2), t + i * dur / 10, 0.4, { vol: 0.04, type: 'triangle' });
-      noise(t + dur - 1.3, 1.3, { vol: 0.3, f0: 2500, f1: 12000, q: 0.5, wet: 0.5 });
-      for (let k = 0, y = dur - 1.1; y < dur - 0.1; k++, y += 0.055) timp(t + y, 0.08 + k * 0.012, 38);
-      let x = 0, gap = 0.5; while (x < dur - 0.05) { kick(t + x, 0.25 + 0.35 * x / dur, master); hiss(t + x, 0.1, 0.05 + 0.12 * x / dur, 1800, 'bandpass', master); x += gap; gap = Math.max(0.06, gap * 0.82); } },
+      smp('glass', 0.18, { rate: 1.2, wet: 0.8 }); smp('light', 0.4, { t: t + dur - 0.7, rate: 1.1, wet: 0.8 });
+      tone(N(50), t, dur, { type: 'sine', vol: 0.08, att: dur * 0.9, glide: 2, wet: 0.4 }); tone(N(62), t, dur, { type: 'triangle', vol: 0.03, att: dur * 0.9, glide: 2, wet: 0.6 });
+      const P = [0, 4, 7, 11, 14]; let x = 0, gap = 0.32, k = 0; while (x < dur - 0.05) { bell(74 + P[k % 5] + 12 * Math.floor(k / 10) % 24, t + x, 0.025 + 0.03 * x / dur, 0.8); x += gap; gap = Math.max(0.05, gap * 0.9); k++; }
+      for (let k2 = 0, y = dur - 1.1; y < dur - 0.1; k2++, y += 0.07) timp(t + y, 0.05 + k2 * 0.01, 38);
+      let z = 0, g2 = 0.5; while (z < dur - 0.05) { kick(t + z, 0.18 + 0.25 * z / dur, master); z += g2; g2 = Math.max(0.08, g2 * 0.82); } },
     impact() { if (!ctx) return; const t = ctx.currentTime; smp('boom', 0.7); smp('light', 0.55, { wet: 0.8 }); smp('gong', 0.42, { wet: 0.9 }); smp('glass', 0.3, { rate: 0.8, wet: 0.7 });
       [50, 57, 62, 65, 69, 74].forEach(m => brass(N(m), t, 1.4, 0.05)); brass(N(38), t, 1.6, 0.08); timp(t, 0.7, 38); timp(t, 0.5, 26); crash(t, 0.32, 3);
       choir([62, 65, 69, 74], t, 3.4, 0.045);
       tone(N(28), t, 2.4, { type: 'sine', vol: 0.5, att: 0.005, glide: 0.5, wet: 0.2 });
-      noise(t, 0.9, { vol: 0.35, f0: 6000, f1: 300, q: 0.6, wet: 0.9 });
+      noise(t, 0.6, { vol: 0.12, f0: 4000, f1: 400, q: 0.6, wet: 0.7 });
       [60, 67, 72, 76, 79, 84].forEach((m, i) => tone(N(m), t + 0.02 * i, 4.5, { vol: 0.07, type: i % 2 ? 'triangle' : 'sine', att: 0.02, wet: 0.9 })); },
     reveal() { if (!ctx) return; const t = ctx.currentTime; smp('light', 0.35, { wet: 0.85 });
-      [[64, 68, 71, 76], [61, 66, 69, 73, 78]].forEach((ch, k) => ch.forEach((m, i) => { tone(N(m), t + k * 0.9 + i * 0.05, 3.2, { vol: 0.06, type: 'sawtooth', att: 0.4, wet: 0.95 }); tone(N(m + 12), t + k * 0.9, 3, { vol: 0.04, att: 0.3 }); }));
+      [[64, 68, 71, 76], [61, 66, 69, 73, 78]].forEach((ch, k) => ch.forEach((m, i) => { tone(N(m), t + k * 0.9 + i * 0.05, 3.2, { vol: 0.06, type: 'triangle', att: 0.4, wet: 0.95 }); tone(N(m + 12), t + k * 0.9, 3, { vol: 0.04, att: 0.3 }); }));
       for (let i = 0; i < 14; i++) tone(N(84 + [0, 3, 7, 10, 12, 15, 19][i % 7]), t + 0.15 + i * 0.07, 1.2, { vol: 0.035, type: 'triangle' }); },
     // ======== Battle 2.0 sound kit: element-flavoured hits, buffs, ultimates (all synthesized) ========
     duck(d = 0.3, hold = 1.6) { if (!ctx) return; const t = ctx.currentTime;
@@ -346,9 +345,8 @@ const SFX = (() => {
       nz(t, 0.22, { vol: 0.16, f0: 700, f1: 6000, q: 2, wet: 0.2, p, sw: 1 }); nz(t + 0.1, 0.14, { vol: 0.1, f0: 6000, f1: 1500, q: 1.5, wet: 0.1, p: -p });
       tone(N(96), t + 0.08, 0.18, { vol: 0.012, type: 'triangle', att: 0.002, wet: 0.4 }); },
     cast(el = 'light', big = false) { if (!ctx) return; const t = ctx.currentTime, E = ELS[el] || ELS.light, d = big ? 0.75 : 0.45; smp('cast', big ? 0.55 : 0.4, { wet: 0.5 });
-      nz(t, d, { vol: 0.12, f0: 300, f1: 7000, q: 3, wet: 0.6, sw: 1 });
-      E.sc.forEach((s, j) => bell(E.r + 12 + s, t + j * d / 6, 0.035, 0.9));
-      tone(N(E.r - 12), t, d + 0.2, { type: 'sawtooth', vol: 0.025, att: d * 0.9, glide: 2, wet: 0.5 }); },
+            E.sc.forEach((s, j) => bell(E.r + 12 + s, t + j * d / 6, 0.035, 0.9));
+      tone(N(E.r - 12), t, d + 0.2, { type: 'triangle', vol: 0.03, att: d * 0.9, glide: 2, wet: 0.5 }); },
     elHit(el, strong, crit, n = 0) { if (!ctx) return; const t = ctx.currentTime, gap = t - lastHit; lastHit = t;
       const k = gap < 0.06 ? 0.55 : 1, p = ((n * 0.37) % 1.2) - 0.6;
       kick(t, (crit ? 0.8 : strong ? 0.6 : 0.42) * k, master); nz(t, crit ? 0.2 : 0.12, { vol: (crit ? 0.28 : 0.18) * k, f0: 5000, f1: 600, q: 0.8, wet: 0.2, p, hit: 1 });
@@ -408,16 +406,16 @@ const SFX = (() => {
     // the ultimate: riser into a giant choir + brass chord; then the impact with a long, glittering tail
     ultCut(el = 'light', foe = false, two = false) { if (!ctx) return; const t = ctx.currentTime, E = ELS[el] || ELS.light, r = foe ? E.r - 1 : E.r; api.duck(0.22, two ? 4.4 : 3.4);
       if (two) { smp('gong', 0.6, { t: t + 0.35, rate: 0.75, wet: 0.7 }); choir([r - 12, r - 5, r, r + 4, r + 7], t + 1.2, 3.4, 0.05); smp('boom', 0.8, { t: t + 1.25, rate: 0.85 }); for (let j = 0; j < 20; j++) bell(r + 36 + E.sc[j % E.sc.length], t + 1.25 + j * 0.035, 0.022, 1.4); }
-      nz(t, 0.7, { vol: 0.28, f0: 200, f1: 9000, q: 2.2, wet: 0.5, sw: 1 }); tone(N(r - 24), t, 0.7, { type: 'sawtooth', vol: 0.06, att: 0.6, glide: 4, wet: 0.3 });
+      tone(N(r - 12), t, 0.7, { type: 'triangle', vol: 0.06, att: 0.6, glide: 2, wet: 0.4 }); E.sc.forEach((sd, j) => bell(r + 12 + sd, t + j * 0.1, 0.03, 0.8));
       for (let j = 0; j < 8; j++) kick(t + 0.7 * (1 - Math.pow(0.72, j)), 0.2 + j * 0.05, master);
       const h = t + 0.72, ch = foe ? [0, 3, 6, 10] : [0, 4, 7, 11, 14]; smp('gong', 0.7, { t: h, rate: foe ? 0.8 : 1, wet: 0.6 }); smp('boom', 0.55, { t: h });
-      crunch(h, 0.25, 0.45); kick(h, 0.95, master); timp(h, 0.9, r - 36); timp(h + 0.02, 0.6, r - 24); crash(h, 0.4, 3.6);
+      kick(h, 0.8, master); timp(h, 0.75, r - 36); timp(h + 0.02, 0.5, r - 24);
       tone(N(r - 36), h, 2.6, { vol: 0.5, att: 0.004, glide: 0.55, wet: 0.25 });
       ch.forEach(s => { brass(N(r - 12 + s), h, 1.8, 0.055); brass(N(r + s), h + 0.02, 1.6, 0.04); });
       choir(ch.map(s => r + s), h, 3, 0.06); choir([r - 12, r - 5], h, 3, 0.05);
       for (let j = 0; j < 16; j++) bell(r + 24 + E.sc[j % E.sc.length] + 12 * (j >> 3), h + 0.08 + j * 0.045, 0.028, 1.4); },
     ultBoom(el = 'light', foe = false) { if (!ctx) return; const t = ctx.currentTime, E = ELS[el] || ELS.light; api.duck(0.3, 2.2);
-      crunch(t, 0.45, 0.7); kick(t, 1, master); kick(t + 0.09, 0.8, master); timp(t, 1, 26); smp('boom', 0.95); smp('boom', 0.7, { t: t + 0.1, rate: 0.8 }); smp(el, 0.6, { wet: 0.5 }); timp(t + 0.12, 0.7, 33);
+      crunch(t, 0.45, 0.4); kick(t, 0.8, master); kick(t + 0.09, 0.55, master); timp(t, 0.8, 26); smp('boom', 0.75); smp('boom', 0.5, { t: t + 0.1, rate: 0.8 }); smp(el, 0.6, { wet: 0.5 }); timp(t + 0.12, 0.7, 33);
       tone(N(24), t, 3.4, { vol: 0.6, att: 0.004, glide: 0.5, wet: 0.2 }); crash(t, 0.45, 4.5);
       nz(t, 1.5, { vol: 0.35, f0: 7000, f1: 120, q: 0.5, wet: 0.9, hit: 1 }); api.elHit(el, true, false);
       const ch = foe ? [0, 3, 7, 10] : [0, 4, 7, 12, 16];
