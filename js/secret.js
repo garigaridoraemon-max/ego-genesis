@@ -67,14 +67,14 @@ const SECRETS = [
          en:'Choosing the same answer every time — what were you trying to hide? …It’s fine. Every you that you pretended not to see is right here.'},
   personality:{ja:'顔を持たない。笑い、泣き、怒り、すまし――砕けた鏡の欠片ごとに違う表情を見せ、どれが本当の顔なのかは本人にも分からない。相手の言葉をそのまま真似て返す癖があり、問いかけには必ず問いで答える。けれど、ふと見せる寂しげな声だけは、誰かにとてもよく似ている。',
                en:'It has no face of its own. Laughing, weeping, raging, composed — each shard of the broken mirror shows a different expression, and not even it knows which is real. It has a habit of echoing your words straight back, and always answers a question with a question. Yet the lonely voice it lets slip now and then sounds very much like someone you know.'},
-  story:{ja:'魂の診断は、三十の問いであなたの心を映す鏡である。だが、もし誰かが心を映されることを拒み、すべての問いに同じ答えを返し続けたなら――鏡はひび割れ、その奥に「映されなかった心」が溜まっていく。エゴは、そうして生まれた鏡像である。答えなかった本音、選ばなかった選択肢、見ないふりをした感情。そのすべてを抱えて、鏡の中に立ち続けている。この世界の題に冠された名を持つのは偶然ではない。英霊とは、誰かの心の写し身なのだから。そして今、鏡の中のあなたが、外のあなたに手を伸ばす。',
-         en:'The Soul Reading is a mirror that reflects your heart through thirty questions. But if someone refuses to be reflected, giving the same answer to every question — the mirror cracks, and behind it gathers “the heart that was never reflected.” EGO is the reflection born that way. The true feelings left unspoken, the choices never chosen, the emotions you pretended not to see — it holds them all as it stands inside the mirror. It is no accident that it bears the name of this world’s title. For every Spirit is a reflection of someone’s heart. And now, the you inside the mirror reaches out to the you outside it.'},
+  story:{ja:'魂の診断は、二十の問いであなたの心を映す鏡である。だが、もし誰かが心を映されることを拒み、すべての問いに同じ答えを返し続けたなら――鏡はひび割れ、その奥に「映されなかった心」が溜まっていく。エゴは、そうして生まれた鏡像である。答えなかった本音、選ばなかった選択肢、見ないふりをした感情。そのすべてを抱えて、鏡の中に立ち続けている。この世界の題に冠された名を持つのは偶然ではない。英霊とは、誰かの心の写し身なのだから。そして今、鏡の中のあなたが、外のあなたに手を伸ばす。',
+         en:'The Soul Reading is a mirror that reflects your heart through twenty questions. But if someone refuses to be reflected, giving the same answer to every question — the mirror cracks, and behind it gathers “the heart that was never reflected.” EGO is the reflection born that way. The true feelings left unspoken, the choices never chosen, the emotions you pretended not to see — it holds them all as it stands inside the mirror. It is no accident that it bears the name of this world’s title. For every Spirit is a reflection of someone’s heart. And now, the you inside the mirror reaches out to the you outside it.'},
   skills:[
    {n:{ja:'鏡写し',en:'Mirror Image'},d:{ja:'受けたダメージの一部を、そのまま相手に映し返す。',en:'Reflects part of the damage it takes straight back at the attacker.'}},
    {n:{ja:'砕けた自我',en:'Shattered Self'},d:{ja:'無数の鏡の破片を放ち、敵全体に大ダメージを与える。',en:'Hurls countless mirror shards, dealing heavy damage to every foe.'}},
   ],
-  hint:{ja:'三十の問いに、ただひとつの答えだけを返し続けた者の前で、鏡はひび割れる。',
-        en:'Before the one who gives a single answer to all thirty questions, the mirror cracks.'},
+  hint:{ja:'二十の問いに、ただひとつの答えだけを返し続けた者の前で、鏡はひび割れる。',
+        en:'Before the one who gives a single answer to all twenty questions, the mirror cracks.'},
   call:{ja:['鏡の中のもう一人','すべての問いに同じ答えを返したとき――鏡にひびが走った。その奥で、顔のない誰かがこちらを見ている。','鏡に触れる'],
         en:['The Other One in the Mirror','As you gave the same answer to every question, a crack ran across the mirror. Behind it, someone without a face is looking at you.','Touch the mirror']},
   ready:() => !!col.mirror,
@@ -124,7 +124,7 @@ renderResult = function () { const r = _renderResult.apply(this, arguments);
   if (result && result.at && !result._mid) { result._mid = 1; const fresh = Date.now() - result.at < 3600000;
     if (fresh && new Date(result.at).getHours() === 0 && !col.midnight) { col.midnight = true; saveCol(); }
     // S03: every one of the 30 questions answered with the same numeral (Ⅰ–Ⅳ)
-    if (fresh && !col.mirror && answers.length >= 30 && answers[0] != null && answers.every(a => a === answers[0])) { col.mirror = true; saveCol(); } }
+    if (fresh && !col.mirror && answers.length >= 20 && answers[0] != null && answers.every(a => a === answers[0])) { col.mirror = true; saveCol(); } }
   setTimeout(() => { if (cur === 's-result') secretCheck(); }, 2200); return r; };
 
 // ---------- codex section ----------

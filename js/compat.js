@@ -26,7 +26,7 @@ Object.assign(T.en, {
   cpMyCode: 'Your Soul Code', cpMyHint: 'Send this code to the other person. Combine it with theirs to reveal your compatibility.',
   cpCopy: 'Copy code', cpCopied: 'Copied', cpShareCode: 'Send code',
   cpEnter: 'Enter their Soul Code', cpPlaceholder: 'e.g. ABCDE-FGHJK-LMNPQ', cpGo: 'Reveal compatibility', cpBad: 'That code could not be read. Please check it and try again.',
-  cpHere: 'Read them on this device', cpHereHint: 'Hand your phone to the other person and let them answer the thirty questions. Your own result is kept.', cpHereBtn: 'Start their reading',
+  cpHere: 'Read them on this device', cpHereHint: 'Hand your phone to the other person and let them answer the twenty questions. Your own result is kept.', cpHereBtn: 'Start their reading',
   cpBond: 'Spirits Bound to Yours', cpBondHint: 'Of all the Spirits, these three resonate most with your soul.',
   cpPartnerTurn: 'THEIR READING',
   cpYou: 'You', cpThem: 'Them', cpRate: 'Soul Compatibility', cpType: 'Your Bond', cpShared: 'Resonant Phases', cpFill: 'Complementary Phase', cpRadar: 'Your Two Souls',

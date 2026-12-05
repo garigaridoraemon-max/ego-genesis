@@ -35,7 +35,7 @@ const sv = k => SV[lang][k];
 const QP_KEY = 'eg_qprog';
 const qpMode = () => !(typeof ritualMode !== 'undefined' && ritualMode) && !(typeof partnerMode !== 'undefined' && partnerMode);
 function qpSave() {
-  if (!qpMode() || !Q || !Q.length || Q.length < Q_BASE.length) return;
+  if (!qpMode() || !Q || !Q.length || Q.length < QUIZ_SLOTS.length) return;
   const qs = Q.map(q => { const src = q.v === 0 ? Q_BASE[q.slot][2] : Q_ALT[q.slot][2]; return [q.slot, q.v, q[2].map(o => src.findIndex(s => s[0] === o[0]))]; });
   if (!answers.some(a => a != null)) return;
   store.set(QP_KEY, { qs, a: answers, qi, at: Date.now() });
@@ -43,7 +43,7 @@ function qpSave() {
 function qpClear() { try { localStorage.removeItem(QP_KEY); } catch (e) {} }
 function qpLoad() {
   const p = store.get(QP_KEY, null);
-  if (!p || !Array.isArray(p.qs) || p.qs.length !== Q_BASE.length) return false;
+  if (!p || !Array.isArray(p.qs) || (p.qs.length !== QUIZ_SLOTS.length && p.qs.length !== Q_BASE.length)) return false;
   try {
     Q = p.qs.map(([slot, v, ord]) => { const base = Q_BASE[slot], alt = Q_ALT[slot];
       const q = v === 0 ? base : [alt[0], alt[1], alt[2].map((o, j) => [o[0], o[1], base[2][j][2]])];
@@ -64,7 +64,7 @@ runAnalysis = function () { if (qpMode()) qpClear(); return _svRun(); };
     const p = store.get(QP_KEY, null);
     if (!p || !(p.a || []).some(a => a != null)) return orig();
     SFX.tap();
-    openModal(`<p class="kick">${esc(sv('resumeT'))}</p><p>${esc(sv('resumeP')(Math.min(Q_BASE.length, (p.qi | 0) + 1)))}</p>
+    openModal(`<p class="kick">${esc(sv('resumeT'))}</p><p>${esc(sv('resumeP')(Math.min((p.qs || []).length || QUIZ_SLOTS.length, (p.qi | 0) + 1)))}</p>
       <button class="btn-main" id="qp-go"><span>${esc(sv('resumeGo'))}</span></button><button class="btn-ghost" id="qp-new">${esc(sv('resumeNew'))}</button>`);
     $('#qp-go').onclick = () => { closeModal(); if (!qpLoad()) return orig(); SFX.select(2); const c = FX.circleObj; if (c) tween(c, 'alpha', 0, 600); FX.circle(null); show('s-quiz'); renderQ(true); };
     $('#qp-new').onclick = () => { closeModal(); qpClear(); orig(); };
@@ -117,4 +117,57 @@ function openXfer() {
   let top = false; try { top = window.top === window; } catch (e) {}
   if (!top || !('serviceWorker' in navigator) || location.protocol !== 'https:') return;
   try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+})();
+
+// ---------- update notice ----------
+// Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
+const GAME_VER = '2026.12.05';
+const NEWS = [
+  { v: '2026.12.05', ja: ['魂の診断が30問 → 20問になりました（全ての位相をバランスよく測れるよう厳選）',
+      'アプリを離れて戻ったときに音楽が鳴らなくなる問題を修正',
+      '診断結果は、あなたの性格に一番近い英霊が出るように調整（結果画面に「共鳴した位相」を表示）',
+      '「今日の診断」は、その日の答えと日替わりの「宿星」で英霊が決まるように。最初の英霊や最近出た英霊は出にくくなりました',
+      'バトルのクイズに新しい問題を104問追加（合計515問）',
+      'アップデート時にこのお知らせが表示されるようになりました'],
+    en: ['The Soul Reading is now 20 questions (chosen to keep all twelve phases balanced)',
+      'Fixed music not coming back after leaving the app and returning',
+      'Your Reading now gives the Spirit closest to your personality (the result shows your "Shared phases")',
+      'The daily reading now follows that day’s answers and a daily "guiding star"; your first Spirit and recent pulls come up less',
+      '104 new battle quiz questions (515 in total)',
+      'You will now see this notice whenever the game is updated'] },
+  { v: '2026.12.04', ja: ['診断の途中保存「続きから」／データ引き継ぎコード（タイトル右上「引き継ぎ」）',
+      'バトル：とどめのスロー演出、MVP・ランク評価のリザルト、ボス覚醒、倍速ボタン',
+      'タップ音・召喚の効果音を強化'],
+    en: ['Resume a Reading midway / data transfer code ("Transfer" at the top right of the title)',
+      'Battle: finishing slow-mo, MVP & rank results, boss awakening, ×2 speed',
+      'Richer tap and summoning sounds'] }];
+function newsHTML(since) {
+  const J = lang === 'ja', list = NEWS.filter(n => !since || n.v > since).slice(0, 3);
+  return `<p class="kick">${J ? 'アップデートのお知らせ' : 'Update notes'}</p><p class="nw-ver">ver ${esc(GAME_VER)}</p>` +
+    list.map(n => `<div class="nw-box"><b>${esc(n.v)}</b><ul>${(J ? n.ja : n.en).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('') +
+    `<button class="btn-main" id="nw-ok"><span>OK</span></button>`;
+}
+(function newsOnStart() {
+  const seen = store.get('eg_seenver', null);
+  let played = false; try { played = !!(localStorage.getItem('eg_result') || localStorage.getItem('eg_owned') || localStorage.getItem('eg_qprog')); } catch (e) {}
+  if (seen === GAME_VER) return;
+  if (!played) { store.set('eg_seenver', GAME_VER); return; }          // brand-new players have nothing to compare with
+  let tries = 0; const iv = setInterval(() => {
+    if (++tries > 240) { clearInterval(iv); return; }
+    if (cur !== 's-title' || $('#modal').classList.contains('on')) return;
+    clearInterval(iv); store.set('eg_seenver', GAME_VER);
+    openModal(newsHTML(seen)); SFX.reveal && SFX.reveal(); $('#nw-ok').onclick = () => { closeModal(); SFX.tap(); };
+  }, 600);
+})();
+// players who keep the game open (home-screen app) get a banner when a newer version is published
+(function watchUpdate() {
+  let shown = false;
+  const check = async () => {
+    if (shown || document.hidden) return;
+    try { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const j = await r.json();
+      if (j && j.v && j.v !== GAME_VER) { shown = true; const b = document.createElement('button'); b.className = 'upd-bar';
+        b.textContent = lang === 'ja' ? '✦ 新しいアップデートがあります　タップで更新' : '✦ A new update is available — tap to refresh';
+        b.onclick = () => { SFX.tap(); location.reload(); }; document.body.appendChild(b); } } catch (e) {}
+  };
+  setTimeout(check, 8000); setInterval(check, 10 * 60 * 1000); document.addEventListener('visibilitychange', check);
 })();

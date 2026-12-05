@@ -12,7 +12,7 @@ const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ==
 const T = {
  ja:{ tap:'画面に触れて、魂を目覚めさせる', sound:'音が鳴ります', pre:'魂は、形を持つ。', sub:'エゴ・ジェネシス ― 魂の創世記', start:'魂の診断を始める', dex:'英霊図鑑',
   disclaimer:'本作は創作エンターテインメントです。科学的・医学的な性格診断ではありません。',
-  p1:'この世界のすべての魂には、ひとつの「英霊」が宿っている。', p2:'三十の問いに答え、あなたの魂の十二の位相を明かすとき――', p3:'眠れる英霊は、あなたの呼び声に応える。', begin:'問いを受ける',
+  p1:'この世界のすべての魂には、ひとつの「英霊」が宿っている。', p2:'二十の問いに答え、あなたの魂の十二の位相を明かすとき――', p3:'眠れる英霊は、あなたの呼び声に応える。', begin:'問いを受ける',
   analyzing:'魂の位相を解析中', summonHint:'魔法陣に触れ、英霊を召喚せよ', flipHint:'カードに触れて、真名を開く', skip:'スキップ',
   q:'第', qs:'の問い', resonance:'魂の共鳴率', yourSoul:'あなたの魂の位相', archetype:'魂の型', traits:'際立つ位相', shadow:'眠れる位相',
   profile:'英霊の記録', race:'種族', element:'属性', rarity:'等級', personality:'性格', story:'伝承', skills:'能力', share:'共有用の画像をつくる', again:'もう一度診断する', toTitle:'タイトルへ',
@@ -25,7 +25,7 @@ const T = {
   archFmt:(a,b)=>a+b },
  en:{ tap:'Touch the screen to awaken your soul', sound:'This game plays sound', pre:'Every soul has a shape.', sub:'Genesis of the Soul', start:'Begin the Soul Reading', dex:'Codex of Spirits',
   disclaimer:'A work of entertainment fiction — not a scientific or medical personality test.',
-  p1:'In this world, every soul is home to a single Spirit.', p2:'Answer thirty questions, reveal the twelve phases of your soul —', p3:'and the sleeping Spirit will answer your call.', begin:'Receive the Questions',
+  p1:'In this world, every soul is home to a single Spirit.', p2:'Answer twenty questions, reveal the twelve phases of your soul —', p3:'and the sleeping Spirit will answer your call.', begin:'Receive the Questions',
   analyzing:'Reading your soul’s phases', summonHint:'Touch the circle to summon your Spirit', flipHint:'Touch the card to reveal its true name', skip:'SKIP',
   q:'Question ', qs:'', resonance:'Soul Resonance', yourSoul:'The Phases of Your Soul', archetype:'Soul Archetype', traits:'Radiant Phases', shadow:'Dormant Phase',
   profile:'Spirit Chronicle', race:'Race', element:'Element', rarity:'Rarity', personality:'Personality', story:'Legend', skills:'Abilities', share:'Create a share image', again:'Take the reading again', toTitle:'Back to title',
@@ -114,7 +114,11 @@ function analyze() {
   const sc = {}; AXES.forEach(a => sc[a.k] = Math.round(Math.max(6, Math.min(98, 52 + (norm[a.k] - mean) / sd * 19))));
   // character match: cosine similarity of centered profiles
   const ranked = CHARS.filter(ch => !ch.secret).map(ch => { let d = 0, nu = 0, nc = 0; AXES.forEach(a => { const u = sc[a.k] - 50, c = ch.profile[a.k] - 50; d += u * c; nu += u * u; nc += c * c; });
-    const sim = d / (Math.sqrt(nu * nc) || 1); return { id: ch.id, sim, rank: sim + ((typeof MATCH_BIAS !== 'undefined' && MATCH_BIAS[ch.id]) || 0), pct: Math.round(58 + 41 * (sim + 1) / 2) }; }).sort((a, b) => b.rank - a.rank);
+    const sim = d / (Math.sqrt(nu * nc) || 1); return { id: ch.id, sim, pct: Math.round(58 + 41 * (sim + 1) / 2) }; }).sort((a, b) => b.sim - a.sim);
+  // personality first: the spirit whose profile is closest to yours wins. Only when several are practically tied
+  // (within 0.02) does a small offset pick the rarer-matched one, so every Spirit can still appear.
+  const near = ranked.filter(r => r.sim >= ranked[0].sim - 0.02);
+  if (near.length > 1 && typeof MATCH_BIAS !== 'undefined') near.sort((a, b) => (b.sim + (MATCH_BIAS[b.id] || 0)) - (a.sim + (MATCH_BIAS[a.id] || 0))), ranked[0] = near[0];
   const order = AXES.map(a => a.k).sort((a, b) => sc[b] - sc[a]);
   return { sc, order, match: ranked[0] };
 }
@@ -305,6 +309,13 @@ async function summonSequence() {
 $('#sm-skip').onclick = e => { e.stopPropagation(); skipFlag = true; const c = FX.circleObj; if (c && c.prog < 0.2) summonSequence(); };
 
 // ---------- RESULT ----------
+// why this Spirit: the phases where both you and the Spirit stand out the most
+function whyHTML(ch, sc) {
+  const sh = AXES.map(a => ({ a, v: Math.min(sc[a.k] - 50, ch.profile[a.k] - 50) })).sort((x, y) => y.v - x.v).filter(x => x.v > 2).slice(0, 3);
+  if (!sh.length) return '';
+  const names = sh.map(x => lang === 'ja' ? x.a.ja : x.a.en), J = lang === 'ja';
+  return `<p class="reso-why"><small>${J ? '共鳴した位相' : 'Shared phases'}</small>${names.map(n => `<b>${esc(n)}</b>`).join('')}<br><span>${J ? 'あなたの魂のこの部分が、この英霊と最も強く重なりました。' : 'These parts of your soul overlap most strongly with this Spirit.'}</span></p>`;
+}
 function renderResult() {
   const ch = CHARS.find(x => x.id === result.id), sc = result.sc, order = result.order;
   const a1 = AXES.find(a => a.k === order[0]), a2 = AXES.find(a => a.k === order[1]), low = AXES.find(a => a.k === order[order.length - 1]);
@@ -317,7 +328,7 @@ function renderResult() {
     <div class="res-head"><p class="kicker">${esc(L(ch.race))} ・ ${esc(L(ch.element))}</p>
       <h2 class="gild" style="font-size:${Math.min(40, Math.floor(330 / Math.max(1, [...L(ch.name)].reduce((s, c) => s + (c.charCodeAt(0) > 255 ? 1 : 0.6), 0))))}px">${esc(L(ch.name))}</h2><p class="en">${esc(L(ch.title))}</p></div>
     <blockquote class="quote">${esc(L(ch.quote))}</blockquote>
-    <section class="panel"><h3>${esc(t('resonance'))}</h3><div class="reso"><b class="gild">${result.pct}</b><span>%</span></div></section>
+    <section class="panel"><h3>${esc(t('resonance'))}</h3><div class="reso"><b class="gild">${result.pct}</b><span>%</span></div>${whyHTML(ch, sc)}</section>
     <section class="panel"><h3>${esc(t('yourSoul'))}</h3>
       <div class="arch"><p class="code">${esc(t('soulcode'))}　${esc(code)}</p><h4 class="gild">${esc(arch)}</h4></div>
       ${radarSVG(sc, { top: order.slice(0, 3) })}

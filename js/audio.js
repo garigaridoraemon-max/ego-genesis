@@ -160,9 +160,29 @@ const SFX = (() => {
       nextT += s16; step++;
     }
   }
-  document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) ctx.suspend(); else ctx.resume(); });
-  // iOS can leave audio 'interrupted' after a call or screen lock; the next touch brings it back
-  ['touchend', 'click'].forEach(ev => document.addEventListener(ev, () => { if (ctx && ctx.state !== 'running' && !document.hidden) ctx.resume(); }, true));
+  // ---------- coming back to the game ----------
+  // iOS often leaves the audio engine dead after the app was in the background (state 'interrupted'/'suspended',
+  // or 'running' with the clock frozen). Try a soft resume first; if the clock does not move, rebuild the whole
+  // engine on the next touch (a touch is required by iOS) and restart the current music.
+  let broken = false, hiddenAt = 0;
+  function rebuild() {
+    const old = ctx; if (!old) return;
+    if (fileNow && fileNow.src) { try { fileNow.src.stop(); } catch (e) {} }
+    fileNow = null; if (timer) { clearInterval(timer); timer = null; } bgmOn = false; nextT = 0; step = 0;
+    bgmBus = padBus = dryBus = dlyIn = null; shaper = null; ctx = master = verb = null; broken = false;
+    try { old.close(); } catch (e) {}
+    pendingBgm = true; init();                                  // decoded music/sample buffers are reused
+  }
+  function check() { if (!ctx || document.hidden) return; const t0 = ctx.currentTime;
+    setTimeout(() => { if (!ctx || document.hidden) return; if (ctx.state !== 'running' || ctx.currentTime - t0 < 0.15) broken = true; }, 450); }
+  document.addEventListener('visibilitychange', () => { if (!ctx) return;
+    if (document.hidden) { hiddenAt = Date.now(); try { ctx.suspend(); } catch (e) {} return; }
+    const p = ctx.resume(); if (p && p.then) p.then(check, () => { broken = true; }); else check(); });
+  addEventListener('pageshow', e => { if (e.persisted && ctx) { broken = true; } });
+  addEventListener('focus', () => { if (ctx && !document.hidden && ctx.state !== 'running') { const p = ctx.resume(); if (p && p.then) p.then(check, () => { broken = true; }); } });
+  ['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (!ctx || document.hidden) return;
+    if (broken) { rebuild(); return; }
+    if (ctx.state !== 'running') { const p = ctx.resume(); if (p && p.then) p.then(check, () => { broken = true; }); } }, true));
   // ---------- composed tracks (user-made, loaded as script files so they work in any sandbox) ----------
   const TRACKS = { title: 'audio/title.js', hall: 'audio/hall.js', quiz: 'audio/quiz.js', result: 'audio/result.js', battle: 'audio/battle.js', boss: 'audio/boss.js' }, FILE_VOL = 0.5, VOL = { quiz: 0.36 };
   const fvol = m => VOL[m] || FILE_VOL;

@@ -123,7 +123,9 @@ function slotQ(i) {
 // a wording counts as "seen" only once it is actually shown
 const _renderQ = renderQ;
 renderQ = function (anim) { const q = Q[qi]; if (q && q.slot != null && !q.seen) { q.seen = true; qSeen[q.slot][q.v]++; store.set('eg_qseen', qSeen); } return _renderQ(anim); };
-function newQuiz() { Q = Q_BASE.map((_, i) => slotQ(i)); answers = new Array(Q.length).fill(null); }
+// the reading uses 20 of the 30 slots, picked so all 12 phases stay evenly covered (the last question stays last)
+const QUIZ_SLOTS = [0, 1, 2, 3, 4, 5, 6, 7, 10, 11, 14, 16, 17, 18, 21, 22, 23, 25, 28, 29];
+function newQuiz() { Q = QUIZ_SLOTS.map(i => slotQ(i)); answers = new Array(Q.length).fill(null); }
 function ritualQuiz() {
   const slots = shuffle([...Array(Q_BASE.length - 1).keys()]).slice(0, 3);
   Q = slots.map(i => slotQ(i)); answers = new Array(Q.length).fill(null);
@@ -134,7 +136,7 @@ let ritualMode = false, sumModal = false;
 // tapping outside the summon-result window returns to the hall instead of leaving you on an empty stage
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal' && sumModal) { sumModal = false; FX.circle(null); setTimeout(openHall, 50); } });
 function soulVec() { const v = {}; AXES.forEach(a => v[a.k] = result ? result.sc[a.k] : 50); return v; }
-function rollSpirit(mood, forced) {
+function rollSpirit(mood, forced, o = {}) {
   let r;
   if (forced) r = forced;
   else if (col.pity >= 9) r = Math.random() < 0.2 ? 'GENESIS' : 'LEGEND';
@@ -142,7 +144,10 @@ function rollSpirit(mood, forced) {
   col.total++; col.pity = (r === 'GENESIS' || r === 'LEGEND') ? 0 : col.pity + 1;
   const pool = CHARS.filter(c => c.rarity === r);
   const w = pool.map(c => { let d = 0, nu = 0, nc = 0; AXES.forEach(a => { const u = mood[a.k] - 50, v = c.profile[a.k] - 50; d += u * v; nu += u * u; nc += v * v; });
-    const sim = d / (Math.sqrt(nu * nc) || 1); return Math.exp(2.2 * sim) * (owned.has(c.id) ? 0.22 : 1); });
+    const sim = d / (Math.sqrt(nu * nc) || 1);
+    if (o.daily) return c.id === (result && result.id) ? 0 : Math.exp(3 * sim) * (owned.has(c.id) ? 0.15 : 1) * ((col.recent || []).includes(c.id) ? 0.25 : 1);
+    return Math.exp(2.2 * sim) * (owned.has(c.id) ? 0.22 : 1); });
+  if (o.daily && !w.some(v => v > 0)) w.fill(1);
   let x = Math.random() * w.reduce((s, v) => s + v, 0);
   for (let i = 0; i < pool.length; i++) { x -= w[i]; if (x <= 0) return pool[i].id; }
   return pool[pool.length - 1].id;
@@ -161,7 +166,7 @@ function afterSummon(ch, wasNew, extra) {
     <p class="sum-meta"><span style="color:${RAR_C[ch.rarity]}">${esc(ch.rarity)}</span>　${esc(FAC_NAME(fk))}</p>
     <p class="sum-line">${esc(wasNew ? t('sNewText') : T[lang].sDup(gain))}</p>
     ${wasNew ? '' : `<div class="shg"><span>${esc(t('hShards'))}</span><b id="shg-n">✦ ${sh0}</b><i><em id="shg-bar" style="transform:scaleX(${(sh0 % 10) / 10})"></em></i></div>`}
-    ${extra.mood ? `<p class="sum-mood">${esc(T[lang].moodLine(extra.mood))}</p>` : ''}
+    ${extra.mood ? `<p class="sum-mood">${esc(T[lang].moodLine(extra.mood))}${extra.star ? `<br><small>${esc(lang === 'ja' ? `今日の宿星：「${extra.star}」` : `Today's guiding star: ${extra.star}`)}</small>` : ''}</p>` : ''}
     ${rewardsHTML(rewards)}</div>
     <div class="sum-btns">${col.keys > 0 ? `<button class="btn-main" id="sm-again"><span>${esc(T[lang].sAgainKey(col.keys))}</span></button>` : ''}
     <button class="btn-ghost" id="sm-hall">${esc(t('sToHall'))}</button><button class="btn-ghost" id="sm-dex">${esc(t('sToDex'))}</button></div>`;
@@ -196,16 +201,20 @@ function useShards() { if (col.shards < 10) return; col.shards -= 10; saveCol();
 function startRitual() { ritualMode = true; ritualQuiz(); qi = 0; document.body.classList.add('ritual'); show('s-quiz'); renderQ(true); }
 function ritualDone() {
   ritualMode = false; document.body.classList.remove('ritual');
-  const mood = soulVec(), push = {}; AXES.forEach(a => push[a.k] = 0);
+  // today's soul = mostly today's 3 answers + today's guiding star (changes every day), lightly coloured by your base reading,
+  // so the daily summon wanders toward different Spirits instead of repeating your main match
+  const base = soulVec(), push = {}, mood = {}; AXES.forEach(a => push[a.k] = 0);
   Q.forEach((q, i) => { const pick = answers[i]; if (pick != null) for (const [k, w] of Object.entries(q[2][pick][2])) push[k] += w; });
-  AXES.forEach(a => mood[a.k] = Math.max(0, Math.min(100, mood[a.k] + push[a.k] * 9)));
+  const star = AXES[[...dayKey()].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % AXES.length];
+  AXES.forEach(a => mood[a.k] = Math.max(0, Math.min(100, 50 + (base[a.k] - 50) * 0.3 + push[a.k] * 13 + (a === star ? 14 : 0))));
   const top = AXES.slice().sort((a, b) => push[b.k] - push[a.k])[0];
   const today = dayKey(), y = new Date(); y.setDate(y.getDate() - 1);
   col.streak = col.last === dayKey(y) ? col.streak + 1 : 1; col.last = today;
   const k = col.streak === 3 ? 1 : (col.streak % 7 === 0 ? 2 : 0);
   if (k) { col.keys += k; pendingRewards.push(T[lang].rStreak(col.streak, k)); }
   saveCol(); newQuiz(); qi = 0;
-  doSummon(rollSpirit(mood), { mood: top[lang] });
+  const id = rollSpirit(mood, null, { daily: true }); col.recent = [id, ...(col.recent || [])].slice(0, 6); saveCol();
+  doSummon(id, { mood: top[lang], star: star[lang] });
 }
 
 // ---------- rewards ----------
