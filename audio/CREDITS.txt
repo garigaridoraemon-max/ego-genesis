@@ -1,0 +1,12 @@
+Sound effects in audio/sfx.js are third-party recordings released under CC0 1.0 (public domain).
+Downloaded from OpenGameArt.org, trimmed, normalized and re-encoded. Attribution is not required; credited with thanks:
+
+- https://opengameart.org/content/80-cc0-rpg-sfx  by rubberduck  (CC0)
+- https://opengameart.org/content/100-cc0-sfx  by rubberduck  (CC0)
+- https://opengameart.org/content/150-combat-sound-effects  by untamedpixels  (CC0)
+- https://opengameart.org/content/magic-spell-sfx  by JaggedStone  (CC0)
+- https://opengameart.org/content/3-dark-magic-spells  by qubodup  (CC0)
+- https://opengameart.org/content/swishes-sound-pack  by artisticdude  (CC0)
+- https://opengameart.org/content/10-impactshield-blocks  by StarNinjas  (CC0)
+- https://opengameart.org/content/glass-break  by (unlisted)  (CC0)
+- https://opengameart.org/content/energy-drain  by qubodup  (CC0)
