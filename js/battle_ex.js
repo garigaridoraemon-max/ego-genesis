@@ -114,6 +114,7 @@ const BX = {
   '105': ['砂漠の熱気', 'Desert Heat', ['critUp', 0.35, 'all'], '太陽の大円舞', 'Grand Rondo of the Sun', ['none', 0, 1, 'buff:0.35', 'ug:30', 'heal:0.4']],
   '106': ['深海の子守歌', 'Deep Sea Lullaby', ['sleep', 0.5, 'one'], 'セイレーンの大合唱', 'Siren Chorus', ['all', 1.9, 1, 'sleep', 'weak']],
   '107': ['予告状', 'Calling Card', ['markAll', 0.6], '怪盗黒薔薇・全部いただき', 'Black Rose Heist', ['all', 2, 1, 'dispel', 'crit']],
+  '109': ['罪の囁き', 'Whisper of Sin', ['curse', 1.1], '堕天黙示・エクリプスフォール', 'Eclipse Fall', ['all', 2.4, 1, 'curse', 'sleep']],
   '110': ['夜霧の身のこなし', 'Nightmist Poise', ['evade', 0.3], '翠毒葬送・ナイトヴェノム', 'Night Venom Requiem', ['all', 2.1, 1, 'curse', 'weak']],
   '111': ['堕天の誇り', 'Pride of the Fallen', ['critUp', 0.5, 'self'], '黒翼葬送・ルナレクイエム', 'Black-Wing Luna Requiem', ['all', 2.4, 1, 'weak', 'brk']],
   '112': ['女帝の威光', 'Empress’s Majesty', ['critUp', 0.35, 'all'], '紅玉座・ブラッドクラウン', 'Ruby Throne: Blood Crown', ['all', 2.3, 1, 'drain', 'weak']],

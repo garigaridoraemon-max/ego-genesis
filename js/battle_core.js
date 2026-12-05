@@ -119,6 +119,7 @@ const BT = (() => {
     '106': [a('weak', 0.5, 'all'), a('charm')],
     '107': [a('dispel', 1.5), p('dodge', 0.3)],
     '108': [a('hit', 1.05, 2), a('blaze', 1.6)],
+    '109': [a('nova', 1.6), a('revive', 0.5)],
     '110': [a('poison', 0.8), a('execute', 1.7, 0.3)],
     '111': [a('cleave', 1.6, 0.8), a('aoe', 1.0)],
     '112': [a('drain', 1.4, 1), a('charm')],

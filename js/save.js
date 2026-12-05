@@ -132,8 +132,9 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.06.14';
+const GAME_VER = '2026.12.06.15';
 const NEWS = [
+  { v: '2026.12.06.15', ja: ['新たな英霊「リリス・エクリプス」（No.109・LEGEND・闇×聖）が降臨。人に恋をして天を堕ちた六枚翼の熾天使。堕天の福音と黒羽の再誕、2つの奥義は光と闇がまじる専用エフェクトと効果音つき'], en: ['A new Spirit arrives: Lilith Eclipse (No.109, LEGEND, Shadow × Holy), the six-winged seraph who fell for love of a human. Her skills and both finishers have their own effects and sounds of mingled light and shadow'] },
   { v: '2026.12.06.14', ja: ['新たな英霊「リゼット・クリムゾン」（No.115・EPIC・風×紅糸）が降臨。天空都市生まれの元気な細剣使い。紅糸の三段突きと追い風のステップ、奥義は風と紅い糸の専用エフェクトと効果音つき'], en: ['A new Spirit arrives: Lizette Crimson (No.115, EPIC, Wind × Crimson Thread), a cheerful fencer born in a sky city. Her skills and finisher have their own wind and crimson-thread effects and sounds'] },
   { v: '2026.12.06.13', ja: ['新たな英霊「イシュメラ・ソルディア」（No.114・LEGEND・陽×砂）が降臨。南の大砂漠に栄える黄金都市の女帝。灼熱の砂嵐と女帝の眼差し、2つの奥義は太陽・黄金・砂の専用エフェクトと効果音つき'], en: ['A new Spirit arrives: Ishmela Soldia (No.114, LEGEND, Sun × Sand), empress of the golden city in the great southern desert. Her skills and both finishers have their own sun, gold and sand effects and sounds'] },
   { v: '2026.12.06.12', ja: ['新たな英霊「ヴァルキア・ブレイズハート」（No.113・EPIC・炎×鋼）が降臨。人界の国境を守る緋焔騎士団の若き総大将。業火の薙ぎと焔槍の烙印、奥義は炎と鋼の専用エフェクトと効果音つき'], en: ['A new Spirit arrives: Valkia Blazeheart (No.113, EPIC, Flame × Steel), young commander of the Scarlet Flame Knights who guard the Human Realm. Her skills and finisher have their own flame and steel effects and sounds'] },

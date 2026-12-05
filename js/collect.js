@@ -67,7 +67,7 @@ Object.assign(T.en, {
 
 // ---------- static data ----------
 const FAC = {
-  CE: { ja: '天界', en: 'Celestium', tj: '天界の友', te: 'Friend of Celestium', c: '#fff1c2', ids: [1,8,15,20,26,29,34,45,54,63,65,73,81,91,111] },
+  CE: { ja: '天界', en: 'Celestium', tj: '天界の友', te: 'Friend of Celestium', c: '#fff1c2', ids: [1,8,15,20,26,29,34,45,54,63,65,73,81,91,109,111] },
   AB: { ja: '深淵', en: 'the Abyss', tj: '深淵の盟約者', te: 'Pactbearer of the Abyss', c: '#c44dff', ids: [2,9,16,22,31,43,47,49,50,59,74,76,77,86,98,103,110,112] },
   DR: { ja: '竜域', en: 'the Dragon Realm', tj: '竜の友', te: 'Dragonfriend', c: '#ff7a3c', ids: [3,10,17,18,35,36,52,55,60,64,70,75,82,85] },
   SY: { ja: '幻獣郷', en: 'the Fae Lands', tj: '幻獣郷の守り手', te: 'Warden of the Fae Lands', c: '#7dffc4', ids: [4,11,21,24,25,41,51,56,57,58,80,89,90,94,96,104,106] },

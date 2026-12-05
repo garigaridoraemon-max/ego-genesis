@@ -113,6 +113,7 @@ const BX2 = {
   '105': ['熱砂の旋回', 'Hot Sand Whirl', ['aoe', 1.0], '砂漠の蜃気楼', 'Desert Mirage', ['evade', 0.3]],
   '106': ['泡沫の矢', 'Foam Arrows', ['rand', 0.6, 3], '深海の水圧', 'Deep Sea Pressure', ['detonate', 1.4]],
   '107': ['黒薔薇の投げナイフ', 'Black Rose Knives', ['rand', 0.65, 4], '盗みの極意', 'Art of Thievery', ['spUp', 2]],
+  '109': ['沈黙の祈り', 'Silent Prayer', ['silence', 0.9], '罪の開花', 'Bloom of Sin', ['detonate', 1.6], '天堕神話・ロストセラフ', 'Myth of the Fall: Lost Seraph', ['all', 3.6, 1, 'curse', 'weak', 'heal:0.4']],
   '110': ['毒刃の連撃', 'Venom Blade Flurry', ['combo', 0.55, 4], '毒の開花', 'Venom Bloom', ['detonate', 1.5]],
   '111': ['黒羽連斬', 'Black Feather Flurry', ['combo', 0.6, 4], '月蝕の羽墜', 'Eclipse Featherfall', ['detonate', 1.6], '堕天剣姫・ミッドナイトフォール', 'Fallen Sword Princess: Midnight Fall', ['all', 3.5, 1, 'mark', 'slow', 'brk']],
   '112': ['ひざまずけ', 'Kneel', ['weak', 0.6, 'all'], '血の契約', 'Blood Covenant', ['detonate', 1.6], '魔帝降臨・ヴァーミリオンエンド', 'Demon Empress Descends: Vermilion End', ['all', 3.6, 1, 'curse', 'weak', 'brk']],
