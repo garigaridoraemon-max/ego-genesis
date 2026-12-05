@@ -32,7 +32,7 @@ const SKTH = (() => {
     love: { pal: ['255,100,180', '255,190,220', '230,60,150', '255,230,240'], el: 'light', se: 'light', hs: 'light', sn: ['m_heart', 'u_kira'], cs: 'm_cute', uf: ['m_heart', 'm_cute'], gl: ['♡', '❤' + T] },
     sound: { pal: ['255,220,120', '150,230,255', '255,180,90', '255,250,220'], el: 'light', se: 'light', hs: 'light', sn: ['m_sbell', 'u_bell'], cs: 'm_bell', uf: ['m_bell', 'm_chime'], gl: ['♪', '♫', '♬'] },
     time: { pal: ['120,255,200', '255,220,130', '80,200,255', '230,255,245'], el: 'light', se: 'light', hs: 'light', sn: ['m_slow', 'u_eye'], cs: 'm_clock', uf: ['m_clock', 'm_slow'], gl: ['◷', '⧗'] },
-    money: { pal: ['255,210,80', '255,245,180', '230,160,40', '255,255,220'], el: 'light', se: 'light', hs: 'light', sn: ['m_money', 'u_chest'], cs: 'm_coin', uf: ['m_money', 'm_coin'], gl: ['◎', '✦'] },
+    money: { pal: ['255,210,80', '255,245,180', '230,160,40', '255,255,220'], el: 'light', se: 'light', hs: 'light', sn: ['m_money', 'u_chest'], cs: 'm_coin', uf: ['m_money', 'm_coin'], gl: ['✦', '✧'] },
     crystal: { pal: ['200,160,255', '150,240,255', '255,170,230', '245,240,255'], el: 'water', se: 'freeze', hs: 'glass', sn: ['m_kira', 'k_ice'], cs: 'm_ice', uf: ['m_glacier', 'm_chime'], gl: ['◆', '◇'] },
     flower: { pal: ['255,130,190', '255,220,240', '230,80,150', '255,240,245'], el: 'wind', se: 'wind', hs: 'wind', sn: ['m_harp', 'u_twinkle'], cs: 'm_leaves', uf: ['m_harp', 'm_gust'], gl: ['❀', '✿'] },
     nature: { pal: ['120,230,90', '200,255,150', '60,170,60', '230,255,210'], el: 'wind', se: 'wind', hs: 'wind', sn: ['m_gust', 'e_wind'], cs: 'm_leaves', uf: ['m_wind', 'm_leaves'], gl: ['❦', '✿'] },

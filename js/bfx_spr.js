@@ -5,7 +5,7 @@
 //  particle effects of bfx.js / bfx_sk.js / bfx_sig.js.
 //  - element layer: slashes, hit bursts and spell bursts per element
 //  - skill layer: one recipe per skill kind (crosses for judgement, hearts and
-//    kisses for charm, clockwork for haste, coins for gambles, ...)
+//    kisses for charm, clockwork for haste, ...)
 //  - spirit layer: white "w_" sheets are tinted at runtime in each spirit's own
 //    colours, and the shapes / angles / sizes are seeded by the spirit's id,
 //    so no two spirits cast alike; Ultimates stack several layers in sequence.
@@ -88,7 +88,7 @@ const SPR = (() => {
     love: (st, x, y, d, k, P) => { play('n_pspir', x, y, { size: 200 * k, dur: 0.8, delay: d }); play('x_kiss', x, y, { size: 200 * k, dur: 0.85, delay: d + 0.05 }); play('w_heart', x, y - 10, { size: 130 * k, over: true, dur: 0.85, delay: d + 0.12, tint: P[0] }); },
     sound: (st, x, y, d, k, P) => { play('n_sonar', x, y, { size: 230 * k, dur: 0.8, delay: d, tint: P[0] }); play('n_sonar', x, y, { size: 160 * k, dur: 0.7, delay: d + 0.18, tint: P[1], a: 0.8 }); starB(st, x, y, d + 0.1, 0.7 * k, P[0]); },
     time: (st, x, y, d, k, P) => { clk('x_clk1', x, y, d, 1 * k); play('n_spir', x, y, { size: 160 * k, dur: 0.7, delay: d + 0.1, tint: P[0], a: 0.7 }); },
-    money: (st, x, y, d, k) => { play('n_spir', x, y, { size: 200 * k, dur: 0.7, delay: d }); for (let j = 0; j < 3; j++) play('x_coin', x + (j - 1) * 28 * k, y - 10 - j * 8, { size: 86 * k, over: true, dur: 0.6, delay: d + 0.05 + j * 0.08 }); },
+    money: (st, x, y, d, k, P) => { play('n_spir', x, y, { size: 200 * k, dur: 0.7, delay: d }); play('n_kal', x, y, { size: 150 * k, dur: 0.6, delay: d + 0.08, a: 0.8, tint: P[0] }); },
     crystal: (st, x, y, d, k, P) => { play('n_kal', x, y, { size: 220 * k, dur: 0.6, delay: d, tint: P[0] }); spark(st, x, y, d + 0.12, 0.9 * k, P[1]); },
     flower: (st, x, y, d, k, P) => { play('n_flower', x, y, { size: 220 * k, dur: 0.8, delay: d }); fl(st, x, y, d + 0.08, 0.8 * k, P[0]); },
     nature: (st, x, y, d, k, P) => { play('n_leaf', x, y, { size: 210 * k, dur: 0.55, delay: d }); fl(st, x, y, d + 0.08, 0.8 * k, P[0]); },

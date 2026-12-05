@@ -132,8 +132,9 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.06.10';
+const GAME_VER = '2026.12.06.11';
 const NEWS = [
+  { v: '2026.12.06.11', ja: ['金貨のエフェクトを廃止。黄金系のスキルは金色の光の花と星のきらめきに変更'], en: ['Removed the gold-coin effect. Golden skills now burst into flowers of golden light and twinkling stars'] },
   { v: '2026.12.06.10', ja: ['新たな英霊「ネフィラ・ヴァーミリオン」（No.112・LEGEND・血×闇）が降臨。深淵の紅玉座に君臨する魔族の女帝。血の支配と魔帝の魅惑、2つの奥義は血・闇・魅了の専用エフェクトと効果音つき'], en: ['A new Spirit arrives: Nephira Vermilion (No.112, LEGEND, Blood × Shadow), the demon empress of the Abyss’s Ruby Throne. Her skills and both finishers have their own blood, shadow and charm effects and sounds'] },
   { v: '2026.12.06.9', ja: ['新たな英霊「クロウリア・ルナフェザー」（No.111・LEGEND・闇×月）が降臨。天界を追われた鴉翼の剣姫。黒羽の剣閃と鴉羽の嵐、2つの奥義は刃・闇・月の専用エフェクトと効果音つき'], en: ['A new Spirit arrives: Crowlia Lunafeather (No.111, LEGEND, Shadow × Moon), the Raven-Winged Sword Princess cast out of Celestium. Her skills and both finishers have their own blade, shadow and moon effects and sounds'] },
   { v: '2026.12.06.8', ja: ['新たな英霊「セルペンティナ・ヴェイル」（No.110・EPIC・毒×夜）が降臨。翠毒の刃と月下の処刑で敵を追い詰める暗殺女帝。スキルは毒・月・刃の専用エフェクトと効果音つき'], en: ['A new Spirit arrives: Serpentina Veil (No.110, EPIC, Venom × Night), the Emerald-Venom Queen of Assassins. Her skills have their own venom, moon and blade effects and sounds'] },
