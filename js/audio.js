@@ -322,18 +322,26 @@ const SFX = (() => {
       if (r === 'S') { choir([62, 66, 69, 74, 78], t, 2.8, 0.05); brass(N(74), t, 1.6, 0.05); for (let j = 0; j < 10; j++) bell(91 + j * 2, t + 0.3 + j * 0.04, 0.025, 0.7); } },
     heart(k = 1) { if (!ctx) return; const t = ctx.currentTime; tone(N(31), t, 0.16, { type: 'sine', vol: 0.32 * k, att: 0.004, glide: 0.6 }); tone(N(29), t + 0.2, 0.2, { type: 'sine', vol: 0.24 * k, att: 0.004, glide: 0.6 }); },
     coin(k = 0) { if (!ctx) return; const t = ctx.currentTime, b = 83 + k * 2; tone(N(b), t, 0.12, { vol: 0.07, type: 'triangle', att: 0.002, wet: 0.3 }); tone(N(b + 5), t + 0.08, 0.6, { vol: 0.07, type: 'triangle', att: 0.002, wet: 0.4 }); bell(b + 17, t + 0.08, 0.03, 0.8); },
-    riser(dur = 3.2) { if (!ctx) return; const t = ctx.currentTime;
-      smp('glass', 0.18, { rate: 1.2, wet: 0.8 }); smp('light', 0.4, { t: t + dur - 0.7, rate: 1.1, wet: 0.8 });
-      tone(N(50), t, dur, { type: 'sine', vol: 0.08, att: dur * 0.9, glide: 2, wet: 0.4 }); tone(N(62), t, dur, { type: 'triangle', vol: 0.03, att: dur * 0.9, glide: 2, wet: 0.6 });
-      const P = [0, 4, 7, 11, 14]; let x = 0, gap = 0.32, k = 0; while (x < dur - 0.05) { bell(74 + P[k % 5] + 12 * Math.floor(k / 10) % 24, t + x, 0.025 + 0.03 * x / dur, 0.8); x += gap; gap = Math.max(0.05, gap * 0.9); k++; }
-      for (let k2 = 0, y = dur - 1.1; y < dur - 0.1; k2++, y += 0.07) timp(t + y, 0.05 + k2 * 0.01, 38);
-      let z = 0, g2 = 0.5; while (z < dur - 0.05) { kick(t + z, 0.18 + 0.25 * z / dur, master); z += g2; g2 = Math.max(0.08, g2 * 0.82); } },
-    impact() { if (!ctx) return; const t = ctx.currentTime; smp('boom', 0.7); smp('light', 0.55, { wet: 0.8 }); smp('gong', 0.42, { wet: 0.9 }); smp('glass', 0.3, { rate: 0.8, wet: 0.7 });
-      [50, 57, 62, 65, 69, 74].forEach(m => brass(N(m), t, 1.4, 0.05)); brass(N(38), t, 1.6, 0.08); timp(t, 0.7, 38); timp(t, 0.5, 26); crash(t, 0.32, 3);
-      choir([62, 65, 69, 74], t, 3.4, 0.045);
-      tone(N(28), t, 2.4, { type: 'sine', vol: 0.5, att: 0.005, glide: 0.5, wet: 0.2 });
-      noise(t, 0.6, { vol: 0.12, f0: 4000, f1: 400, q: 0.6, wet: 0.7 });
-      [60, 67, 72, 76, 79, 84].forEach((m, i) => tone(N(m), t + 0.02 * i, 4.5, { vol: 0.07, type: i % 2 ? 'triangle' : 'sine', att: 0.02, wet: 0.9 })); },
+    // summon charge: a warm chord that opens up, a rising pure tone and quickening crystal twinkles; it cuts to silence
+    // just before the blast (matches the "breath of darkness" on screen), so the release feels huge. No thumps.
+    riser(dur = 3.2) { if (!ctx) return; const t = ctx.currentTime, end = t + dur * 0.9;
+      const bus = ctx.createGain(); bus.gain.setValueAtTime(1, t); bus.gain.setValueAtTime(1, end - 0.03); bus.gain.linearRampToValueAtTime(0.0001, end + 0.03); out(bus, 0.55);
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.7; lp.frequency.setValueAtTime(260, t); lp.frequency.exponentialRampToValueAtTime(4200, end); lp.connect(bus);
+      const osc = (type, f, dt, v, dest, f2) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, end);
+        o.detune.value = dt; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, end); o.connect(g); g.connect(dest); o.start(t); o.stop(end + 0.1); };
+      [50, 57, 62, 66, 69, 74].forEach((m, j) => [-7, 7].forEach(dt => osc(j < 2 ? 'triangle' : 'sawtooth', N(m), dt, j < 2 ? 0.05 : 0.022, lp)));
+      osc('sine', N(38), 0, 0.12, bus); osc('sine', N(62), 0, 0.04, bus, N(86)); osc('sine', N(69), 0, 0.02, bus, N(93));
+      smp('glass', 0.14, { rate: 1.3, wet: 0.8 });
+      const P = [0, 2, 4, 7, 9]; let x = 0.12, gap = 0.3, k = 0;
+      while (x < dur * 0.9 - 0.06) { bell(86 + P[k % 5] + 12 * (Math.floor(k / 5) % 2), t + x, 0.016 + 0.026 * x / dur, 0.6); x += gap; gap = Math.max(0.045, gap * 0.88); k++; } },
+    // the blast: deep drop + gong, then a bright harp sweep blooming into a D-major chord with a sparkling tail
+    impact() { if (!ctx) return; const t = ctx.currentTime; api.duck(0.3, 2.5);
+      smp('boom', 0.7); smp('gong', 0.45, { wet: 0.9 }); smp('light', 0.5, { wet: 0.85 });
+      tone(N(26), t, 2.6, { type: 'sine', vol: 0.45, att: 0.004, glide: 0.5, wet: 0.2 }); timp(t, 0.55, 38); crash(t, 0.1, 0.8);
+      choir([50, 62, 66, 69, 74, 78], t, 3.8, 0.07);
+      [62, 66, 69, 74, 76, 78, 81, 86, 88, 90, 93, 98].forEach((m, i) => bell(m, t + 0.03 + i * 0.032, 0.055 * (1 - i / 18), 2.4));
+      [74, 78, 81, 86].forEach((m, i) => tone(N(m), t + 0.05 + i * 0.03, 4.2, { vol: 0.03, type: 'triangle', att: 0.03, wet: 0.95 }));
+      for (let j = 0; j < 12; j++) bell(98 + [0, 2, 4, 7, 9][j % 5] + (j > 7 ? 12 : 0), t + 0.55 + j * 0.085, 0.014, 1.1); },
     reveal() { if (!ctx) return; const t = ctx.currentTime; smp('light', 0.35, { wet: 0.85 });
       [[64, 68, 71, 76], [61, 66, 69, 73, 78]].forEach((ch, k) => ch.forEach((m, i) => { tone(N(m), t + k * 0.9 + i * 0.05, 3.2, { vol: 0.06, type: 'triangle', att: 0.4, wet: 0.95 }); tone(N(m + 12), t + k * 0.9, 3, { vol: 0.04, att: 0.3 }); }));
       for (let i = 0; i < 14; i++) tone(N(84 + [0, 3, 7, 10, 12, 15, 19][i % 7]), t + 0.15 + i * 0.07, 1.2, { vol: 0.035, type: 'triangle' }); },

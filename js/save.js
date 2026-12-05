@@ -121,8 +121,9 @@ function openXfer() {
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.06';
+const GAME_VER = '2026.12.06.2';
 const NEWS = [
+  { v: '2026.12.06.2', ja: ['召喚演出の音を一新：「どっどっど」という溜めの音をやめ、光が集まっていくようなきらめきと、和音が花開く召喚の瞬間に'], en: ['New summon sounds: the thumping build-up is gone — shimmering light gathers, then a chord blooms at the moment of summoning'] },
   { v: '2026.12.06', ja: ['「今日の召喚」が「今日の占い」に生まれ変わりました。性格ではなく「今日のあなた」を占う、60問以上の新しい問いから毎日3問', '占い結果で「いつものあなた」と「今日のあなた」を比べて表示。ラッキーアクションとラッキーカラーも', '占いで降りてきた「今日の守護英霊」は、その日のうち試練の塔で HP・攻撃 +20%、奥義ゲージ +30', '効果音を調整：音割れを解消し、アビリティやカットインの「サー」という音と、召喚時の声のような音をなくしました'],
     en: ['“Today’s Summon” is now “Today’s Fortune”: three questions a day about today, drawn from 60+ new ones', 'Your fortune compares “usual you” with “today’s you”, with a lucky action and colour', 'Today’s Guardian Spirit gets HP & ATK +20% and +30 ult gauge in the Tower until midnight', 'Sound fixes: no more clipping, no hiss on skills and cut-ins, and no voice-like drone when summoning'] },
   { v: '2026.12.05.2', ja: ['試練の塔の戦闘曲を新曲「Radiant Will」に変更しました'], en: ['New battle music for the Tower: "Radiant Will"'] },
