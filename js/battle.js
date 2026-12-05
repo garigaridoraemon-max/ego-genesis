@@ -467,12 +467,9 @@ charDetailHTML = function (ch, extra = '') { return _charDetail(ch, kitHTML(ch) 
 
 // ---------- result ----------
 async function killCam(f) {
-  const B = TW.B, sb = $('#s-battle'), last = TW.st && TW.st.last, le = last && elOf(last);
-  if (le) { const r = le.getBoundingClientRect(), sr = sb.getBoundingClientRect();
-    sb.style.transformOrigin = `${r.left + r.width / 2 - sr.left}px ${r.top + r.height / 2 - sr.top}px`; sb.classList.add('killcam'); SFX.slowmo(); FX.lines = 1;
-    await bw(900); sb.classList.remove('killcam'); FX.lines = 0; await bw(60); sb.style.transformOrigin = ''; }
+  const B = TW.B, sb = $('#s-battle');   // no zoom-in on the last blow: straight to the FINISH stamp
   const fs = document.createElement('div'); fs.className = 'brkstamp finish'; fs.innerHTML = `<b>${esc(t('twFinish'))}</b>`; sb.appendChild(fs); setTimeout(() => fs.remove(), 1300);
-  FX.flash(0.55, '255,240,210'); FX.shake(16); SFX.finish(BT.isBoss(f)); hitstop(true); zoomPunch(); rgbSplit();
+  FX.flash(0.55, '255,240,210'); FX.shake(16); SFX.finish(BT.isBoss(f)); hitstop(true); rgbSplit();
   const first = f > twBest(); let s = 1, k = 0;
   if (first) { col.tower = f; s = BT.isBoss(f) ? 6 : 3; k = BT.isBoss(f) ? 1 : 0; }
   const lost = B.p.filter(m => m.dead).length, turns = B.turn, rank = !lost && turns <= 3 ? 'S' : lost <= 1 && turns <= 5 ? 'A' : turns <= 8 ? 'B' : 'C';

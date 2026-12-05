@@ -37,7 +37,7 @@ const SKTH = (() => {
     flower: { pal: ['255,130,190', '255,220,240', '230,80,150', '255,240,245'], el: 'wind', se: 'wind', hs: 'wind', sn: ['m_harp', 'u_twinkle'], cs: 'm_leaves', uf: ['m_harp', 'm_gust'], gl: ['❀', '✿'] },
     nature: { pal: ['120,230,90', '200,255,150', '60,170,60', '230,255,210'], el: 'wind', se: 'wind', hs: 'wind', sn: ['m_gust', 'e_wind'], cs: 'm_leaves', uf: ['m_wind', 'm_leaves'], gl: ['❦', '✿'] },
     steel: { pal: ['205,220,240', '255,255,255', '140,160,190', '240,245,255'], el: 'earth', se: 'light', hs: 'blade', sn: ['m_clash', 'k_kat'], cs: 'm_draw', uf: ['m_swordc', 'm_clash'], gl: ['✦', '◇'] },
-    ki: { pal: ['255,220,120', '255,255,220', '255,160,60', '255,250,230'], el: 'light', se: 'light', hs: 'heavy', sn: ['m_qi', 'k_qi'], cs: 'm_aura', uf: ['m_beam', 'm_qi'], gl: ['✸', '✦'] },
+    ki: { pal: ['255,220,120', '255,255,220', '255,160,60', '255,250,230'], el: 'light', se: 'light', hs: 'heavy', sn: ['m_qi', 'k_blow'], cs: 'm_aura', uf: ['m_beam', 'm_qi'], gl: ['✸', '✦'] },
     sword: { pal: null, el: null, se: null, hs: 'blade', sn: ['m_sword', 'k_kat'], cs: 'm_draw', uf: ['m_iai', 'm_swordc'], gl: ['✦', '✧'] },
     shield: { pal: ['140,200,255', '255,230,150', '90,160,255', '240,250,255'], el: 'light', se: 'light', hs: 'shield', sn: ['m_shield', 'b_shield'], cs: 'm_refl', uf: ['m_refl', 'm_shield'], gl: ['◇', '✦'] },
     heal: { pal: ['120,255,170', '210,255,225', '80,230,150', '240,255,245'], el: 'light', se: 'light', hs: 'heal', sn: ['m_cure', 'b_cure'], cs: 'm_cure', uf: ['m_cureh'], gl: ['✚', '✧'] },

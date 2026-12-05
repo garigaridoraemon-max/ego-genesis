@@ -132,8 +132,9 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.06.17';
+const GAME_VER = '2026.12.06.18';
 const NEWS = [
+  { v: '2026.12.06.18', ja: ['スキル発動時の高い「キュイーン」という上昇音を取り除き、打撃音・きらめき音に差し替え', 'とどめの一撃のあとの画面ズームを廃止。そのまま「FINISH」が表示されます'], en: ['Removed the high rising "whine" when skills fire; replaced with impact and shimmer sounds', 'No more screen zoom after the finishing blow — "FINISH" appears right away'] },
   { v: '2026.12.06.17', ja: ['英霊どうしの絆を調整：リリスとクロウリア、ネフィラとセルペンティナが図鑑の「絆」でつながるように', '長い名前（ノワール・アッシュフォードなど）が単語の途中で改行されないように。区切りの「・」で折り返します', '細かな不具合の修正'], en: ['Bonds tuned: Lilith and Crowlia, and Nephira and Serpentina, are now linked as bonds in the Codex', 'Long names (such as Noir Ashford) no longer break mid-word; they wrap at the "・" between names', 'Minor fixes'] },
   { v: '2026.12.06.16', ja: ['新たな英霊「ノワール・アッシュフォード」（No.116・EPIC・機×紅）が降臨。機界の国境を守る紅鏃隊の大尉。紅鏃の連射と照準固定、奥義は鋼と炎の専用エフェクトと効果音つき'], en: ['A new Spirit arrives: Noir Ashford (No.116, EPIC, Machine × Crimson), captain of the Crimson Arrowheads guarding the Machine Realm. Her skills and finisher have their own steel and fire effects and sounds'] },
   { v: '2026.12.06.15', ja: ['新たな英霊「リリス・エクリプス」（No.109・LEGEND・闇×聖）が降臨。人に恋をして天を堕ちた六枚翼の熾天使。堕天の福音と黒羽の再誕、2つの奥義は光と闇がまじる専用エフェクトと効果音つき'], en: ['A new Spirit arrives: Lilith Eclipse (No.109, LEGEND, Shadow × Holy), the six-winged seraph who fell for love of a human. Her skills and both finishers have their own effects and sounds of mingled light and shadow'] },

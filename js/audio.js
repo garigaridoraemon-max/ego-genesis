@@ -356,7 +356,7 @@ const SFX = (() => {
       tone(N(96), t + 0.08, 0.18, { vol: 0.012, type: 'triangle', att: 0.002, wet: 0.4 }); },
     cast(el = 'light', big = false) { if (!ctx) return; const t = ctx.currentTime, E = ELS[el] || ELS.light, d = big ? 0.75 : 0.45; smp('cast', big ? 0.55 : 0.4, { wet: 0.5 });
             E.sc.forEach((s, j) => bell(E.r + 12 + s, t + j * d / 6, 0.035, 0.9));
-      tone(N(E.r - 12), t, d + 0.2, { type: 'triangle', vol: 0.03, att: d * 0.9, glide: 2, wet: 0.5 }); },
+    },
     elHit(el, strong, crit, n = 0) { if (!ctx) return; const t = ctx.currentTime, gap = t - lastHit; lastHit = t;
       const k = gap < 0.06 ? 0.55 : 1, p = ((n * 0.37) % 1.2) - 0.6;
       kick(t, (crit ? 0.8 : strong ? 0.6 : 0.42) * k, master); nz(t, crit ? 0.2 : 0.12, { vol: (crit ? 0.28 : 0.18) * k, f0: 5000, f1: 600, q: 0.8, wet: 0.2, p, hit: 1 });
@@ -514,7 +514,7 @@ const SFX = (() => {
   api.curse = function () { L0.curse(); if (X('b_drain')) smp('b_drain', 0.38, { wet: 0.35 }); };
   api.ko = function (foe) { L0.ko(foe); if (X('b_down')) smp('b_down', 0.45); };
   api.gaugeFull = function () { L0.gaugeFull(); if (X('b_charge')) smp('b_charge', 0.42, { wet: 0.35 }); };
-  api.cast = function (el = 'light', big = false) { if (!X('e_' + el)) return L0.cast(el, big); B0.cast(el, big); smp('e_' + el, big ? 0.55 : 0.4, { wet: 0.35 }); if (big) smp('u_circle', 0.28, { wet: 0.4 }); };
+  api.cast = function (el = 'light', big = false) { if (!X('e_' + el)) return L0.cast(el, big); B0.cast(el, big); smp('e_' + el, big ? 0.55 : 0.4, { wet: 0.35 }); };
   api.ultCut = function (el = 'light', foe = false, two = false) { L0.ultCut(el, foe, two); if (X('b_sam')) smp('b_sam', 0.5, { wet: 0.3 }); };
   api.ultBoom = function (el = 'light', foe = false) { L0.ultBoom(el, foe); if (X('b_exp')) { smp('b_exp', 0.45, { wet: 0.3 }); smp('b_sah', 0.5); } };
   api.finish = function (big) { L0.finish(big); if (X('b_sah')) { smp('b_sah', 0.6, { wet: 0.3 }); smp('b_exp', 0.45, { wet: 0.3 }); } };
@@ -538,7 +538,7 @@ const SFX = (() => {
   const EL = el => ['fire', 'water', 'wind', 'earth', 'light', 'dark'].includes(el) ? el : 'light';
   // kind: [[sample, vol, delay s, rate], ...]  ('@' = the caster's element sample)
   const KS = {
-    hit: [['b_hit', .45, 0], ['k_blow', .4, .04]], pierce: [['k_kat', .5, 0], ['k_qi', .42, .08]], cleave: [['b_lsl', .5, 0], ['b_sl', .35, .1, 1.1]],
+    hit: [['b_hit', .45, 0], ['k_blow', .4, .04]], pierce: [['k_kat', .5, 0], ['k_blow', .38, .06]], cleave: [['b_lsl', .5, 0], ['b_sl', .35, .1, 1.1]],
     aoe: [['k_bomb', .45, .05], ['@', .35, 0]], burn: [['k_flame', .45, 0], ['e_fire', .35, .15]], poison: [['b_poison', .5, 0], ['k_grav', .25, .1, 1.3]],
     rand: [['b_hit', .4, 0], ['b_hit', .38, .11, 1.1], ['b_hit', .38, .22, .92], ['k_blow', .35, .3]], blood: [['b_sah', .45, 0], ['b_drain', .4, .12]],
     nova: [['k_bexp', .45, .05], ['k_shine', .35, 0]], execute: [['b_sam', .45, 0], ['k_punch', .5, .25], ['k_ti', .35, .3]],
@@ -547,8 +547,8 @@ const SFX = (() => {
     weak: [['k_grav', .48, 0]], silence: [['k_stcure', .42, 0, .75]], mark: [['u_eye', .45, 0], ['k_eye', .35, .1]],
     charm: [['u_kira', .45, 0, 1.2], ['u_bell', .3, .1, 1.25]], judge: [['k_solemn', .45, 0], ['e_light', .35, .2]], blind: [['k_shine', .45, 0], ['e_dark', .3, .1]],
     heal: [['b_cure', .48, 0]], healAll: [['b_cure', .45, 0], ['k_stcure', .32, .15]], full: [['b_cure', .45, 0], ['u_lvup', .4, .2]],
-    ward: [['b_shield', .5, 0], ['b_refl', .38, .08]], ark: [['b_refl', .45, 0], ['u_circle', .3, 0]], halve: [['k_grav', .45, 0], ['b_hv', .42, .2]],
-    taunt: [['b_advent', .45, 0], ['k_ti', .38, .1]], buffAll: [['b_up', .45, 0], ['k_stup', .38, .12]], rage: [['b_gogo', .42, 0], ['k_qi', .42, .1]],
+    ward: [['b_shield', .5, 0], ['b_refl', .38, .08]], ark: [['b_refl', .45, 0], ['k_shine', .3, .05]], halve: [['k_grav', .45, 0], ['b_hv', .42, .2]],
+    taunt: [['b_advent', .45, 0], ['k_ti', .38, .1]], buffAll: [['b_up', .45, 0], ['k_stup', .38, .12]], rage: [['b_gogo', .42, 0], ['k_blow', .4, .1]],
     recharge: [['k_gauge', .48, 0], ['b_charge', .35, .1]], haste: [['k_wind', .42, 0, 1.2], ['u_shakin', .38, .1]], revive: [['k_solemn', .42, 0], ['u_lvup', .42, .3]],
     vanish: [['u_shakin', .42, 0, .8], ['k_wind', .3, .05, 1.35]], dispel: [['k_stcure', .48, 0]], foresee: [['u_eye', .42, 0], ['u_timp', .3, .1]],
     blaze: [['k_flame', .45, 0], ['k_bomb', .4, .15]], tide: [['e_water', .45, 0], ['k_ice', .3, .1, .8]], gale: [['k_wind', .48, 0], ['e_wind', .35, .1]],
@@ -566,8 +566,8 @@ const SFX = (() => {
     motif(th ? th.el : el, r, big ? 3 : 2, t + 0.02, 0.05, 0.07); };
   // Ultimate: a seeded opening, the theme's own sound layers, a motif in the theme's key, and a finisher of the theme's element
   const US = [[['b_sam', .42, 0], ['u_timp', .32, .1]], [['k_solemn', .42, 0], ['u_bell', .3, .3]], [['k_eye', .4, 0], ['k_shine', .32, .2]], [['k_ti', .42, 0], ['k_bexp', .38, .2]],
-    [['u_circle', .4, 0], ['k_shine', .35, .1]], [['k_elec', .42, 0], ['e_thunder', .35, .15]], [['k_qi', .45, 0], ['b_gogo', .32, .1]], [['spell', .4, 0], ['k_stup', .32, .2]]];
-  const UST = [[['b_sam', .42, 0], ['u_timp', .32, .1]], [['k_solemn', .4, 0]], [['k_ti', .42, 0], ['k_eye', .3, .2]], [['u_circle', .4, 0]], [['spell', .4, 0], ['k_stup', .32, .2]]];
+    [['k_shine', .4, 0], ['u_bell', .3, .2]], [['k_elec', .42, 0], ['e_thunder', .35, .15]], [['b_gogo', .42, 0], ['k_bexp', .32, .1]], [['spell', .4, 0], ['k_stup', .32, .2]]];
+  const UST = [[['b_sam', .42, 0], ['u_timp', .32, .1]], [['k_solemn', .4, 0]], [['k_ti', .42, 0], ['k_eye', .3, .2]], [['k_solemn', .4, 0], ['u_bell', .3, .3]], [['spell', .4, 0], ['k_stup', .32, .2]]];
   const UF = ['k_bexp', 'b_exp', 'k_bomb', 'k_ti', 'fimp', 'boomx'];
   const UFT = { fire: ['k_bexp', 'e_fire'], thunder: ['e_thunder', 'k_elec'], freeze: ['e_freeze', 'glass'], water: ['e_water', 'k_bomb'], wind: ['e_wind', 'boomx'], earth: ['k_bomb', 'e_earth'], light: ['boomx', 'e_light'], dark: ['b_exp', 'e_dark'] };
   api.ultSig = function (id, el, two = false, ms = 1350, th = null) { if (!X('k_ti') && !X('orch')) return; const r = sr(hsh(id) * 13 + (two ? 7741 : 991)), t = ctx.currentTime, rate = 0.9 + r() * 0.2, hit = t + ms / 1000 * 0.75;
