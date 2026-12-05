@@ -2229,6 +2229,25 @@ const CHARS = [
    {n:{ja:'焔槍の烙印',en:'Brand of the Flame Spear'},d:{ja:'敵1体に炎の烙印を刻み、やけどで継続ダメージを与える。',en:'Brands one foe with fire, burning it for damage over time.'}},
   ],
  },
+ {
+  id:'114', rarity:'LEGEND', element:{ja:'陽 × 砂',en:'Sun × Sand'}, race:{ja:'人間',en:'Human'},
+  name:{ja:'イシュメラ・ソルディア',en:'Ishmela Soldia'},
+  title:{ja:'黄金砂の女帝',en:'Empress of the Golden Sands'},
+  art:'assets/chars/114.webp', thumb:'assets/chars/114_s.webp', artPos:'50% 8%',
+  palette:['#fff4dc','#f0b840','#2ec4b0','#1a1208'],
+  profile:{pa:64,se:66,em:62,lo:58,im:60,di:50,fr:72,ha:70,am:86,in:40,cu:56,de:48},
+  stats:{atk:7,hp:9,cost:8},
+  quote:{ja:'ふふ、そんなに見つめて……私の国が欲しいの？　それとも、私？　どちらも高くつくわよ。',
+         en:'Mm, staring that hard… Is it my kingdom you want? Or me? Either will cost you dearly.'},
+  personality:{ja:'いつも楽しそうに笑い、人をからかうのが大好き。気まぐれに見えるが、民の暮らしと国の財布のことは誰よりも細かく覚えている。退屈が何より嫌いで、面白い客人なら敵国の使者でも宴に招いてしまう。',
+               en:'Always laughing, and she loves nothing more than teasing people. She seems whimsical, yet she knows her people’s lives and her nation’s purse better than anyone. She hates boredom above all, and will invite even an enemy envoy to a feast if they’re interesting enough.'},
+  story:{ja:'人界の南に広がる大砂漠、その中心に栄える黄金都市の女帝。太陽の神殿で生まれ、日の光を浴びるだけで傷が癒えるという。干ばつの年には自ら王宮の黄金を溶かして井戸を掘らせ、民からは「砂漠の太陽」と慕われている。オアシスの踊り子たちは、彼女の宴で踊ることを何よりの誉れにしている。',
+         en:'The empress of a golden city flourishing at the heart of the great desert south of the Human Realm. Born in the Temple of the Sun, it is said her wounds heal simply by bathing in daylight. In a year of drought she melted down the palace gold herself to pay for new wells, and her people adore her as “the Sun of the Desert.” The dancers of the oases count it the highest honor to dance at her feasts.'},
+  skills:[
+   {n:{ja:'灼熱の砂嵐',en:'Scorching Sandstorm'},d:{ja:'焼けつく砂嵐を呼び、敵全体にダメージを与える。',en:'Calls a searing sandstorm that damages every foe.'}},
+   {n:{ja:'女帝の眼差し',en:'Empress’s Gaze'},d:{ja:'黄金の瞳で敵1体を射すくめ、しばらく動けなくする。',en:'Pins one foe with her golden eyes, leaving it unable to move for a while.'}},
+  ],
+ },
 ];
 
 // every spirit in the Codex (secret spirits, ids 'S..', are added later and never counted)

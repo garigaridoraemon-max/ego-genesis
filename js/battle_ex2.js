@@ -117,6 +117,7 @@ const BX2 = {
   '111': ['黒羽連斬', 'Black Feather Flurry', ['combo', 0.6, 4], '月蝕の羽墜', 'Eclipse Featherfall', ['detonate', 1.6], '堕天剣姫・ミッドナイトフォール', 'Fallen Sword Princess: Midnight Fall', ['all', 3.5, 1, 'mark', 'slow', 'brk']],
   '112': ['ひざまずけ', 'Kneel', ['weak', 0.6, 'all'], '血の契約', 'Blood Covenant', ['detonate', 1.6], '魔帝降臨・ヴァーミリオンエンド', 'Demon Empress Descends: Vermilion End', ['all', 3.6, 1, 'curse', 'weak', 'brk']],
   '113': ['焔槍乱舞', 'Flame Spear Frenzy', ['combo', 0.6, 4], '焦土の残り火', 'Embers of Scorched Earth', ['detonate', 1.5]],
+  '114': ['黄金の泉', 'Golden Spring', ['healAll', 0.7], '砂塵の舞', 'Dance of Dust', ['aoe', 0.9], '太陽女帝・ソーラーエンプレス', 'Sun Empress: Solar Empress', ['all', 3.5, 1, 'burn', 'stun:1', 'brk']],
   '108': ['焔刃の連舞', 'Flame Blade Dance', ['combo', 0.55, 5], '剣舞の終幕', 'Dance Finale', ['detonate', 1.5]],
   S01: ['観測不能', 'Unobservable', ['evade', 0.35], '時間崩壊', 'Time Collapse', ['detonate', 1.8], '終焉観測・オメガポイント', 'Omega Point', ['all', 4.0, 1, 'stun:1', 'mark', 'exec:0.25']],
   S02: ['舞踏の誘い', 'Dance Invitation', ['combo', 0.6, 4], '零時の鐘', 'Midnight Bell', ['sleep', 0.6, 'one'], '永夜舞踏・ラストワルツ', 'Last Waltz', ['all', 3.8, 1, 'sleep', 'drain', 'curse']],

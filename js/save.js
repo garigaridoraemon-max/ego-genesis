@@ -132,8 +132,9 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.06.12';
+const GAME_VER = '2026.12.06.13';
 const NEWS = [
+  { v: '2026.12.06.13', ja: ['新たな英霊「イシュメラ・ソルディア」（No.114・LEGEND・陽×砂）が降臨。南の大砂漠に栄える黄金都市の女帝。灼熱の砂嵐と女帝の眼差し、2つの奥義は太陽・黄金・砂の専用エフェクトと効果音つき'], en: ['A new Spirit arrives: Ishmela Soldia (No.114, LEGEND, Sun × Sand), empress of the golden city in the great southern desert. Her skills and both finishers have their own sun, gold and sand effects and sounds'] },
   { v: '2026.12.06.12', ja: ['新たな英霊「ヴァルキア・ブレイズハート」（No.113・EPIC・炎×鋼）が降臨。人界の国境を守る緋焔騎士団の若き総大将。業火の薙ぎと焔槍の烙印、奥義は炎と鋼の専用エフェクトと効果音つき'], en: ['A new Spirit arrives: Valkia Blazeheart (No.113, EPIC, Flame × Steel), young commander of the Scarlet Flame Knights who guard the Human Realm. Her skills and finisher have their own flame and steel effects and sounds'] },
   { v: '2026.12.06.11', ja: ['金貨のエフェクトを廃止。黄金系のスキルは金色の光の花と星のきらめきに変更'], en: ['Removed the gold-coin effect. Golden skills now burst into flowers of golden light and twinkling stars'] },
   { v: '2026.12.06.10', ja: ['新たな英霊「ネフィラ・ヴァーミリオン」（No.112・LEGEND・血×闇）が降臨。深淵の紅玉座に君臨する魔族の女帝。血の支配と魔帝の魅惑、2つの奥義は血・闇・魅了の専用エフェクトと効果音つき'], en: ['A new Spirit arrives: Nephira Vermilion (No.112, LEGEND, Blood × Shadow), the demon empress of the Abyss’s Ruby Throne. Her skills and both finishers have their own blood, shadow and charm effects and sounds'] },
