@@ -115,7 +115,7 @@ function openXfer() {
 // ---------- sound credits (CC-BY sound effects need visible attribution) ----------
 const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0)', 'tcarisland — Orchestral Stinger: Dramatic Entrance (CC BY 4.0)', 'spuispuin — Won! orchestral jingle (CC BY 4.0)',
   'Little Robot Sound Factory — Fantasy Sound Effects Library (CC BY 3.0) www.littlerobotsoundfactory.com', 'ViRiX — Magic SFX Sample (CC BY 3.0)', 'spookymodem — Magic Smite (CC BY 3.0)',
-  'dklon — Boom Pack 1 (CC BY 3.0)', 'qubodup / cosmicd — Epic Amulet Item (CC BY 3.0)', 'rubberduck, untamedpixels, JaggedStone, qubodup, artisticdude, StarNinjas — CC0 sound effects'];
+  'dklon — Boom Pack 1 (CC BY 3.0)', 'qubodup / cosmicd — Epic Amulet Item (CC BY 3.0)', '効果音ラボ (soundeffect-lab.info) — 効果音素材', 'ぴぽや (pipoya.net) — 戦闘エフェクト素材 / battle effect sprites', 'rubberduck, untamedpixels, JaggedStone, qubodup, artisticdude, StarNinjas — CC0 sound effects'];
 (function mountCredits() {
   const w = $('#s-title [data-i="disclaimer"]'); if (!w) return;
   const b = document.createElement('button'); b.className = 'snd-cred'; b.textContent = '♪ Sound Credits';
@@ -132,8 +132,10 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.06.3';
+const GAME_VER = '2026.12.06.4';
 const NEWS = [
+  { v: '2026.12.06.4', ja: ['エフェクトを作り直し：属性ごとの斬撃・ヒット爆発、スキル/奥義の大技エフェクト、回復の光の十字、召喚の時計仕掛けの魔法陣など、手描きアニメーション素材を追加しました', 'タップ・決定・ページ切替・宝箱・レベルアップ風の音など、ボタンや画面の効果音をソシャゲ風に一新', '斬撃・打撃・属性魔法・回復・バフ・状態異常・覚醒・ボス警告の効果音も録音素材で作り直しました'],
+    en: ['Rebuilt the visual effects: hand-drawn animated slashes and hit bursts per element, big skill/ultimate bursts, a healing cross of light and a clockwork summoning circle', 'New UI sounds for taps, confirms, page turns, rewards and level-ups', 'Re-recorded battle sounds for slashes, hits, elemental magic, healing, buffs, ailments, awakening and boss warnings'] },
   { v: '2026.12.06.3', ja: ['召喚とバトルの効果音を豪華に：本物のオーケストラや魔法の録音素材で、召喚の溜め・召喚の瞬間・レア度ごとのファンファーレ・カットイン・奥義・とどめの一撃を作り直しました', '使用した効果音の作者クレジットをタイトル画面下に追加'],
     en: ['Richer summon and battle sounds: real orchestral and magic recordings for the summon build-up and blast, rarity fanfares, cut-ins, ultimates and finishing blows', 'Sound credits added at the bottom of the title screen'] },
   { v: '2026.12.06.2', ja: ['召喚演出の音を一新：「どっどっど」という溜めの音をやめ、光が集まっていくようなきらめきと、和音が花開く召喚の瞬間に'], en: ['New summon sounds: the thumping build-up is gone — shimmering light gathers, then a chord blooms at the moment of summoning'] },

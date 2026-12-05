@@ -247,7 +247,7 @@ const SFX = (() => {
     const go = async d => { for (const k in d) { const bin = atob(d[k]), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
       const b = await decode(u8.buffer); if (b) { const g = k.replace(/\d+$/, ''); (SMP[g] = SMP[g] || []).push(b); } } };
     const load = (src, key) => { if (window[key]) { go(window[key]); return; } const sc = document.createElement('script'); sc.src = src; sc.async = true; sc.onload = () => window[key] && go(window[key]); document.head.appendChild(sc); };
-    load('audio/sfx.js', 'SFX_DATA'); load('audio/sfx2.js', 'SFX2_DATA'); }
+    load('audio/sfx.js', 'SFX_DATA'); load('audio/sfx2.js', 'SFX2_DATA'); load('audio/sfx3.js', 'SFX3_DATA'); }
   function smp(name, vol = 0.6, { t = 0, rate = 1, p = 0, wet = 0.25 } = {}) { const l = SMP[name]; if (!l || !l.length || !ctx) return false;
     const src = ctx.createBufferSource(); src.buffer = l[Math.floor(Math.random() * l.length)]; src.playbackRate.value = rate * (0.97 + Math.random() * 0.06);
     const g = ctx.createGain(); g.gain.value = vol; src.connect(g); out(pan(g, p), wet); src.start(t || ctx.currentTime); return g; }
@@ -485,5 +485,49 @@ const SFX = (() => {
   api.brk = function () { B0.brk(); if (X('mecha')) smp('mecha', 0.5); };
   api.hit = function (big) { B0.hit(big); if (big && X('mecha')) smp('mecha', 0.25); };
   api.rank = function (r) { B0.rank(r); if (r === 'S' && X('won')) smp('won', 0.6, { t: ctx.currentTime + 0.1, wet: 0.35 }); else if (r === 'A' && X('ach')) smp('ach', 0.55, { wet: 0.35 }); };
+  // ======== game-sound layer (効果音ラボ recordings): UI, gacha stages, weapon hits and element magic, mixed with the synth ========
+  const L0 = { tap: api.tap, select: api.select, page: api.page, open: api.open, close: api.close, reveal: api.reveal, stamp: api.stamp, swing: api.swing, elHit: api.elHit,
+    heal: api.heal, buff: api.buff, shield: api.shield, debuff: api.debuff, stun: api.stun, curse: api.curse, ko: api.ko, gaugeFull: api.gaugeFull, cast: api.cast,
+    ultCut: api.ultCut, ultBoom: api.ultBoom, finish: api.finish, brk: api.brk, rank: api.rank, riser: api.riser, tease: api.tease, cutin: api.cutin, fanfare: api.fanfare };
+  const R = () => X('u_tap');
+  api.tap = function () { if (!R()) return L0.tap(); const t = ctx.currentTime; if (t - (api._tt || 0) < 0.035) return; api._tt = t; smp('u_tap', 0.3, { wet: 0.12 }); };
+  api.select = function (i = 0, lift = 0) { if (!R()) return L0.select(i, lift); const t = ctx.currentTime, base = [76, 79, 81, 83][i % 4] + lift;
+    smp('u_ok', 0.42, { wet: 0.2 }); [0, 4, 7, 12].forEach((d, j) => bell(base + 12 + d, t + 0.05 + j * 0.035, 0.014, 0.6)); };
+  api.page = function () { if (!R()) return L0.page(); smp('u_page', 0.22, { wet: 0.1 }); };
+  api.open = function () { if (!R()) return L0.open(); smp('u_open', 0.26, { wet: 0.2 }); };
+  api.close = function () { if (!R()) return L0.close(); smp('u_close', 0.28, { wet: 0.1 }); };
+  api.reveal = function () { L0.reveal(); if (R()) smp('u_kira', 0.35, { wet: 0.4 }); };
+  api.stamp = function () { L0.stamp(); if (R()) smp('u_jean', 0.5, { wet: 0.25 }); };
+  api.swing = function (k = 0) { if (!X('b_sl')) return L0.swing(k); smp('b_sl', 0.5, { p: k % 2 ? 0.3 : -0.3, wet: 0.15 }); };
+  api.elHit = function (el, strong, crit, n = 0) { if (!X('b_hit')) return L0.elHit(el, strong, crit, n); const t = ctx.currentTime, gap = t - lastHit; lastHit = t;
+    const k = gap < 0.06 ? 0.55 : 1, p = ((n * 0.37) % 1.2) - 0.6;
+    kick(t, (crit ? 0.55 : strong ? 0.4 : 0.25) * k, master);
+    smp(crit ? 'b_sah' : strong ? 'b_hv' : 'b_hit', (crit ? 0.65 : strong ? 0.55 : 0.45) * k, { p, wet: crit ? 0.3 : 0.15 });
+    if (el) smp(el, (strong ? 0.4 : 0.28) * k, { p, wet: 0.3 }); if (crit) smp('b_sl', 0.4, { p });
+    if (crit) [2200, 3350, 5100].forEach((f, j) => tone(f, t + 0.01, 0.9 - j * 0.2, { vol: 0.025 / (j + 1), att: 0.001, wet: 0.7 })); };
+  api.heal = function () { L0.heal(); if (X('b_cure')) smp('b_cure', 0.42, { wet: 0.35 }); };
+  api.buff = function () { L0.buff(); if (X('b_up')) smp('b_up', 0.42, { wet: 0.3 }); };
+  api.shield = function () { L0.shield(); if (X('b_refl')) { smp('b_refl', 0.35, { wet: 0.35 }); smp('b_shield', 0.35); } };
+  api.debuff = function () { L0.debuff(); if (X('b_poison')) smp('b_poison', 0.38, { wet: 0.3 }); };
+  api.stun = function () { L0.stun(); if (X('e_thunder')) smp('e_thunder', 0.42, { wet: 0.3 }); };
+  api.curse = function () { L0.curse(); if (X('b_drain')) smp('b_drain', 0.38, { wet: 0.35 }); };
+  api.ko = function (foe) { L0.ko(foe); if (X('b_down')) smp('b_down', 0.45); };
+  api.gaugeFull = function () { L0.gaugeFull(); if (X('b_charge')) smp('b_charge', 0.42, { wet: 0.35 }); };
+  api.cast = function (el = 'light', big = false) { if (!X('e_' + el)) return L0.cast(el, big); B0.cast(el, big); smp('e_' + el, big ? 0.55 : 0.4, { wet: 0.35 }); if (big) smp('u_circle', 0.28, { wet: 0.4 }); };
+  api.ultCut = function (el = 'light', foe = false, two = false) { L0.ultCut(el, foe, two); if (X('b_sam')) smp('b_sam', 0.5, { wet: 0.3 }); };
+  api.ultBoom = function (el = 'light', foe = false) { L0.ultBoom(el, foe); if (X('b_exp')) { smp('b_exp', 0.45, { wet: 0.3 }); smp('b_sah', 0.5); } };
+  api.finish = function (big) { L0.finish(big); if (X('b_sah')) { smp('b_sah', 0.6, { wet: 0.3 }); smp('b_exp', 0.45, { wet: 0.3 }); } };
+  api.brk = function () { L0.brk(); if (X('b_hv')) smp('b_hv', 0.55); };
+  api.rank = function (r) { L0.rank(r); if (!R()) return; if (r === 'S' || r === 'A') smp('u_lvup', r === 'S' ? 0.5 : 0.42, { wet: 0.3 }); else smp('u_kira', 0.4, { wet: 0.3 }); };
+  api.awaken = function () { if (!X('b_gogo')) return; smp('b_gogo', 0.5, { wet: 0.2 }); smp('b_advent', 0.45, { t: ctx.currentTime + 0.1, wet: 0.3 }); };
+  api.warn = function () { if (X('b_advent')) smp('b_advent', 0.5, { wet: 0.3 }); };
+  // gacha: magic-circle deploy under the build-up, a brighter chime per rarity step, "skill" stinger on the confirmed cut-in, classic fanfares on reveal
+  api.riser = function (dur = 3.2) { L0.riser(dur); if (R()) smp('u_circle', 0.38, { wet: 0.4 }); };
+  api.tease = function (s) { L0.tease(s); if (R()) smp(['u_kira', 'u_eye', 'u_shakin', 'u_shakin', 'u_shakin'][s] || 'u_kira', 0.3 + s * 0.06, { wet: 0.35, rate: 1 + s * 0.03 }); };
+  api.cutin = function (big) { L0.cutin(big); if (R()) smp(big ? 'b_sam' : 'u_jean', 0.5, { wet: 0.3 }); };
+  api.fanfare = function (r) { L0.fanfare(r); if (!R()) return; const t = ctx.currentTime;
+    if (r === 'RARE') { smp('u_kira', 0.45, { wet: 0.4 }); smp('u_chest', 0.35); }
+    else if (r === 'EPIC') smp('u_lvup', 0.5, { wet: 0.3 });
+    else { smp('u_trump', 0.5, { wet: 0.3 }); if (r === 'GENESIS' || r === 'SECRET') smp('u_bell', 0.45, { t: t + 2.3, wet: 0.5 }); } };
   return api;
 })();

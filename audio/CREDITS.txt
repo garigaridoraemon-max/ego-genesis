@@ -20,3 +20,7 @@ Additional sound effects in audio/sfx2.js (trimmed, faded, loudness-normalized a
 - "Magic Smite" by spookymodem (CC BY 3.0) — https://opengameart.org/content/magic-smite
 - "Boom Pack 1" by dklon (CC BY 3.0) — https://opengameart.org/content/boom-pack-1
 - "Epic Amulet Item" by qubodup, from a recording by cosmicd (CC BY 3.0) — https://opengameart.org/content/epic-amulet-item
+
+[Japanese free assets — no attribution required, credited anyway]
+効果音ラボ (https://soundeffect-lab.info/) — UI / battle / magic sound effects (audio/sfx3.js)
+ぴぽや (https://pipoya.net/) — battle effect sprite animations (assets/fx/*.webp)

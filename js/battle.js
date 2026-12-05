@@ -173,7 +173,7 @@ function startBattle() {
   $('#s-battle').scrollTop = 0;
   $('#tw-e').querySelectorAll('.bu').forEach(el => el.onclick = () => { const u = uOf(el); if (u.dead || TW.busy) return; TW.target = u; SFX.tick(3); paint(); });
   paint(); const boss = BT.isBoss(TW.floor);
-  if (boss) { banner('warn', 'WARNING', T[lang].twFloor(TW.floor) + '　BOSS'); BFX.vignette('160,0,30', 0.8, 1.8); SFX.cutin(true); FX.shake(8); }
+  if (boss) { banner('warn', 'WARNING', T[lang].twFloor(TW.floor) + '　BOSS'); BFX.vignette('160,0,30', 0.8, 1.8); SFX.cutin(true); SFX.warn && SFX.warn(); FX.shake(8); }
   else { banner('start', 'BATTLE START', T[lang].twFloor(TW.floor)); SFX.cutin(false); }
   FX.flash(0.25, boss ? '255,60,80' : '255,200,160');
   if (TW.B.bond) setTimeout(() => { banner('bond', '絆 LINK', T[lang].twBond(TW.B.bond)); SFX.sparkle(); TW.B.p.forEach(m => { const e = elOf(m); if (e) { const [x, y] = center(e); BFX.heal(x, y); } }); }, boss ? 1600 : 1050);
@@ -420,7 +420,7 @@ async function events(list, fast) {
     if (e.t === 'dmg' && TW.st) { if (e.by === 'p' && C && C.u && C.u.side === 'p') TW.st.dmg.set(C.u, (TW.st.dmg.get(C.u) || 0) + e.v); if (e.by === 'p' && e.crit) TW.st.crit++; if (e.u.side === 'e' && e.u.hp <= 0) TW.st.last = e.u; }
     if (e.t === 'react' && e.by === 'p' && TW.st) TW.st.rx++;
     if (e.t === 'phase') { const J = lang === 'ja'; banner('warn', J ? '覚醒' : 'AWAKENED', J ? `${L(e.u.ch.name)}が真の力を解放した` : `${L(e.u.ch.name)} unleashes true power`);
-      SFX.cutin(true); FX.flash(0.5, '255,40,70'); FX.shake(18); BFX.vignette('80,0,20', 0.8, 1.8); BFX.burstRing(x, y, 'dark', 260); el.classList.add('awake'); rgbSplit(); await bw(fast ? 500 : 1200); continue; }
+      SFX.cutin(true); SFX.awaken && SFX.awaken(); FX.flash(0.5, '255,40,70'); FX.shake(18); BFX.vignette('80,0,20', 0.8, 1.8); BFX.burstRing(x, y, 'dark', 260); el.classList.add('awake'); rgbSplit(); await bw(fast ? 500 : 1200); continue; }
     if (e.t === 'dmg') { el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); if (e.by === 'p' && e.hits) hitCount(e.hits);
       { const ea = C && C.u ? C.u.attr : '', huge = !e.dot && e.v >= e.u.max * 0.3;
         num(e.u, e.v.toLocaleString(), (e.crit ? 'crit' : e.dot ? 'weak' : 'dmg') + (ea && !e.dot ? ' el-' + ea : '') + (huge ? ' huge' : '') + (e.rx ? ' rxn' : ''), { lbl: e.crit ? 'CRITICAL' : e.rx ? '' : '', long: huge || e.crit });

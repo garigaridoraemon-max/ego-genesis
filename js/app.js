@@ -238,6 +238,7 @@ async function summonSequence() {
   if (summoning) return; summoning = true;
   $('#sm-hint').style.display = 'none'; SFX.padStop(); cine(true);
   const c = FX.circleObj; SFX.riser(3.2);
+  if (typeof SPR !== 'undefined') { const z = Math.min(FX.W, 460); SPR.play('circle', c.x, c.y + z * 0.06, { size: z * 1.05, dur: 3.3, a: 0.8 }); }
   tween(c, 'prog', 1, 1800); tween(c, 'alpha', 1, 1200); tween(c, 'intensity', 1, 3000); tween(c, 'spin', 0.9, 3000, x => x * x);
   tween(FX, 'lines', 0.35, 1200);
   await sleep(700); FX.gather = 1; FX.shake(3);
@@ -248,6 +249,7 @@ async function summonSequence() {
   await sleep(380); FX.dim = 0;
   // climax
   FX.flash(1.2); FX.shake(28); SFX.impact();
+  if (typeof SPR !== 'undefined') { SPR.play('u_light', c.x, c.y, { size: Math.min(FX.W, 460) * 1.4, dur: 1 }); SPR.play('u_water', c.x, c.y, { size: Math.min(FX.W, 460), dur: 0.9, delay: 0.08, a: 0.7 }); }
   FX.ring(c.x, c.y, { speed: 1600, w: 10, life: 1.1 }); FX.ring(c.x, c.y, { speed: 900, w: 4, life: 1.4, c: '200,170,255' }); FX.ring(c.x, c.y, { speed: 2400, w: 16, life: 0.8, c: '255,255,255' });
   FX.burst(c.x, c.y, 300, { speed: 1000, colors: ['255,236,190', '255,255,255', '200,170,255', '255,200,120'], size: 2.6, life: 1.6, drag: 1.4 });
   FX.burst(c.x, c.y, 60, { speed: 700, colors: ['255,255,255', '255,236,190'], size: 2.4, life: 1.6, kind: 'star', drag: 1.6 });
@@ -271,6 +273,7 @@ async function summonSequence() {
     FX.burst(cx, cy, 40 + s * 50, { speed: 300 + s * 180, colors: s >= 3 ? PRISM : [RRGB[s], '255,255,255'], size: 2.2, life: 1 });
     FX.burst(cx, cy, 8 + s * 8, { speed: 260 + s * 100, colors: s >= 3 ? PRISM : [RRGB[s], '255,255,255'], size: 2, life: 1.1, kind: 'star' });
     if (s) { FX.ring(cx, cy, { speed: 700 + s * 300, w: 3 + s * 2, c: RRGB[s], prism: s >= 3 }); FX.shake(3 + s * 4); FX.flash(0.15 + s * 0.12, s >= 3 ? '255,230,255' : RRGB[s]); }
+    if (typeof SPR !== 'undefined') SPR.play('star', cx, cy, { size: 150 + s * 50, dur: 0.75, a: 0.9 });
     FX.setTint(s === 4 ? '#7a3cff' : s >= 3 ? '#ff9bf0' : ['#3f7fff', '#9b5cff', '#ffb347'][s]);
     await wait(skipFlag ? 120 : (s < top ? 640 : 380));
   }
