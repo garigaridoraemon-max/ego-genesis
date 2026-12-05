@@ -132,8 +132,10 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.06.4';
+const GAME_VER = '2026.12.06.5';
 const NEWS = [
+  { v: '2026.12.06.5', ja: ['スキルのエフェクトを技の種類ごとに個別化：審判は光の十字架、魅了はキスとハート、加速は時計の魔法陣、賭けはコイン、夢はお菓子、吸収は血の棘など、40種類以上それぞれ専用の演出に', 'さらに英霊ごとに、絵の色に合わせてエフェクトの色・形・角度が変わるので、同じ技でも英霊によって見た目が違います', '奥義は英霊ごとに専用の組み合わせ（魔法陣→連撃→大爆発）に。2回目の奥義はさらに豪華に', '効果音も技の種類ごとに専用の音を用意し、英霊ごとに音の高さ・重ねる音・短いメロディが変わるようにしました。奥義には英霊ごとの専用サウンドが鳴ります'],
+    en: ['Skill effects are now unique per skill type: crosses of light for judgement, kisses and hearts for charm, clockwork circles for haste, coins for gambles, sweets for dreams, thorns of blood for drains and more — over 40 kinds', 'Every spirit also tints and shapes its effects in the colours of its own art, so the same skill looks different on each spirit', 'Each spirit\'s Ultimate now has its own layered sequence (rune circle → flurry → giant burst); the second Ultimate is even bigger', 'New sounds for every skill type, played in each spirit\'s own pitch with its own extra layer and a short motif; each Ultimate has its own signature sound'] },
   { v: '2026.12.06.4', ja: ['エフェクトを作り直し：属性ごとの斬撃・ヒット爆発、スキル/奥義の大技エフェクト、回復の光の十字、召喚の時計仕掛けの魔法陣など、手描きアニメーション素材を追加しました', 'タップ・決定・ページ切替・宝箱・レベルアップ風の音など、ボタンや画面の効果音をソシャゲ風に一新', '斬撃・打撃・属性魔法・回復・バフ・状態異常・覚醒・ボス警告の効果音も録音素材で作り直しました'],
     en: ['Rebuilt the visual effects: hand-drawn animated slashes and hit bursts per element, big skill/ultimate bursts, a healing cross of light and a clockwork summoning circle', 'New UI sounds for taps, confirms, page turns, rewards and level-ups', 'Re-recorded battle sounds for slashes, hits, elemental magic, healing, buffs, ailments, awakening and boss warnings'] },
   { v: '2026.12.06.3', ja: ['召喚とバトルの効果音を豪華に：本物のオーケストラや魔法の録音素材で、召喚の溜め・召喚の瞬間・レア度ごとのファンファーレ・カットイン・奥義・とどめの一撃を作り直しました', '使用した効果音の作者クレジットをタイトル画面下に追加'],

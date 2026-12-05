@@ -247,7 +247,7 @@ const SFX = (() => {
     const go = async d => { for (const k in d) { const bin = atob(d[k]), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
       const b = await decode(u8.buffer); if (b) { const g = k.replace(/\d+$/, ''); (SMP[g] = SMP[g] || []).push(b); } } };
     const load = (src, key) => { if (window[key]) { go(window[key]); return; } const sc = document.createElement('script'); sc.src = src; sc.async = true; sc.onload = () => window[key] && go(window[key]); document.head.appendChild(sc); };
-    load('audio/sfx.js', 'SFX_DATA'); load('audio/sfx2.js', 'SFX2_DATA'); load('audio/sfx3.js', 'SFX3_DATA'); }
+    load('audio/sfx.js', 'SFX_DATA'); load('audio/sfx2.js', 'SFX2_DATA'); load('audio/sfx3.js', 'SFX3_DATA'); load('audio/sfx4.js', 'SFX4_DATA'); }
   function smp(name, vol = 0.6, { t = 0, rate = 1, p = 0, wet = 0.25 } = {}) { const l = SMP[name]; if (!l || !l.length || !ctx) return false;
     const src = ctx.createBufferSource(); src.buffer = l[Math.floor(Math.random() * l.length)]; src.playbackRate.value = rate * (0.97 + Math.random() * 0.06);
     const g = ctx.createGain(); g.gain.value = vol; src.connect(g); out(pan(g, p), wet); src.start(t || ctx.currentTime); return g; }
@@ -529,5 +529,48 @@ const SFX = (() => {
     if (r === 'RARE') { smp('u_kira', 0.45, { wet: 0.4 }); smp('u_chest', 0.35); }
     else if (r === 'EPIC') smp('u_lvup', 0.5, { wet: 0.3 });
     else { smp('u_trump', 0.5, { wet: 0.3 }); if (r === 'GENESIS' || r === 'SECRET') smp('u_bell', 0.45, { t: t + 2.3, wet: 0.5 }); } };
+  // ---------- per-skill / per-spirit voices: every skill kind has its own recorded layers, and every spirit plays them in its own key,
+  // with its own seeded extra layer and a short personal motif on its element's scale; every Ultimate gets its own seeded "signature" ----------
+  const hsh = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+  const sr = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const mf = m => 440 * Math.pow(2, (m - 69) / 12);
+  const EL = el => ['fire', 'water', 'wind', 'earth', 'light', 'dark'].includes(el) ? el : 'light';
+  // kind: [[sample, vol, delay s, rate], ...]  ('@' = the caster's element sample)
+  const KS = {
+    hit: [['b_hit', .45, 0], ['k_blow', .4, .04]], pierce: [['k_kat', .5, 0], ['k_qi', .42, .08]], cleave: [['b_lsl', .5, 0], ['b_sl', .35, .1, 1.1]],
+    aoe: [['k_bomb', .45, .05], ['@', .35, 0]], burn: [['k_flame', .45, 0], ['e_fire', .35, .15]], poison: [['b_poison', .5, 0], ['k_grav', .25, .1, 1.3]],
+    rand: [['b_hit', .4, 0], ['b_hit', .38, .11, 1.1], ['b_hit', .38, .22, .92], ['k_blow', .35, .3]], blood: [['b_sah', .45, 0], ['b_drain', .4, .12]],
+    nova: [['k_bexp', .45, .05], ['k_shine', .35, 0]], execute: [['b_sam', .45, 0], ['k_punch', .5, .25], ['k_ti', .35, .3]],
+    gamble: [['u_chest', .45, 0], ['u_kira', .4, .2, 1.15]], drain: [['b_drain', .48, 0], ['k_eye', .3, .15, .9]], dream: [['u_kira2', .4, 0, .8], ['k_shine', .3, .1, .85]],
+    stun: [['k_elec', .5, 0]], stunAll: [['e_thunder', .45, 0], ['k_elec', .42, .1]], freeze: [['k_ice', .48, 0], ['e_freeze', .35, .15]],
+    weak: [['k_grav', .48, 0]], silence: [['k_stcure', .42, 0, .75]], mark: [['u_eye', .45, 0], ['k_eye', .35, .1]],
+    charm: [['u_kira', .45, 0, 1.2], ['u_bell', .3, .1, 1.25]], judge: [['k_solemn', .45, 0], ['e_light', .35, .2]], blind: [['k_shine', .45, 0], ['e_dark', .3, .1]],
+    heal: [['b_cure', .48, 0]], healAll: [['b_cure', .45, 0], ['k_stcure', .32, .15]], full: [['b_cure', .45, 0], ['u_lvup', .4, .2]],
+    ward: [['b_shield', .5, 0], ['b_refl', .38, .08]], ark: [['b_refl', .45, 0], ['u_circle', .3, 0]], halve: [['k_grav', .45, 0], ['b_hv', .42, .2]],
+    taunt: [['b_advent', .45, 0], ['k_ti', .38, .1]], buffAll: [['b_up', .45, 0], ['k_stup', .38, .12]], rage: [['b_gogo', .42, 0], ['k_qi', .42, .1]],
+    recharge: [['k_gauge', .48, 0], ['b_charge', .35, .1]], haste: [['k_wind', .42, 0, 1.2], ['u_shakin', .38, .1]], revive: [['k_solemn', .42, 0], ['u_lvup', .42, .3]],
+    vanish: [['u_shakin', .42, 0, .8], ['k_wind', .3, .05, 1.35]], dispel: [['k_stcure', .48, 0]], foresee: [['u_eye', .42, 0], ['u_timp', .3, .1]],
+    blaze: [['k_flame', .45, 0], ['k_bomb', .4, .15]], tide: [['e_water', .45, 0], ['k_ice', .3, .1, .8]], gale: [['k_wind', .48, 0], ['e_wind', .35, .1]],
+    bulwark: [['b_shield', .5, 0], ['k_punch', .38, .08]], flash: [['k_shine', .45, 0], ['e_light', .38, .05]], erode: [['e_earth', .45, 0], ['k_grav', .35, .1]],
+  };
+  const EXTRA = ['k_shine', 'u_kira', 'k_eye', 'u_shakin', 'k_ti', 'k_qi', 'b_charge', 'u_kira2'];
+  function motif(el, r, n, t0, vol, step) { const E = ELS[EL(el)], sc = E.sc, start = Math.floor(r() * 3), dir = r() < 0.5 ? 1 : -1, type = ['triangle', 'sine', 'triangle'][Math.floor(r() * 3)];
+    for (let i = 0; i < n; i++) { const k = (start + dir * i * (1 + (r() < 0.3 ? 1 : 0)) + sc.length * 4) % sc.length; tone(mf(E.r + 12 + sc[k]), t0 + i * step, 0.5, { type, vol: vol * (1 - i * 0.08), att: 0.005, wet: 0.6 }); } }
+  api.skillK = function (kind, id, el, idx = 0, big = false) { if (!X('k_ti') && !X('b_hit')) return; const r = sr(hsh(id) * 7 + idx * 131 + 17), t = ctx.currentTime, rate = 0.9 + r() * 0.22;
+    const L = KS[kind] || [['@', .45, 0], ['b_hit', .35, .05]];
+    L.forEach(([n, v, d, rt = 1]) => { const nm = n === '@' ? 'e_' + EL(el) : n; if (X(nm)) smp(nm, v * (big ? 1.12 : 1), { t: t + d, rate: rt * rate, wet: 0.3, p: (r() - 0.5) * 0.4 }); });
+    const ex = EXTRA[Math.floor(r() * EXTRA.length)]; if (X(ex)) smp(ex, 0.18, { t: t + 0.08 + r() * 0.12, rate: rate * (0.9 + r() * 0.3), wet: 0.45 });
+    motif(el, r, big ? 3 : 2, t + 0.02, 0.05, 0.07); };
+  // Ultimate: one of several seeded styles, played in the spirit's own key, plus a 4–6 note personal motif and a finisher on the blast
+  const US = [[['orch', .42, 0], ['u_timp', .35, .1]], [['k_solemn', .42, 0], ['u_bell', .3, .3]], [['u_hero', .4, 0], ['u_trump', .32, .2]], [['k_ti', .42, 0], ['k_bexp', .38, .2]],
+    [['u_circle', .4, 0], ['k_shine', .35, .1]], [['k_elec', .42, 0], ['e_thunder', .35, .15]], [['k_qi', .45, 0], ['b_gogo', .32, .1]], [['spell', .4, 0], ['k_stup', .32, .2]]];
+  const UF = ['k_bexp', 'b_exp', 'k_bomb', 'k_ti', 'fimp', 'boomx'];
+  api.ultSig = function (id, el, two = false, ms = 1350) { if (!X('k_ti') && !X('orch')) return; const r = sr(hsh(id) * 13 + (two ? 7741 : 991)), t = ctx.currentTime, rate = 0.88 + r() * 0.24;
+    US[Math.floor(r() * US.length)].forEach(([n, v, d]) => X(n) && smp(n, v, { t: t + d, rate, wet: 0.35 }));
+    smp('e_' + EL(el), 0.34, { t: t + 0.25, rate, wet: 0.4 });
+    motif(el, r, two ? 6 : 4, t + 0.1, 0.06, 0.09);
+    const f = UF[Math.floor(r() * UF.length)]; if (X(f)) smp(f, 0.42, { t: t + ms / 1000 * 0.75, rate: rate * 0.95, wet: 0.3 });
+    if (two) { const f2 = UF[(UF.indexOf(f) + 2) % UF.length]; if (X(f2)) smp(f2, 0.38, { t: t + ms / 1000 * 0.9, rate, wet: 0.3 }); } };
   return api;
 })();
+
