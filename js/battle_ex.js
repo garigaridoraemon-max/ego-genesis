@@ -119,6 +119,7 @@ const BX = {
   '112': ['女帝の威光', 'Empress’s Majesty', ['critUp', 0.35, 'all'], '紅玉座・ブラッドクラウン', 'Ruby Throne: Blood Crown', ['all', 2.3, 1, 'drain', 'weak']],
   '113': ['戦場の焔心', 'Heart of the Battlefield Flame', ['critUp', 0.5, 'self'], '業火葬送・ヴァルキリーブレイズ', 'Valkyrie Blaze Requiem', ['all', 2.2, 1, 'burn', 'brk']],
   '114': ['太陽の恵み', 'Blessing of the Sun', ['regenAll', 0.07], '黄金砂漠・サンクラウン', 'Golden Desert: Sun Crown', ['all', 2.3, 1, 'burn', 'weak']],
+  '115': ['紅糸の加護', 'Crimson Thread Ward', ['evade', 0.3], '紅糸乱舞・ルージュテンペスト', 'Rouge Tempest', ['all', 2.1, 1, 'slow', 'mark']],
   '108': ['剣舞の昂り', 'Blade Dance Fervor', ['critUp', 0.5, 'self'], '焔の千刃舞', 'Thousand Blades of Flame', ['rand', 0.85, 7, 'burn']],
   S01: ['終焉観測', 'Observation of the End', ['slow', 0.8], '全ての物語の終わり', 'The End of All Stories', ['all', 3, 1, 'stun:1', 'mark']],
   S02: ['真夜中の招待状', 'Midnight Invitation', ['curse', 1.4], '十二時の鐘・永夜の舞踏会', 'Ball of Eternal Night', ['all', 2.6, 1, 'drain', 'sleep']],

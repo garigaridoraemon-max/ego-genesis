@@ -2248,6 +2248,25 @@ const CHARS = [
    {n:{ja:'女帝の眼差し',en:'Empress’s Gaze'},d:{ja:'黄金の瞳で敵1体を射すくめ、しばらく動けなくする。',en:'Pins one foe with her golden eyes, leaving it unable to move for a while.'}},
   ],
  },
+ {
+  id:'115', rarity:'EPIC', element:{ja:'風 × 紅糸',en:'Wind × Crimson Thread'}, race:{ja:'人間',en:'Human'},
+  name:{ja:'リゼット・クリムゾン',en:'Lizette Crimson'},
+  title:{ja:'紅糸の細剣士',en:'Crimson-Thread Fencer'},
+  art:'assets/chars/115.webp', thumb:'assets/chars/115_s.webp', artPos:'50% 10%',
+  palette:['#fff0f4','#ff4a6a','#2a3a8a','#0e1430'],
+  profile:{pa:86,se:30,em:76,lo:40,im:64,di:46,fr:84,ha:72,am:62,in:28,cu:78,de:60},
+  stats:{atk:7,hp:5,cost:5},
+  quote:{ja:'よーし、今日も絶好調！　紅い糸が切れないうちは、私、絶対に負けないんだから！',
+         en:'Alright, feeling great today! As long as my crimson thread holds, there’s no way I’m losing!'},
+  personality:{ja:'底抜けに明るく、思い立ったらすぐ走り出す。負けず嫌いだが、負けた相手とすぐ友達になってしまう。困っている人を見ると放っておけず、そのせいでよく寄り道をしては大事な約束に遅れる。',
+               en:'Endlessly cheerful, she dashes off the moment an idea strikes. She hates to lose, yet she makes friends with anyone who beats her. She can’t ignore someone in trouble, so she often takes detours and ends up late for important appointments.'},
+  story:{ja:'星海のほとり、雲の上に浮かぶ天空都市で生まれた細剣使い。運命の相手と結ばれているという「紅い糸」を魔力で操り、風にのせて剣を何度も舞わせる。糸の先にいる誰かを探して旅を続けているが、その相手が誰なのかは、本人もまだ知らない。',
+         en:'A fencer born in a sky city floating above the clouds on the shores of the Star Sea. With magic she wields the “crimson thread” said to bind her to her fated one, riding the wind to make her blade dance again and again. She travels in search of whoever waits at the other end of the thread, though even she doesn’t yet know who that is.'},
+  skills:[
+   {n:{ja:'紅糸の三段突き',en:'Crimson Thread Triple Thrust'},d:{ja:'風にのった細剣で、敵に3回連続で突きを放つ。',en:'Rides the wind to thrust at foes three times in a row.'}},
+   {n:{ja:'追い風のステップ',en:'Tailwind Step'},d:{ja:'追い風を起こして、味方の行動を早める。',en:'Raises a tailwind that speeds up her allies’ actions.'}},
+  ],
+ },
 ];
 
 // every spirit in the Codex (secret spirits, ids 'S..', are added later and never counted)
