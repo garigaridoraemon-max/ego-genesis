@@ -2210,6 +2210,25 @@ const CHARS = [
    {n:{ja:'魔帝の魅惑',en:'Empress’s Allure'},d:{ja:'妖しい微笑みで敵1体を魅了し、行動を乱す。',en:'Charms one foe with a bewitching smile, throwing its actions into disarray.'}},
   ],
  },
+ {
+  id:'113', rarity:'EPIC', element:{ja:'炎 × 鋼',en:'Flame × Steel'}, race:{ja:'人間',en:'Human'},
+  name:{ja:'ヴァルキア・ブレイズハート',en:'Valkia Blazeheart'},
+  title:{ja:'業火の戦将',en:'Hellfire War General'},
+  art:'assets/chars/113.webp', thumb:'assets/chars/113_s.webp', artPos:'50% 6%',
+  palette:['#ffe2d0','#ff5a28','#c0182c','#120a0a'],
+  profile:{pa:90,se:44,em:28,lo:60,im:30,di:84,fr:56,ha:34,am:80,in:52,cu:30,de:70},
+  stats:{atk:8,hp:5,cost:6},
+  quote:{ja:'背中を見せるのは、追いつけない相手にだけよ。……ついて来られるなら、来てみなさい。',
+         en:'I only show my back to those who can’t keep up. …If you can follow, then try.'},
+  personality:{ja:'口数が少なく、戦場では誰よりも冷静。部下の名前を一人残らず覚えていて、決して置き去りにしない。褒められるのが苦手で、礼を言われるとすぐに背を向けてしまう。',
+               en:'A woman of few words, and the calmest soul on any battlefield. She remembers every one of her soldiers by name and never leaves a single one behind. She is bad at accepting praise, and turns her back the moment anyone thanks her.'},
+  story:{ja:'人界の国境を守る「緋焔騎士団」の若き総大将。十七の時、燃え落ちる砦に一人残って千の敵を食い止め、その時に負った肩の傷が今も赤く熱を帯びている。炎をまとうハルバード「残火」は、その戦いで倒れた師から受け継いだもの。彼女が振り返らずに歩く戦場には、いつも勝利の火柱だけが残る。',
+         en:'The young commander-in-chief of the “Scarlet Flame Knights” who guard the borders of the Human Realm. At seventeen she stayed alone in a burning fortress and held back a thousand foes; the scar on her shoulder from that day still glows red with heat. Her flame-wreathed halberd, “Last Ember,” was inherited from her mentor, who fell in that battle. On every battlefield she walks away from without looking back, only pillars of victorious fire remain.'},
+  skills:[
+   {n:{ja:'業火の薙ぎ',en:'Hellfire Sweep'},d:{ja:'燃えるハルバードで薙ぎ払い、狙った敵に大ダメージ。周りの敵にも炎が届く。',en:'Sweeps her burning halberd, dealing heavy damage to one foe and scorching those around it.'}},
+   {n:{ja:'焔槍の烙印',en:'Brand of the Flame Spear'},d:{ja:'敵1体に炎の烙印を刻み、やけどで継続ダメージを与える。',en:'Brands one foe with fire, burning it for damage over time.'}},
+  ],
+ },
 ];
 
 // every spirit in the Codex (secret spirits, ids 'S..', are added later and never counted)
