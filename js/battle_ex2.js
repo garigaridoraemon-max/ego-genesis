@@ -120,6 +120,7 @@ const BX2 = {
   '113': ['焔槍乱舞', 'Flame Spear Frenzy', ['combo', 0.6, 4], '焦土の残り火', 'Embers of Scorched Earth', ['detonate', 1.5]],
   '114': ['黄金の泉', 'Golden Spring', ['healAll', 0.7], '砂塵の舞', 'Dance of Dust', ['aoe', 0.9], '太陽女帝・ソーラーエンプレス', 'Sun Empress: Solar Empress', ['all', 3.5, 1, 'burn', 'stun:1', 'brk']],
   '115': ['疾風の連突き', 'Gale Thrust Flurry', ['combo', 0.6, 4], '結び目のほどけ', 'Knot Unraveled', ['detonate', 1.5]],
+  '116': ['制圧射撃', 'Suppressing Fire', ['combo', 0.55, 4], '魔導榴弾', 'Magitech Grenade', ['detonate', 1.5]],
   '108': ['焔刃の連舞', 'Flame Blade Dance', ['combo', 0.55, 5], '剣舞の終幕', 'Dance Finale', ['detonate', 1.5]],
   S01: ['観測不能', 'Unobservable', ['evade', 0.35], '時間崩壊', 'Time Collapse', ['detonate', 1.8], '終焉観測・オメガポイント', 'Omega Point', ['all', 4.0, 1, 'stun:1', 'mark', 'exec:0.25']],
   S02: ['舞踏の誘い', 'Dance Invitation', ['combo', 0.6, 4], '零時の鐘', 'Midnight Bell', ['sleep', 0.6, 'one'], '永夜舞踏・ラストワルツ', 'Last Waltz', ['all', 3.8, 1, 'sleep', 'drain', 'curse']],

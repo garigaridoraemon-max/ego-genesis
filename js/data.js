@@ -2286,6 +2286,25 @@ const CHARS = [
    {n:{ja:'追い風のステップ',en:'Tailwind Step'},d:{ja:'追い風を起こして、味方の行動を早める。',en:'Raises a tailwind that speeds up her allies’ actions.'}},
   ],
  },
+ {
+  id:'116', rarity:'EPIC', element:{ja:'機 × 紅',en:'Machine × Crimson'}, race:{ja:'人間',en:'Human'},
+  name:{ja:'ノワール・アッシュフォード',en:'Noir Ashford'},
+  title:{ja:'紅鏃隊の魔導銃兵',en:'Magigunner of the Crimson Arrowheads'},
+  art:'assets/chars/116.webp', thumb:'assets/chars/116_s.webp', artPos:'50% 6%',
+  palette:['#f4e8e8','#e0283c','#8a8a96','#100c0e'],
+  profile:{pa:58,se:68,em:32,lo:86,im:36,di:82,fr:60,ha:40,am:64,in:72,cu:50,de:76},
+  stats:{atk:8,hp:4,cost:6},
+  quote:{ja:'動かないで。……ほら、もう当たってる。私が片目を閉じたら、それが最後の合図よ。',
+         en:'Don’t move. …See? You’re already hit. When I close one eye, that’s your final signal.'},
+  personality:{ja:'無口でクール、狙った獲物は決して外さない。任務中は一切笑わず、片目を閉じて狙いを定めた瞬間には、もう勝負がついている。部下には厳しいが、戦いが終わると黙って全員分の温かいスープを用意している。',
+               en:'Quiet and cool, she never misses what she aims at. She never smiles on duty, and by the moment she closes one eye to take aim, the fight is already decided. She is strict with her squad, but when the fighting is over she quietly makes warm soup for every one of them.'},
+  story:{ja:'機界の国境を守る魔導銃兵部隊「紅鏃隊」の大尉。下向きの矢じりの部隊章は「放った矢は必ず落ちる」という誓いを表している。顔の傷は、魔導兵器の暴走から仲間をかばった時のもの。廃墟となった要塞の旗の下で、彼女は今日も一発で戦いを終わらせる機会を待っている。',
+         en:'Captain of the “Crimson Arrowheads,” a magigunner unit guarding the borders of the Machine Realm. Their downward arrowhead insignia stands for an oath: “every arrow loosed must land.” The scar on her face came from shielding her comrades when a magitech weapon ran wild. Beneath the banners of a ruined fortress, she waits once more for the chance to end a battle with a single shot.'},
+  skills:[
+   {n:{ja:'紅鏃の連射',en:'Crimson Arrowhead Burst'},d:{ja:'魔導ライフルで敵に4連射を浴びせる。',en:'Fires a four-round burst from her magitech rifle.'}},
+   {n:{ja:'照準固定',en:'Target Lock'},d:{ja:'敵1体に照準を合わせ、受けるダメージを増やす。',en:'Locks onto one foe, making it take more damage.'}},
+  ],
+ },
 ];
 
 // every spirit in the Codex (secret spirits, ids 'S..', are added later and never counted)

@@ -71,7 +71,7 @@ const FAC = {
   AB: { ja: '深淵', en: 'the Abyss', tj: '深淵の盟約者', te: 'Pactbearer of the Abyss', c: '#c44dff', ids: [2,9,16,22,31,43,47,49,50,59,74,76,77,86,98,103,110,112] },
   DR: { ja: '竜域', en: 'the Dragon Realm', tj: '竜の友', te: 'Dragonfriend', c: '#ff7a3c', ids: [3,10,17,18,35,36,52,55,60,64,70,75,82,85] },
   SY: { ja: '幻獣郷', en: 'the Fae Lands', tj: '幻獣郷の守り手', te: 'Warden of the Fae Lands', c: '#7dffc4', ids: [4,11,21,24,25,41,51,56,57,58,80,89,90,94,96,104,106] },
-  MK: { ja: '機界', en: 'the Machine Realm', tj: '機界の技師長', te: 'Chief Engineer of the Machine Realm', c: '#6fd6ff', ids: [5,12,28,32,33,37,44,62,66,79,83,87,95,97] },
+  MK: { ja: '機界', en: 'the Machine Realm', tj: '機界の技師長', te: 'Chief Engineer of the Machine Realm', c: '#6fd6ff', ids: [5,12,28,32,33,37,44,62,66,79,83,87,95,97,116] },
   AS: { ja: '星海', en: 'the Star Sea', tj: '星海の旅人', te: 'Voyager of the Star Sea', c: '#8f8cff', ids: [6,13,23,27,38,39,40,46,67,68,69,71,88,92,115] },
   HU: { ja: '人界', en: 'the Human Realm', tj: '人界の英雄', te: 'Hero of the Human Realm', c: '#ffd88a', ids: [7,14,19,30,42,48,53,61,72,78,84,93,99,100,105,107,108,113,114] },
 };
