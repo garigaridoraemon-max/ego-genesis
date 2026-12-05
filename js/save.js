@@ -132,8 +132,9 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.06.8';
+const GAME_VER = '2026.12.06.9';
 const NEWS = [
+  { v: '2026.12.06.9', ja: ['新たな英霊「クロウリア・ルナフェザー」（No.111・LEGEND・闇×月）が降臨。天界を追われた鴉翼の剣姫。黒羽の剣閃と鴉羽の嵐、2つの奥義は刃・闇・月の専用エフェクトと効果音つき'], en: ['A new Spirit arrives: Crowlia Lunafeather (No.111, LEGEND, Shadow × Moon), the Raven-Winged Sword Princess cast out of Celestium. Her skills and both finishers have their own blade, shadow and moon effects and sounds'] },
   { v: '2026.12.06.8', ja: ['新たな英霊「セルペンティナ・ヴェイル」（No.110・EPIC・毒×夜）が降臨。翠毒の刃と月下の処刑で敵を追い詰める暗殺女帝。スキルは毒・月・刃の専用エフェクトと効果音つき'], en: ['A new Spirit arrives: Serpentina Veil (No.110, EPIC, Venom × Night), the Emerald-Venom Queen of Assassins. Her skills have their own venom, moon and blade effects and sounds'] },
   { v: '2026.12.06.7', ja: ['エフェクト素材を16種類追加：花吹雪・音の波紋・黄金の剣・稲妻の柱・魔法陣・氷の閃光・桃色の渦・気の爆発など。花・音・月・魂・結晶・恋などのテーマが専用の演出に', '効果音を51種類追加：属性ごとの魔法音、聖なる光、重力、地割れ、ハープ、鈴、振り子時計、コイン、心音、居合など。テーマごとに「詠唱の音」「命中の音」「奥義のフィニッシュ音」をすべて専用に', '一部の効果音（炎・氷・電撃・刀など約20種）が鳴っていなかった不具合を修正', 'エフェクトが重なっても白く飛ばず、色が残るように調整'],
     en: ['16 new effect sprites: flower storms, sound ripples, golden swords, lightning pillars, mandalas, ice flashes and more, so flower, sound, moon, spirit, crystal and love themes get their own visuals', '51 new sound effects: per-element magic, holy light, gravity, quakes, harp, bells, pendulum clock, coins, heartbeat, iaido and more; every theme now has its own cast, impact and Ultimate finisher sounds', 'Fixed about 20 sound effects (flame, ice, electric, katana…) that were not playing', 'Stacked effects keep their colour instead of washing out to white'] },

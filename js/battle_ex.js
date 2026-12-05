@@ -115,6 +115,7 @@ const BX = {
   '106': ['深海の子守歌', 'Deep Sea Lullaby', ['sleep', 0.5, 'one'], 'セイレーンの大合唱', 'Siren Chorus', ['all', 1.9, 1, 'sleep', 'weak']],
   '107': ['予告状', 'Calling Card', ['markAll', 0.6], '怪盗黒薔薇・全部いただき', 'Black Rose Heist', ['all', 2, 1, 'dispel', 'crit']],
   '110': ['夜霧の身のこなし', 'Nightmist Poise', ['evade', 0.3], '翠毒葬送・ナイトヴェノム', 'Night Venom Requiem', ['all', 2.1, 1, 'curse', 'weak']],
+  '111': ['堕天の誇り', 'Pride of the Fallen', ['critUp', 0.5, 'self'], '黒翼葬送・ルナレクイエム', 'Black-Wing Luna Requiem', ['all', 2.4, 1, 'weak', 'brk']],
   '108': ['剣舞の昂り', 'Blade Dance Fervor', ['critUp', 0.5, 'self'], '焔の千刃舞', 'Thousand Blades of Flame', ['rand', 0.85, 7, 'burn']],
   S01: ['終焉観測', 'Observation of the End', ['slow', 0.8], '全ての物語の終わり', 'The End of All Stories', ['all', 3, 1, 'stun:1', 'mark']],
   S02: ['真夜中の招待状', 'Midnight Invitation', ['curse', 1.4], '十二時の鐘・永夜の舞踏会', 'Ball of Eternal Night', ['all', 2.6, 1, 'drain', 'sleep']],

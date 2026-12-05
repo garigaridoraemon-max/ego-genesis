@@ -2172,6 +2172,25 @@ const CHARS = [
    {n:{ja:'月下の処刑',en:'Execution Under the Moon'},d:{ja:'弱った敵1体にとどめを刺す。敵の体力が少ないほど威力が上がる。',en:'Finishes off a weakened foe. The lower its HP, the stronger the blow.'}},
   ],
  },
+ {
+  id:'111', rarity:'LEGEND', element:{ja:'闇 × 月',en:'Shadow × Moon'}, race:{ja:'堕天使',en:'Fallen Angel'},
+  name:{ja:'クロウリア・ルナフェザー',en:'Crowlia Lunafeather'},
+  title:{ja:'鴉翼の剣姫',en:'Raven-Winged Sword Princess'},
+  art:'assets/chars/111.webp', thumb:'assets/chars/111_s.webp', artPos:'50% 6%',
+  palette:['#f6e4ea','#d01e3c','#3a42a8','#08081a'],
+  profile:{pa:52,se:78,em:34,lo:70,im:42,di:88,fr:40,ha:46,am:66,in:84,cu:32,de:86},
+  stats:{atk:9,hp:7,cost:8},
+  quote:{ja:'剣を抜く理由なら、もう聞き飽きたわ。……来なさい。満月が沈むまでなら、相手をしてあげる。',
+         en:'I’ve grown tired of hearing reasons to draw a sword. …Come, then. I’ll humor you until the full moon sets.'},
+  personality:{ja:'物静かで誇り高く、感情をほとんど表に出さない。一度交わした誓いは命に代えても守り抜く。冷たく見えるが、弱き者が剣を向けられると黙っていられない。満月の夜だけ、ほんの少しだけ饒舌になる。',
+               en:'Quiet and proud, she rarely lets her feelings show. She will keep a vow once sworn, even at the cost of her life. She seems cold, yet she cannot stay silent when a blade is turned on the weak. Only on full-moon nights does she become a little talkative.'},
+  story:{ja:'かつて天界の騎士団を率いた白翼の剣姫。主君の罪をかばって天を追われ、その翼は月の光を浴びて鴉のような黒に染まった。いまは崩れた大聖堂を独りで守り、満月の夜にだけ現れる「黒羽の騎士」として語られている。天界へ戻る道は閉ざされたが、彼女は今も、かつての誓いの言葉を一日も欠かさず唱え続けている。',
+         en:'Once the white-winged sword princess who led Celestium’s order of knights. She was cast out of the heavens for shielding her lord’s sin, and under the moonlight her wings turned black as a raven’s. Now she guards a ruined cathedral alone, told of in tales as the “Black-Feather Knight” who appears only on full-moon nights. The road back to Celestium is closed, yet not a single day passes without her reciting her old oath.'},
+  skills:[
+   {n:{ja:'黒羽の剣閃',en:'Black Feather Sweep'},d:{ja:'大剣を薙ぎ払い、狙った敵に大ダメージ。周りの敵にも斬撃が届く。',en:'Sweeps her greatsword, dealing heavy damage to one foe and slashing those around it.'}},
+   {n:{ja:'鴉羽の嵐',en:'Raven Feather Storm'},d:{ja:'黒い羽根の嵐を巻き起こし、敵全体を切り裂く。',en:'Whips up a storm of black feathers that cuts every foe.'}},
+  ],
+ },
 ];
 
 // every spirit in the Codex (secret spirits, ids 'S..', are added later and never counted)
