@@ -246,11 +246,12 @@ const SFX = (() => {
   function loadSmp() { if (smpReq || !ctx) return; smpReq = true;
     const go = async d => { for (const k in d) { const bin = atob(d[k]), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
       const b = await decode(u8.buffer); if (b) { const g = k.replace(/\d+$/, ''); (SMP[g] = SMP[g] || []).push(b); } } };
-    if (window.SFX_DATA) { go(window.SFX_DATA); return; }
-    const sc = document.createElement('script'); sc.src = 'audio/sfx.js'; sc.async = true; sc.onload = () => window.SFX_DATA && go(window.SFX_DATA); document.head.appendChild(sc); }
+    const load = (src, key) => { if (window[key]) { go(window[key]); return; } const sc = document.createElement('script'); sc.src = src; sc.async = true; sc.onload = () => window[key] && go(window[key]); document.head.appendChild(sc); };
+    load('audio/sfx.js', 'SFX_DATA'); load('audio/sfx2.js', 'SFX2_DATA'); }
   function smp(name, vol = 0.6, { t = 0, rate = 1, p = 0, wet = 0.25 } = {}) { const l = SMP[name]; if (!l || !l.length || !ctx) return false;
     const src = ctx.createBufferSource(); src.buffer = l[Math.floor(Math.random() * l.length)]; src.playbackRate.value = rate * (0.97 + Math.random() * 0.06);
-    const g = ctx.createGain(); g.gain.value = vol; src.connect(g); out(pan(g, p), wet); src.start(t || ctx.currentTime); return true; }
+    const g = ctx.createGain(); g.gain.value = vol; src.connect(g); out(pan(g, p), wet); src.start(t || ctx.currentTime); return g; }
+  const X = n => !!(SMP[n] && SMP[n].length && ctx);   // a recorded sample is ready
   const api = {
     init,
     get muted() { return muted; },
@@ -445,5 +446,44 @@ const SFX = (() => {
     close() { if (!ctx) return; const t = ctx.currentTime; smp('swish', 0.12, { rate: 0.9, wet: 0.4 }); nz(t, 0.18, { vol: 0.05, f0: 4000, f1: 700, q: 1.2, wet: 0.3, sw: 1 }); tone(N(79), t, 0.25, { vol: 0.025, att: 0.004, wet: 0.5 }); },
     screen() { if (!ctx) return; const t = ctx.currentTime; nz(t, 0.45, { vol: 0.07, f0: 400, f1: 6000, q: 1, wet: 0.6, sw: 1 }); tone(N(62), t + 0.2, 0.9, { vol: 0.03, att: 0.05, wet: 0.9 }); tone(N(69), t + 0.24, 0.9, { vol: 0.025, att: 0.05, wet: 0.9 }); },
   };
+  // ======== recorded cinematic layer (CC-BY; see audio/CREDITS.txt). Falls back to the synth versions above until loaded ========
+  const S0 = { riser: api.riser, impact: api.impact, fanfare: api.fanfare, cutin: api.cutin, tease: api.tease };
+  api.riser = function (dur = 3.2) { if (!X('rise')) return S0.riser(dur); const t = ctx.currentTime, end = t + dur * 0.9;
+    // the riser swells to its peak right at the "breath" before the blast, then is cut to silence
+    const st = Math.max(0, end - 2.95), g = smp('rise', 0.95, { t: st, wet: 0.35 }); if (g) { g.gain.setValueAtTime(0.95, end - 0.04); g.gain.linearRampToValueAtTime(0.0001, end + 0.03); }
+    if (st > t + 0.05) smp('shine', 0.25, { wet: 0.7 });
+    const P = [0, 2, 4, 7, 9]; let x = 0.2, gap = 0.3, k = 0;
+    while (x < dur * 0.9 - 0.06) { bell(86 + P[k % 5] + 12 * (Math.floor(k / 5) % 2), t + x, 0.008 + 0.012 * x / dur, 0.6); x += gap; gap = Math.max(0.05, gap * 0.88); k++; } };
+  api.impact = function () { if (!X('orch')) return S0.impact(); const t = ctx.currentTime; api.duck(0.25, 3);
+    smp('orch', 0.9, { wet: 0.35 }); smp('boomx', 0.8, { wet: 0.2 }); smp('fimp', 0.4, { wet: 0.3 }); smp('gong', 0.35, { wet: 0.8 });
+    smp('shine', 0.45, { t: t + 0.25, wet: 0.7 }); tone(N(26), t, 2.2, { type: 'sine', vol: 0.3, att: 0.004, glide: 0.5, wet: 0.1 }); };
+  api.tease = function (s) { if (!X('spell')) return S0.tease(s); const t = ctx.currentTime, root = [62, 67, 71, 74, 70][s];
+    smp('glass', 0.14 + s * 0.06, { rate: 1 + s * 0.12, wet: 0.6 }); if (s >= 1) smp(s >= 2 ? 'spellb' : 'spell', 0.18 + s * 0.08, { wet: 0.5 });
+    if (s >= 2) smp('shine', 0.25 + s * 0.08, { wet: 0.7 }); if (s >= 3) { smp('boomx', 0.5, { wet: 0.3 }); smp('gong', 0.45, { wet: 0.8 }); }
+    [0, 4, 7, 12].forEach((d, j) => bell(root + d + 12, t + j * 0.045, 0.035 + s * 0.008, 1 + s * 0.3)); };
+  api.cutin = function (big) { if (!X('smite')) return S0.cutin(big); const t = ctx.currentTime;
+    smp('smite', big ? 0.7 : 0.5, { wet: 0.4 }); smp('boomx', big ? 0.7 : 0.45, { t: t + 0.3 }); smp('gong', big ? 0.45 : 0.3, { t: t + 0.32, wet: 0.8 });
+    if (big) { smp('orch', 0.6, { t: t + 0.3, wet: 0.35 }); smp('shine', 0.35, { t: t + 0.4, wet: 0.7 }); } };
+  api.fanfare = function (r) { if (!X('won')) return S0.fanfare(r); const t = ctx.currentTime + 0.02;
+    if (r === 'RARE') { smp('shine', 0.55, { wet: 0.6 }); [74, 78, 81, 86].forEach((m, j) => bell(m, t + j * 0.08, 0.05)); return; }
+    if (r === 'EPIC') { smp('ach', 0.8, { wet: 0.35 }); smp('shine', 0.4, { wet: 0.7 }); smp('boomx', 0.4); return; }
+    smp('won', 0.85, { wet: 0.35 }); smp('boomx', 0.6); smp('shine', 0.5, { t: t + 0.2, wet: 0.7 }); smp('gong', 0.4, { wet: 0.8 });
+    if (r === 'GENESIS' || r === 'SECRET') { smp('orch', 0.8, { t: t + 2.3, wet: 0.4 }); smp('boomx', 0.7, { t: t + 2.3 }); smp('fimp', 0.35, { t: t + 2.3 }); smp('shine', 0.55, { t: t + 2.6, wet: 0.8 }); } };
+  // battle: recorded layers on top of the existing hits (the synth brass/choir drop out once the orchestra is loaded)
+  const B0 = { cast: api.cast, ultCut: api.ultCut, ultBoom: api.ultBoom, finish: api.finish, brk: api.brk, hit: api.hit, rank: api.rank };
+  api.cast = function (el = 'light', big = false) { B0.cast(el, big); if (X('spell')) smp(big ? 'spellb' : 'spell', big ? 0.42 : 0.26, { wet: 0.4 }); };
+  api.ultCut = function (el = 'light', foe = false, two = false) { if (!X('smite')) return B0.ultCut(el, foe, two); const t = ctx.currentTime, E = ELS[el] || ELS.light, r = foe ? E.r - 1 : E.r; api.duck(0.22, two ? 4.4 : 3.4);
+    smp('smite', 0.7, { wet: 0.4 }); E.sc.forEach((sd, j) => bell(r + 12 + sd, t + j * 0.1, 0.025, 0.8));
+    const h = t + 0.72; smp('orch', foe ? 0.55 : 0.7, { t: h, wet: 0.35, rate: foe ? 0.85 : 1 }); smp('boomx', 0.7, { t: h }); smp('gong', 0.4, { t: h, wet: 0.7 });
+    tone(N(r - 36), h, 2.2, { vol: 0.3, att: 0.004, glide: 0.55, wet: 0.15 });
+    if (two) { smp('fimp', 0.5, { t: t + 1.25 }); smp('shine', 0.5, { t: t + 1.3, wet: 0.8 }); }
+    for (let j = 0; j < 12; j++) bell(r + 24 + E.sc[j % E.sc.length] + 12 * (j >> 3), h + 0.1 + j * 0.05, 0.016, 1.2); };
+  api.ultBoom = function (el = 'light', foe = false) { B0.ultBoom(el, foe); if (X('fimp')) { smp('fimp', 0.5, { wet: 0.3 }); if (el === 'fire') smp('firec', 0.45); else smp('mecha', 0.35); } };
+  api.finish = function (big) { if (!X('orch')) return B0.finish(big); const t = ctx.currentTime; api.duck(0.2, big ? 5 : 3);
+    smp('fimp', 0.6, { wet: 0.3 }); smp('boomx', 0.8); smp('mecha', 0.45); tone(N(26), t, 2.2, { vol: 0.35, att: 0.004, glide: 0.55, wet: 0.15 });
+    smp('orch', big ? 0.8 : 0.6, { t: t + 0.45, wet: 0.4 }); smp('shine', 0.45, { t: t + 0.7, wet: 0.8 }); };
+  api.brk = function () { B0.brk(); if (X('mecha')) smp('mecha', 0.5); };
+  api.hit = function (big) { B0.hit(big); if (big && X('mecha')) smp('mecha', 0.25); };
+  api.rank = function (r) { B0.rank(r); if (r === 'S' && X('won')) smp('won', 0.6, { t: ctx.currentTime + 0.1, wet: 0.35 }); else if (r === 'A' && X('ach')) smp('ach', 0.55, { wet: 0.35 }); };
   return api;
 })();

@@ -10,3 +10,13 @@ Downloaded from OpenGameArt.org, trimmed, normalized and re-encoded. Attribution
 - https://opengameart.org/content/10-impactshield-blocks  by StarNinjas  (CC0)
 - https://opengameart.org/content/glass-break  by (unlisted)  (CC0)
 - https://opengameart.org/content/energy-drain  by qubodup  (CC0)
+
+Additional sound effects in audio/sfx2.js (trimmed, faded, loudness-normalized and re-encoded), used under Creative Commons Attribution:
+- "Free Cinematic Sound Effects" by Gregor Quendel (CC BY 4.0) — https://opengameart.org/content/free-cinematic-sound-effects
+- "Orchestral Stinger - Dramatic Entrance" by tcarisland (CC BY 4.0) — https://opengameart.org/content/orchestral-stinger-dramatic-entrance
+- "Won! (orchestral winning jingle)" by spuispuin (CC BY 4.0) — https://opengameart.org/content/won-orchestral-winning-jingle
+- "Fantasy Sound Effects Library" by Little Robot Sound Factory (CC BY 3.0) — www.littlerobotsoundfactory.com — https://opengameart.org/content/fantasy-sound-effects-library
+- "Magic SFX Sample" by ViRiX (CC BY 3.0) — https://opengameart.org/content/magic-sfx-sample
+- "Magic Smite" by spookymodem (CC BY 3.0) — https://opengameart.org/content/magic-smite
+- "Boom Pack 1" by dklon (CC BY 3.0) — https://opengameart.org/content/boom-pack-1
+- "Epic Amulet Item" by qubodup, from a recording by cosmicd (CC BY 3.0) — https://opengameart.org/content/epic-amulet-item

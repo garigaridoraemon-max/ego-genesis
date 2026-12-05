@@ -112,6 +112,17 @@ function openXfer() {
   const _al = applyLang; applyLang = function () { const r = _al(); const x = $('#btn-xfer'); if (x) x.textContent = sv('xfer'); return r; };
 })();
 
+// ---------- sound credits (CC-BY sound effects need visible attribution) ----------
+const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0)', 'tcarisland — Orchestral Stinger: Dramatic Entrance (CC BY 4.0)', 'spuispuin — Won! orchestral jingle (CC BY 4.0)',
+  'Little Robot Sound Factory — Fantasy Sound Effects Library (CC BY 3.0) www.littlerobotsoundfactory.com', 'ViRiX — Magic SFX Sample (CC BY 3.0)', 'spookymodem — Magic Smite (CC BY 3.0)',
+  'dklon — Boom Pack 1 (CC BY 3.0)', 'qubodup / cosmicd — Epic Amulet Item (CC BY 3.0)', 'rubberduck, untamedpixels, JaggedStone, qubodup, artisticdude, StarNinjas — CC0 sound effects'];
+(function mountCredits() {
+  const w = $('#s-title [data-i="disclaimer"]'); if (!w) return;
+  const b = document.createElement('button'); b.className = 'snd-cred'; b.textContent = '♪ Sound Credits';
+  b.onclick = () => { SFX.tap(); openModal(`<p class="gild" style="font-size:18px;font-weight:800">${lang === 'ja' ? '効果音クレジット' : 'Sound Credits'}</p><p class="dim small">${lang === 'ja' ? '以下の素材を、加工（切り出し・音量調整）して使用しています。すべて OpenGameArt.org より。' : 'Used with edits (trimming, levels). All from OpenGameArt.org.'}</p><ul class="cred-l">${SND_CREDITS.map(x => `<li>${esc(x)}</li>`).join('')}</ul><button class="btn-ghost" id="mclose">${esc(t('close'))}</button>`); };
+  w.after(b);
+})();
+
 // ---------- home-screen app (only when the page is opened directly, not inside claude.ai) ----------
 (function pwa() {
   let top = false; try { top = window.top === window; } catch (e) {}
@@ -121,8 +132,10 @@ function openXfer() {
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.06.2';
+const GAME_VER = '2026.12.06.3';
 const NEWS = [
+  { v: '2026.12.06.3', ja: ['召喚とバトルの効果音を豪華に：本物のオーケストラや魔法の録音素材で、召喚の溜め・召喚の瞬間・レア度ごとのファンファーレ・カットイン・奥義・とどめの一撃を作り直しました', '使用した効果音の作者クレジットをタイトル画面下に追加'],
+    en: ['Richer summon and battle sounds: real orchestral and magic recordings for the summon build-up and blast, rarity fanfares, cut-ins, ultimates and finishing blows', 'Sound credits added at the bottom of the title screen'] },
   { v: '2026.12.06.2', ja: ['召喚演出の音を一新：「どっどっど」という溜めの音をやめ、光が集まっていくようなきらめきと、和音が花開く召喚の瞬間に'], en: ['New summon sounds: the thumping build-up is gone — shimmering light gathers, then a chord blooms at the moment of summoning'] },
   { v: '2026.12.06', ja: ['「今日の召喚」が「今日の占い」に生まれ変わりました。性格ではなく「今日のあなた」を占う、60問以上の新しい問いから毎日3問', '占い結果で「いつものあなた」と「今日のあなた」を比べて表示。ラッキーアクションとラッキーカラーも', '占いで降りてきた「今日の守護英霊」は、その日のうち試練の塔で HP・攻撃 +20%、奥義ゲージ +30', '効果音を調整：音割れを解消し、アビリティやカットインの「サー」という音と、召喚時の声のような音をなくしました'],
     en: ['“Today’s Summon” is now “Today’s Fortune”: three questions a day about today, drawn from 60+ new ones', 'Your fortune compares “usual you” with “today’s you”, with a lucky action and colour', 'Today’s Guardian Spirit gets HP & ATK +20% and +30 ult gauge in the Tower until midnight', 'Sound fixes: no more clipping, no hiss on skills and cut-ins, and no voice-like drone when summoning'] },
