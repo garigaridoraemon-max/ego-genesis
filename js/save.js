@@ -121,8 +121,9 @@ function openXfer() {
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.05';
+const GAME_VER = '2026.12.05.2';
 const NEWS = [
+  { v: '2026.12.05.2', ja: ['試練の塔の戦闘曲を新曲「Radiant Will」に変更しました'], en: ['New battle music for the Tower: "Radiant Will"'] },
   { v: '2026.12.05', ja: ['魂の診断が30問 → 20問になりました（全ての位相をバランスよく測れるよう厳選）',
       'アプリを離れて戻ったときに音楽が鳴らなくなる問題を修正',
       '診断結果は、あなたの性格に一番近い英霊が出るように調整（結果画面に「共鳴した位相」を表示）',
