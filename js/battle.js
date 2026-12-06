@@ -323,11 +323,13 @@ async function ultCut(u, fast, two) {
   const TH = typeof SKTH !== 'undefined' ? SKTH.ult(u, two) : null, S = TH ? TH.sig : SIGFX.sig(u.ch), foe = u.side === 'e', ul = two ? u.ul2 : u.ul, ci = document.createElement('div'); ci.className = `ultcut ${foe ? 'foe' : ''} ${two ? 'two' : ''}`;
   ci.style.setProperty('--u1', `rgb(${S.c[0]})`); ci.style.setProperty('--u2', `rgb(${S.c[1]})`); ci.style.setProperty('--u3', `rgb(${S.dark})`);
   const gl = S.gl.join(' ');
+  // the spirit's own line for this Ultimate (player side only: enemies are shadows and stay silent)
+  const LN = !foe && typeof ULT_LINES !== 'undefined' && ULT_LINES[u.ch.id], line = LN ? (two && LN[2] ? (lang === 'ja' ? LN[2] : LN[3]) : (lang === 'ja' ? LN[0] : LN[1])) : '';
   ci.innerHTML = `<div class="uc-bg"></div><div class="uc-gl">${esc((gl + ' ').repeat(14))}</div>
     <div class="uc-art">${u.ch.art ? `<img src="${esc(u.ch.art)}" alt="" style="object-position:${esc(u.ch.artPos || '50% 10%')}">` : ''}</div>
-    <div class="uc-txt"><small>${foe ? '⚠ ' : '✦ '}${esc(unitName(u))}${foe ? ' ⚠' : ' ✦'}</small>${two ? `<em class="uc-two">${lang === 'ja' ? '真 奥 義' : 'TRUE ULTIMATE'}</em>` : ''}<b>${esc(L(ul.n))}</b></div><i class="uc-flash"></i>`;
+    <div class="uc-txt"><small>${foe ? '⚠ ' : '✦ '}${esc(unitName(u))}${foe ? ' ⚠' : ' ✦'}</small>${two ? `<em class="uc-two">${lang === 'ja' ? '真 奥 義' : 'TRUE ULTIMATE'}</em>` : ''}<b>${esc(L(ul.n))}</b>${line ? `<p class="uc-line">${esc(/^[「“]/.test(line) ? line : lang === 'ja' ? `「${line}」` : `“${line}”`)}</p>` : ''}</div><i class="uc-flash"></i>`;
   $('#s-battle').appendChild(ci); SFX.ultCut(TH ? TH.se : u.attr, foe, two); FX.flash(0.4, S.c[2]); FX.shake(two ? 10 : 6);
-  await bw(fast ? 700 : two ? 1900 : 1500); ci.classList.add('out'); SFX.whoosh(); setTimeout(() => ci.remove(), 450);
+  await bw((fast ? 700 : two ? 1900 : 1500) + (line ? (fast ? 500 : 900) : 0)); ci.classList.add('out'); SFX.whoosh(); setTimeout(() => ci.remove(), 450);
 }
 const RXN = { vapor: ['蒸発', 'VAPORIZE', '255,150,90'], wildfire: ['延焼', 'WILDFIRE', '255,120,40'], magma: ['溶岩', 'MAGMA', '255,90,30'], frost: ['凍結', 'FREEZE', '150,225,255'],
   mire: ['泥濘', 'QUAGMIRE', '170,140,90'], sandstorm: ['砂嵐', 'SANDSTORM', '230,200,130'], annihilate: ['対消滅', 'ANNIHILATION', '235,205,255'], radiance: ['聖輝', 'RADIANCE', '255,240,170'], corrode: ['侵蝕', 'CORROSION', '180,90,230'] };

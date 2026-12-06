@@ -788,6 +788,8 @@ html[lang=en] .qz-o{font-size:16px}
 .ultcut .uc-txt{position:absolute;left:0;right:0;bottom:9%;text-align:center;animation:ucTxt .6s .25s cubic-bezier(.2,1.4,.3,1) both}
 .ultcut .uc-txt small{display:block;font-size:12px;letter-spacing:.45em;color:#fff;text-shadow:0 0 8px var(--u1)}
 .ultcut .uc-txt b{display:block;font-family:var(--disp);font-weight:900;font-size:clamp(20px,7vw,40px);letter-spacing:.08em;line-height:1.2;padding:4px 10px;color:#fff;text-shadow:0 0 6px #000,0 0 22px var(--u1),0 0 44px var(--u2)}
+.ultcut .uc-line{margin:8px auto 0;max-width:92%;padding:6px 12px;font-size:clamp(13px,3.9vw,17px);line-height:1.55;color:#fff;font-weight:700;letter-spacing:.04em;text-shadow:0 0 4px #000,0 0 10px #000,0 0 18px var(--u1);background:linear-gradient(90deg,transparent,rgba(0,0,0,.55) 15%,rgba(0,0,0,.55) 85%,transparent);animation:ucLine .5s .55s ease-out both;word-break:keep-all;overflow-wrap:anywhere}
+@keyframes ucLine{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .ultcut .uc-flash{position:absolute;inset:0;background:#fff;animation:ucFlash .5s ease-out both}
 .ultcut.foe .uc-bg{background:radial-gradient(ellipse at 40% 45%,#5a0010,#100008 70%)}
 .ultcut.foe .uc-art img{filter:saturate(.6) contrast(1.2) brightness(.8) hue-rotate(-10deg)}
