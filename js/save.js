@@ -132,8 +132,14 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.06.30';
+const GAME_VER = '2026.12.06.31';
 const NEWS = [
+  { v: '2026.12.06.31', ja: ['【セミオート／フルオート】戦闘のオートボタンを押すたびに「セミオート → フルオート → 手動」と切り替わります',
+    '・セミオート（金色）：自動で戦い、ときどきクイズが出ます。正解するとスキル強化やボスの大技を防げます',
+    '・フルオート（青色）：クイズなしで最後まで自動で戦います。手軽ですが、クイズのボーナスはありません'],
+    en: ['Semi-auto / Full auto: each tap of the Auto button switches Semi-auto → Full auto → manual',
+    '• Semi-auto (gold): fights by itself with a quiz now and then; right answers power up skills or block boss moves',
+    '• Full auto (blue): fights to the end with no quizzes; easy, but no quiz bonuses'] },
   { v: '2026.12.06.30', ja: ['ゲームを閉じて戻ったあと、音が鳴らないままになることがあったのを直しました'], en: ['Fixed sound sometimes staying silent after leaving the game and coming back'] },
   { v: '2026.12.06.29', ja: ['【オートでもクイズ】オート中もクイズが出るようになりました',
     '・味方がスキルを使うとき（だいたい5回に2回。2回続けては出ません）→ 正解：スキルの威力1.5倍＋詠唱コンボ+1＋SP+1・奥義ゲージ+10　／　不正解・時間切れ：いつもの威力で発動、詠唱コンボは0に戻る',

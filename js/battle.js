@@ -10,7 +10,7 @@ Object.assign(T.ja, {
   twFloor: n => `第${n}層`, twBoss: 'BOSS', twFoes: 'この層の敵', twTeam: '出撃する英霊（3体まで）',
   twPickHint: '下の英霊をタップして編成。もう一度タップで外せます。', twBonus: p => `図鑑ボーナス　全員の力 +${p}%`,
   twBonusHint: '図鑑の英霊が増えるほど、出撃する全員が強くなります。', twHelper: '助っ人', twHelperHint: '空いた枠には助っ人が入ります。',
-  twStart: '戦闘開始', twAtk: '攻撃', twCd: n => `あと${n}`, twAuto: 'オート', twTapFoe: '敵をタップして狙いを変更',
+  twStart: '戦闘開始', twAtk: '攻撃', twCd: n => `あと${n}`, twAuto: 'オート', twSemi: 'セミオート', twFull: 'フルオート', twSemiOn: 'セミオート：自動で戦い、ときどきクイズが出ます', twFullOn: 'フルオート：クイズなしで最後まで自動で戦います', twTapFoe: '敵をタップして狙いを変更',
   twYourTurn: 'あなたのターン', twFoeTurn: '敵のターン', twStunned: n => `${n}は動けない！`,
   twWin: '勝利', twLose: '敗北', twFirst: '初回突破報酬', twRepeat: '再挑戦報酬', twNext: '次の層へ', twRetry: 'もう一度挑む', twToTeam: '編成を変える', twExit: '塔の入口へ',
   twLoseHint: '回復や全体攻撃を持つ英霊を混ぜたり、図鑑を増やしたりすると突破しやすくなります。',
@@ -41,7 +41,7 @@ Object.assign(T.en, {
   twFloor: n => `Floor ${n}`, twBoss: 'BOSS', twFoes: 'Foes on this floor', twTeam: 'Your party (up to 3)',
   twPickHint: 'Tap a spirit below to add it. Tap again to remove.', twBonus: p => `Codex bonus: all spirits +${p}%`,
   twBonusHint: 'The more spirits in your codex, the stronger your whole party.', twHelper: 'Ally', twHelperHint: 'Empty slots are filled by a guest ally.',
-  twStart: 'Begin battle', twAtk: 'Attack', twCd: n => `${n} more`, twAuto: 'Auto', twTapFoe: 'Tap a foe to change target',
+  twStart: 'Begin battle', twAtk: 'Attack', twCd: n => `${n} more`, twAuto: 'Auto', twSemi: 'Semi-auto', twFull: 'Full auto', twSemiOn: 'Semi-auto: fights by itself, with a quiz now and then', twFullOn: 'Full auto: fights to the end with no quizzes', twTapFoe: 'Tap a foe to change target',
   twYourTurn: 'Your turn', twFoeTurn: 'Enemy turn', twStunned: n => `${n} cannot move!`,
   twWin: 'Victory', twLose: 'Defeat', twFirst: 'First-clear reward', twRepeat: 'Reward', twNext: 'Next floor', twRetry: 'Try again', twToTeam: 'Change party', twExit: 'Tower entrance',
   twLoseHint: 'Mix in spirits that heal or strike all foes, or grow your codex to become stronger.',
@@ -82,7 +82,9 @@ BFX.init();
   $('#s-hall').after(sec);
   $('#btn-tw-back').onclick = () => { SFX.tap(); if (TW.B && !TW.B.over) { TW.B.over = 'quit'; renderPrep(); } else openHall(); };
   $('#tw-spd').onclick = () => { TW.spd = TW.spd === 2 ? 1 : 2; store.set('eg_spd', TW.spd); SFX.tick(TW.spd === 2 ? 8 : 2); paintAuto(); };
-  $('#tw-auto').onclick = () => { TW.auto = !TW.auto; SFX.tick(TW.auto ? 6 : 0); paintAuto(); if (TW.auto && TW.actor && !TW.busy) playerAct(null); };
+  // オート → セミオート（クイズあり）→ フルオート（クイズなし）→ 手動 …
+  $('#tw-auto').onclick = () => { if (!TW.auto) { TW.auto = true; TW.full = false; } else if (!TW.full) TW.full = true; else { TW.auto = false; TW.full = false; }
+    SFX.tick(TW.auto ? (TW.full ? 8 : 6) : 0); paintAuto(); if (TW.auto) log(t(TW.full ? 'twFullOn' : 'twSemiOn')); if (TW.auto && TW.actor && !TW.busy) playerAct(null); };
   // hall panel
   const _rh = renderHall;
   renderHall = function () { _rh();
@@ -95,7 +97,7 @@ BFX.init();
 })();
 // battle speed: ×2 halves every battle pause (animations keep their own pace)
 const bw = ms => wait(ms / (TW.spd || 1));
-function paintAuto() { const sp = $('#tw-spd'); if (sp) { TW.spd = TW.spd || store.get('eg_spd', 1); sp.textContent = '▶' + (TW.spd === 2 ? '▶ ×2' : ' ×1'); sp.classList.toggle('on', TW.spd === 2); sp.style.visibility = TW.B && !TW.B.over ? 'visible' : 'hidden'; } const b = $('#tw-auto'); b.textContent = t('twAuto'); b.classList.toggle('on', TW.auto); b.style.visibility = TW.B && !TW.B.over ? 'visible' : 'hidden'; }
+function paintAuto() { const sp = $('#tw-spd'); if (sp) { TW.spd = TW.spd || store.get('eg_spd', 1); sp.textContent = innerWidth < 380 ? (TW.spd === 2 ? '▶▶' : '▶') : '▶' + (TW.spd === 2 ? '▶ ×2' : ' ×1'); sp.classList.toggle('on', TW.spd === 2); sp.style.visibility = TW.B && !TW.B.over ? 'visible' : 'hidden'; } const b = $('#tw-auto'); b.textContent = !TW.auto ? t('twAuto') : lang !== 'ja' && innerWidth < 380 ? (TW.full ? 'Full' : 'Semi') : t(TW.full ? 'twFull' : 'twSemi'); b.classList.toggle('on', !!TW.auto); b.classList.toggle('full', !!(TW.auto && TW.full)); b.style.visibility = TW.B && !TW.B.over ? 'visible' : 'hidden'; }
 
 function openTower() {
   TW.floor = Math.min(BT.MAX_FLOOR, twBest() + 1);
@@ -173,7 +175,7 @@ function startBattle() {
   if (owned.size < 3) helpers(3 - team.length).forEach(c => team.push(BT.unit(c, 'p', 1, 'helper')));
   TW.B = BT.battle(team, BT.foesOf(TW.floor, CHARS)); bless(TW.B.p); TW.target = null; TW.gauge = 0; TW.st = { dmg: new Map(), hits: 0, rx: 0, crit: 0, ult: 0, last: null };
   SFX.bgm(floorBgm(TW.floor));
-  $('#tw-h').textContent = T[lang].twFloor(TW.floor) + (BT.isBoss(TW.floor) ? '　' + t('twBoss') : ''); paintAuto();
+  $('#tw-h').innerHTML = esc(T[lang].twFloor(TW.floor)) + (BT.isBoss(TW.floor) ? ` <small class="tw-hb">${esc(t('twBoss'))}</small>` : ''); paintAuto();
   $('#tw').innerHTML = `<div class="tw-field">
       <div class="tw-row foes" id="tw-e">${TW.B.e.map(u => unitHTML(u)).join('')}</div>
       <div class="tw-mid"><p class="tw-phase" id="tw-phase"></p><p class="tw-log" id="tw-log"></p><div class="tw-hits" id="tw-hits"></div></div>
@@ -277,7 +279,7 @@ async function playerAct(a) {
   if (a === null && (TW.gauge || 0) >= 3) a = 'ougi';   // on auto, a full chant combo fires the Team Ultimate by itself
   if (a === null) { const d = BT.think(B, u, true); a = d.a; tg = d.target;
     // on auto, a skill now and then still asks a chant quiz (about 2 in 5, never twice in a row)
-    if (typeof a === 'number' && u.sk[a]) { TW.aq = (TW.aq || 0) + 1; if (TW.aq >= 2 && Math.random() < 0.4) { TW.aq = 0;
+    if (typeof a === 'number' && u.sk[a] && !TW.full) { TW.aq = (TW.aq || 0) + 1; if (TW.aq >= 2 && Math.random() < 0.4) { TW.aq = 0;
       const ok = await QUIZ.ask('chant'); if (TW.B !== B) return; TW.gauge = ok ? Math.min(3, (TW.gauge || 0) + 1) : 0; pow = ok ? 1.5 : 1; TW.qzOk = ok; } } }
   else if (a === 'ougi') { TW.gauge = 0; B.sp.p = BT.SP_MAX; }
   else if (a === 'ult2') { const ok = await QUIZ.ask('ult'); if (TW.B !== B) return; pow = ok ? 1.3 : 1; if (ok) TW.gauge = Math.min(3, (TW.gauge || 0) + 1); }
@@ -300,7 +302,7 @@ async function foePhase() {
     const d = BT.resolve(B, u);
     const big = (u.tag === 'boss' && d.a !== 'atk') || d.a === 'ult2';
     if (big) { BFX.vignette('170,0,30', 0.7, 1.4); }
-    if (big) { log(`${unitName(u)}${lang === 'ja' ? 'が力を溜めている…！' : ' gathers power…!'}`); await bw(500);
+    if (big && !(TW.auto && TW.full)) { log(`${unitName(u)}${lang === 'ja' ? 'が力を溜めている…！' : ' gathers power…!'}`); await bw(500);
       const ok = await QUIZ.ask('boss'); if (TW.B !== B) return;
       if (ok) { if (d.a === 'ult' || d.a === 'ult2') u.ug = 45; else u.sk[d.a].cd = (BT.CD[u.sk[d.a].k] || 3) + 1; TW.gauge = Math.min(3, (TW.gauge || 0) + 1); log(t('qzParry')); const el = elOf(u); if (el) { const [x, y] = center(el); FX.ring(x, y, { c: '160,220,255', prism: true, speed: 700 }); } SFX.stamp(); paint(); await bw(800); continue; }
       TW.gauge = 0; }

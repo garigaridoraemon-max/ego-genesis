@@ -293,7 +293,7 @@ const SFX = (() => {
       if (!mode) { synthOff(); stopFile(); return; }
       if (TRACKS[mode] && !failed[mode]) { synthOff(); playFile(mode); } else { stopFile(); startBgm(); } prefetch(...(NEXT[mode] || [])); },
     prefetch(m) { prefetch(m); },
-    state() { return { st: ctx && ctx.state, g: master ? +master.gain.value.toFixed(3) : null, broken }; },
+    state() { return { st: ctx && ctx.state, g: master ? +master.gain.value.toFixed(3) : null, broken, bgm: fileNow && fileNow.mode, playing: !!(fileNow && fileNow.src), synth: bgmOn }; },
     // answer i on question q: pentatonic ladder climbs with progress, every 5th answer a chord blooms
     answer(i, q) { if (!ctx) return; const t = ctx.currentTime, P = [0, 2, 4, 7, 9], k = q % 10, m = 69 + P[k % 5] + 12 * Math.floor(k / 5);
       // a clean confirm click (the old layer used a glass sample, but that group is glass-BREAK recordings, so some picks crackled)

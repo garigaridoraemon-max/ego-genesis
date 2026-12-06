@@ -26,7 +26,7 @@ const TUT = (() => {
       ['.tw-sp', 'SP（スキルポイント）', '◆の数だけスキルが使えます。通常攻撃で+1、防御で+2たまります。', 'SP', 'Skills cost the ◆ shown on them. A normal attack adds 1 SP, guarding adds 2.'],
       ['#tw-acts', '行動を選ぶ', '攻撃・防御・スキルから選びます。奥義ゲージが100%になると、その英霊だけの奥義が撃てます。', 'Choose an action', 'Pick an attack, guard or a skill. At 100% ult gauge, the spirit can unleash its own Ultimate.'],
       ['#tw-p', '味方のゲージ', '緑がHP、白い線がブレイク、下の細いゲージが奥義ゲージです。敵のブレイクゲージを削りきると大ダメージのチャンス。', 'Your party', 'Green is HP, the white line is break, and the thin bar is the ult gauge. Empty a foe’s break gauge for a big damage window.'],
-      ['#tw-auto', 'オートと倍速', '慣れてきたらオートや×2で、サクサク進められます。', 'Auto and speed', 'Once you get the hang of it, Auto and ×2 speed keep things moving.'],
+      ['#tw-auto', 'オートと倍速', 'オートを押すたびに「セミオート（自動で戦い、ときどきクイズ）」→「フルオート（クイズなし）」→「手動」と切り替わります。×2で倍速にもできます。', 'Auto and speed', 'Each tap of Auto switches Semi-auto (fights by itself, with a quiz now and then) → Full auto (no quizzes) → manual. ×2 doubles the speed.'],
     ],
     forge: [
       ['.fg-inv', '持っているアイテム', '💠霊晶はレベル上げに、属性の紋章は限界突破に使います。', 'Your items', '💠 Soul Crystals raise levels; elemental crests break level caps.'],
