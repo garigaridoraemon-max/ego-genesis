@@ -473,9 +473,9 @@ const SFX = (() => {
   // battle: recorded layers on top of the existing hits (the synth brass/choir drop out once the orchestra is loaded)
   const B0 = { cast: api.cast, ultCut: api.ultCut, ultBoom: api.ultBoom, finish: api.finish, brk: api.brk, hit: api.hit, rank: api.rank };
   api.cast = function (el = 'light', big = false) { B0.cast(el, big); if (X('spell')) smp(big ? 'spellb' : 'spell', big ? 0.42 : 0.26, { wet: 0.4 }); };
-  api.ultCut = function (el = 'light', foe = false, two = false) { if (!X('smite')) return B0.ultCut(el, foe, two); const t = ctx.currentTime, E = ELS[el] || ELS.light, r = foe ? E.r - 1 : E.r; api.duck(0.22, two ? 4.4 : 3.4);
-    smp('smite', 0.7, { wet: 0.4 }); E.sc.forEach((sd, j) => bell(r + 12 + sd, t + j * 0.1, 0.025, 0.8));
-    const h = t + 0.72; smp('boomx', 0.7, { t: h }); if (X('k_ti')) smp('k_ti', foe ? 0.45 : 0.55, { t: h, wet: 0.3, rate: foe ? 0.88 : 1 }); if (X('k_eye')) smp('k_eye', 0.4, { t: h + 0.05, wet: 0.5 });
+  api.ultCut = function (el = 'light', foe = false, two = false) { if (!X('boomx')) return; const t = ctx.currentTime, E = ELS[el] || ELS.light, r = foe ? E.r - 1 : E.r; api.duck(0.22, two ? 4.4 : 3.4);
+    if (X('b_lsl')) smp('b_lsl', 0.4, { rate: 0.75, wet: 0.25 });   // no smite whine / chime run / eye glint (pachislot-like, by request)
+    const h = t + 0.72; smp('boomx', 0.7, { t: h }); if (X('k_ti')) smp('k_ti', foe ? 0.45 : 0.55, { t: h, wet: 0.3, rate: foe ? 0.88 : 1 });
     tone(N(r - 36), h, 2.2, { vol: 0.3, att: 0.004, glide: 0.55, wet: 0.15 });
     if (two) { smp('fimp', 0.5, { t: t + 1.25 }); smp('shine', 0.5, { t: t + 1.3, wet: 0.8 }); }
     for (let j = 0; j < 12; j++) bell(r + 24 + E.sc[j % E.sc.length] + 12 * (j >> 3), h + 0.1 + j * 0.05, 0.016, 1.2); };
@@ -520,12 +520,15 @@ const SFX = (() => {
   api.finish = function (big) { L0.finish(big); if (X('b_sah')) { smp('b_sah', 0.6, { wet: 0.3 }); smp('b_exp', 0.45, { wet: 0.3 }); } };
   api.brk = function () { L0.brk(); if (X('b_hv')) smp('b_hv', 0.55); };
   api.rank = function (r) { L0.rank(r); if (!R()) return; if (r === 'S' || r === 'A') smp('u_lvup', r === 'S' ? 0.5 : 0.42, { wet: 0.3 }); else smp('u_kira', 0.4, { wet: 0.3 }); };
-  api.awaken = function () { if (!X('b_gogo')) return; smp('b_gogo', 0.5, { wet: 0.2 }); smp('b_advent', 0.45, { t: ctx.currentTime + 0.1, wet: 0.3 }); };
-  api.warn = function () { if (X('b_advent')) smp('b_advent', 0.5, { wet: 0.3 }); };
+  api.awaken = function () { if (!X('b_gogo')) return; smp('b_gogo', 0.5, { wet: 0.2 }); if (X('u_timp')) smp('u_timp', 0.45, { t: ctx.currentTime + 0.1, wet: 0.3 }); };
+  api.warn = function () { if (X('u_timp')) { const t = ctx.currentTime; smp('u_timp', 0.5, { t: t + 0.05, rate: 0.85, wet: 0.3 }); smp('u_timp', 0.42, { t: t + 0.4, rate: 0.8, wet: 0.3 }); } };
   // gacha: magic-circle deploy under the build-up, a brighter chime per rarity step, "skill" stinger on the confirmed cut-in, classic fanfares on reveal
   api.riser = function (dur = 3.2) { L0.riser(dur); if (R()) smp('u_circle', 0.38, { wet: 0.4 }); };
   api.tease = function (s) { L0.tease(s); if (R()) smp(['u_kira', 'u_eye', 'u_shakin', 'u_shakin', 'u_shakin'][s] || 'u_kira', 0.3 + s * 0.06, { wet: 0.35, rate: 1 + s * 0.03 }); };
-  api.cutin = function (big) { L0.cutin(big); if (!R()) return; smp(big ? 'b_sam' : 'u_shakin', big ? 0.5 : 0.36, { wet: 0.3 }); if (big && X('k_eye')) smp('k_eye', 0.38, { t: ctx.currentTime + 0.3, wet: 0.5 }); };
+  // cut-in (battle start / skill banner): no glints or "kyuiin" (felt like a pachislot by request) — a low swoosh and a deep drum only
+  api.cutin = function (big) { if (!X('boomx')) return; const t = ctx.currentTime;
+    if (X('b_lsl')) smp('b_lsl', big ? 0.34 : 0.26, { rate: 0.8, wet: 0.2 }); smp('boomx', big ? 0.5 : 0.34, { t: t + 0.12, rate: 0.9 });
+    if (big && X('u_timp')) smp('u_timp', 0.42, { t: t + 0.12, wet: 0.25 }); };
   api.fanfare = function (r) { L0.fanfare(r); if (!R()) return; const t = ctx.currentTime;
     if (r === 'RARE') { smp('u_kira', 0.45, { wet: 0.4 }); smp('u_chest', 0.35); }
     else if (r === 'EPIC') smp('u_lvup', 0.5, { wet: 0.3 });
@@ -542,15 +545,15 @@ const SFX = (() => {
     aoe: [['k_bomb', .45, .05], ['@', .35, 0]], burn: [['k_flame', .45, 0], ['e_fire', .35, .15]], poison: [['b_poison', .5, 0], ['k_grav', .25, .1, 1.3]],
     rand: [['b_hit', .4, 0], ['b_hit', .38, .11, 1.1], ['b_hit', .38, .22, .92], ['k_blow', .35, .3]], blood: [['b_sah', .45, 0], ['b_drain', .4, .12]],
     nova: [['k_bexp', .45, .05], ['k_shine', .35, 0]], execute: [['b_sam', .45, 0], ['k_punch', .5, .25], ['k_ti', .35, .3]],
-    gamble: [['u_chest', .45, 0], ['u_kira', .4, .2, 1.15]], drain: [['b_drain', .48, 0], ['k_eye', .3, .15, .9]], dream: [['u_twinkle', .4, 0, .8], ['k_shine', .3, .1, .85]],
+    gamble: [['u_chest', .45, 0], ['u_kira', .4, .2, 1.15]], drain: [['b_drain', .48, 0]], dream: [['u_twinkle', .4, 0, .8], ['k_shine', .3, .1, .85]],
     stun: [['k_elec', .5, 0]], stunAll: [['e_thunder', .45, 0], ['k_elec', .42, .1]], freeze: [['k_ice', .48, 0], ['e_freeze', .35, .15]],
-    weak: [['k_grav', .48, 0]], silence: [['k_stcure', .42, 0, .75]], mark: [['u_eye', .45, 0], ['k_eye', .35, .1]],
+    weak: [['k_grav', .48, 0]], silence: [['k_stcure', .42, 0, .75]], mark: [['k_kat', .45, 0], ['k_blow', .3, .1]],
     charm: [['u_kira', .45, 0, 1.2], ['u_bell', .3, .1, 1.25]], judge: [['k_solemn', .45, 0], ['e_light', .35, .2]], blind: [['k_shine', .45, 0], ['e_dark', .3, .1]],
     heal: [['b_cure', .48, 0]], healAll: [['b_cure', .45, 0], ['k_stcure', .32, .15]], full: [['b_cure', .45, 0], ['u_lvup', .4, .2]],
     ward: [['b_shield', .5, 0], ['b_refl', .38, .08]], ark: [['b_refl', .45, 0], ['k_shine', .3, .05]], halve: [['k_grav', .45, 0], ['b_hv', .42, .2]],
-    taunt: [['b_advent', .45, 0], ['k_ti', .38, .1]], buffAll: [['b_up', .45, 0], ['k_stup', .38, .12]], rage: [['b_gogo', .42, 0], ['k_blow', .4, .1]],
-    recharge: [['k_gauge', .48, 0], ['b_charge', .35, .1]], haste: [['k_wind', .42, 0, 1.2], ['u_shakin', .38, .1]], revive: [['k_solemn', .42, 0], ['u_lvup', .42, .3]],
-    vanish: [['u_shakin', .42, 0, .8], ['k_wind', .3, .05, 1.35]], dispel: [['k_stcure', .48, 0]], foresee: [['u_eye', .42, 0], ['u_timp', .3, .1]],
+    taunt: [['b_gogo', .42, 0], ['k_blow', .36, .1]], buffAll: [['b_up', .45, 0], ['k_stup', .38, .12]], rage: [['b_gogo', .42, 0], ['k_blow', .4, .1]],
+    recharge: [['k_gauge', .48, 0], ['b_charge', .35, .1]], haste: [['k_wind', .42, 0, 1.2]], revive: [['k_solemn', .42, 0], ['u_lvup', .42, .3]],
+    vanish: [['k_wind', .42, 0, 1.1]], dispel: [['k_stcure', .48, 0]], foresee: [['k_solemn', .4, 0], ['u_timp', .3, .1]],
     blaze: [['k_flame', .45, 0], ['k_bomb', .4, .15]], tide: [['e_water', .45, 0], ['k_ice', .3, .1, .8]], gale: [['k_wind', .48, 0], ['e_wind', .35, .1]],
     bulwark: [['b_shield', .5, 0], ['k_punch', .38, .08]], flash: [['k_shine', .45, 0], ['e_light', .38, .05]], erode: [['e_earth', .45, 0], ['k_grav', .35, .1]],
   };
@@ -565,9 +568,9 @@ const SFX = (() => {
     L.forEach(([n, v, d, rt = 1]) => { const nm = n === '@' ? 'e_' + EL(el) : n; if (X(nm)) smp(nm, v * (big ? 1.12 : 1), { t: t + d, rate: rt * rate, wet: 0.3, p: (r() - 0.5) * 0.4 }); });
     motif(th ? th.el : el, r, big ? 3 : 2, t + 0.02, 0.05, 0.07); };
   // Ultimate: a seeded opening, the theme's own sound layers, a motif in the theme's key, and a finisher of the theme's element
-  const US = [[['b_sam', .42, 0], ['u_timp', .32, .1]], [['k_solemn', .42, 0], ['u_bell', .3, .3]], [['k_eye', .4, 0], ['k_shine', .32, .2]], [['k_ti', .42, 0], ['k_bexp', .38, .2]],
+  const US = [[['b_sam', .42, 0], ['u_timp', .32, .1]], [['k_solemn', .42, 0], ['u_bell', .3, .3]], [['k_solemn', .4, 0], ['k_bexp', .32, .2]], [['k_ti', .42, 0], ['k_bexp', .38, .2]],
     [['k_shine', .4, 0], ['u_bell', .3, .2]], [['k_elec', .42, 0], ['e_thunder', .35, .15]], [['b_gogo', .42, 0], ['k_bexp', .32, .1]], [['spell', .4, 0], ['k_stup', .32, .2]]];
-  const UST = [[['b_sam', .42, 0], ['u_timp', .32, .1]], [['k_solemn', .4, 0]], [['k_ti', .42, 0], ['k_eye', .3, .2]], [['k_solemn', .4, 0], ['u_bell', .3, .3]], [['spell', .4, 0], ['k_stup', .32, .2]]];
+  const UST = [[['b_sam', .42, 0], ['u_timp', .32, .1]], [['k_solemn', .4, 0]], [['k_ti', .42, 0], ['k_bexp', .3, .2]], [['k_solemn', .4, 0], ['u_bell', .3, .3]], [['spell', .4, 0], ['k_stup', .32, .2]]];
   const UF = ['k_bexp', 'b_exp', 'k_bomb', 'k_ti', 'fimp', 'boomx'];
   const UFT = { fire: ['k_bexp', 'e_fire'], thunder: ['e_thunder', 'k_elec'], freeze: ['e_freeze', 'glass'], water: ['e_water', 'k_bomb'], wind: ['e_wind', 'boomx'], earth: ['k_bomb', 'e_earth'], light: ['boomx', 'e_light'], dark: ['b_exp', 'e_dark'] };
   api.ultSig = function (id, el, two = false, ms = 1350, th = null) { if (!X('k_ti') && !X('orch')) return; const r = sr(hsh(id) * 13 + (two ? 7741 : 991)), t = ctx.currentTime, rate = 0.9 + r() * 0.2, hit = t + ms / 1000 * 0.75;
