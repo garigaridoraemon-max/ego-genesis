@@ -287,9 +287,12 @@ const BT = (() => {
 
   function battle(team, foes) {
     const BB = { p: team, e: foes, turn: 1, side: 'p', over: null, parry: { p: 0, e: 0 }, hits: { p: 0, e: 0 }, chain: { p: 0, e: 0 }, bond: 0, sp: { p: 4, e: 4 } };
-    if (typeof LINKS !== 'undefined') { const ids = team.map(u => u.ch.id); let n = 0;
-      for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) if ((LINKS.by[ids[i]] || []).includes(ids[j])) n++;
-      BB.bond = n; if (n) team.forEach(u => { u.atk *= 1 + 0.08 * n; u.ug = Math.min(u.ugMax, 25 * n); }); }
+    // bonds: only the bonded spirits themselves get a small lift (+6% attack, +20 ult gauge, once however many bonds they share),
+    // so a bonded team is a little stronger and gets the Bond Arte, but never so much stronger that it crowds out every other team
+    BB.pairs = []; BB.bondUsed = {};
+    if (typeof LINKS !== 'undefined') { const bonded = new Set();
+      for (let i = 0; i < team.length; i++) for (let j = i + 1; j < team.length; j++) if ((LINKS.by[team[i].ch.id] || []).includes(team[j].ch.id)) { BB.pairs.push([team[i], team[j]]); bonded.add(team[i]); bonded.add(team[j]); }
+      BB.bond = BB.pairs.length; bonded.forEach(u => { u.atk *= 1.06; u.ug = Math.min(u.ugMax, u.ug + 20); }); }
     for (const side of ['p', 'e']) { const l = BB[side], hp = l.reduce((s, u) => s + (u.pas.auraHp || 0), 0); if (hp) l.forEach(u => { u.max = Math.round(u.max * (1 + hp)); u.hp = u.max; }); }
     return BB;
   }
@@ -367,6 +370,7 @@ const BT = (() => {
     tg.dead = true; tg.hp = 0; tg.sh = 0; tg.stun = 0; tg.brk = 0; tg.broken = 0; tg.guard = 0; tg.dot = tg.dotT = 0; tg.taunt = 0; ev.push({ t: 'ko', u: tg });
     if (tg.pas.rebirth && !tg.used.rebirth) { tg.used.rebirth = 1; tg.reborn = 1; ev.push({ t: 'soon', u: tg }); }
     alive(mates(tg)).forEach(m => { if (m.pas.avenger) { m.atk *= 1 + m.pas.avenger; ev.push({ t: 'buff', u: m }); } });
+    (B.pairs || []).forEach(([a, b]) => { const m = a === tg ? b : b === tg ? a : null; if (m && !m.dead && !m.oath) { m.oath = 1; m.atk *= 1.15; gain(m, 30); ev.push({ t: 'oath', u: m, by: tg }); } });
     if (tg.pas.deathBurst) alive(rivals(tg)).forEach(f => hurt(tg, f, tg.pas.deathBurst, ev, { noThorns: true }));
     if (tg.pas.deathWeak) alive(rivals(tg)).forEach(f => { if (!f.pas.unshaken) { f.weak = 0.3; f.weakT = 2; ev.push({ t: 'weak', u: f }); } });
     if (tg.pas.deathHeal) alive(mates(tg)).forEach(m => mend(m, m.max * tg.pas.deathHeal, ev));
@@ -398,6 +402,7 @@ const BT = (() => {
     if (!foes.length) return ev;
     if (which === 'ult2' && (!u.ul2 || u.ug < 200)) which = 'ult';
     if (which === 'ult' && u.ug < 100) which = 'atk';
+    if (which === 'bond') { const p = bondOf(B, u); if (p) return bondAct(u, p, ev); which = u.ug >= 100 ? 'ult' : 'atk'; }
     if (which === 'ult' || which === 'ult2') { if (!target || target.dead || target.side === u.side) target = foes[0]; return ultAct(u, target, ev, which === 'ult2'); }
     if (typeof which === 'number' && u.side === 'p' && u.sk[which] && costOf(u.sk[which]) > B.sp.p) which = 'atk';
     if (u.blind) { u.blind = 0; ev.push({ t: 'use', u, a: 'atk' }, { t: 'miss', u }); return ev; }
@@ -526,6 +531,23 @@ const BT = (() => {
     }
     followUp(u, ev); return ev;
   }
+  // Bond Arte: two bonded spirits strike together. It spends the user's full gauge and half the partner's, once per pair per battle:
+  // about as strong as the gauge it uses, so it is a flourish for bonded teams rather than a reason to always field them
+  const pairKey = (a, b) => [a.ch.id, b.ch.id].sort().join('-');
+  function bondOf(BB, u) { if (!BB || !BB.pairs || u.dead || u.ug < 100) return null;
+    for (const [a, b] of BB.pairs) { const p = a === u ? b : b === u ? a : null; if (p && !p.dead && p.ug >= 50 && !BB.bondUsed[pairKey(u, p)]) return p; } return null; }
+  const BN = { ja: ['比翼', '双華', '連理', '双星', '共鳴', '契環', '連舞', '双刃'], en: ['Twin Wings', 'Twin Blossoms', 'Entwined Roots', 'Twin Stars', 'Resonance', 'Oath Ring', 'Twin Dance', 'Twin Blades'] };
+  function bondName(a, b, lang) { const [x, y] = [a, b].sort((p, q) => p.id < q.id ? -1 : 1); let h = 0; for (const c of x.id + y.id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    const ex = c => c.element.ja.split(/\s*×\s*/)[0].slice(0, 1), ee = c => c.element.en.split(/\s*×\s*/)[0];
+    return lang === 'ja' ? `絆奥義・${ex(x)}${ex(y)}${BN.ja[h % 8]}` : `Bond Arte: ${ee(x)}-${ee(y)} ${BN.en[h % 8]}`; }
+  function bondAct(u, p, ev) {
+    const en = rivals(u); B.bondUsed[pairKey(u, p)] = 1;
+    ev.push({ t: 'use', u, a: 'bond', p }); u.ug = Math.max(0, u.ug - 100); p.ug = Math.max(0, p.ug - 50);
+    alive(en).forEach(f => hurt(u, f, 1.6, ev, { brk: 35 }));
+    alive(en).forEach(f => hurt(p, f, 1.2, ev, { brk: 20 }));
+    [u, p].forEach(m => { if (m.dead) return; mend(m, m.max * 0.12, ev); m.crit = Math.max(m.crit, 0.25); m.critT = 2; ev.push({ t: 'critup', u: m }); });
+    followUp(u, ev); return ev;
+  }
   function followUp(u, ev) { // "attack again after a kill"
     if (u.killed && !u.dead && chain < 1) { const l = targetable(rivals(u)); if (l.length) { chain++; u.killed = 0; ev.push({ t: 'again', u }); hurt(u, l[0], 1, ev); chain--; } }
     u.killed = 0; u.flagA = false;
@@ -614,6 +636,6 @@ const BT = (() => {
   }
   function check(BB) { const b = BB || B; if (!alive(b.e).length && !b.e.some(u => u.reborn)) b.over = 'win'; else if (!alive(b.p).length && !b.p.some(u => u.reborn)) b.over = 'lose'; return b.over; }
 
-  return { costOf, SP_MAX, ultDesc, RMUL, SIG, CD, MAX_FLOOR, ATTRS, ATTR_L, BEATS, attrOf, aff, plan, resolve, unit, foesOf, isBoss, scaleOf, battle, act, think, alive, startPhase, endPhase, check, descOf, labelOf };
+  return { bondOf, bondName, costOf, SP_MAX, ultDesc, RMUL, SIG, CD, MAX_FLOOR, ATTRS, ATTR_L, BEATS, attrOf, aff, plan, resolve, unit, foesOf, isBoss, scaleOf, battle, act, think, alive, startPhase, endPhase, check, descOf, labelOf };
 })();
 if (typeof module !== 'undefined') module.exports = BT;

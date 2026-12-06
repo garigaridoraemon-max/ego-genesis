@@ -26,7 +26,6 @@ Additional sound effects in audio/sfx2.js (trimmed, faded, loudness-normalized a
 ぴぽや (https://pipoya.net/) — battle effect sprite animations (assets/fx/*.webp)
 
 [Added 2026-12-06]
-効果音ラボ (https://soundeffect-lab.info/) — battle / magic sound effects (audio/sfx6.js) and game voices (audio/voice.js).
-  Voice actors: 吉田史記 (熱血剣士), しぐれなお (冷静な魔術師), 音枝優日 (盗賊の少年・真面目な女剣士), 藤堂れんげ (僧侶見習い), IC (高飛車な魔女), 瀬戸ちとせ (幼い王女), アズミ (ネクロマンサーの老婆).
+効果音ラボ (https://soundeffect-lab.info/) — battle / magic sound effects (audio/sfx6.js).
 On-Jin ～音人～ (https://on-jin.com/) — sword, impact, explosion, cannon, aura and spell sound effects (audio/sfx6.js).
   素材の二次配布・無断利用を禁止します。The sound files must not be extracted, redistributed or reused.

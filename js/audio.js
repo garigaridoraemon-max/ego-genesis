@@ -248,7 +248,7 @@ const SFX = (() => {
     const go = async d => { for (const k in d) { const bin = atob(d[k]), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
       const b = await decode(u8.buffer); if (b) { const g = k.replace(/\d+$/, ''); (SMP[g] = SMP[g] || []).push(b); } } };
     const load = (src, key) => { if (window[key]) { go(window[key]); return; } const sc = document.createElement('script'); sc.src = src; sc.async = true; sc.onload = () => window[key] && go(window[key]); document.head.appendChild(sc); };
-    load('audio/sfx.js', 'SFX_DATA'); load('audio/sfx2.js', 'SFX2_DATA'); load('audio/sfx3.js', 'SFX3_DATA'); load('audio/sfx4.js', 'SFX4_DATA'); load('audio/sfx5.js', 'SFX5_DATA'); load('audio/sfx6.js', 'SFX6_DATA'); load('audio/voice.js', 'VOICE_DATA'); }
+    load('audio/sfx.js', 'SFX_DATA'); load('audio/sfx2.js', 'SFX2_DATA'); load('audio/sfx3.js', 'SFX3_DATA'); load('audio/sfx4.js', 'SFX4_DATA'); load('audio/sfx5.js', 'SFX5_DATA'); load('audio/sfx6.js', 'SFX6_DATA'); }
   function smp(name, vol = 0.6, { t = 0, rate = 1, p = 0, wet = 0.25 } = {}) { const l = SMP[name]; if (!l || !l.length || !ctx) return false;
     const src = ctx.createBufferSource(); src.buffer = l[Math.floor(Math.random() * l.length)]; src.playbackRate.value = rate * (0.97 + Math.random() * 0.06);
     const g = ctx.createGain(); g.gain.value = vol; src.connect(g); out(pan(g, p), wet); src.start(t || ctx.currentTime); return g; }
@@ -588,7 +588,7 @@ const SFX = (() => {
   const C5 = api.cast; api.cast = function (el = 'light', big = false, th = null) { C5(el, big); if (th && th.cs && X(th.cs)) smp(th.cs, big ? 0.46 : 0.38, { wet: 0.35 }); };
 
   // ======== RPG layer (2026.12.06.20): battle sounds are recorded material only — no synth melodies, chimes, glides or cute UI sparkles.
-  // Weapons and magic from On-Jin / 効果音ラボ (audio/sfx6.js), voices from 効果音ラボ's game-voice sets (audio/voice.js). ========
+  // Weapons and magic from On-Jin / 効果音ラボ (audio/sfx6.js). ========
   const RV = n => X(n) ? n : null;
   const play = (n, v, o = {}) => { if (X(n)) smp(n, v, Object.assign({ wet: 0.22 }, o)); };
   const ELSND = { fire: 'r_fire', thunder: 'r_thunder', freeze: 'r_ice', water: 'e_water', wind: 'r_wind', earth: 'r_quake', light: 'r_holy', dark: 'r_dark' };
@@ -641,28 +641,7 @@ const SFX = (() => {
   api.cutin = function (big) { if (!X('b_lsl')) return; const t = ctx.currentTime; smp('b_lsl', big ? 0.32 : 0.24, { rate: 0.8, wet: 0.2 }); if (big) smp('boomx', 0.4, { t: t + 0.12, rate: 0.9 }); };
   api.battleStart = function (boss) { if (boss) { play('r_advent', 0.5); return; } play('r_encount', 0.5); };
   api.rank = function (r) { if (r === 'S' && X('won')) smp('won', 0.6, { wet: 0.35 }); else if (r === 'A' && X('ach')) smp('ach', 0.5, { wet: 0.35 }); };
-  // ---------- voices: each spirit gets one of the recorded voice types (or a creature roar, or silence for machines and beings without a voice) ----------
-  const VT = {};
-  ('001wz 002wt 003sw 005wz 006cr 007wz 008sm 009wt 010sm 011sw 012sm 013hl 014wz 015hl 016cr 017dr 019sm 022sm 024sm 025hl 026hl 027sm 030pr 031tb 034hl 035dr 037sm 039cr 040wz 041cr 042wz 043tb ' +
-   '044hl 045sw 046wt 047cr 048sm 050wt 052sm 053tb 054sm 055wz 056sm 057pr 059sm 060dr 061sm 063sm 065pt 066hl 067sm 068tb 072hl 073sw 074wt 075pt 080sm 082dr 084sm 085sm 086wt 088wz 089hl 090wz 092sm ' +
-   '093wt 094wz 095wz 097sm 099hl 100sm 102wz 103wt 104wt 105hl 106wt 107wt 108sm 109wz 110wt 111sw 112wt 113sw 114wt 115hl 116wz').split(' ').forEach(x => VT[x.slice(0, 3)] = x.slice(3));
-  const ROAR = { dr: 'r_dragon', pt: 'r_ptero', cr: 'r_beast' };
-  // element-matched spell lines (炎よ / 冷気よ / 雷よ) are only used when they fit the skill
-  const SPL = { fire: 'a', freeze: 'b', water: 'b', thunder: 'c', wind: 'c' };
-  let vLast = 0;
-  api.voice = function (id, type, el = null) { const v = VT[id]; if (!v || !ctx) return false; const t = ctx.currentTime;
-    if (ROAR[v]) { if (type !== 'special' && type !== 'death' && type !== 'start') return false; if (t - vLast < 1.2) return false; vLast = t; play(ROAR[v], 0.45, { rate: type === 'death' ? 0.8 : 1 }); return true; }
-    if (t - vLast < (type === 'death' || type === 'special' ? 0.4 : 1.6)) return false;
-    let k;
-    if (type === 'special') { k = { sw: 'special_c', sm: 'special_c', tb: 'special_c', nc: 'special_c', pr: 'special_c', hl: el === 'light' ? 'special_b' : 'attack_c' }[v];
-      if (v === 'wz' || v === 'wt') k = SPL[el] ? 'special_' + SPL[el] : 'attack_c'; }
-    else if (type === 'heal') k = v === 'hl' ? 'special_a' : null;
-    else if (type === 'attack') k = 'attack_' + 'ab'[Math.floor(Math.random() * 2)];
-    else if (type === 'start') k = 'start_a';
-    else if (type === 'damage') k = 'damage_' + 'ab'[Math.floor(Math.random() * 2)];
-    else k = type + '_a';
-    const n = k && 'v_' + v + '_' + k; if (!n || !X(n)) return false; vLast = t; smp(n, 0.85, { wet: 0.08 }); return true; };
-  api.voiceOf = id => VT[id] || null;
+  // voices were tried and removed by request (2026.12.06.21): spirits do not speak in battle
   // gacha / UI: no accelerating chime runs, eye-glints or sparkle stingers — cinematic riser, magic and orchestra only
   api.riser = function (dur = 3.2) { if (!X('rise')) return; const t = ctx.currentTime, end = t + dur * 0.9, st = Math.max(0, end - 2.95), g = smp('rise', 0.9, { t: st, wet: 0.35 });
     if (g) { g.gain.setValueAtTime(0.9, end - 0.04); g.gain.linearRampToValueAtTime(0.0001, end + 0.03); } play('r_aura', 0.3, { wet: 0.35 }); };
