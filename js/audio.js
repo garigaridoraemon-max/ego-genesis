@@ -15,7 +15,8 @@ const SFX = (() => {
     if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     ctx = new AC();
-    master = ctx.createGain(); master.gain.value = muted ? 0 : MV;
+    // start silent and fade in: a sound engine switched on at full volume can pop on phone speakers
+    master = ctx.createGain(); master.gain.setValueAtTime(0.0001, ctx.currentTime); if (!muted) master.gain.setTargetAtTime(MV, ctx.currentTime + 0.05, 0.12);
     const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -20; comp.knee.value = 12; comp.ratio.value = 3; comp.attack.value = 0.008; comp.release.value = 0.3;
     const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -5; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.25;
     const air = ctx.createBiquadFilter(); air.type = 'highshelf'; air.frequency.value = 9000; air.gain.value = 1;
@@ -167,18 +168,24 @@ const SFX = (() => {
   // engine on the next touch (a touch is required by iOS) and restart the current music.
   let broken = false, hiddenAt = 0;
   function rebuild() {
-    const old = ctx; if (!old) return;
+    const old = ctx; if (!old) return; fadeOut();
     if (fileNow && fileNow.src) { try { fileNow.src.stop(); } catch (e) {} }
     fileNow = null; if (timer) { clearInterval(timer); timer = null; } bgmOn = false; nextT = 0; step = 0;
     bgmBus = padBus = dryBus = dlyIn = null; shaper = null; ctx = master = verb = null; broken = false;
-    try { old.close(); } catch (e) {}
+    setTimeout(() => { try { old.close(); } catch (e) {} }, 150);
     pendingBgm = true; init();                                  // decoded music/sample buffers are reused
   }
   function check() { if (!ctx || document.hidden) return; const t0 = ctx.currentTime;
     setTimeout(() => { if (!ctx || document.hidden) return; if (ctx.state !== 'running' || ctx.currentTime - t0 < 0.15) broken = true; }, 450); }
-  document.addEventListener('visibilitychange', () => { if (!ctx) return;
-    if (document.hidden) { hiddenAt = Date.now(); try { ctx.suspend(); } catch (e) {} return; }
-    const p = ctx.resume(); if (p && p.then) p.then(check, () => { broken = true; }); else check(); });
+  // leaving / coming back: fade the whole mix out before the engine is paused and in again after it resumes,
+  // so the sound is never cut or started mid-wave (that cut is the "zap" / "beep" heard on phone speakers)
+  const fadeOut = () => { if (!ctx || !master) return; const t = ctx.currentTime; try { master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(0.0001, t + 0.08); } catch (e) {} };
+  const fadeIn = () => { if (!ctx || !master) return; const t = ctx.currentTime; try { master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(0.0001, t); if (!muted) master.gain.setTargetAtTime(MV, t + 0.12, 0.15); } catch (e) {} };
+  let susT = 0;
+  document.addEventListener('visibilitychange', () => { if (!ctx) return; clearTimeout(susT);
+    if (document.hidden) { hiddenAt = Date.now(); fadeOut(); susT = setTimeout(() => { if (document.hidden && ctx) { try { ctx.suspend(); } catch (e) {} } }, 110); return; }
+    fadeOut(); const p = ctx.resume(); if (p && p.then) p.then(() => { fadeIn(); check(); }, () => { broken = true; }); else { fadeIn(); check(); } });
+  addEventListener('pagehide', () => fadeOut());
   addEventListener('pageshow', e => { if (e.persisted && ctx) { broken = true; } });
   addEventListener('focus', () => { if (ctx && !document.hidden && ctx.state !== 'running') { const p = ctx.resume(); if (p && p.then) p.then(check, () => { broken = true; }); } });
   ['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (!ctx || document.hidden) return;
@@ -191,7 +198,13 @@ const SFX = (() => {
   function loadTrack(m) { if (!trk[m]) trk[m] = new Promise(res => { const s = document.createElement('script'); s.src = TRACKS[m]; s.async = true;
     s.onload = () => res((window.BGM_DATA || {})[m] || null); s.onerror = () => res(null); document.head.appendChild(s); }); return trk[m]; }
   // title first, then the rest one by one in the background (keeps the first launch light on phones)
-  addEventListener('load', () => setTimeout(async () => { for (const m of ['title', 'quiz', 'hall', 'result', 'battle', 'boss', 'boss2', 'boss3']) { await loadTrack(m); await new Promise(r => setTimeout(r, 300)); } }, 300));
+  // only the title theme is fetched up front; every other track is fetched when it is about to be needed
+  // (each is 2.5–3.7 MB: fetching all eight at start-up made the first minutes heavy on phones)
+  let seen = false; try { seen = !!localStorage.getItem('eg_result'); } catch (e) {}
+  const NEXT = { title: [seen ? 'hall' : 'quiz'], quiz: ['result'], result: ['hall'], hall: ['battle'], battle: [], summon: ['result'] };
+  let pfq = Promise.resolve();
+  const prefetch = (...ms) => ms.forEach(m => { if (TRACKS[m] && !trk[m]) pfq = pfq.then(() => new Promise(r => setTimeout(r, 1500))).then(() => loadTrack(m)); });
+  addEventListener('load', () => setTimeout(() => loadTrack('title'), 300));
   const decode = ab => new Promise(res => { try { const pr = ctx.decodeAudioData(ab, res, () => res(null)); if (pr && pr.catch) pr.catch(() => res(null)); } catch (e) { res(null); } });
   async function getBuf(m) {
     if (bufs[m]) return bufs[m];
@@ -275,7 +288,8 @@ const SFX = (() => {
     padStop() { api.bgm(null); },
     bgm(mode) { if (!ctx) { bgmMode = mode || bgmMode; pendingBgm = !!mode; return; } if (mode) bgmMode = mode;
       if (!mode) { synthOff(); stopFile(); return; }
-      if (TRACKS[mode] && !failed[mode]) { synthOff(); playFile(mode); } else { stopFile(); startBgm(); } },
+      if (TRACKS[mode] && !failed[mode]) { synthOff(); playFile(mode); } else { stopFile(); startBgm(); } prefetch(...(NEXT[mode] || [])); },
+    prefetch(m) { prefetch(m); },
     // answer i on question q: pentatonic ladder climbs with progress, every 5th answer a chord blooms
     answer(i, q) { if (!ctx) return; const t = ctx.currentTime, P = [0, 2, 4, 7, 9], k = q % 10, m = 69 + P[k % 5] + 12 * Math.floor(k / 5);
       // a clean confirm click (the old layer used a glass sample, but that group is glass-BREAK recordings, so some picks crackled)

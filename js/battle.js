@@ -115,7 +115,9 @@ function helpers(n) { // guest allies for players with fewer than three spirits
   const l = CHARS.filter(c => c.rarity === 'RARE' && !owned.has(c.id)).sort((a, b) => a.id.localeCompare(b.id));
   return l.slice(0, n);
 }
+const floorBgm = f => typeof APEX !== 'undefined' && APEX.isMaster(f) ? 'boss3' : f % 10 === 0 ? 'boss2' : BT.isBoss(f) ? 'boss' : 'battle';
 function renderPrep() {
+  if (SFX.prefetch) SFX.prefetch(floorBgm(TW.floor));   // fetch this floor's music while the party is being chosen
   TW.B = null; TW.busy = false; paintAuto(); SFX.bgm('battle'); if (typeof SCENE !== 'undefined' && cur === 's-battle') SCENE.refresh();
   $('#tw-h').textContent = t('tower');
   const f = TW.floor, foes = BT.foesOf(f, CHARS), team = TW.team.map(id => CHARS.find(c => c.id === id));
@@ -170,7 +172,7 @@ function startBattle() {
   const team = TW.team.map(id => CHARS.find(c => c.id === id)).map(c => { const u = BT.unit(c, 'p', pMul(c)); return typeof LIMIT !== 'undefined' ? LIMIT.equip(u) : u; });
   if (owned.size < 3) helpers(3 - team.length).forEach(c => team.push(BT.unit(c, 'p', 1, 'helper')));
   TW.B = BT.battle(team, BT.foesOf(TW.floor, CHARS)); bless(TW.B.p); TW.target = null; TW.gauge = 0; TW.st = { dmg: new Map(), hits: 0, rx: 0, crit: 0, ult: 0, last: null };
-  SFX.bgm(typeof APEX !== 'undefined' && APEX.isMaster(TW.floor) ? 'boss3' : TW.floor % 10 === 0 ? 'boss2' : BT.isBoss(TW.floor) ? 'boss' : 'battle');
+  SFX.bgm(floorBgm(TW.floor));
   $('#tw-h').textContent = T[lang].twFloor(TW.floor) + (BT.isBoss(TW.floor) ? '　' + t('twBoss') : ''); paintAuto();
   $('#tw').innerHTML = `<div class="tw-field">
       <div class="tw-row foes" id="tw-e">${TW.B.e.map(u => unitHTML(u)).join('')}</div>
@@ -272,7 +274,11 @@ async function playerAct(a) {
   TW.busy = true; $('#tw-acts').classList.add('off');
   let tg = TW.target;
   let pow = 1;
-  if (a === null) { const d = BT.think(B, u, true); a = d.a; tg = d.target; }
+  if (a === null && (TW.gauge || 0) >= 3) a = 'ougi';   // on auto, a full chant combo fires the Team Ultimate by itself
+  if (a === null) { const d = BT.think(B, u, true); a = d.a; tg = d.target;
+    // on auto, a skill now and then still asks a chant quiz (about 2 in 5, never twice in a row)
+    if (typeof a === 'number' && u.sk[a]) { TW.aq = (TW.aq || 0) + 1; if (TW.aq >= 2 && Math.random() < 0.4) { TW.aq = 0;
+      const ok = await QUIZ.ask('chant'); if (TW.B !== B) return; TW.gauge = ok ? Math.min(3, (TW.gauge || 0) + 1) : 0; pow = ok ? 1.5 : 1; TW.qzOk = ok; } } }
   else if (a === 'ougi') { TW.gauge = 0; B.sp.p = BT.SP_MAX; }
   else if (a === 'ult2') { const ok = await QUIZ.ask('ult'); if (TW.B !== B) return; pow = ok ? 1.3 : 1; if (ok) TW.gauge = Math.min(3, (TW.gauge || 0) + 1); }
   else if (a !== 'atk' && a !== 'guard' && a !== 'ult' && a !== 'bond') { const sk = u.sk[a]; if (sk && (sk.cd > 0 || BT.costOf(sk) > B.sp.p)) { TW.busy = false; $('#tw-acts').classList.remove('off'); return; }
@@ -294,7 +300,7 @@ async function foePhase() {
     const d = BT.resolve(B, u);
     const big = (u.tag === 'boss' && d.a !== 'atk') || d.a === 'ult2';
     if (big) { BFX.vignette('170,0,30', 0.7, 1.4); }
-    if (big && !TW.auto) { log(`${unitName(u)}${lang === 'ja' ? 'が力を溜めている…！' : ' gathers power…!'}`); await bw(500);
+    if (big) { log(`${unitName(u)}${lang === 'ja' ? 'が力を溜めている…！' : ' gathers power…!'}`); await bw(500);
       const ok = await QUIZ.ask('boss'); if (TW.B !== B) return;
       if (ok) { if (d.a === 'ult' || d.a === 'ult2') u.ug = 45; else u.sk[d.a].cd = (BT.CD[u.sk[d.a].k] || 3) + 1; TW.gauge = Math.min(3, (TW.gauge || 0) + 1); log(t('qzParry')); const el = elOf(u); if (el) { const [x, y] = center(el); FX.ring(x, y, { c: '160,220,255', prism: true, speed: 700 }); } SFX.stamp(); paint(); await bw(800); continue; }
       TW.gauge = 0; }

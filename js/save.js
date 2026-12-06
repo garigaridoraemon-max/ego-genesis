@@ -132,8 +132,24 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.06.28';
+const GAME_VER = '2026.12.06.29';
 const NEWS = [
+  { v: '2026.12.06.29', ja: ['【オートでもクイズ】オート中もクイズが出るようになりました',
+    '・味方がスキルを使うとき（だいたい5回に2回。2回続けては出ません）→ 正解：スキルの威力1.5倍＋詠唱コンボ+1＋SP+1・奥義ゲージ+10　／　不正解・時間切れ：いつもの威力で発動、詠唱コンボは0に戻る',
+    '・ボスが大技を構えたとき → 正解：大技を打ち消す（ダメージなし）＋詠唱コンボ+1　／　不正解・時間切れ：大技をそのまま受ける、詠唱コンボは0に戻る',
+    '・詠唱コンボが3つたまると「連携奥義」（全員で敵全体を攻撃）が使えます。オート中は自動で発動します',
+    '・答えなくても大丈夫。時間切れになっても、戦闘はそのままオートで進みます',
+    '奥義のカットインで、英霊の頭や足が切れていたのを直し、絵全体が見えるようにしました',
+    '起動時の読み込みを軽くしました（曲を必要になったときに読み込むように）',
+    'ゲームを開いた時・閉じた時に「ザッ」「ピー」という雑音が入ることがあったのを直しました'],
+    en: ['Quizzes on Auto: quizzes now appear during Auto too',
+    '• When your spirit uses a skill (about 2 in 5, never twice in a row) → Right: ×1.5 skill power, +1 chant combo, +1 SP, +10 ult gauge / Wrong or time-out: normal power, chant combo resets',
+    '• When a boss winds up a big move → Right: the move is cancelled (no damage) and +1 chant combo / Wrong or time-out: you take the hit and the chant combo resets',
+    '• Three chant combos unlock the Team Ultimate (all allies strike every foe); on Auto it fires by itself',
+    '• No need to answer: on a time-out the battle simply carries on on Auto',
+    'Ultimate cut-ins now show the whole illustration (no more cut-off heads or feet)',
+    'Lighter start-up: music is now loaded only when it is needed',
+    'Fixed a “zap” / “beep” noise when opening or closing the game'] },
   { v: '2026.12.06.28', ja: ['【英霊強化】塔で手に入る「霊晶」でレベルアップ、属性の「紋章」で限界突破（最大Lv50）。レア度が低い英霊ほど大きく伸びるので、お気に入りの英霊で戦えます', '【限界突破技】限界突破すると、その英霊だけの限界突破技を習得。2回目で「改」、3回目で「極」に進化します', '【試練の塔】50階まで拡張。50階には最初の大ボス「黒鉄の門番 グレイヴ」と門衛の影兵が待ち受けます。初めて倒すと、LEGEND以上確定召喚券・万能の紋章・称号「門を越えし者」の特別報酬', '【チュートリアル】召喚の間・塔・戦闘・強化の遊び方を案内。召喚の間からいつでも見直せます', 'これまで塔を進めていた方には、突破済みの階ぶんの強化アイテムをお届けします', '31階から先は、星の欠片が控えめ・召喚の鍵は10階ごとになります。英霊強化は長く育てていける重さにしています', '【試練の塔】階層ごとに塔の中の背景を追加', '【ホーム画面に追加】やり方の案内を召喚の間に追加。iPhone・Android・LINEなどアプリ内で開いた場合に合わせて案内します', '50階の門番戦に専用BGM「Fatal Encounter」を追加', '起動画面に「音ありでのプレイがおすすめ」の案内を追加'], en: ['Spirit Forge: level up with Soul Crystals from the tower and break level caps with elemental crests (up to Lv50). Lower rarities grow the most, so your favourites can keep up', 'Limit Artes: each limit break teaches the spirit its own Limit Arte, which evolves to II and then Zenith', 'Trial Tower: now 50 floors. On floor 50 the first great boss, Grave the Black-Iron Gatekeeper, waits with his gate sentries. The first victory brings a special reward: a LEGEND+ Summon Ticket, Prism Crests and the title “Through the First Gate”', 'Tutorials for the hall, the tower, battles and the Forge; replay them any time from the hall', 'If you had already climbed the tower, you receive Forge items for every floor you cleared', 'Past floor 30, floors pay fewer Star Shards and a Summon Key every tenth floor. The Forge is built for the long haul', 'Trial Tower: new backdrops inside the tower for each band of floors', 'Add to Home Screen: a guide in the hall, tailored to iPhone, Android or an in-app browser', 'New music for the floor-50 gatekeeper battle: “Fatal Encounter”', 'The start screen now recommends playing with sound on'] },
   { v: '2026.12.06.27', ja: ['10・20・30階のボス戦に新BGMを追加（5・15・25階はこれまでのボス曲）'], en: ['New boss music on floors 10, 20 and 30 (floors 5, 15 and 25 keep the previous boss theme)'] },
   { v: '2026.12.06.25', ja: ['デザインを一新。タイトルや各画面の背景に英霊たちのイラストを敷き、文字とボタン・枠のデザインを引き締めました', '質問で選択肢を選んだときに、ときどき「パキッ」と割れるような音が鳴っていたのを修正', 'エフェクトを見直し：紫電の技が紫の雷に、雷が緑っぽく見えていたのを白金色に、光属性の黄色いもや・大きすぎる十字や煙・黄色い星を控えめで上品な光に'], en: ['A fresh look: Spirit illustrations now sit behind the title and each screen, with sharper type, buttons and frames', 'Fixed a cracking sound that sometimes played when picking a quiz answer', 'Effects pass: violet-lightning skills now show violet lightning, thunder no longer looks greenish, and the light element’s yellow haze, oversized crosses and smoke, and cartoon stars are now subtler'] },
