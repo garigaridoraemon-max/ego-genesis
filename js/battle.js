@@ -114,7 +114,7 @@ function helpers(n) { // guest allies for players with fewer than three spirits
   return l.slice(0, n);
 }
 function renderPrep() {
-  TW.B = null; TW.busy = false; paintAuto(); SFX.bgm('battle');
+  TW.B = null; TW.busy = false; paintAuto(); SFX.bgm('battle'); if (typeof SCENE !== 'undefined' && cur === 's-battle') SCENE.refresh();
   $('#tw-h').textContent = t('tower');
   const f = TW.floor, foes = BT.foesOf(f, CHARS), team = TW.team.map(id => CHARS.find(c => c.id === id));
   const need = owned.size < 3 ? 3 - team.length : 0, guest = helpers(need);

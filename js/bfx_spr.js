@@ -72,11 +72,12 @@ const SPR = (() => {
     'fire:v': (st, x, y, d, k, P) => { fl(st, x, y, d, 1.05 * k, P[0]); fl(st, x, y + 8, d + 0.1, 0.8 * k, P[1]); },
     ice: (st, x, y, d, k) => { play('n_ice', x, y, { size: 230 * k, dur: 0.5, delay: d, a: 0.8 }); play('u_water', x, y, { size: 210 * k, dur: 0.65, delay: d + 0.06 }); spark(st, x, y, d + 0.14, 0.8 * k, '210,245,255'); },
     water: (st, x, y, d, k, P) => { play('n_pillar', x, y - 10, { size: 220 * k, dur: 0.75, delay: d, tint: P[0], a: 0.9 }); play('b_water', x, y, { size: 180 * k, dur: 0.5, delay: d + 0.1 }); },
-    thunder: (st, x, y, d, k) => { play('u_light', x, y, { size: 220 * k, dur: 0.55, delay: d }); play('n_elec', x, y, { size: 210 * k, dur: 0.7, delay: d + 0.04, tint: '255,240,130', rot: 1.571 }); vsl(st, x, y - 10, d, 1.571, 1.2 * k, '255,240,120'); },
+    thunder: (st, x, y, d, k) => { play('n_elec', x, y, { size: 210 * k, dur: 0.7, delay: d, tint: '235,240,255', rot: 1.571 }); vsl(st, x, y - 10, d, 1.571, 1.2 * k, '255,248,200'); spark(st, x, y, d + 0.08, 0.9 * k, '255,236,150'); orb(st, x, y, d + 0.04, 0.6 * k, '200,220,255'); },
+    'thunder:v': (st, x, y, d, k, P) => { play('n_elec', x, y, { size: 210 * k, dur: 0.7, delay: d, tint: P[0], rot: 1.571 }); vsl(st, x, y - 10, d, 1.571, 1.2 * k, P[3]); spark(st, x, y, d + 0.08, 0.9 * k, P[1]); orb(st, x, y, d + 0.04, 0.7 * k, P[0]); },
     wind: (st, x, y, d, k, P) => { play('u_wind', x, y, { size: 220 * k, dur: 0.55, delay: d, flip: st.flip, tint: P[0] }); play('n_leaf', x, y, { size: 180 * k, dur: 0.5, delay: d + 0.08, tint: P[1], a: 0.6 }); },
     earth: (st, x, y, d, k) => { play('b_earth', x, y, { size: 200 * k, dur: 0.5, delay: d }); fl(st, x, y + 10, d + 0.1, 0.8 * k, '235,180,95'); },
-    holy: (st, x, y, d, k) => { play('x_cross4', x, y - 6, { size: 200 * k, dur: 0.8, delay: d }); play('n_mand', x, y, { size: 190 * k, dur: 0.55, delay: d + 0.05, tint: '255,235,170', a: 0.7 }); play('b_light', x, y, { size: 150 * k, dur: 0.45, delay: d + 0.1 }); },
-    star: (st, x, y, d, k, P) => { starB(st, x, y, d, 1.2 * k, P[0]); play('n_spir', x, y, { size: 180 * k, dur: 0.7, delay: d + 0.05, tint: P[0], a: 0.8 }); play('star', x, y, { size: 160 * k, dur: 0.65, delay: d + 0.14, a: 0.85 }); },
+    holy: (st, x, y, d, k) => { play('x_cross4', x, y - 6, { size: 165 * k, dur: 0.8, delay: d, a: 0.9 }); play('n_mand', x, y, { size: 190 * k, dur: 0.55, delay: d + 0.05, tint: '255,235,170', a: 0.7 }); play('w_star', x, y, { size: 130 * k, dur: 0.5, delay: d + 0.1, tint: '255,246,225', a: 0.85 }); },
+    star: (st, x, y, d, k, P) => { starB(st, x, y, d, 1.2 * k, P[0]); play('n_spir', x, y, { size: 180 * k, dur: 0.7, delay: d + 0.05, tint: P[0], a: 0.8 }); play('w_star', x, y, { size: 150 * k, dur: 0.65, delay: d + 0.14, a: 0.8, tint: P[1] }); },
     moon: (st, x, y, d, k) => { play('n_mand', x, y, { size: 210 * k, dur: 0.65, delay: d, tint: '255,228,150' }); play('u_wind', x, y, { size: 180 * k, dur: 0.6, delay: d + 0.06, tint: '255,220,130', a: 0.55 }); starB(st, x, y, d + 0.15, 0.7 * k, '210,215,255'); },
     rainbow: (st, x, y, d, k, P) => { P.forEach((c, j) => play('n_kal', x + (j - 1.5) * 26 * k, y - 8 + (j % 2) * 16, { size: 130 * k, dur: 0.55, delay: d + j * 0.07, tint: c, a: 0.6 })); spark(st, x, y, d + 0.2, 0.9 * k, P[1]); },
     dark: (st, x, y, d, k) => { play('u_dark', x, y, { size: 210 * k, dur: 0.6, delay: d, rot: st.rot * 0.4 }); play('b_dark', x, y, { size: 150 * k, dur: 0.45, delay: d + 0.1 }); },
@@ -84,7 +85,7 @@ const SPR = (() => {
     spirit: (st, x, y, d, k, P) => { play('n_mand', x, y, { size: 200 * k, dur: 0.6, delay: d, tint: P[0] }); fl(st, x, y, d + 0.08, 0.8 * k, P[1]); },
     blood: (st, x, y, d, k) => { play('n_claw', x, y, { size: 210 * k, dur: 0.55, delay: d, tint: '255,60,80' }); play('x_spike', x, y, { size: 190 * k, dur: 0.6, delay: d + 0.08 }); },
     poison: (st, x, y, d, k) => { play('n_pspir', x, y, { size: 180 * k, dur: 0.7, delay: d, tint: '170,110,255', a: 0.85 }); orb(st, x, y, d + 0.1, 0.9 * k, '170,110,255'); orb(st, x, y - 10, d + 0.22, 0.7 * k, '140,240,110'); },
-    dream: (st, x, y, d, k, P) => { play('x_candy', x, y, { size: 190 * k, over: true, dur: 0.9, delay: d, a: 0.9 }); play('n_pspir', x, y, { size: 190 * k, dur: 0.8, delay: d + 0.05, tint: P[1], a: 0.7 }); },
+    dream: (st, x, y, d, k, P) => { play('n_pspir', x, y, { size: 200 * k, dur: 0.85, delay: d, tint: P[0], a: 0.8 }); starB(st, x, y, d + 0.1, 0.8 * k, P[1]); play('n_mand', x, y, { size: 160 * k, dur: 0.6, delay: d + 0.05, tint: P[1], a: 0.5 }); },
     love: (st, x, y, d, k, P) => { play('n_pspir', x, y, { size: 200 * k, dur: 0.8, delay: d }); play('x_kiss', x, y, { size: 200 * k, dur: 0.85, delay: d + 0.05 }); play('w_heart', x, y - 10, { size: 130 * k, over: true, dur: 0.85, delay: d + 0.12, tint: P[0] }); },
     sound: (st, x, y, d, k, P) => { play('n_sonar', x, y, { size: 230 * k, dur: 0.8, delay: d, tint: P[0] }); play('n_sonar', x, y, { size: 160 * k, dur: 0.7, delay: d + 0.18, tint: P[1], a: 0.8 }); starB(st, x, y, d + 0.1, 0.7 * k, P[0]); },
     time: (st, x, y, d, k, P) => { clk('x_clk1', x, y, d, 1 * k); play('n_spir', x, y, { size: 160 * k, dur: 0.7, delay: d + 0.1, tint: P[0], a: 0.7 }); },
@@ -128,10 +129,10 @@ const SPR = (() => {
     if (MAGIC.test(a)) play(a === 'time' ? 'x_clk1' : a === 'shield' ? 'x_clk3' : pk(r, ['x_clk2', 'circle']), cx, cy + 10, { size: z * 1.0, dur: ms1 * 0.9, a: 0.6, sy: 0.85, tint: st.c0 });
     if (ctx.c) fl(st, ctx.c[0], ctx.c[1], 0.05, 1.2, st.c1);
     each(T, (x, y, i) => land(th, x, y, 0.55 + i * 0.09, 1.1, st));
-    const bd = ms1 * 0.78; land(th, cx, cy, bd, z / 170, st);
-    const UX = { sword: 'n_swords', steel: 'n_swords', holy: 'n_swords', fire: 'n_beam', ki: 'n_beam', thunder: 'n_elec', water: 'n_pillar', crystal: 'n_pillar', flower: 'n_flower', love: 'n_pspir', sound: 'n_sonar', money: 'n_spir', star: 'n_spir', void: 'n_orb', spirit: 'n_mand', moon: 'n_mand' }, ux = UX[a];
-    if (ux) play(ux, cx, cy - 10, { size: z * (ux === 'n_swords' ? 0.85 : 1.0), dur: ux === 'n_orb' ? 1.1 : 0.85, delay: bd - (ux === 'n_swords' ? 0.25 : 0.05), tint: /n_(elec|pillar|mand|sonar)/.test(ux) ? st.c0 : undefined, a: 0.9 });
-    starB(st, cx, cy, bd + 0.05, z / 130); spark(st, cx, cy, bd + 0.15, z / 130);
+    const bd = ms1 * 0.78; land(th, cx, cy, bd, z / 235, st, 0.85);
+    const UX = { sword: 'n_swords', steel: 'n_swords', holy: 'n_swords', fire: 'n_beam', ki: 'n_beam', thunder: 'n_elec', 'thunder:v': 'n_elec', water: 'n_pillar', crystal: 'n_pillar', flower: 'n_flower', love: 'n_pspir', sound: 'n_sonar', money: 'n_spir', star: 'n_spir', void: 'n_orb', spirit: 'n_mand', moon: 'n_mand' }, ux = UX[a];
+    if (ux) play(ux, cx, cy - 10, { size: z * (ux === 'n_swords' ? 0.8 : 0.85), dur: ux === 'n_orb' ? 1.1 : 0.85, delay: bd - (ux === 'n_swords' ? 0.25 : 0.05), tint: /n_(elec|pillar|mand|sonar)/.test(ux) ? st.c0 : undefined, a: 0.9 });
+    starB(st, cx, cy, bd + 0.05, z / 200); spark(st, cx, cy, bd + 0.15, z / 200);
     if (two) { land(th, cx, cy, bd + 0.3, z / 140, st); each(T, (x, y, i) => land(th, x, y, bd + 0.2 + i * 0.07, 1.25, st)); } }
   // theme of a coded-effect key ('t_…' keys come from SKTH)
   const thOf = el => typeof el === 'string' && el[0] === 't' && el[1] === '_' && typeof SKTH !== 'undefined' ? SKTH.get(el) : null;
@@ -145,14 +146,14 @@ const SPR = (() => {
       const k = elk(el) || (el === 'red' ? 'fire' : null);
       if (!k) { const P = typeof BFX !== 'undefined' && BFX.PAL[el]; if (P) { play('w_orb', x + R(-6, 6), y + R(-6, 6), { size: big ? 180 : 120, dur: big ? 0.5 : 0.4, tint: P[0] }); if (big) play('w_star', x, y, { size: 150, dur: 0.55, delay: 0.05, tint: P[1] }); } return; }
       play('b_' + k, x + R(-6, 6), y + R(-6, 6), { size: big ? 190 : 130, dur: big ? 0.5 : 0.4, a: el === 'red' ? 0.7 : 1 });
-      if (big) play('star', x, y, { size: 150, dur: 0.55, a: 0.8, delay: 0.05 }); },
+      if (big) play('w_star', x, y, { size: 140, dur: 0.55, a: 0.75, delay: 0.05, tint: '255,246,225' }); },
     spell(el, x, y, big) { const th = thOf(el); if (th) { land(th, x, y - 6, 0, big ? 1.3 : 1.05, null, 0.7); return; }
-      const k = elk(el); if (!k) return; play('u_' + k, x, y - (k === 'earth' ? 0 : 6), { size: big ? 300 : 220, dur: big ? 0.75 : 0.6, rot: k === 'fire' || k === 'dark' || k === 'earth' ? R(-0.3, 0.2) : 0 }); },
+      const k = elk(el); if (!k) return; if (k === 'light') { TL.holy(style(null, 0, null), x, y - 6, 0, big ? 1.3 : 1.05); return; } play('u_' + k, x, y - (k === 'earth' ? 0 : 6), { size: big ? 300 : 220, dur: big ? 0.75 : 0.6, rot: k === 'fire' || k === 'dark' || k === 'earth' ? R(-0.3, 0.2) : 0 }); },
     heal(x, y, big) { play('heal', x, y - 10, { size: big ? 220 : 160, dur: 0.75, a: 0.85 }); },
     wide(x, y, el) { const th = thOf(el), z = Math.min(W || innerWidth, 420);
-      if (th) { land(th, x, y, 0, z / 200); land(th, x - 80, y + 10, 0.12, 1); land(th, x + 80, y + 10, 0.2, 1); return; }
-      const k = elk(el); if (!k) return; play('u_' + k, x, y, { size: z * 1.05, dur: 0.85 });
-      play('u_' + k, x - 80, y + 10, { size: 220, dur: 0.7, delay: 0.12, flip: true }); play('u_' + k, x + 80, y + 10, { size: 220, dur: 0.7, delay: 0.2 }); },
+      if (th) { land(th, x, y, 0, z / 280); land(th, x - 80, y + 10, 0.12, 0.85); land(th, x + 80, y + 10, 0.2, 0.85); return; }
+      const k = elk(el); if (!k) return; if (k === 'light') { const st = style(null, 0, null); TL.holy(st, x, y, 0, z / 300); TL.holy(st, x - 80, y + 10, 0.12, 0.75); TL.holy(st, x + 80, y + 10, 0.2, 0.75); return; } play('u_' + k, x, y, { size: z * 0.72, dur: 0.85, a: 0.85 });
+      play('u_' + k, x - 80, y + 10, { size: 170, dur: 0.7, delay: 0.12, flip: true, a: 0.85 }); play('u_' + k, x + 80, y + 10, { size: 170, dur: 0.7, delay: 0.2, a: 0.85 }); },
   };
   // hook into the coded effects so every existing call gets the sprite layer too
   if (typeof BFX !== 'undefined') {
@@ -163,7 +164,7 @@ const SPR = (() => {
     // a themed key draws the theme's coded element shape in the theme's colours (a thunder skill never borrows fire)
     BFX.spell = (el, x, y, big, P) => { const th = thOf(el); if (th) o.spell(th.el, x, y, big, th.pal); else o.spell(el, x, y, big, P); api.spell(el, x, y, big); };
     BFX.heal = (x, y) => { o.heal(x, y); api.heal(x, y); };
-    BFX.shatter = (x, y) => { o.shatter(x, y); play('u_light', x, y, { size: 260, dur: 0.6, a: 0.9 }); play('star', x, y, { size: 200, dur: 0.7, delay: 0.1 }); };
+    BFX.shatter = (x, y) => { o.shatter(x, y); play('w_star', x, y, { size: 240, dur: 0.6, a: 0.85, tint: '255,246,225' }); play('w_spark', x, y, { size: 220, dur: 0.7, delay: 0.08, a: 0.8, tint: '255,236,190' }); };
     BFX.burstRing = (x, y, el, r1) => { o.burstRing(x, y, el, r1); api.wide(x, y, el); };
   }
   // per-skill and per-Ultimate layers (sprites + sounds), riding on the spirit choreography of bfx_sig.js

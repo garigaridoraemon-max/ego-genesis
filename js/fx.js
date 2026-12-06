@@ -5,7 +5,7 @@ const FX = (() => {
   let cv, cx, W = 0, H = 0, neb = null, stars = [], motes = [], parts = [], rings = [], tint = [123, 92, 255], tintTarget = [123, 92, 255];
   let circle = null; // {x,y,r,prog,alpha,spin,color,intensity}
   let pillar = 0, flash = 0, shake = 0, gather = 0, last = 0, running = true;
-  let flashC = '255,250,240', pillarC = null, lines = 0, orbit = null, dim = 0;
+  let flashC = '255,250,240', pillarC = null, lines = 0, orbit = null, dim = 0, bgA = 1, bgNow = 1;
 
   // --- seeded RNG + value noise for the nebula ---
   function rng(seed) { return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
@@ -122,12 +122,14 @@ const FX = (() => {
     const g = cx; g.save();
     if (shake > 0) { g.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake); shake *= Math.pow(0.02, dt); if (shake < 0.3) shake = 0; }
     // nebula (slow drift)
-    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+    // the base thins out when a scene illustration (scene.js) sits underneath the canvas
+    bgNow += (bgA - bgNow) * Math.min(1, dt * 2.5);
+    g.globalCompositeOperation = 'source-over'; g.clearRect(-20, -20, W + 40, H + 40); g.globalAlpha = bgNow;
     g.fillStyle = '#05030c'; g.fillRect(-20, -20, W + 40, H + 40);
     const sc = Math.max(W / 180, H / 320) * 1.12, dx = Math.sin(t * 0.03) * 12, dy = Math.cos(t * 0.025) * 10;
-    g.imageSmoothingEnabled = true; g.drawImage(neb, (W - 180 * sc) / 2 + dx, (H - 320 * sc) / 2 + dy, 180 * sc, 320 * sc);
+    g.imageSmoothingEnabled = true; g.globalAlpha = bgNow; g.drawImage(neb, (W - 180 * sc) / 2 + dx, (H - 320 * sc) / 2 + dy, 180 * sc, 320 * sc);
     for (let i = 0; i < 3; i++) tint[i] += (tintTarget[i] - tint[i]) * Math.min(1, dt * 1.2);
-    g.globalCompositeOperation = 'soft-light'; g.fillStyle = `rgb(${tint.map(Math.round).join(',')})`; g.globalAlpha = 0.55; g.fillRect(0, 0, W, H);
+    g.globalCompositeOperation = 'soft-light'; g.fillStyle = `rgb(${tint.map(Math.round).join(',')})`; g.globalAlpha = 0.55 * bgNow; g.fillRect(0, 0, W, H);
     // god rays from above
     g.globalCompositeOperation = 'lighter'; g.globalAlpha = 1;
     for (let i = 0; i < 5; i++) { const a = -1.5708 + Math.sin(t * 0.12 + i * 1.7) * 0.35 + (i - 2) * 0.16;
@@ -183,7 +185,7 @@ const FX = (() => {
     init(canvas) { cv = canvas; cx = cv.getContext('2d'); neb = buildNebula(); resize(); addEventListener('resize', resize); requestAnimationFrame(frame);
       document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) { last = 0; requestAnimationFrame(frame); } }); },
     burst, ring, rain, setTint,
-    set lines(v) { lines = v; }, get lines() { return lines; }, set dim(v) { dim = v; }, get dim() { return dim; },
+    set bgA(v) { bgA = v; }, get bgA() { return bgA; }, set lines(v) { lines = v; }, get lines() { return lines; }, set dim(v) { dim = v; }, get dim() { return dim; },
     set pillarC(v) { pillarC = v; }, orbit(o) { orbit = o ? Object.assign({ n: 14, sp: 1.4, rx: 150, ry: 26, c: '255,220,150' }, o) : null; }, drawCircle, RUNES, rune,
     get W() { return W; }, get H() { return H; },
     circle(o) { circle = o ? Object.assign({ prog: 0, alpha: 1, spin: 0.25, intensity: 0.3 }, o) : null; return circle; },

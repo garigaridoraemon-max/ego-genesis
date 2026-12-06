@@ -263,12 +263,12 @@ const SFX = (() => {
     // premium crystal tap: glass transient + bell pair on a pentatonic step (never the same twice in a row) + air
     tap() { if (!ctx) return; const t = ctx.currentTime; if (t - (api._tt || 0) < 0.035) return; api._tt = t;
       const P = [0, 2, 4, 7, 9]; let k; do { k = Math.floor(Math.random() * 5); } while (k === api._tk); api._tk = k; const m = 86 + P[k];
-      smp('glass', 0.09, { rate: 1.7 + Math.random() * 0.3, wet: 0.35 }); hiss(t, 0.012, 0.07, 7000, 'highpass', master);
+      hiss(t, 0.012, 0.07, 7000, 'highpass', master);
       tone(N(m), t, 0.28, { vol: 0.045, type: 'triangle', att: 0.001, wet: 0.45 }); tone(N(m) * 2.76, t, 0.12, { vol: 0.012, att: 0.001, wet: 0.5 });
       tone(N(m + 7), t + 0.03, 0.4, { vol: 0.016, att: 0.003, wet: 0.75 }); tone(N(m - 24), t, 0.06, { vol: 0.05, type: 'sine', att: 0.001 }); },
     select(i = 0, lift = 0) { if (!ctx) return; const t = ctx.currentTime, base = [76, 79, 81, 83][i % 4] + lift;
       tone(N(base), t, 0.9, { vol: 0.12, type: 'sine' }); tone(N(base + 7), t + 0.06, 1.1, { vol: 0.08 }); tone(N(base + 12), t + 0.12, 1.4, { vol: 0.05, type: 'triangle' });
-      smp('cast', 0.22, { rate: 1.25, wet: 0.5 }); smp('glass', 0.08, { rate: 1.5, t: t + 0.04, wet: 0.6 }); kick(t, 0.18, master);
+      smp('cast', 0.22, { rate: 1.25, wet: 0.5 }); kick(t, 0.18, master);
       [0, 4, 7, 12, 16].forEach((d, j) => bell(base + 12 + d, t + 0.08 + j * 0.035, 0.022, 0.6)); noise(t, 0.3, { vol: 0.05, f0: 2000, f1: 9000, q: 0.7, wet: 0.5 }); },
     page() { if (!ctx) return; noise(ctx.currentTime, 0.35, { vol: 0.05, f0: 1200, f1: 5000, wet: 0.3 }); },
     padStart() { api.bgm(bgmMode || 'title'); },
@@ -278,11 +278,13 @@ const SFX = (() => {
       if (TRACKS[mode] && !failed[mode]) { synthOff(); playFile(mode); } else { stopFile(); startBgm(); } },
     // answer i on question q: pentatonic ladder climbs with progress, every 5th answer a chord blooms
     answer(i, q) { if (!ctx) return; const t = ctx.currentTime, P = [0, 2, 4, 7, 9], k = q % 10, m = 69 + P[k % 5] + 12 * Math.floor(k / 5);
-      smp('glass', 0.1, { rate: 1.2 + k * 0.05, wet: 0.6 }); bell(m, t, 0.09, 1.1); tone(N(m + 7), t + 0.05, 0.8, { vol: 0.04, type: 'triangle' }); tone(N(m + 12 + [0, 4, 7, 12][i % 4]), t + 0.09, 0.6, { vol: 0.03, type: 'triangle' });
+      // a clean confirm click (the old layer used a glass sample, but that group is glass-BREAK recordings, so some picks crackled)
+      smp('u_ok', 0.32, { wet: 0.2 });
+      bell(m, t, 0.09, 1.1); tone(N(m + 7), t + 0.05, 0.8, { vol: 0.04, type: 'triangle' }); tone(N(m + 12 + [0, 4, 7, 12][i % 4]), t + 0.09, 0.6, { vol: 0.03, type: 'triangle' });
       if ((q + 1) % 5 === 0) { [62, 66, 69, 74, 78].forEach((n, j) => tone(N(n + 12), t + 0.12 + j * 0.05, 1.8, { vol: 0.05, type: j % 2 ? 'triangle' : 'sine' })); noise(t + 0.1, 0.8, { vol: 0.06, f0: 3000, f1: 9000, q: 0.8 }); } },
     // rarity tease on the sealed card: stage 0..3, each one higher and brighter
     tease(s) { if (!ctx) return; const t = ctx.currentTime, root = [62, 67, 71, 74, 70][s];
-      smp('glass', 0.16 + s * 0.08, { rate: 1 + s * 0.15, wet: 0.6 }); if (s >= 1) smp('cast', 0.25 + s * 0.08, { rate: 0.9 + s * 0.1, wet: 0.6 });
+      if (s >= 1) smp('cast', 0.25 + s * 0.08, { rate: 0.9 + s * 0.1, wet: 0.6 });
       if (s >= 2) smp('light', 0.3 + s * 0.08, { wet: 0.7 }); if (s >= 3) { smp('gong', 0.5, { wet: 0.8 }); smp('boom', 0.35, { rate: 0.85 }); }
       [0, 4, 7, 12].forEach((d, j) => bell(root + d + 12, t + j * 0.045, 0.06 + s * 0.012, 1 + s * 0.3));
       kick(t, 0.25 + s * 0.12, master); if (s) { noise(t, 0.3, { vol: 0.03 + s * 0.015, f0: 3000, f1: 8000, q: 0.6, hit: true }); }
@@ -333,7 +335,7 @@ const SFX = (() => {
         o.detune.value = dt; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, end); o.connect(g); g.connect(dest); o.start(t); o.stop(end + 0.1); };
       [50, 57, 62, 66, 69, 74].forEach((m, j) => [-7, 7].forEach(dt => osc(j < 2 ? 'triangle' : 'sawtooth', N(m), dt, j < 2 ? 0.05 : 0.022, lp)));
       osc('sine', N(38), 0, 0.12, bus); osc('sine', N(62), 0, 0.04, bus, N(86)); osc('sine', N(69), 0, 0.02, bus, N(93));
-      smp('glass', 0.14, { rate: 1.3, wet: 0.8 });
+      
       const P = [0, 2, 4, 7, 9]; let x = 0.12, gap = 0.3, k = 0;
       while (x < dur * 0.9 - 0.06) { bell(86 + P[k % 5] + 12 * (Math.floor(k / 5) % 2), t + x, 0.016 + 0.026 * x / dur, 0.6); x += gap; gap = Math.max(0.045, gap * 0.88); k++; } },
     // the blast: deep drop + gong, then a bright harp sweep blooming into a D-major chord with a sparkling tail
@@ -443,7 +445,7 @@ const SFX = (() => {
     defeat() { if (!ctx) return; const t = ctx.currentTime; api.duck(0.25, 3);
       tone(N(26), t, 3, { vol: 0.4, att: 0.01, glide: 0.7, wet: 0.4 }); kick(t, 0.6, master); crash(t, 0.15, 3);
       [[57, 0], [55, 0.5], [53, 1.0], [50, 1.5]].forEach(([m, d]) => brass(N(m), t + d, 1.2, 0.05)); choir([50, 53, 57, 62], t + 1.5, 3, 0.045); },
-    open() { if (!ctx) return; const t = ctx.currentTime; smp('swish', 0.16, { rate: 1.25, wet: 0.5 }); smp('glass', 0.06, { t: t + 0.05, rate: 1.4, wet: 0.7 }); nz(t, 0.22, { vol: 0.06, f0: 700, f1: 4000, q: 1.2, wet: 0.4, sw: 1 }); tone(N(81), t + 0.05, 0.5, { vol: 0.03, att: 0.005, wet: 0.7 }); tone(N(88), t + 0.09, 0.6, { vol: 0.02, att: 0.005, wet: 0.7 }); },
+    open() { if (!ctx) return; const t = ctx.currentTime; smp('swish', 0.16, { rate: 1.25, wet: 0.5 }); nz(t, 0.22, { vol: 0.06, f0: 700, f1: 4000, q: 1.2, wet: 0.4, sw: 1 }); tone(N(81), t + 0.05, 0.5, { vol: 0.03, att: 0.005, wet: 0.7 }); tone(N(88), t + 0.09, 0.6, { vol: 0.02, att: 0.005, wet: 0.7 }); },
     close() { if (!ctx) return; const t = ctx.currentTime; smp('swish', 0.12, { rate: 0.9, wet: 0.4 }); nz(t, 0.18, { vol: 0.05, f0: 4000, f1: 700, q: 1.2, wet: 0.3, sw: 1 }); tone(N(79), t, 0.25, { vol: 0.025, att: 0.004, wet: 0.5 }); },
     screen() { if (!ctx) return; const t = ctx.currentTime; nz(t, 0.45, { vol: 0.07, f0: 400, f1: 6000, q: 1, wet: 0.6, sw: 1 }); tone(N(62), t + 0.2, 0.9, { vol: 0.03, att: 0.05, wet: 0.9 }); tone(N(69), t + 0.24, 0.9, { vol: 0.025, att: 0.05, wet: 0.9 }); },
   };
@@ -459,7 +461,7 @@ const SFX = (() => {
     smp('orch', 0.9, { wet: 0.35 }); smp('boomx', 0.8, { wet: 0.2 }); smp('fimp', 0.4, { wet: 0.3 }); smp('gong', 0.35, { wet: 0.8 });
     smp('shine', 0.45, { t: t + 0.25, wet: 0.7 }); tone(N(26), t, 2.2, { type: 'sine', vol: 0.3, att: 0.004, glide: 0.5, wet: 0.1 }); };
   api.tease = function (s) { if (!X('spell')) return S0.tease(s); const t = ctx.currentTime, root = [62, 67, 71, 74, 70][s];
-    smp('glass', 0.14 + s * 0.06, { rate: 1 + s * 0.12, wet: 0.6 }); if (s >= 1) smp(s >= 2 ? 'spellb' : 'spell', 0.18 + s * 0.08, { wet: 0.5 });
+    if (s >= 1) smp(s >= 2 ? 'spellb' : 'spell', 0.18 + s * 0.08, { wet: 0.5 });
     if (s >= 2) smp('shine', 0.25 + s * 0.08, { wet: 0.7 }); if (s >= 3) { smp('boomx', 0.5, { wet: 0.3 }); smp('gong', 0.45, { wet: 0.8 }); }
     [0, 4, 7, 12].forEach((d, j) => bell(root + d + 12, t + j * 0.045, 0.035 + s * 0.008, 1 + s * 0.3)); };
   api.cutin = function (big) { if (!X('smite')) return S0.cutin(big); const t = ctx.currentTime;

@@ -74,7 +74,7 @@ function applyLang() {
 // ---------- screen manager ----------
 let cur = 's-boot';
 const BGM_OF = { 's-title': 'title', 's-dex': 'title', 's-compat': 'title', 's-prologue': 'quiz', 's-quiz': 'quiz', 's-analyze': 'build', 's-summon': 'summon', 's-result': 'result', 's-hall': 'hall' };
-function show(id) { if (cur === id) return; if (BGM_OF[id]) SFX.bgm(BGM_OF[id]); if (id !== 's-summon') { FX.orbit(null); FX.lines = 0; FX.dim = 0; $('#s-summon').classList.remove('cine'); } $('#' + cur).classList.remove('on'); $('#' + id).classList.add('on'); cur = id; if (id === 's-result' || id === 's-dex') $('#' + id).scrollTop = 0; }
+function show(id) { if (cur === id) return; if (BGM_OF[id]) SFX.bgm(BGM_OF[id]); if (id !== 's-summon') { FX.orbit(null); FX.lines = 0; FX.dim = 0; $('#s-summon').classList.remove('cine'); } $('#' + cur).classList.remove('on'); $('#' + id).classList.add('on'); cur = id; if (typeof SCENE !== 'undefined') SCENE.screen(id); if (id === 's-result' || id === 's-dex') $('#' + id).scrollTop = 0; }
 
 // ---------- tween ----------
 function tween(obj, key, to, ms, ease = x => 1 - Math.pow(1 - x, 3)) { const from = obj[key], t0 = performance.now();
@@ -146,7 +146,7 @@ function radarSVG(sc, opt = {}) {
 
 // ---------- BOOT ----------
 const bootSig = document.createElement('canvas'); bootSig.dataset.sigil = '255,214,140'; $('.boot-sigil').appendChild(bootSig);
-FX.init($('#sky'));
+FX.init($('#sky')); SCENE.init();
 requestAnimationFrame(() => hydrate($('#s-boot')));
 applyLang();
 $('#s-boot').addEventListener('click', async () => {
