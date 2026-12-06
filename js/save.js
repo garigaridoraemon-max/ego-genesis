@@ -132,8 +132,9 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.06.29';
+const GAME_VER = '2026.12.06.30';
 const NEWS = [
+  { v: '2026.12.06.30', ja: ['ゲームを閉じて戻ったあと、音が鳴らないままになることがあったのを直しました'], en: ['Fixed sound sometimes staying silent after leaving the game and coming back'] },
   { v: '2026.12.06.29', ja: ['【オートでもクイズ】オート中もクイズが出るようになりました',
     '・味方がスキルを使うとき（だいたい5回に2回。2回続けては出ません）→ 正解：スキルの威力1.5倍＋詠唱コンボ+1＋SP+1・奥義ゲージ+10　／　不正解・時間切れ：いつもの威力で発動、詠唱コンボは0に戻る',
     '・ボスが大技を構えたとき → 正解：大技を打ち消す（ダメージなし）＋詠唱コンボ+1　／　不正解・時間切れ：大技をそのまま受ける、詠唱コンボは0に戻る',

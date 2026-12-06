@@ -176,7 +176,9 @@ const SFX = (() => {
     pendingBgm = true; init();                                  // decoded music/sample buffers are reused
   }
   function check() { if (!ctx || document.hidden) return; const t0 = ctx.currentTime;
-    setTimeout(() => { if (!ctx || document.hidden) return; if (ctx.state !== 'running' || ctx.currentTime - t0 < 0.15) broken = true; }, 450); }
+    setTimeout(() => { if (!ctx || document.hidden) return; if (ctx.state !== 'running' || ctx.currentTime - t0 < 0.15) { broken = true; return; }
+      // the engine is alive again: make sure the volume faded out on leaving comes back (iOS may only resume on a later tap)
+      if (master && !muted && master.gain.value < MV * 0.5) fadeIn(); }, 450); }
   // leaving / coming back: fade the whole mix out before the engine is paused and in again after it resumes,
   // so the sound is never cut or started mid-wave (that cut is the "zap" / "beep" heard on phone speakers)
   const fadeOut = () => { if (!ctx || !master) return; const t = ctx.currentTime; try { master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(0.0001, t + 0.08); } catch (e) {} };
@@ -190,7 +192,8 @@ const SFX = (() => {
   addEventListener('focus', () => { if (ctx && !document.hidden && ctx.state !== 'running') { const p = ctx.resume(); if (p && p.then) p.then(check, () => { broken = true; }); } });
   ['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (!ctx || document.hidden) return;
     if (broken) { rebuild(); return; }
-    if (ctx.state !== 'running') { const p = ctx.resume(); if (p && p.then) p.then(check, () => { broken = true; }); } }, true));
+    if (ctx.state !== 'running') { const p = ctx.resume(); if (p && p.then) p.then(check, () => { broken = true; }); }
+    else if (master && !muted && master.gain.value < MV * 0.5) fadeIn(); }, true));   // never stay silent after a fade-out
   // ---------- composed tracks (user-made, loaded as script files so they work in any sandbox) ----------
   const TRACKS = { title: 'audio/title.js', hall: 'audio/hall.js', quiz: 'audio/quiz.js', result: 'audio/result.js', battle: 'audio/battle.js', boss: 'audio/boss.js', boss2: 'audio/boss2.js', boss3: 'audio/boss3.js' }, FILE_VOL = 0.64, VOL = { quiz: 0.46 };
   const fvol = m => VOL[m] || FILE_VOL;
@@ -290,6 +293,7 @@ const SFX = (() => {
       if (!mode) { synthOff(); stopFile(); return; }
       if (TRACKS[mode] && !failed[mode]) { synthOff(); playFile(mode); } else { stopFile(); startBgm(); } prefetch(...(NEXT[mode] || [])); },
     prefetch(m) { prefetch(m); },
+    state() { return { st: ctx && ctx.state, g: master ? +master.gain.value.toFixed(3) : null, broken }; },
     // answer i on question q: pentatonic ladder climbs with progress, every 5th answer a chord blooms
     answer(i, q) { if (!ctx) return; const t = ctx.currentTime, P = [0, 2, 4, 7, 9], k = q % 10, m = 69 + P[k % 5] + 12 * Math.floor(k / 5);
       // a clean confirm click (the old layer used a glass sample, but that group is glass-BREAK recordings, so some picks crackled)
