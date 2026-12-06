@@ -165,7 +165,7 @@ function startBattle() {
   const team = TW.team.map(id => BT.unit(CHARS.find(c => c.id === id), 'p', twBonus()));
   if (owned.size < 3) helpers(3 - team.length).forEach(c => team.push(BT.unit(c, 'p', 1, 'helper')));
   TW.B = BT.battle(team, BT.foesOf(TW.floor, CHARS)); bless(TW.B.p); TW.target = null; TW.gauge = 0; TW.st = { dmg: new Map(), hits: 0, rx: 0, crit: 0, ult: 0, last: null };
-  SFX.bgm(BT.isBoss(TW.floor) ? 'boss' : 'battle');
+  SFX.bgm(TW.floor % 10 === 0 ? 'boss2' : BT.isBoss(TW.floor) ? 'boss' : 'battle');
   $('#tw-h').textContent = T[lang].twFloor(TW.floor) + (BT.isBoss(TW.floor) ? '　' + t('twBoss') : ''); paintAuto();
   $('#tw').innerHTML = `<div class="tw-field">
       <div class="tw-row foes" id="tw-e">${TW.B.e.map(u => unitHTML(u)).join('')}</div>
