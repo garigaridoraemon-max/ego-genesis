@@ -31,7 +31,7 @@ Object.assign(T.ja, {
     ['SP（スキルポイント）', 'スキルを使うにはチーム共有のSP（最大6）が必要です（◆の数）。通常攻撃で+1、防御で+2、属性反応で+1たまります。強い技ほどSPを多く使うので、「攻撃・防御でためる／一気に使う」の読み合いが大切です。'],
     ['属性反応', '攻撃が当たると、その属性が敵に2ターン残ります（敵の頭上の印）。そこへ別の属性で攻撃すると「属性反応」が起きます。炎×水＝蒸発（1.6倍）、炎×風＝延焼（敵全体に燃焼）、炎×地＝溶岩（ブレイク大）、水×風＝凍結（行動不能）、水×地＝泥濘（遅延）、風×地＝砂嵐（敵全体の攻撃ダウン）、光×闇＝対消滅（2倍）、光×他＝聖輝（味方回復）、闇×他＝侵蝕（呪い）。違う属性の英霊を組むほど強くなります。'],
     ['6つの技と真奥義', '英霊は特性を含めて6つの技を持ちます。「連撃」は何度も当ててHITを稼ぎ、「起爆」は敵の弱体の数だけ威力が上がって弱体を消し飛ばします。LEGEND以上の英霊は奥義ゲージが200までたまり、200で「真奥義」を放てます。100で普通の奥義を撃つか、ためて真奥義を狙うかはあなた次第です。'],
-    ['コンボと絆', '味方の攻撃が当たるたびにHIT数が増え、ダメージが少しずつ上がります（最大+45%）。また、図鑑で「絆」のある英霊同士を一緒に出撃させると、その2人の攻撃力が少し上がり（+6%）、奥義ゲージ+20で始まります。さらに、片方の奥義ゲージが満タンで相棒のゲージが半分以上あるとき、2人で放つ「絆奥義」が1回だけ使えます（ゲージは本人100・相棒50を消費）。相棒が倒れると、残ったほうが「絆の誓い」で奮い立ちます（攻撃+15%・奥義ゲージ+30）。']],
+    ['コンボと絆', '味方の攻撃が当たるたびにHIT数が増え、ダメージが少しずつ上がります（最大+45%）。また、図鑑で「絆」のある英霊同士を一緒に出撃させると、その2人の攻撃力が少し上がり（+6%）、奥義ゲージ+20で始まります。さらに、片方の奥義ゲージが満タンで相棒のゲージが半分以上あるとき、2人で放つ「絆奥義」が1回だけ使えます（ゲージは本人100・相棒50を消費）。相棒が倒れると、残ったほうが「絆の誓い」で奮い立ちます（攻撃+15%・奥義ゲージ+30）。伝承で敵同士の英霊は「因縁」の組み合わせになり、効果は同じですが、技は「宿縁奥義」、倒れたときは「宿敵の意地」になります（図鑑では⚔印）。']],
   twTop: '塔の頂に到達しました。全ての影はあなたの前にひれ伏した。', twShadow: '影', twUnknown: n => `No.${n}の影`, twReward: (s, k) => `✦ 星の欠片 ×${s}${k ? `　🗝 召喚の鍵 ×${k}` : ''}`,
 });
 Object.assign(T.en, {
@@ -62,7 +62,7 @@ Object.assign(T.en, {
     ['SP (skill points)', 'Skills cost shared team SP (max 6, shown as ◆). Attacks give +1, Guard gives +2 and an elemental reaction gives +1. Stronger skills cost more, so choose when to build and when to spend.'],
     ['Elemental reactions', 'A hit leaves its element on the foe for 2 turns (the mark above it). Hitting it with a different element triggers a reaction: Fire×Water = Vaporize (1.6×), Fire×Wind = Wildfire (burn all foes), Fire×Earth = Magma (heavy break), Water×Wind = Freeze (stun), Water×Earth = Quagmire (slow), Wind×Earth = Sandstorm (weaken all foes), Light×Dark = Annihilation (2×), Light×other = Radiance (heal allies), Dark×other = Corrosion (curse). Mixed-element parties hit hardest.'],
     ['Six skills and True Ultimates', 'Every spirit has six skills including its traits. Combo hits many times to build HITs; Detonate grows stronger with each debuff on the foe and blows them all away. LEGEND and higher spirits can fill the gauge to 200 for a True Ultimate: fire the normal one at 100, or save up.'],
-    ['Combos and bonds', 'Every hit your party lands adds to the HIT count and slightly raises damage (up to +45%). Spirits that share a bond in the Codex get +6% attack and start with +20 ult gauge when they fight together. When one has a full ult gauge and its partner has at least half, the pair can unleash a Bond Arte once per battle (costs 100 and 50 gauge). If one partner falls, the other rises with the Bond Oath (+15% attack, +30 ult gauge).']],
+    ['Combos and bonds', 'Every hit your party lands adds to the HIT count and slightly raises damage (up to +45%). Spirits that share a bond in the Codex get +6% attack and start with +20 ult gauge when they fight together. When one has a full ult gauge and its partner has at least half, the pair can unleash a Bond Arte once per battle (costs 100 and 50 gauge). If one partner falls, the other rises with the Bond Oath (+15% attack, +30 ult gauge). Spirits who are enemies in legend form a Rival pair instead: same effects, but their joint move is a Fated Arte and a fallen rival triggers Rival’s Pride (marked ⚔ in the Codex).']],
   twTop: 'You have reached the summit. Every shadow kneels before you.', twShadow: 'Shadow', twUnknown: n => `Shadow of No.${n}`, twReward: (s, k) => `✦ Star Shards ×${s}${k ? `   🗝 Summon Keys ×${k}` : ''}`,
 });
 BGM_OF['s-battle'] = 'battle';
@@ -128,8 +128,8 @@ function renderPrep() {
     <section class="panel"><h3>${esc(t('twTeam'))}</h3>
       <div class="tw-row">${[0, 1, 2].map(i => team[i] ? unitHTML(BT.unit(team[i], 'p', twBonus()), true, i) : guest[i - team.length] ? unitHTML(BT.unit(guest[i - team.length], 'p', 1, 'helper'), true) : `<div class="bu empty"><em>＋</em></div>`).join('')}</div>
       <p class="tw-bonus">${esc(T[lang].twBonus(Math.round((twBonus() - 1) * 100)))}</p>
-      ${(() => { const ps = []; for (let i = 0; i < team.length; i++) for (let j = i + 1; j < team.length; j++) if (isLinked(team[i].id, team[j].id)) ps.push(`${L(team[i].name)} × ${L(team[j].name)}`);
-        return ps.length ? `<p class="tw-bondp">✦ ${lang === 'ja' ? '絆' : 'Bond'}：${ps.map(esc).join('　')}<br><small>${lang === 'ja' ? '絆奥義が使えます（奥義ゲージ：本人100・相棒50）' : 'Bond Arte available (ult gauge: 100 + partner 50)'}</small></p>` : ''; })()}
+      ${(() => { const ps = []; for (let i = 0; i < team.length; i++) for (let j = i + 1; j < team.length; j++) if (isLinked(team[i].id, team[j].id)) ps.push((linkKind(team[i].id, team[j].id) === 'rival' ? (lang === 'ja' ? '⚔因縁 ' : '⚔Rival ') : (lang === 'ja' ? '✦絆 ' : '✦Bond ')) + `${L(team[i].name)} × ${L(team[j].name)}`);
+        return ps.length ? `<p class="tw-bondp">${ps.map(esc).join('<br>')}<br><small>${lang === 'ja' ? '2人の合体奥義が使えます（奥義ゲージ：本人100・相棒50）' : 'Joint Arte available (ult gauge: 100 + partner 50)'}</small></p>` : ''; })()}
       ${guardId() && owned.has(guardId()) ? `<p class="tw-guard">⚔ ${esc(lang === 'ja' ? (TW.team.includes(guardId()) ? `今日の守護英霊 ${L(CHARS.find(c => c.id === guardId()).name)} が力を貸しています（HP・攻撃 +20%、奥義ゲージ +30）` : `今日の守護英霊 ${L(CHARS.find(c => c.id === guardId()).name)} を編成すると、HP・攻撃 +20%、奥義ゲージ +30`) : (TW.team.includes(guardId()) ? `Today’s Guardian ${L(CHARS.find(c => c.id === guardId()).name)} lends its power (HP & ATK +20%, ult +30)` : `Add today’s Guardian ${L(CHARS.find(c => c.id === guardId()).name)} for HP & ATK +20% and ult +30`))}</p>` : ''}
       <p class="dim small">${esc(t('twBonusHint'))}${need ? '<br>' + esc(t('twHelperHint')) : ''}</p>
       <div class="res-actions" style="margin-top:16px"><button class="btn-main" id="tw-go" ${team.length || guest.length ? '' : 'disabled'}><span>${esc(t('twStart'))}</span></button></div></section>
@@ -250,7 +250,7 @@ function renderActs(u) {
   $('#tw-acts').innerHTML = `<p class="tw-who">${esc(L(u.ch.name))}<span class="tw-gauge ${g >= 3 ? 'full' : ''}">${esc(t('qzCombo'))} ${[0, 1, 2].map(i => `<i class="${i < g ? 'on' : ''}"></i>`).join('')}</span><span class="tw-ugp ${ready ? 'full' : ''}">${esc(t('twUlt'))} ${Math.floor(u.ug)}%</span></p>
     <p class="tw-sp"><span>SP</span>${Array.from({ length: BT.SP_MAX }, (_, i) => `<i class="${i < TW.B.sp.p ? 'on' : ''}"></i>`).join('')}<small>${lang === 'ja' ? '攻撃+1・防御+2・属性反応+1' : 'Attack +1 · Guard +2 · Reaction +1'}</small></p>
     ${u.ul2 && u.ug >= 200 ? `<button class="tw-btn ult two" data-a="ult2" style="--u1:rgb(${S.c[0]});--u2:rgb(${S.c[1]})"><small>✦✦ ${lang === 'ja' ? '真奥義' : 'TRUE ULTIMATE'} ✦✦</small><b>${esc(L(u.ul2.n))}</b></button>` : ''}
-    ${(() => { const bp = BT.bondOf(TW.B, u); return bp ? `<button class="tw-btn ult bond" data-a="bond"><small>✦ ${lang === 'ja' ? '絆奥義' : 'BOND ARTE'} × ${esc(L(bp.ch.name))} ✦</small><b>${esc(BT.bondName(u.ch, bp.ch, lang))}</b></button>` : ''; })()}
+    ${(() => { const bp = BT.bondOf(TW.B, u); const rv = bp && BT.kindOf(u.ch, bp.ch) === 'rival'; return bp ? `<button class="tw-btn ult bond${rv ? ' rival' : ''}" data-a="bond"><small>${rv ? '⚔' : '✦'} ${lang === 'ja' ? (rv ? '宿縁奥義' : '絆奥義') : (rv ? 'FATED ARTE' : 'BOND ARTE')} × ${esc(L(bp.ch.name))} ${rv ? '⚔' : '✦'}</small><b>${esc(BT.bondName(u.ch, bp.ch, lang))}</b></button>` : ''; })()}
     ${ready ? `<button class="tw-btn ult" data-a="ult" style="--u1:rgb(${S.c[0]});--u2:rgb(${S.c[1]})"><small>✦ ${esc(t('twUltGo'))} ✦</small><b>${esc(L(u.ul.n))}</b></button>` : ''}
     ${g >= 3 ? `<button class="tw-btn ougi" data-a="ougi"><b>${esc(t('qzOugi'))}</b><small>${esc(t('qzOugiSub'))}</small></button>` : ''}
     <button class="tw-btn atk" data-a="atk"><b>${esc(t('twAtk'))}</b></button>
@@ -378,9 +378,9 @@ async function play(u, ev, awake) {
     TW.fx.mode = 'ougi'; log(`${unitName(u)} × ${unitName(p)}「${nm}」${lang === 'ja' ? '！' : '!'}`);
     [u, p].forEach(m => { const e = elOf(m); if (e) { e.classList.add('cast'); const [x, y] = center(e); BFX.charge(x, y, m.attr, 36); } });
     const lb = letterbox(true); SFX.ultCut(u.attr, false, true); BFX.vignette('60,20,40', 0.75, 2.6); FX.lines = 1;
-    const ci = document.createElement('div'); ci.className = 'skcut ougi bondc';
+    const rv = BT.kindOf(u.ch, p.ch) === 'rival'; const ci = document.createElement('div'); ci.className = 'skcut ougi bondc' + (rv ? ' rivalc' : '');
     ci.innerHTML = `<div class="ougi-arts">${[u, p].map((m, i) => `<div class="oa at-${m.attr}" style="animation-delay:${i * 0.16}s">${m.ch.art ? `<img src="${esc(m.ch.art)}" alt="" style="object-position:${esc(m.ch.artPos || '50% 10%')}">` : ''}</div>`).join('')}</div>
-      <div class="skc-band"><div class="skc-txt"><small>✦ ${lang === 'ja' ? '絆奥義' : 'BOND ARTE'} ✦　${esc(L(u.ch.name))} × ${esc(L(p.ch.name))}</small><b>${esc(nm.replace(/^絆奥義・|^Bond Arte: /, ''))}</b></div><i class="skc-shine"></i></div>`;
+      <div class="skc-band"><div class="skc-txt"><small>${rv ? '⚔' : '✦'} ${lang === 'ja' ? (rv ? '宿縁奥義' : '絆奥義') : (rv ? 'FATED ARTE' : 'BOND ARTE')} ${rv ? '⚔' : '✦'}　${esc(L(u.ch.name))} × ${esc(L(p.ch.name))}</small><b>${esc(nm.replace(/^(絆|宿縁)奥義・|^(Bond|Fated) Arte: /, ''))}</b></div><i class="skc-shine"></i></div>`;
     $('#s-battle').appendChild(ci); await bw(fast ? 900 : 1800); ci.classList.add('out'); setTimeout(() => ci.remove(), 400); FX.lines = 0;
     SFX.cast(u.attr, true); SFX.ultSig && SFX.ultSig(u.ch.id, u.attr, true, 1400);
     const fe = $('#tw-e'); if (fe) { const r = fe.getBoundingClientRect(); BFX.burstRing(r.left + r.width / 2, r.top + r.height * 0.55, u.attr, 240); setTimeout(() => BFX.burstRing(r.left + r.width / 2, r.top + r.height * 0.55, p.attr, 280), 260); }
@@ -462,8 +462,8 @@ async function events(list, fast) {
     else if (e.t === 'guard') { num(e.u, t('twGuard'), 'sh'); BFX.barrier(x, y); SFX.shield(); }
     else if (e.t === 'miss' || e.t === 'block') { num(e.u, W[e.t], 'sh'); if (e.t === 'block') SFX.shield(); else SFX.evade(); if (e.t === 'block') BFX.barrier(x, y); }
     else if (e.t === 'endure' || e.t === 'exec' || e.t === 'charm' || e.t === 'again') { num(e.u, W[e.t], e.t === 'endure' ? 'heal' : 'crit'); if (e.t === 'exec') { BFX.spell('dark', x, y, true); hitstop(true); } else BFX.impact(x, y, e.t === 'endure' ? 'light' : 'red', true); SFX.stamp(); big = true; }
-    else if (e.t === 'oath') { num(e.u, lang === 'ja' ? '絆の誓い' : 'BOND OATH', 'crit', { long: true }); BFX.buff(x, y); BFX.light(x, y, true); SFX.awaken && SFX.awaken(); FX.flash(0.3, '255,200,220');
-      log(lang === 'ja' ? `${unitName(e.by)}の想いを胸に、${unitName(e.u)}が奮い立つ！` : `${unitName(e.u)} rises, carrying ${unitName(e.by)}’s resolve!`); big = true; await bw(fast ? 200 : 500); }
+    else if (e.t === 'oath') { const rv = BT.kindOf(e.u.ch, e.by.ch) === 'rival'; num(e.u, lang === 'ja' ? (rv ? '宿敵の意地' : '絆の誓い') : (rv ? 'RIVAL’S PRIDE' : 'BOND OATH'), 'crit', { long: true }); BFX.buff(x, y); BFX.light(x, y, true); SFX.awaken && SFX.awaken(); FX.flash(0.3, rv ? '255,170,150' : '255,200,220');
+      log(lang === 'ja' ? (rv ? `「${unitName(e.by)}を倒すのは、この私だ」――${unitName(e.u)}が怒りに燃える！` : `${unitName(e.by)}の想いを胸に、${unitName(e.u)}が奮い立つ！`) : (rv ? `“Only I may defeat ${unitName(e.by)}!” ${unitName(e.u)} burns with fury!` : `${unitName(e.u)} rises, carrying ${unitName(e.by)}’s resolve!`)); big = true; await bw(fast ? 200 : 500); }
     else if (e.t === 'react') { rxStamp(e); big = true; await bw(fast ? 120 : 260); }
     else if (e.t === 'deto') { if (e.n) { num(e.u, (lang === 'ja' ? '起爆×' : 'DETONATE×') + e.n, 'crit brk'); BFX.shatter(x, y); SFX.brk(); FX.shake(10); } }
     else if (e.t === 'spup') { num(e.u, 'SP+', 'buff'); BFX.buff(x, y); SFX.buff(); }

@@ -101,6 +101,10 @@ const LINKS = (() => {
   return { pairs: [...set].map(k => k.split('-')), by };
 })();
 function isLinked(a, b) { return LINKS.by[a] ? LINKS.by[a].includes(b) : false; }
+// pairs whose stories tie them by hostility (an enemy, a thief and its victim, a hunter and its prey) rather than friendship.
+// They still fight together when summoned side by side, but as 因縁 (fated rivals), not 絆, so the wording and the joint Arte differ
+const RIVALS = new Set(['030-031', '011-041', '041-050', '033-046', '012-033', '060-075', '006-039', '006-067', '006-069', '006-088', '006-092', '082-087', '028-087', '002-008', '043-052', '043-086', '067-074', '107-110']);
+const linkKind = (a, b) => RIVALS.has([a, b].sort().join('-')) ? 'rival' : 'bond';
 
 // ---------- state ----------
 const col = Object.assign({ keys: 0, shards: 0, pity: 0, total: 0, last: '', streak: 0, gift: false, miles: [], facs: [], bondTier: 0, ended: false }, store.get('eg_col', {}));
@@ -335,7 +339,7 @@ renderDex = function () {
   hydrate($('#dexgrid'));
   $('#dexgrid').querySelectorAll('.dx.own').forEach(b => b.onclick = () => { SFX.select(0); const ch = CHARS.find(c => c.id === b.dataset.id);
     const bl = (LINKS.by[ch.id] || []).map(id => CHARS.find(c => c.id === id));
-    openCharDetail(ch, `${bl.length ? `<div class="bondlist"><p class="rw-h">${esc(t('dexBondList'))}</p>${bl.map(c => owned.has(c.id) ? `<span class="b-on">${esc(L(c.name))}</span>` : `<span class="b-off">${esc(t('dexHidden'))}<small>${esc(FAC_NAME(FAC_OF[c.id]))}</small></span>`).join('')}</div>` : ''}`); });
+    openCharDetail(ch, `${bl.length ? `<div class="bondlist"><p class="rw-h">${esc(t('dexBondList'))}</p>${bl.map(c => owned.has(c.id) ? `<span class="b-on${linkKind(ch.id, c.id) === 'rival' ? ' b-rv' : ''}">${linkKind(ch.id, c.id) === 'rival' ? '⚔ ' : ''}${esc(L(c.name))}</span>` : `<span class="b-off">${esc(t('dexHidden'))}<small>${esc(FAC_NAME(FAC_OF[c.id]))}</small></span>`).join('')}</div>` : ''}`); });
   $('#dexgrid').querySelectorAll('.dx.lock').forEach(b => b.onclick = () => { SFX.tap(); openModal(`${lockBig(CHARS.find(c => c.id === b.dataset.id))}<button class="btn-ghost" id="mclose">${esc(t('close'))}</button>`); });
   foot.innerHTML = `<button class="btn-ghost" id="bk-open">${esc(t('bkTitle'))}</button>`;
   $('#bk-open').onclick = () => { SFX.tap(); openBackup(); };

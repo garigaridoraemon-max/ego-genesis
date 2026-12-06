@@ -537,8 +537,12 @@ const BT = (() => {
   function bondOf(BB, u) { if (!BB || !BB.pairs || u.dead || u.ug < 100) return null;
     for (const [a, b] of BB.pairs) { const p = a === u ? b : b === u ? a : null; if (p && !p.dead && p.ug >= 50 && !BB.bondUsed[pairKey(u, p)]) return p; } return null; }
   const BN = { ja: ['比翼', '双華', '連理', '双星', '共鳴', '契環', '連舞', '双刃'], en: ['Twin Wings', 'Twin Blossoms', 'Entwined Roots', 'Twin Stars', 'Resonance', 'Oath Ring', 'Twin Dance', 'Twin Blades'] };
+  // rival pairs (enemies by legend) strike together too, but as a Fated Arte with harsher names
+  const RN = { ja: ['相剋', '宿命', '修羅', '因果', '逆鱗', '決闘', '仇花', '鬩牙'], en: ['Clash', 'Fate', 'Carnage', 'Karma', 'Wrath', 'Duel', 'Grudge Bloom', 'Feud Fang'] };
+  const kindOf = (a, b) => typeof linkKind === 'function' ? linkKind(a.id, b.id) : 'bond';
   function bondName(a, b, lang) { const [x, y] = [a, b].sort((p, q) => p.id < q.id ? -1 : 1); let h = 0; for (const c of x.id + y.id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
     const ex = c => c.element.ja.split(/\s*×\s*/)[0].slice(0, 1), ee = c => c.element.en.split(/\s*×\s*/)[0];
+    if (kindOf(a, b) === 'rival') return lang === 'ja' ? `宿縁奥義・${ex(x)}${ex(y)}${RN.ja[h % 8]}` : `Fated Arte: ${ee(x)}-${ee(y)} ${RN.en[h % 8]}`;
     return lang === 'ja' ? `絆奥義・${ex(x)}${ex(y)}${BN.ja[h % 8]}` : `Bond Arte: ${ee(x)}-${ee(y)} ${BN.en[h % 8]}`; }
   function bondAct(u, p, ev) {
     const en = rivals(u); B.bondUsed[pairKey(u, p)] = 1;
@@ -636,6 +640,6 @@ const BT = (() => {
   }
   function check(BB) { const b = BB || B; if (!alive(b.e).length && !b.e.some(u => u.reborn)) b.over = 'win'; else if (!alive(b.p).length && !b.p.some(u => u.reborn)) b.over = 'lose'; return b.over; }
 
-  return { bondOf, bondName, costOf, SP_MAX, ultDesc, RMUL, SIG, CD, MAX_FLOOR, ATTRS, ATTR_L, BEATS, attrOf, aff, plan, resolve, unit, foesOf, isBoss, scaleOf, battle, act, think, alive, startPhase, endPhase, check, descOf, labelOf };
+  return { bondOf, bondName, kindOf, costOf, SP_MAX, ultDesc, RMUL, SIG, CD, MAX_FLOOR, ATTRS, ATTR_L, BEATS, attrOf, aff, plan, resolve, unit, foesOf, isBoss, scaleOf, battle, act, think, alive, startPhase, endPhase, check, descOf, labelOf };
 })();
 if (typeof module !== 'undefined') module.exports = BT;

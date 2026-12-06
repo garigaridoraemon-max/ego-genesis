@@ -961,3 +961,7 @@ html[lang=en] .qz-o{font-size:16px}
 .skcut.bondc{--ac:#ffb3cf;--ac2:rgba(255,120,170,.92)}
 .skcut.bondc .ougi-arts .oa{flex:0 0 46%}
 .tw-bondp{margin:6px 0 0;color:#ffc6dc;font-size:13px;line-height:1.5}.tw-bondp small{color:#d9b3c4;font-size:11px}
+.tw-btn.ult.bond.rival{--u1:#ff6a5a;--u2:#b28cff;background:linear-gradient(110deg,rgba(220,60,60,.4),rgba(120,70,200,.4));border-color:#ff9a8a;box-shadow:0 0 18px rgba(255,90,90,.45)}
+.tw-btn.ult.bond.rival small{color:#ffd0c8}
+.skcut.bondc.rivalc{--ac:#ff8a7a;--ac2:rgba(150,40,60,.92)}
+.b-on.b-rv{border-color:rgba(255,120,110,.7);color:#ffc0b8}
