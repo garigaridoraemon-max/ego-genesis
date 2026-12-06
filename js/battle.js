@@ -5,8 +5,8 @@
 // ============================================================================
 Object.assign(T.ja, {
   tower: '試練の塔', towerShort: '試練の塔',
-  twIntro: '集めた英霊で「影の英霊」と戦い、塔の頂を目指します。初めて突破した層では星の欠片が、5層ごとのボスを倒すと召喚の鍵が手に入ります。',
-  twBest: n => n ? `到達　第${n}層 / 30` : 'まだ挑戦していません', twEnter: '塔に挑む',
+  twIntro: '集めた英霊で「影の英霊」と戦い、上の階を目指します。初めて突破した階では星の欠片が、5階ごとのボスを倒すと召喚の鍵が手に入ります（31階からは欠片は控えめ、鍵は10階ごと）。勝つたびに英霊強化に使う霊晶と紋章も手に入り、50階では門番が待ち受けます。',
+  twBest: n => n ? `到達　第${n}層 / ${BT.MAX_FLOOR}` : 'まだ挑戦していません', twEnter: '塔に挑む',
   twFloor: n => `第${n}層`, twBoss: 'BOSS', twFoes: 'この層の敵', twTeam: '出撃する英霊（3体まで）',
   twPickHint: '下の英霊をタップして編成。もう一度タップで外せます。', twBonus: p => `図鑑ボーナス　全員の力 +${p}%`,
   twBonusHint: '図鑑の英霊が増えるほど、出撃する全員が強くなります。', twHelper: '助っ人', twHelperHint: '空いた枠には助っ人が入ります。',
@@ -32,12 +32,12 @@ Object.assign(T.ja, {
     ['属性反応', '攻撃が当たると、その属性が敵に2ターン残ります（敵の頭上の印）。そこへ別の属性で攻撃すると「属性反応」が起きます。炎×水＝蒸発（1.6倍）、炎×風＝延焼（敵全体に燃焼）、炎×地＝溶岩（ブレイク大）、水×風＝凍結（行動不能）、水×地＝泥濘（遅延）、風×地＝砂嵐（敵全体の攻撃ダウン）、光×闇＝対消滅（2倍）、光×他＝聖輝（味方回復）、闇×他＝侵蝕（呪い）。違う属性の英霊を組むほど強くなります。'],
     ['6つの技と真奥義', '英霊は特性を含めて6つの技を持ちます。「連撃」は何度も当ててHITを稼ぎ、「起爆」は敵の弱体の数だけ威力が上がって弱体を消し飛ばします。LEGEND以上の英霊は奥義ゲージが200までたまり、200で「真奥義」を放てます。100で普通の奥義を撃つか、ためて真奥義を狙うかはあなた次第です。'],
     ['コンボと絆', '味方の攻撃が当たるたびにHIT数が増え、ダメージが少しずつ上がります（最大+45%）。また、図鑑で「絆」のある英霊同士を一緒に出撃させると、その2人の攻撃力が少し上がり（+6%）、奥義ゲージ+20で始まります。さらに、片方の奥義ゲージが満タンで相棒のゲージが半分以上あるとき、2人で放つ「絆奥義」が1回だけ使えます（ゲージは本人100・相棒50を消費）。相棒が倒れると、残ったほうが「絆の誓い」で奮い立ちます（攻撃+15%・奥義ゲージ+30）。伝承で敵同士の英霊は「因縁」の組み合わせになり、効果は同じですが、技は「宿縁奥義」、倒れたときは「宿敵の意地」になります（図鑑では⚔印）。']],
-  twTop: '塔の頂に到達しました。全ての影はあなたの前にひれ伏した。', twShadow: '影', twUnknown: n => `No.${n}の影`, twReward: (s, k) => `✦ 星の欠片 ×${s}${k ? `　🗝 召喚の鍵 ×${k}` : ''}`,
+  twTop: '50階を制覇しました。黒鉄の門番グレイヴは静かに道を開けた――けれど、その先の扉はまだ閉ざされている。', twShadow: '影', twUnknown: n => `No.${n}の影`, twReward: (s, k) => `✦ 星の欠片 ×${s}${k ? `　🗝 召喚の鍵 ×${k}` : ''}`,
 });
 Object.assign(T.en, {
   tower: 'Trial Tower', towerShort: 'Tower',
-  twIntro: 'Fight shadow spirits with the spirits you have bound, and climb to the top. Clearing a floor for the first time grants star shards; every fifth floor a boss guards a summon key.',
-  twBest: n => n ? `Reached floor ${n} / 30` : 'Not yet challenged', twEnter: 'Enter the tower',
+  twIntro: 'Fight shadow spirits with the spirits you have bound and climb. First clears grant Star Shards, and every fifth floor a boss guards a Summon Key (past floor 30: fewer shards, and a key every tenth floor). Every win also brings Soul Crystals and crests for the Forge, and a gatekeeper waits on floor 50.',
+  twBest: n => n ? `Reached floor ${n} / ${BT.MAX_FLOOR}` : 'Not yet challenged', twEnter: 'Enter the tower',
   twFloor: n => `Floor ${n}`, twBoss: 'BOSS', twFoes: 'Foes on this floor', twTeam: 'Your party (up to 3)',
   twPickHint: 'Tap a spirit below to add it. Tap again to remove.', twBonus: p => `Codex bonus: all spirits +${p}%`,
   twBonusHint: 'The more spirits in your codex, the stronger your whole party.', twHelper: 'Ally', twHelperHint: 'Empty slots are filled by a guest ally.',
@@ -63,14 +63,16 @@ Object.assign(T.en, {
     ['Elemental reactions', 'A hit leaves its element on the foe for 2 turns (the mark above it). Hitting it with a different element triggers a reaction: Fire×Water = Vaporize (1.6×), Fire×Wind = Wildfire (burn all foes), Fire×Earth = Magma (heavy break), Water×Wind = Freeze (stun), Water×Earth = Quagmire (slow), Wind×Earth = Sandstorm (weaken all foes), Light×Dark = Annihilation (2×), Light×other = Radiance (heal allies), Dark×other = Corrosion (curse). Mixed-element parties hit hardest.'],
     ['Six skills and True Ultimates', 'Every spirit has six skills including its traits. Combo hits many times to build HITs; Detonate grows stronger with each debuff on the foe and blows them all away. LEGEND and higher spirits can fill the gauge to 200 for a True Ultimate: fire the normal one at 100, or save up.'],
     ['Combos and bonds', 'Every hit your party lands adds to the HIT count and slightly raises damage (up to +45%). Spirits that share a bond in the Codex get +6% attack and start with +20 ult gauge when they fight together. When one has a full ult gauge and its partner has at least half, the pair can unleash a Bond Arte once per battle (costs 100 and 50 gauge). If one partner falls, the other rises with the Bond Oath (+15% attack, +30 ult gauge). Spirits who are enemies in legend form a Rival pair instead: same effects, but their joint move is a Fated Arte and a fallen rival triggers Rival’s Pride (marked ⚔ in the Codex).']],
-  twTop: 'You have reached the summit. Every shadow kneels before you.', twShadow: 'Shadow', twUnknown: n => `Shadow of No.${n}`, twReward: (s, k) => `✦ Star Shards ×${s}${k ? `   🗝 Summon Keys ×${k}` : ''}`,
+  twTop: 'You have conquered floor 50. Grave, the Black-Iron Gatekeeper, quietly steps aside – yet the door beyond is still sealed.', twShadow: 'Shadow', twUnknown: n => `Shadow of No.${n}`, twReward: (s, k) => `✦ Star Shards ×${s}${k ? `   🗝 Summon Keys ×${k}` : ''}`,
 });
 BGM_OF['s-battle'] = 'battle';
 
 const TW = { floor: 1, team: [], B: null, busy: false, auto: false, target: null, actor: null };
 const twBonus = () => 1 + Math.min(owned.size, 100) * 0.003;
 const twBest = () => col.tower || 0;
-const unitName = u => u.side === 'p' || owned.has(u.ch.id) ? L(u.ch.name) : T[lang].twUnknown(u.ch.id);
+// the party's strength: collection bonus × each spirit's Forge level
+const pMul = c => twBonus() * (typeof FORGE !== 'undefined' ? FORGE.mul(c) : 1);
+const unitName = u => u.ch.apex || u.side === 'p' || owned.has(u.ch.id) ? L(u.ch.name) : T[lang].twUnknown(u.ch.id);
 
 // ---------- screen ----------
 BFX.init();
@@ -123,10 +125,10 @@ function renderPrep() {
     <div class="tw-floorsel"><button class="chip" id="tw-prev" ${f > 1 ? '' : 'disabled'}>‹</button>
       <div><p class="tw-fl gild">${esc(T[lang].twFloor(f))}</p>${BT.isBoss(f) ? `<span class="tw-bosstag">${esc(t('twBoss'))}</span>` : ''}</div>
       <button class="chip" id="tw-next" ${f < Math.min(BT.MAX_FLOOR, twBest() + 1) ? '' : 'disabled'}>›</button></div>
-    <button class="tw-howbtn" id="tw-how">ⓘ ${esc(t('twHow'))}</button>
+    <div class="tw-tools"><button class="tw-howbtn" id="tw-how">ⓘ ${esc(t('twHow'))}</button>${owned.size ? `<button class="tw-howbtn tw-fg" id="tw-forge">⚒ ${lang === 'ja' ? '英霊強化' : 'Forge'}</button>` : ''}</div>
     <section class="panel"><h3>${esc(t('twFoes'))}</h3><div class="tw-row foes">${foes.map(u => unitHTML(u, true)).join('')}</div></section>
     <section class="panel"><h3>${esc(t('twTeam'))}</h3>
-      <div class="tw-row">${[0, 1, 2].map(i => team[i] ? unitHTML(BT.unit(team[i], 'p', twBonus()), true, i) : guest[i - team.length] ? unitHTML(BT.unit(guest[i - team.length], 'p', 1, 'helper'), true) : `<div class="bu empty"><em>＋</em></div>`).join('')}</div>
+      <div class="tw-row">${[0, 1, 2].map(i => team[i] ? unitHTML(BT.unit(team[i], 'p', pMul(team[i])), true, i) : guest[i - team.length] ? unitHTML(BT.unit(guest[i - team.length], 'p', 1, 'helper'), true) : `<div class="bu empty"><em>＋</em></div>`).join('')}</div>
       <p class="tw-bonus">${esc(T[lang].twBonus(Math.round((twBonus() - 1) * 100)))}</p>
       ${(() => { const ps = []; for (let i = 0; i < team.length; i++) for (let j = i + 1; j < team.length; j++) if (isLinked(team[i].id, team[j].id)) ps.push((linkKind(team[i].id, team[j].id) === 'rival' ? (lang === 'ja' ? '⚔因縁 ' : '⚔Rival ') : (lang === 'ja' ? '✦絆 ' : '✦Bond ')) + `${L(team[i].name)} × ${L(team[j].name)}`);
         return ps.length ? `<p class="tw-bondp">${ps.map(esc).join('<br>')}<br><small>${lang === 'ja' ? '2人の合体奥義が使えます（奥義ゲージ：本人100・相棒50）' : 'Joint Arte available (ult gauge: 100 + partner 50)'}</small></p>` : ''; })()}
@@ -143,16 +145,19 @@ function renderPrep() {
     col.team = TW.team.slice(); saveCol(); const y = $('#s-battle').scrollTop; renderPrep(); $('#s-battle').scrollTop = y; });
   $('#tw-go').onclick = () => { SFX.select(3); startBattle(); };
   $('#tw-how').onclick = () => { SFX.tap(); openModal(howHTML()); };
+  if ($('#tw-forge')) $('#tw-forge').onclick = () => { SFX.select(1); const y = $('#s-battle').scrollTop; FORGE.open(TW.team[0], () => { renderPrep(); $('#s-battle').scrollTop = y; }); };
+  if (typeof TUT !== 'undefined') TUT.run('prep');
   $('#tw').querySelectorAll('.tw-row .bu[data-cid]').forEach(el => { const ch = CHARS.find(c => c.id === el.dataset.cid);
+    if (!ch) { if (typeof APEX !== 'undefined' && APEX.byId[el.dataset.cid]) { el.classList.add('tappable'); el.onclick = () => { SFX.tap(); const m = APEX.byId[el.dataset.cid]; openModal(`${m.art ? `<img class="ap-art" src="${esc(m.art)}" alt="">` : ''}<p class="kick">${esc(L(m.title))}</p><p class="gild" style="font-size:20px;font-weight:800">${esc(L(m.name))}</p><p>${esc(L(m.story))}</p>${kitHTML(m)}<button class="btn-ghost" id="mclose">${esc(t('close'))}</button>`); }; } return; }
     if (el.classList.contains('foe') && !owned.has(ch.id)) return; el.classList.add('tappable');
     el.onclick = () => { SFX.tap(); openModal(`<p class="gild" style="font-size:20px;font-weight:800">${esc(L(ch.name))}</p>${kitHTML(ch)}<button class="btn-ghost" id="mclose">${esc(t('close'))}</button>`); }; });
 }
 
 // ---------- unit tile ----------
 function unitHTML(u, still, slot) {
-  const foe = u.side === 'e', known = !foe || owned.has(u.ch.id), pct = Math.round(u.hp / u.max * 100);
+  const foe = u.side === 'e', known = !foe || owned.has(u.ch.id) || u.ch.apex, pct = Math.round(u.hp / u.max * 100);
   return `<div class="bu ${foe ? 'foe' : 'ally'} ${known ? '' : 'unk'} ${u.tag}" data-cid="${u.ch.id}" style="--rc:${RAR_C[u.ch.rarity]}" ${still ? '' : `data-k="${u.side}${(foe ? TW.B.e : TW.B.p).indexOf(u)}"`}>
-    ${foe && !still ? '<p class="bu-int"></p>' : ''}<div class="bu-art"><span class="bu-at at-${u.attr}">${BT.ATTR_L[u.attr][2]}</span><span class="bu-aim"></span>${u.ch.thumb ? `<img src="${esc(u.ch.thumb)}" alt="" style="object-position:${esc(u.ch.artPos || '50% 10%')}">` : ''}${u.side === 'p' && guardId() === u.ch.id && u.tag !== 'helper' ? `<span class="bu-guard">${lang === 'ja' ? '守護' : 'GUARD'}</span>` : ''}${u.tag === 'boss' ? `<span class="bu-tag boss">${esc(t('twBoss'))}</span>` : u.tag === 'helper' ? `<span class="bu-tag">${esc(t('twHelper'))}</span>` : ''}<div class="bu-st"></div></div>
+    ${foe && !still ? '<p class="bu-int"></p>' : ''}<div class="bu-art"><span class="bu-at at-${u.attr}">${BT.ATTR_L[u.attr][2]}</span><span class="bu-aim"></span>${u.side === 'p' && u.tag !== 'helper' && typeof FORGE !== 'undefined' ? `<span class="bu-lv">Lv${FORGE.lv(u.ch.id)}</span>` : ''}${u.ch.apex && !u.ch.thumb ? `<span class="bu-sigil ${u.tag === 'boss' ? 'king' : ''}">${u.ch.sigil || '♛'}</span>` : ''}${u.ch.thumb ? `<img src="${esc(u.ch.thumb)}" alt="" style="object-position:${esc(u.ch.artPos || '50% 10%')}">` : ''}${u.side === 'p' && guardId() === u.ch.id && u.tag !== 'helper' ? `<span class="bu-guard">${lang === 'ja' ? '守護' : 'GUARD'}</span>` : ''}${u.tag === 'boss' ? `<span class="bu-tag boss">${esc(t('twBoss'))}</span>` : u.tag === 'helper' ? `<span class="bu-tag">${esc(t('twHelper'))}</span>` : ''}<div class="bu-st"></div></div>
     <p class="bu-name">${esc(unitName(u))}</p>
     <div class="bu-hp"><i style="width:${pct}%"></i><b style="width:0"></b></div><div class="bu-brk"><i style="width:0"></i></div><div class="bu-ug"><i style="width:${Math.round(u.ug)}%"></i></div><p class="bu-hpn">${u.hp}<small>/${u.max}</small></p></div>`;
 }
@@ -162,10 +167,10 @@ function unitHTML(u, still, slot) {
 function bless(list) { const g = guardId(); list.forEach(u => { if (g && u.ch.id === g && u.tag !== 'helper') {
   u.blessed = true; u.max = Math.round(u.max * 1.2); u.hp = u.max; u.atk *= 1.2; u.ug = Math.min(u.ugMax || 100, u.ug + 30); } }); return list; }
 function startBattle() {
-  const team = TW.team.map(id => BT.unit(CHARS.find(c => c.id === id), 'p', twBonus()));
+  const team = TW.team.map(id => CHARS.find(c => c.id === id)).map(c => { const u = BT.unit(c, 'p', pMul(c)); return typeof LIMIT !== 'undefined' ? LIMIT.equip(u) : u; });
   if (owned.size < 3) helpers(3 - team.length).forEach(c => team.push(BT.unit(c, 'p', 1, 'helper')));
   TW.B = BT.battle(team, BT.foesOf(TW.floor, CHARS)); bless(TW.B.p); TW.target = null; TW.gauge = 0; TW.st = { dmg: new Map(), hits: 0, rx: 0, crit: 0, ult: 0, last: null };
-  SFX.bgm(TW.floor % 10 === 0 ? 'boss2' : BT.isBoss(TW.floor) ? 'boss' : 'battle');
+  SFX.bgm(typeof APEX !== 'undefined' && APEX.isMaster(TW.floor) ? 'boss3' : TW.floor % 10 === 0 ? 'boss2' : BT.isBoss(TW.floor) ? 'boss' : 'battle');
   $('#tw-h').textContent = T[lang].twFloor(TW.floor) + (BT.isBoss(TW.floor) ? '　' + t('twBoss') : ''); paintAuto();
   $('#tw').innerHTML = `<div class="tw-field">
       <div class="tw-row foes" id="tw-e">${TW.B.e.map(u => unitHTML(u)).join('')}</div>
@@ -255,11 +260,12 @@ function renderActs(u) {
     ${g >= 3 ? `<button class="tw-btn ougi" data-a="ougi"><b>${esc(t('qzOugi'))}</b><small>${esc(t('qzOugiSub'))}</small></button>` : ''}
     <button class="tw-btn atk" data-a="atk"><b>${esc(t('twAtk'))}</b></button>
     <button class="tw-btn grd" data-a="guard"><b>${esc(t('twGuard'))}</b><small>${esc(t('twGuardSub'))}</small></button>
-    ${u.sk.map((s, i) => { const c = BT.costOf(s), no = s.cd <= 0 && c > TW.B.sp.p; return `<button class="tw-btn sk ${s.cd > 0 ? 'cd' : ''} ${no ? 'nosp' : ''} ${s.el ? 'el at-' + u.attr : ''}" data-a="${i}" ${s.cd > 0 || no ? 'disabled' : ''}><em class="sp-c">${c ? '◆'.repeat(c) : 'FREE'}</em><b>${s.el ? BT.ATTR_L[u.attr][2] : ''}${esc(L(s.s.n))}</b><small>${s.cd > 0 ? esc(T[lang].twCd(s.cd)) : no ? (lang === 'ja' ? 'SP不足' : 'Need SP') : esc(BT.labelOf(s, lang))}</small></button>`; }).join('')}
+    ${u.sk.map((s, i) => { const c = BT.costOf(s), no = s.cd <= 0 && c > TW.B.sp.p; return `<button class="tw-btn sk ${s.lim ? 'lim' : ''} ${s.cd > 0 ? 'cd' : ''} ${no ? 'nosp' : ''} ${s.el ? 'el at-' + u.attr : ''}" data-a="${i}" ${s.cd > 0 || no ? 'disabled' : ''}><em class="sp-c">${c ? '◆'.repeat(c) : 'FREE'}</em><b>${s.el ? BT.ATTR_L[u.attr][2] : ''}${esc(L(s.s.n))}</b><small>${s.cd > 0 ? esc(T[lang].twCd(s.cd)) : no ? (lang === 'ja' ? 'SP不足' : 'Need SP') : esc(BT.labelOf(s, lang))}</small></button>`; }).join('')}
     ${[0, 1, 2, 3, 4, 5].slice(u.sk.length).map(() => '<div class="tw-btn sk ph"></div>').join('')}
     <div class="tw-traits">${u.kit.filter(k => k.p).map(k => `<span class="tw-trait">${esc(t('twPassive'))}・${esc(BT.labelOf(k, lang))}</span>`).join('')}<button class="tw-info" id="tw-info">ⓘ ${esc(t('twInfo'))}</button></div>`;
   $('#tw-info').onclick = () => { SFX.tap(); openModal(`${kitHTML(u.ch)}<button class="btn-ghost" id="mclose">${esc(t('close'))}</button>`); };
   $('#tw-acts').querySelectorAll('.tw-btn').forEach(b => b.onclick = () => { if (TW.busy || TW.auto) return; const a = b.dataset.a; playerAct(a === 'atk' || a === 'ougi' || a === 'guard' || a === 'ult' || a === 'ult2' || a === 'bond' ? a : +a); });
+  if (typeof TUT !== 'undefined' && !TW.auto) TUT.run('battle');
 }
 async function playerAct(a) {
   const B = TW.B, u = TW.actor; if (!B || B.over || !u || TW.busy) return;
@@ -480,9 +486,9 @@ async function events(list, fast) {
 }
 // what a spirit can do in battle (codex, party prep, in battle)
 function kitHTML(ch) {
-  const u = BT.unit(ch, 'p');
+  const u = BT.unit(ch, 'p'); if (owned.has(ch.id) && typeof LIMIT !== 'undefined') LIMIT.equip(u);
   const at = u.attr, beats = BT.BEATS[at], loses = Object.keys(BT.BEATS).find(k => BT.BEATS[k] === at);
-  return `<section class="panel kit"><h3>${esc(t('twKit'))}</h3><p class="kit-attr">${esc(t('twAttr'))}　${attrTag(at)}　<small>${beats === loses ? `${attrTag(beats)}${esc(lang === 'ja' ? 'とは互いに弱点' : ': mutual weakness')}` : `${attrTag(beats)}${esc(lang === 'ja' ? 'に' + t('twStrong') : ' ' + t('twStrong'))}・${attrTag(loses)}${esc(lang === 'ja' ? 'に' + t('twWeakTo') : ' ' + t('twWeakTo'))}`}</small></p>${u.kit.map(k => `<div class="skill"><b>${esc(L(k.s.n))}<span class="kit-tag ${k.p ? 'p' : ''}">${esc(t(k.p ? 'twPassive' : 'twActive'))}・${esc(BT.labelOf(k, lang))}${k.p ? '' : ` · SP${BT.costOf(k)}`}</span></b><p>${esc(BT.descOf(k, lang))}</p></div>`).join('')}<div class="skill ult"><b>${esc(L(u.ul.n))}<span class="kit-tag u">${esc(t('twUlt'))}</span></b><p>${esc(BT.ultDesc(u.ul, lang))}</p></div>${u.ul2 ? `<div class="skill ult two"><b>${esc(L(u.ul2.n))}<span class="kit-tag u">${lang === 'ja' ? '真奥義（ゲージ200）' : 'True Ultimate (gauge 200)'}</span></b><p>${esc(BT.ultDesc(u.ul2, lang))}</p></div>` : ''}</section>`;
+  return `<section class="panel kit"><h3>${esc(t('twKit'))}</h3><p class="kit-attr">${esc(t('twAttr'))}　${attrTag(at)}　<small>${beats === loses ? `${attrTag(beats)}${esc(lang === 'ja' ? 'とは互いに弱点' : ': mutual weakness')}` : `${attrTag(beats)}${esc(lang === 'ja' ? 'に' + t('twStrong') : ' ' + t('twStrong'))}・${attrTag(loses)}${esc(lang === 'ja' ? 'に' + t('twWeakTo') : ' ' + t('twWeakTo'))}`}</small></p>${u.kit.map(k => `<div class="skill ${k.lim ? 'lim' : ''}"><b>${k.lim ? `<em class="kit-lim">${lang === 'ja' ? '限界突破技' : 'LIMIT ARTE'}</em>` : ''}${esc(L(k.s.n))}<span class="kit-tag ${k.p ? 'p' : ''}">${esc(t(k.p ? 'twPassive' : 'twActive'))}・${esc(BT.labelOf(k, lang))}${k.p ? '' : ` · SP${BT.costOf(k)}`}</span></b><p>${esc(BT.descOf(k, lang))}</p></div>`).join('')}<div class="skill ult"><b>${esc(L(u.ul.n))}<span class="kit-tag u">${esc(t('twUlt'))}</span></b><p>${esc(BT.ultDesc(u.ul, lang))}</p></div>${u.ul2 ? `<div class="skill ult two"><b>${esc(L(u.ul2.n))}<span class="kit-tag u">${lang === 'ja' ? '真奥義（ゲージ200）' : 'True Ultimate (gauge 200)'}</span></b><p>${esc(BT.ultDesc(u.ul2, lang))}</p></div>` : ''}</section>`;
 }
 const _charDetail = charDetailHTML;
 charDetailHTML = function (ch, extra = '') { return _charDetail(ch, kitHTML(ch) + extra); };
@@ -493,9 +499,12 @@ async function killCam(f) {
   const fs = document.createElement('div'); fs.className = 'brkstamp finish'; fs.innerHTML = `<b>${esc(t('twFinish'))}</b>`; sb.appendChild(fs); setTimeout(() => fs.remove(), 1300);
   FX.flash(0.55, '255,240,210'); FX.shake(16); SFX.finish(BT.isBoss(f)); hitstop(true); rgbSplit();
   const first = f > twBest(); let s = 1, k = 0;
-  if (first) { col.tower = f; s = BT.isBoss(f) ? 6 : 3; k = BT.isBoss(f) ? 1 : 0; }
+  // floors past 30 pay fewer shards and a key every 10th floor, so new spirits keep arriving at a steady, unhurried pace
+  if (first) { col.tower = f; s = f > 30 ? (BT.isBoss(f) ? 3 : 1) : BT.isBoss(f) ? 6 : 3; k = f > 30 ? (f % 10 === 0 ? 1 : 0) : BT.isBoss(f) ? 1 : 0; const am = typeof APEX !== 'undefined' && APEX.master(f); if (am) { s = am.reward.shards; k = am.reward.keys; } }
   const lost = B.p.filter(m => m.dead).length, turns = B.turn, rank = !lost && turns <= 3 ? 'S' : lost <= 1 && turns <= 5 ? 'A' : turns <= 8 ? 'B' : 'C';
   if (rank === 'S') s += 1; col.shards += s; col.keys += k; saveCol();
+  const fr = typeof FORGE !== 'undefined' ? FORGE.reward(f, first, B.e, rank) : null;
+  const sp = first && typeof APEX !== 'undefined' ? APEX.grant(f) : [];
   setTimeout(() => banner('win', 'VICTORY', T[lang].twFloor(f)), 800); const fe = $('#tw-e'); if (fe) { const r = fe.getBoundingClientRect(); BFX.burstRing(r.left + r.width / 2, r.top + r.height / 2, 'gold', 260); BFX.light(r.left + r.width / 2, r.top + r.height / 2, true); }
   FX.rain(BT.isBoss(f) ? 80 : 40, { kind: 'conf', colors: ['255,220,150', '255,240,200', '196,139,255'] });
   const top = f >= BT.MAX_FLOOR, st = TW.st || { dmg: new Map(), hits: 0, rx: 0, crit: 0, ult: 0 };
@@ -507,7 +516,7 @@ async function killCam(f) {
       <div class="rs-mvp"><div class="rs-art">${mu.ch.art ? `<img src="${esc(mu.ch.art)}" alt="" style="object-position:${esc(mu.ch.artPos || '50% 10%')}">` : ''}<i class="rs-shine"></i></div>
         <div class="rs-mvpt"><small>MVP</small><b>${esc(L(mu.ch.name))}</b><em>${esc(mvp ? mvp[1].toLocaleString() : '—')} DMG</em></div><div class="rs-rank r-${rank}"><b>${rank}</b><small>RANK</small></div></div>
       <div class="rs-st">${rows.map(([n, v], i) => `<p style="animation-delay:${0.35 + i * 0.12}s"><span>${esc(n)}</span><b data-v="${v}">0</b></p>`).join('')}</div>
-      <p class="rw-h">${esc(t(first ? 'twFirst' : 'twRepeat'))}</p><p class="tw-rw">${esc(T[lang].twReward(s, k))}${rank === 'S' ? `<br><small class="rs-bonus">${J ? 'Sランクボーナス 星の欠片+1' : 'S-rank bonus: +1 Star Shard'}</small>` : ''}</p>${top && first ? `<p>${esc(t('twTop'))}</p>` : ''}
+      <p class="rw-h">${esc(t(first ? 'twFirst' : 'twRepeat'))}</p><p class="tw-rw">${esc(T[lang].twReward(s, k))}${fr ? `<br><span class="fg-rw">💠 ${esc(FORGE.rewardText(fr))}</span>` : ''}${sp.length ? `<span class="ap-sp"><small>✦ ${J ? '特別報酬' : 'SPECIAL REWARD'} ✦</small>${sp.map(x => `<b>${esc(x)}</b>`).join('')}</span>` : ''}${rank === 'S' ? `<br><small class="rs-bonus">${J ? 'Sランクボーナス 星の欠片+1' : 'S-rank bonus: +1 Star Shard'}</small>` : ''}</p>${top && first ? `<p>${esc(t('twTop'))}</p>` : ''}
       ${!top ? `<button class="btn-main" id="tw-n"><span>${esc(t('twNext'))}</span></button>` : ''}<button class="btn-ghost" id="tw-t">${esc(t('twToTeam'))}</button><button class="btn-ghost" id="tw-x">${esc(t('twExit'))}</button></div>`);
     SFX.reveal();
     $('#modal-box').querySelectorAll('.rs-st b').forEach((b, i) => { const v = +b.dataset.v; setTimeout(() => { const t0 = performance.now(); let tk = 0;

@@ -185,13 +185,13 @@ const SFX = (() => {
     if (broken) { rebuild(); return; }
     if (ctx.state !== 'running') { const p = ctx.resume(); if (p && p.then) p.then(check, () => { broken = true; }); } }, true));
   // ---------- composed tracks (user-made, loaded as script files so they work in any sandbox) ----------
-  const TRACKS = { title: 'audio/title.js', hall: 'audio/hall.js', quiz: 'audio/quiz.js', result: 'audio/result.js', battle: 'audio/battle.js', boss: 'audio/boss.js', boss2: 'audio/boss2.js' }, FILE_VOL = 0.64, VOL = { quiz: 0.46 };
+  const TRACKS = { title: 'audio/title.js', hall: 'audio/hall.js', quiz: 'audio/quiz.js', result: 'audio/result.js', battle: 'audio/battle.js', boss: 'audio/boss.js', boss2: 'audio/boss2.js', boss3: 'audio/boss3.js' }, FILE_VOL = 0.64, VOL = { quiz: 0.46 };
   const fvol = m => VOL[m] || FILE_VOL;
   const trk = {}, bufs = {}, failed = {}; let fileNow = null;
   function loadTrack(m) { if (!trk[m]) trk[m] = new Promise(res => { const s = document.createElement('script'); s.src = TRACKS[m]; s.async = true;
     s.onload = () => res((window.BGM_DATA || {})[m] || null); s.onerror = () => res(null); document.head.appendChild(s); }); return trk[m]; }
   // title first, then the rest one by one in the background (keeps the first launch light on phones)
-  addEventListener('load', () => setTimeout(async () => { for (const m of ['title', 'quiz', 'hall', 'result', 'battle', 'boss', 'boss2']) { await loadTrack(m); await new Promise(r => setTimeout(r, 300)); } }, 300));
+  addEventListener('load', () => setTimeout(async () => { for (const m of ['title', 'quiz', 'hall', 'result', 'battle', 'boss', 'boss2', 'boss3']) { await loadTrack(m); await new Promise(r => setTimeout(r, 300)); } }, 300));
   const decode = ab => new Promise(res => { try { const pr = ctx.decodeAudioData(ab, res, () => res(null)); if (pr && pr.catch) pr.catch(() => res(null)); } catch (e) { res(null); } });
   async function getBuf(m) {
     if (bufs[m]) return bufs[m];

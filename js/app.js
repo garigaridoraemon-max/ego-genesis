@@ -12,7 +12,7 @@ const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ==
 
 // ---------- i18n ----------
 const T = {
- ja:{ tap:'画面に触れて、魂を目覚めさせる', sound:'音が鳴ります', pre:'魂は、形を持つ。', sub:'エゴ・ジェネシス ― 魂の創世記', start:'魂の診断を始める', dex:'英霊図鑑',
+ ja:{ tap:'画面に触れて、魂を目覚めさせる', sound:'🎧 音ありでのプレイがおすすめです', sound2:'BGMと効果音で、戦いがもっと熱くなります。iPhoneはマナーモード（消音）を解除して、音量を上げてお楽しみください。', pre:'魂は、形を持つ。', sub:'エゴ・ジェネシス ― 魂の創世記', start:'魂の診断を始める', dex:'英霊図鑑',
   disclaimer:'本作は創作エンターテインメントです。科学的・医学的な性格診断ではありません。',
   p1:'この世界のすべての魂には、ひとつの「英霊」が宿っている。', p2:'二十の問いに答え、あなたの魂の十二の位相を明かすとき――', p3:'眠れる英霊は、あなたの呼び声に応える。', begin:'問いを受ける',
   analyzing:'魂の位相を解析中', summonHint:'魔法陣に触れ、英霊を召喚せよ', flipHint:'カードに触れて、真名を開く', skip:'スキップ',
@@ -25,7 +25,7 @@ const T = {
   dexLocked:'未契約', owned:'契約済み', notYet:'まだ契約していません。診断を受けて召喚しましょう。', soulcode:'SOUL CODE',
   shadowText:n=>`「${n}」の位相は、まだ静かに眠っている。それは欠落ではなく、いつか目覚める余白である。`,
   archFmt:(a,b)=>a+b },
- en:{ tap:'Touch the screen to awaken your soul', sound:'This game plays sound', pre:'Every soul has a shape.', sub:'Genesis of the Soul', start:'Begin the Soul Reading', dex:'Codex of Spirits',
+ en:{ tap:'Touch the screen to awaken your soul', sound:'🎧 Best played with sound on', sound2:'Music and sound effects make every battle hit harder. On iPhone, turn off Silent Mode and turn the volume up.', pre:'Every soul has a shape.', sub:'Genesis of the Soul', start:'Begin the Soul Reading', dex:'Codex of Spirits',
   disclaimer:'A work of entertainment fiction — not a scientific or medical personality test.',
   p1:'In this world, every soul is home to a single Spirit.', p2:'Answer twenty questions, reveal the twelve phases of your soul —', p3:'and the sleeping Spirit will answer your call.', begin:'Receive the Questions',
   analyzing:'Reading your soul’s phases', summonHint:'Touch the circle to summon your Spirit', flipHint:'Touch the card to reveal its true name', skip:'SKIP',
