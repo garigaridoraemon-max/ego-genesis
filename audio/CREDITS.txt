@@ -29,3 +29,14 @@ Additional sound effects in audio/sfx2.js (trimmed, faded, loudness-normalized a
 効果音ラボ (https://soundeffect-lab.info/) — battle / magic sound effects (audio/sfx6.js).
 On-Jin ～音人～ (https://on-jin.com/) — sword, impact, explosion, cannon, aura and spell sound effects (audio/sfx6.js).
   素材の二次配布・無断利用を禁止します。The sound files must not be extracted, redistributed or reused.
+
+[Icons — added 2026-12-06]
+Battle status icons (assets/icons/st/*.svg): "Icons made by Lorc and Delapouite. Available on https://game-icons.net" — CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
+  Lorc: checked-shield, cracked-shield, poison-bottle, targeting, flying-flag, aura, vortex, fire-ring, magic-shield, crossed-slashes, sprout, shield-reflect, dodging, sleepy, manacles
+  Delapouite: upgrade, knocked-out-stars
+  Changes: background square removed; recoloured in the game with CSS.
+
+[Effect textures — added 2026-12-06]
+Kenney — "Particle Pack (80+ sprites)" (CC0 1.0) — https://opengameart.org/content/particle-pack-80-sprites (uploaded by Kenney).
+  13 textures converted to 256px alpha WebP in assets/fx/k/ and tinted in js/bfx_tex.js.
+Full record of every asset: ASSET_LICENSES.md

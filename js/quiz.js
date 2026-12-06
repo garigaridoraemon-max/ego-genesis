@@ -72,7 +72,7 @@ const QUIZ = (() => {
         const r = ov.querySelector('.qz-res');
         r.innerHTML = ok ? `<b class="ok">${esc(t('qzRight'))}</b>${esc(t(mode === 'boss' ? 'qzParry' : mode === 'ult' ? 'qzUltOk' : 'qzAwake'))}`
           : `<b class="ng">${esc(t(why))}</b>${esc(T[lang].qzAns(Q.right))}<br>${esc(t(mode === 'boss' ? 'qzHit' : mode === 'ult' ? 'qzUltNg' : 'qzNormal'))}`;
-        if (ok) { SFX.reveal(); const rc = ov.querySelector('.qz-box').getBoundingClientRect(); FX.burst(rc.left + rc.width / 2, rc.top + rc.height / 2, 40, { kind: 'star', colors: ['255,236,190', '255,210,120', '196,139,255'], speed: 420 }); FX.flash(0.3, '255,236,190'); }
+        if (ok) { if (SFX.quizOk) SFX.quizOk(); else SFX.reveal(); const rc = ov.querySelector('.qz-box').getBoundingClientRect(); FX.burst(rc.left + rc.width / 2, rc.top + rc.height / 2, 40, { kind: 'star', colors: ['255,236,190', '255,210,120', '196,139,255'], speed: 420 }); FX.flash(0.3, '255,236,190'); }
         else SFX.tick(0);
         setTimeout(() => { ov.classList.remove('on'); setTimeout(() => ov.remove(), 300); res(ok); }, ok ? 1100 : 1900); };
       const tm = setTimeout(() => end(false, 'qzTime'), secs * 1000);

@@ -1146,3 +1146,9 @@ html[lang=en] .qtext,html[lang=en] .pl,html[lang=en] .quote,html[lang=en] .panel
 #s-battle .tw-auto{padding:0 10px;letter-spacing:.03em;font-size:11px}
 #s-battle .tw-spd{padding:0 9px}
 #s-battle #tw-h .tw-hb{font-size:.62em;letter-spacing:.08em;padding:1px 5px;margin-left:2px;border:1px solid rgba(255,120,120,.6);border-radius:6px;color:#ffb3b3;vertical-align:2px}
+/* battle status icons: game-icons.net (CC BY 3.0), tinted by kind */
+.bu-st i.gi{display:block;width:14px;height:14px;background:#fff3c8;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+.bu-st i.gi.up{background:linear-gradient(#fff6d0,#ffd77a)}
+.bu-st i.gi.dn{background:linear-gradient(#ffb3c8,#c07bff)}
+.bu-st:has(.gi){filter:drop-shadow(0 0 1px #000) drop-shadow(0 1px 2px #000)}
+.bu-st:has(.gi){flex-wrap:wrap-reverse;justify-content:flex-end;max-width:58%;row-gap:2px}

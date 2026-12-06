@@ -674,6 +674,9 @@ const SFX = (() => {
     if (r === 'GENESIS' || r === 'SECRET') { smp('orch', 0.8, { t: t + 2.3, wet: 0.4 }); smp('boomx', 0.7, { t: t + 2.3 }); smp('fimp', 0.35, { t: t + 2.3 }); } };
   api.select = function () { if (!X('u_ok')) return; smp('u_ok', 0.4, { wet: 0.2 }); };
   api.reveal = function () { play('r_holy', 0.3, { wet: 0.4 }); };
+  // battle quiz, right answer: a short non-melodic power surge (the old one was a held holy chord that sounded like a jingle)
+  const QOK = { A: ['r_advent', 0.5], B: ['r_up', 0.55] };
+  api.quizOk = function (k = 'B') { const [n, v] = QOK[k] || QOK.A; if (X(n)) smp(n, v, { wet: 0.18 }); else play('r_magic', 0.35); };
   return api;
 })();
 

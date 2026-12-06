@@ -115,11 +115,11 @@ function openXfer() {
 // ---------- sound credits (CC-BY sound effects need visible attribution) ----------
 const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0)', 'tcarisland — Orchestral Stinger: Dramatic Entrance (CC BY 4.0)', 'spuispuin — Won! orchestral jingle (CC BY 4.0)',
   'Little Robot Sound Factory — Fantasy Sound Effects Library (CC BY 3.0) www.littlerobotsoundfactory.com', 'ViRiX — Magic SFX Sample (CC BY 3.0)', 'spookymodem — Magic Smite (CC BY 3.0)',
-  'dklon — Boom Pack 1 (CC BY 3.0)', 'qubodup / cosmicd — Epic Amulet Item (CC BY 3.0)', '効果音ラボ (soundeffect-lab.info) — 効果音素材', 'On-Jin ～音人～ (https://on-jin.com/) — 効果音素材。素材の二次配布・無断利用は禁止です / Sound effects; redistribution or reuse of the sounds is prohibited', 'ぴぽや (pipoya.net) — 戦闘エフェクト素材 / battle effect sprites', 'rubberduck, untamedpixels, JaggedStone, qubodup, artisticdude, StarNinjas — CC0 sound effects'];
+  'dklon — Boom Pack 1 (CC BY 3.0)', 'qubodup / cosmicd — Epic Amulet Item (CC BY 3.0)', '効果音ラボ (soundeffect-lab.info) — 効果音素材', 'On-Jin ～音人～ (https://on-jin.com/) — 効果音素材。素材の二次配布・無断利用は禁止です / Sound effects; redistribution or reuse of the sounds is prohibited', 'ぴぽや (pipoya.net) — 戦闘エフェクト素材 / battle effect sprites', 'rubberduck, untamedpixels, JaggedStone, qubodup, artisticdude, StarNinjas — CC0 sound effects', 'Icons made by Lorc and Delapouite. Available on https://game-icons.net (CC BY 3.0) — 戦闘の状態アイコン / battle status icons', 'Kenney (kenney.nl) — Particle Pack (CC0) — 戦闘エフェクトのテクスチャ / battle effect textures'];
 (function mountCredits() {
   const w = $('#s-title [data-i="disclaimer"]'); if (!w) return;
-  const b = document.createElement('button'); b.className = 'snd-cred'; b.textContent = '♪ Sound Credits';
-  b.onclick = () => { SFX.tap(); openModal(`<p class="gild" style="font-size:18px;font-weight:800">${lang === 'ja' ? '効果音クレジット' : 'Sound Credits'}</p><p class="dim small">${lang === 'ja' ? '以下の素材を、加工（切り出し・音量調整）して使用しています。すべて OpenGameArt.org より。' : 'Used with edits (trimming, levels). All from OpenGameArt.org.'}</p><ul class="cred-l">${SND_CREDITS.map(x => `<li>${esc(x)}</li>`).join('')}</ul><button class="btn-ghost" id="mclose">${esc(t('close'))}</button>`); };
+  const b = document.createElement('button'); b.className = 'snd-cred'; b.textContent = '♪ Credits';
+  b.onclick = () => { SFX.tap(); openModal(`<p class="gild" style="font-size:18px;font-weight:800">${lang === 'ja' ? '素材クレジット' : 'Asset Credits'}</p><p class="dim small">${lang === 'ja' ? '以下の素材を、加工（切り出し・音量調整・色の変更など）して使用しています。' : 'Used with edits (trimming, levels, recolouring).'}</p><ul class="cred-l">${SND_CREDITS.map(x => `<li>${esc(x)}</li>`).join('')}</ul><button class="btn-ghost" id="mclose">${esc(t('close'))}</button>`); };
   w.after(b);
 })();
 
@@ -132,8 +132,9 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.06.31';
+const GAME_VER = '2026.12.06.32';
 const NEWS = [
+  { v: '2026.12.06.32', ja: ['スキル・奥義・絆のカットインで、英霊の顔が見切れないように全121体を調整（iPhone SEでも確認）', 'クイズに正解したときの音を変更', '戦闘中の状態アイコン（シールド・毒・眠りなど）を、ファンタジー風のアイコンに統一。強化は金色、弱体は紫で一目でわかります', '攻撃が当たった瞬間のエフェクトを強化：斬撃の軌跡・衝撃・衝撃波に加え、属性ごとの演出（炎のゆらめき・闇の渦など）が重なります', 'タイトル画面のクレジットに、新しく使った素材の作者を追加'], en: ['Skill, Ultimate and Bond cut-ins: all 121 Spirits re-framed so faces are never cut off (checked on iPhone SE too)', 'New sound for a correct quiz answer', 'Battle status icons (shield, poison, sleep…) redrawn as one fantasy icon set; buffs in gold, debuffs in violet', 'Stronger hit effects: blade trails, impact bursts and shockwaves, plus an element touch (flickering flame, dark vortex…)', 'Credits on the title screen now list the authors of the new assets'] },
   { v: '2026.12.06.31', ja: ['【セミオート／フルオート】戦闘のオートボタンを押すたびに「セミオート → フルオート → 手動」と切り替わります',
     '・セミオート（金色）：自動で戦い、ときどきクイズが出ます。正解するとスキル強化やボスの大技を防げます',
     '・フルオート（青色）：クイズなしで最後まで自動で戦います。手軽ですが、クイズのボーナスはありません'],

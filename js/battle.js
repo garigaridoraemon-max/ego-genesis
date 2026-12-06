@@ -203,7 +203,7 @@ function paint() {
     const pct = u.hp / u.max * 100; el.querySelector('.bu-hp i').style.width = pct + '%'; el.querySelector('.bu-hp').classList.toggle('low', pct < 30);
     el.querySelector('.bu-hp b').style.width = Math.min(100, u.sh / u.max * 100) + '%';
     el.querySelector('.bu-hpn').innerHTML = `${u.hp}<small>/${u.max}</small>`;
-    el.querySelector('.bu-st').innerHTML = (u.sh > 0 ? '<i class="s-sh">🛡</i>' : '') + (u.buf ? '<i>⬆</i>' : '') + (u.weak ? '<i class="s-wk">⬇</i>' : '') + (u.stun ? '<i>💫</i>' : '') + (u.dotT ? '<i>☠</i>' : '') + (u.mark ? '<i>🎯</i>' : '') + (u.taunt ? '<i>⚑</i>' : '') + (u.inv ? '<i>✦</i>' : '') + (u.blind ? '<i>🌀</i>' : '') + (u.reborn ? '<i>🔥</i>' : '') + (u.gupT ? '<i class="s-sh">🔰</i>' : '') + (u.critT ? '<i>💢</i>' : '') + (u.rgnT ? '<i>🌿</i>' : '') + (u.reflT ? '<i>🪞</i>' : '') + (u.evaT ? '<i>💨</i>' : '') + (u.sleep ? '<i>💤</i>' : '') + (u.curseT ? '<i class="s-wk">⛓</i>' : '');
+    el.querySelector('.bu-st').innerHTML = [[u.sh > 0, 'sh', 1], [u.buf, 'buf', 1], [u.weak, 'weak'], [u.stun, 'stun'], [u.dotT, 'dot'], [u.mark, 'mark'], [u.taunt, 'taunt', 1], [u.inv, 'inv', 1], [u.blind, 'blind'], [u.reborn, 'reborn', 1], [u.gupT, 'gup', 1], [u.critT, 'crit', 1], [u.rgnT, 'rgn', 1], [u.reflT, 'refl', 1], [u.evaT, 'eva', 1], [u.sleep, 'sleep'], [u.curseT, 'curse']].filter(a => a[0]).map(a => `<i class="gi ${a[2] ? 'up' : 'dn'}" style="-webkit-mask-image:url(assets/icons/st/${a[1]}.svg);mask-image:url(assets/icons/st/${a[1]}.svg)"></i>`).join('');
     el.classList.toggle('vanish', !!u.vanish); el.classList.toggle('broken', !!u.broken); el.classList.toggle('guarding', !!u.guard);
     el.querySelector('.bu-brk i').style.width = (u.broken ? 100 : u.brk) + '%';
     const ug = el.querySelector('.bu-ug i'); if (ug) ug.style.width = Math.round(u.ug / (u.ugMax || 100) * 100) + '%'; el.classList.toggle('ug2full', !u.dead && u.ugMax > 100 && u.ug >= 200);
@@ -329,7 +329,7 @@ async function skillCut(u, name, awake, fast) {
   ci.className = `skcut at-${at} ${foe ? 'foe' : ''} ${awake ? 'awake' : ''}`;
   ci.innerHTML = `<div class="skc-band"><div class="skc-art">${u.ch.art ? `<img src="${esc(u.ch.art)}" alt="" style="object-position:${esc(u.ch.artPos || '50% 10%')}">` : ''}</div>
     <div class="skc-txt"><small>${awake ? '✦ AWAKEN ✦' : foe && u.tag === 'boss' ? '⚠ WARNING' : esc(BT.ATTR_L[at][2] + ' ' + unitName(u))}</small><b>${esc(name)}</b></div><i class="skc-shine"></i></div>`;
-  $('#s-battle').appendChild(ci); SFX.cutin(!!awake || u.tag === 'boss'); if (awake) { FX.flash(0.35, '255,236,190'); SFX.slams(2); }
+  $('#s-battle').appendChild(ci); { const im = ci.querySelector('.skc-art img'); if (im) frameArt(im, u.ch.id, 0.44, [im.offsetWidth * 0.22, im.offsetWidth * 0.48], true); } SFX.cutin(!!awake || u.tag === 'boss'); if (awake) { FX.flash(0.35, '255,236,190'); SFX.slams(2); }
   await bw(fast ? 420 : awake ? 900 : 720); ci.classList.add('out'); setTimeout(() => ci.remove(), 400);
 }
 // personal Ultimate cut-in: the spirit's art fills the screen with its name
@@ -385,7 +385,7 @@ async function play(u, ev, awake) {
     const ci = document.createElement('div'); ci.className = 'skcut ougi';
     ci.innerHTML = `<div class="ougi-arts">${BT.alive(TW.B.p).map((m, i) => `<div class="oa at-${m.attr}" style="animation-delay:${i * 0.12}s">${m.ch.art ? `<img src="${esc(m.ch.art)}" alt="" style="object-position:${esc(m.ch.artPos || '50% 10%')}">` : ''}</div>`).join('')}</div>
       <div class="skc-band"><div class="skc-txt"><small>${esc(t('qzOugiSub'))}</small><b>${esc(t('qzOugi'))}</b></div><i class="skc-shine"></i></div>`;
-    $('#s-battle').appendChild(ci); await bw(1300); ci.classList.add('out'); setTimeout(() => ci.remove(), 400); FX.lines = 0;
+    $('#s-battle').appendChild(ci); { const IDS = BT.alive(TW.B.p).map(m => m.ch.id); ci.querySelectorAll('.oa img').forEach((im, i) => frameArt(im, IDS[i], 0.38, [im.offsetWidth * 0.14, im.parentElement.offsetWidth])); } await bw(1300); ci.classList.add('out'); setTimeout(() => ci.remove(), 400); FX.lines = 0;
     const fe = $('#tw-e'); if (fe) { const r = fe.getBoundingClientRect(); BFX.burstRing(r.left + r.width / 2, r.top + r.height * 0.55, 'gold', 260); }
     BT.alive(TW.B.e).forEach((f, i) => { const e = elOf(f); if (!e) return; const [x, y] = center(e); TW.B.p.filter(m => !m.dead).forEach((m, k) => BFX.meteor(x + (k - 1) * 14, y, m.attr, i * 0.12 + k * 0.18)); });
     await bw(700); FX.flash(0.7, '255,240,210'); FX.shake(18); SFX.ultBoom('light');
@@ -399,7 +399,7 @@ async function play(u, ev, awake) {
       <div class="skc-band"><div class="skc-txt"><small>${rv ? '⚔' : '✦'} ${lang === 'ja' ? (rv ? '宿縁奥義' : '絆奥義') : (rv ? 'FATED ARTE' : 'BOND ARTE')} ${rv ? '⚔' : '✦'}　${esc(L(u.ch.name))} × ${esc(L(p.ch.name))}</small><b>${esc(nm.replace(/^(絆|宿縁)奥義・|^(Bond|Fated) Arte: /, ''))}</b></div><i class="skc-shine"></i></div>${(() => { const D = typeof BOND_LINES !== 'undefined' && BOND_LINES[[u.ch.id, p.ch.id].sort().join('-')]; if (!D || foe) return '';
         const first = D[0] === u.ch.id ? u : p, second = first === u ? p : u, q = s => /^[「“(（]/.test(s) ? s : lang === 'ja' ? `「${s}」` : `“${s}”`;
         return `<div class="bond-talk"><p class="bt1"><em>${esc(L(first.ch.name))}</em>${esc(q(lang === 'ja' ? D[1] : D[2]))}</p><p class="bt2"><em>${esc(L(second.ch.name))}</em>${esc(q(lang === 'ja' ? D[3] : D[4]))}</p></div>`; })()}`;
-    $('#s-battle').appendChild(ci); await bw((fast ? 900 : 1800) + (!foe && typeof BOND_LINES !== 'undefined' && BOND_LINES[[u.ch.id, p.ch.id].sort().join('-')] ? (fast ? 900 : 1700) : 0)); ci.classList.add('out'); setTimeout(() => ci.remove(), 400); FX.lines = 0;
+    $('#s-battle').appendChild(ci); { const IDS = [u.ch.id, p.ch.id]; ci.querySelectorAll('.oa img').forEach((im, i) => frameArt(im, IDS[i], 0.38, [im.offsetWidth * 0.14, im.parentElement.offsetWidth])); } await bw((fast ? 900 : 1800) + (!foe && typeof BOND_LINES !== 'undefined' && BOND_LINES[[u.ch.id, p.ch.id].sort().join('-')] ? (fast ? 900 : 1700) : 0)); ci.classList.add('out'); setTimeout(() => ci.remove(), 400); FX.lines = 0;
     SFX.cast(u.attr, true); SFX.ultSig && SFX.ultSig(u.ch.id, u.attr, true, 1400);
     const fe = $('#tw-e'); if (fe) { const r = fe.getBoundingClientRect(); BFX.burstRing(r.left + r.width / 2, r.top + r.height * 0.55, u.attr, 240); setTimeout(() => BFX.burstRing(r.left + r.width / 2, r.top + r.height * 0.55, p.attr, 280), 260); }
     BT.alive(TW.B.e).forEach((f, i) => { const e = elOf(f); if (!e) return; const [x, y] = center(e); BFX.meteor(x - 12, y, u.attr, i * 0.12); BFX.meteor(x + 12, y, p.attr, i * 0.12 + 0.22); });
