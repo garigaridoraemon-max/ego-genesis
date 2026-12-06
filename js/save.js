@@ -132,8 +132,9 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.06.25';
+const GAME_VER = '2026.12.06.26';
 const NEWS = [
+  { v: '2026.12.06.26', ja: ['ボス戦（5の倍数の階）のBGMを新曲に変更'], en: ['New music for boss battles (every 5th floor)'] },
   { v: '2026.12.06.25', ja: ['デザインを一新。タイトルや各画面の背景に英霊たちのイラストを敷き、文字とボタン・枠のデザインを引き締めました', '質問で選択肢を選んだときに、ときどき「パキッ」と割れるような音が鳴っていたのを修正', 'エフェクトを見直し：紫電の技が紫の雷に、雷が緑っぽく見えていたのを白金色に、光属性の黄色いもや・大きすぎる十字や煙・黄色い星を控えめで上品な光に'], en: ['A fresh look: Spirit illustrations now sit behind the title and each screen, with sharper type, buttons and frames', 'Fixed a cracking sound that sometimes played when picking a quiz answer', 'Effects pass: violet-lightning skills now show violet lightning, thunder no longer looks greenish, and the light element’s yellow haze, oversized crosses and smoke, and cartoon stars are now subtler'] },
   { v: '2026.12.06.24', ja: ['絆奥義・宿縁奥義のカットインに、2人の掛け合いセリフを追加。全150組それぞれ、伝承の関係（幼なじみ・師弟・戦友・宿敵など）に合わせた専用の掛け合いです', '英語版で絆奥義の技名が画面からはみ出していたのを修正'], en: ['Bond Arte and Fated Arte cut-ins now show a two-line exchange between the pair. All 150 pairs have their own, written to fit their legend (childhood friends, master and pupil, comrades, sworn rivals and more)', 'Fixed long Bond Arte names running off the screen in English'] },
   { v: '2026.12.06.23', ja: ['奥義のカットインにセリフを追加。全英霊（隠し英霊を含む）に、性格と奥義の内容に合わせた専用のセリフがあります', '真奥義を持つ英霊は、真奥義用の別のセリフも'], en: ['Ultimate cut-ins now show a line of dialogue. Every Spirit (secret ones included) has its own line, written to fit its personality and its Ultimate', 'Spirits with a True Ultimate have a separate line for it'] },
