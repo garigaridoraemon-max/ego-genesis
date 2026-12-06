@@ -967,3 +967,11 @@ html[lang=en] .qz-o{font-size:16px}
 .tw-btn.ult.bond.rival small{color:#ffd0c8}
 .skcut.bondc.rivalc{--ac:#ff8a7a;--ac2:rgba(150,40,60,.92)}
 .b-on.b-rv{border-color:rgba(255,120,110,.7);color:#ffc0b8}
+.bond-talk{width:92%;max-width:440px;display:flex;flex-direction:column;gap:6px}
+.bond-talk p{margin:0;padding:6px 12px;font-size:clamp(12.5px,3.7vw,16px);line-height:1.5;color:#fff;font-weight:700;text-shadow:0 0 4px #000,0 0 10px #000;background:linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.6) 80%,transparent);border-left:3px solid var(--ac);animation:ucLine .45s ease-out both;word-break:keep-all;overflow-wrap:anywhere}
+.bond-talk p em{display:block;font-style:normal;font-size:10.5px;letter-spacing:.2em;color:var(--ac);opacity:.95}
+.bond-talk .bt1{animation-delay:.45s}
+.bond-talk .bt2{align-self:flex-end;text-align:right;border-left:0;border-right:3px solid var(--ac);background:linear-gradient(270deg,rgba(0,0,0,.85),rgba(0,0,0,.6) 80%,transparent);animation-delay:1.25s}
+.skcut.ougi.bondc{background:rgba(0,0,0,.82)}
+html:not([lang="ja"]) .skcut.bondc .skc-txt b{white-space:normal;max-width:94vw;margin:0 auto;font-size:clamp(20px,6.4vw,32px);letter-spacing:.06em;padding-left:0;line-height:1.1}
+.skcut.bondc .skc-band{height:auto;min-height:96px;padding:8px 0}
