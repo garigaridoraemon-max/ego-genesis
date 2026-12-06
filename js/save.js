@@ -115,7 +115,7 @@ function openXfer() {
 // ---------- sound credits (CC-BY sound effects need visible attribution) ----------
 const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0)', 'tcarisland — Orchestral Stinger: Dramatic Entrance (CC BY 4.0)', 'spuispuin — Won! orchestral jingle (CC BY 4.0)',
   'Little Robot Sound Factory — Fantasy Sound Effects Library (CC BY 3.0) www.littlerobotsoundfactory.com', 'ViRiX — Magic SFX Sample (CC BY 3.0)', 'spookymodem — Magic Smite (CC BY 3.0)',
-  'dklon — Boom Pack 1 (CC BY 3.0)', 'qubodup / cosmicd — Epic Amulet Item (CC BY 3.0)', '効果音ラボ (soundeffect-lab.info) — 効果音素材', 'ぴぽや (pipoya.net) — 戦闘エフェクト素材 / battle effect sprites', 'rubberduck, untamedpixels, JaggedStone, qubodup, artisticdude, StarNinjas — CC0 sound effects'];
+  'dklon — Boom Pack 1 (CC BY 3.0)', 'qubodup / cosmicd — Epic Amulet Item (CC BY 3.0)', '効果音ラボ (soundeffect-lab.info) — 効果音・ボイス素材（声優：吉田史記、しぐれなお、音枝優日、藤堂れんげ、IC、瀬戸ちとせ、アズミ）', 'On-Jin ～音人～ (https://on-jin.com/) — 効果音素材。素材の二次配布・無断利用は禁止です / Sound effects; redistribution or reuse of the sounds is prohibited', 'ぴぽや (pipoya.net) — 戦闘エフェクト素材 / battle effect sprites', 'rubberduck, untamedpixels, JaggedStone, qubodup, artisticdude, StarNinjas — CC0 sound effects'];
 (function mountCredits() {
   const w = $('#s-title [data-i="disclaimer"]'); if (!w) return;
   const b = document.createElement('button'); b.className = 'snd-cred'; b.textContent = '♪ Sound Credits';
@@ -132,8 +132,9 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.06.19';
+const GAME_VER = '2026.12.06.20';
 const NEWS = [
+  { v: '2026.12.06.20', ja: ['バトル・召喚の効果音を総入れ替え。電子音のメロディやチャイム、キラキラ系の音をすべて外し、剣・銃・弓・拳・魔法・爆発などRPGらしい本物の録音素材に（On-Jin・効果音ラボ）', '英霊が武器に合った音で戦うように：剣士は斬撃、銃兵は銃声、射手は弓、獣は打撃、機械は重い金属音', 'ボイスを追加：奥義・スキル・会心被弾・戦闘不能・勝利・バトル開始で英霊が声を上げます（プロ声優の掛け声素材）。竜や獣は咆哮'], en: ['All battle and summon sound effects replaced: no more synth melodies, chimes or sparkles — real recorded swords, guns, bows, fists, magic and explosions (On-Jin, 効果音ラボ)', 'Each Spirit now fights with sounds that match its weapon: blades slash, gunners fire, archers loose arrows, beasts strike, machines clang', 'Voices added: Spirits shout on Ultimates, skills, critical hits taken, KO, victory and battle start (professional voice-actor clips); dragons and beasts roar'] },
   { v: '2026.12.06.19', ja: ['バトル開始・スキル発動・奥義のカットイン音から「キラーン」「キュイーン」系のきらびやかな音を撤去。低い風切り音と重い太鼓だけの落ち着いた音に', 'ボス階の「WARNING」と覚醒時の高い上昇音も、重い太鼓の音に変更'], en: ['Removed the glittery "kiraan / kyuiin" sounds from battle-start, skill and finisher cut-ins; they now use only a low swoosh and a deep drum', 'The boss-floor WARNING and Awaken sounds now use deep drums instead of a high rising tone'] },
   { v: '2026.12.06.18', ja: ['スキル発動時の高い「キュイーン」という上昇音を取り除き、打撃音・きらめき音に差し替え', 'とどめの一撃のあとの画面ズームを廃止。そのまま「FINISH」が表示されます'], en: ['Removed the high rising "whine" when skills fire; replaced with impact and shimmer sounds', 'No more screen zoom after the finishing blow — "FINISH" appears right away'] },
   { v: '2026.12.06.17', ja: ['英霊どうしの絆を調整：リリスとクロウリア、ネフィラとセルペンティナが図鑑の「絆」でつながるように', '長い名前（ノワール・アッシュフォードなど）が単語の途中で改行されないように。区切りの「・」で折り返します', '細かな不具合の修正'], en: ['Bonds tuned: Lilith and Crowlia, and Nephira and Serpentina, are now linked as bonds in the Codex', 'Long names (such as Noir Ashford) no longer break mid-word; they wrap at the "・" between names', 'Minor fixes'] },

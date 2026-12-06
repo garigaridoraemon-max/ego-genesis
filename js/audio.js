@@ -248,7 +248,7 @@ const SFX = (() => {
     const go = async d => { for (const k in d) { const bin = atob(d[k]), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
       const b = await decode(u8.buffer); if (b) { const g = k.replace(/\d+$/, ''); (SMP[g] = SMP[g] || []).push(b); } } };
     const load = (src, key) => { if (window[key]) { go(window[key]); return; } const sc = document.createElement('script'); sc.src = src; sc.async = true; sc.onload = () => window[key] && go(window[key]); document.head.appendChild(sc); };
-    load('audio/sfx.js', 'SFX_DATA'); load('audio/sfx2.js', 'SFX2_DATA'); load('audio/sfx3.js', 'SFX3_DATA'); load('audio/sfx4.js', 'SFX4_DATA'); load('audio/sfx5.js', 'SFX5_DATA'); }
+    load('audio/sfx.js', 'SFX_DATA'); load('audio/sfx2.js', 'SFX2_DATA'); load('audio/sfx3.js', 'SFX3_DATA'); load('audio/sfx4.js', 'SFX4_DATA'); load('audio/sfx5.js', 'SFX5_DATA'); load('audio/sfx6.js', 'SFX6_DATA'); load('audio/voice.js', 'VOICE_DATA'); }
   function smp(name, vol = 0.6, { t = 0, rate = 1, p = 0, wet = 0.25 } = {}) { const l = SMP[name]; if (!l || !l.length || !ctx) return false;
     const src = ctx.createBufferSource(); src.buffer = l[Math.floor(Math.random() * l.length)]; src.playbackRate.value = rate * (0.97 + Math.random() * 0.06);
     const g = ctx.createGain(); g.gain.value = vol; src.connect(g); out(pan(g, p), wet); src.start(t || ctx.currentTime); return g; }
@@ -586,6 +586,95 @@ const SFX = (() => {
     if (two) { const f2 = UF[(UF.indexOf(f) + 2) % UF.length]; if (X(f2)) smp(f2, 0.38, { t: t + ms / 1000 * 0.9, rate, wet: 0.3 }); } };
   // cast: the element tone + the skill theme's own casting sound (雷→放電, 時→振り子時計, 恋→きらめき …)
   const C5 = api.cast; api.cast = function (el = 'light', big = false, th = null) { C5(el, big); if (th && th.cs && X(th.cs)) smp(th.cs, big ? 0.46 : 0.38, { wet: 0.35 }); };
+
+  // ======== RPG layer (2026.12.06.20): battle sounds are recorded material only — no synth melodies, chimes, glides or cute UI sparkles.
+  // Weapons and magic from On-Jin / 効果音ラボ (audio/sfx6.js), voices from 効果音ラボ's game-voice sets (audio/voice.js). ========
+  const RV = n => X(n) ? n : null;
+  const play = (n, v, o = {}) => { if (X(n)) smp(n, v, Object.assign({ wet: 0.22 }, o)); };
+  const ELSND = { fire: 'r_fire', thunder: 'r_thunder', freeze: 'r_ice', water: 'e_water', wind: 'r_wind', earth: 'r_quake', light: 'r_holy', dark: 'r_dark' };
+  const elS = (el, th) => ELSND[(th && th.se) || el] || ELSND[EL(el)] || 'r_magic';
+  // each spirit's weapon, read from its title/race (剣→slash, 銃→gun, 弓→arrow, 拳/獣→blow, 機→heavy metal, otherwise magic)
+  const WPN = {};
+  const wpn = id => { if (WPN[id]) return WPN[id]; const c = typeof CHARS !== 'undefined' && CHARS.find(x => x.id === id); const s = c ? c.title.ja + ' ' + c.race.ja : '';
+    const w = /銃/.test(s) ? 'gun' : /射手|弓/.test(s) ? 'arrow' : /糸繰|鞭|道化/.test(s) ? 'whip' : /拳|僧|狼|熊|獅子|獣|鯨|鹿|鷲|猫|犬|うさぎ|くらげ/.test(s) ? 'blow'
+      : /剣|刃|騎士|戦士|戦将|舞士|暗殺|怪盗|海賊|勇者|団長|竜帝|覇王/.test(s) ? 'slash' : /機|兵器|巨神|巨人|人形/.test(s) ? 'metal' : /竜/.test(s) ? 'blow' : 'magic';
+    return (WPN[id] = w); };
+  const WS = { slash: ['r_slash', 'r_bigslash'], gun: ['r_gun', 'r_mg'], arrow: ['r_arrow', 'r_stab'], whip: ['r_whip', 'r_whip'], blow: ['r_blow', 'r_smash'], metal: ['r_smash', 'r_cannon'], magic: ['r_magic', 'r_magic'] };
+  const PHYS = /^(hit|pierce|cleave|rand|blood|execute)$/, SPELL = /^(aoe|burn|poison|nova|drain|dream|stun|stunAll|freeze|weak|silence|mark|charm|judge|blind|blaze|tide|gale|flash|erode|curse)$/;
+  const SUP = { heal: ['r_cure'], healAll: ['r_cure'], full: ['r_cure', 'r_stcure'], revive: ['r_stcure', 'r_cure'], ward: ['r_refl'], ark: ['r_refl'], bulwark: ['r_refl', 'r_clash'],
+    buffAll: ['r_up'], rage: ['r_aura'], haste: ['r_wind'], recharge: ['r_aura'], dispel: ['r_stcure'], halve: ['r_grav'], weak: ['r_grav'], vanish: ['r_wind'], foresee: ['r_holy'], taunt: ['r_clash'], gamble: ['r_magic'] };
+  api.skillK = function (kind, id, el, idx = 0, big = false, th = null) { if (!X('r_slash')) return; const t = ctx.currentTime, k = big ? 1.15 : 1, w = WS[wpn(id)];
+    if (SUP[kind]) { SUP[kind].forEach((n, j) => play(n, (j ? 0.3 : 0.48) * k, { t: t + j * 0.12, wet: 0.3 })); return; }
+    if (kind === 'poison') { play('r_poison', 0.5 * k); return; }
+    if (kind === 'drain' || kind === 'blood') { play(w[0], 0.42 * k); play('r_drain', 0.4 * k, { t: t + 0.1 }); return; }
+    if (PHYS.test(kind)) { const n = kind === 'cleave' || kind === 'execute' ? w[1] : w[0];
+      play(n, 0.55 * k); if (kind === 'rand') { play(w[0], 0.45, { t: t + 0.12 }); play(w[0], 0.42, { t: t + 0.24 }); }
+      if (th && th.se) play(elS(el, th), 0.28 * k, { t: t + 0.05 }); return; }
+    const e = elS(el, th); play(e, 0.55 * k);
+    if (/aoe|nova|blaze|stunAll|erode/.test(kind)) play('r_bomb', 0.38 * k, { t: t + 0.15 });
+    if (kind === 'freeze') play('r_freeze', 0.4 * k, { t: t + 0.2 }); };
+  api.ultSig = function (id, el, two = false, ms = 1350, th = null) { if (!X('r_slash')) return; const t = ctx.currentTime, hit = t + ms / 1000 * 0.75, w = WS[wpn(id)], e = elS(el, th);
+    play('r_aura', 0.4, { wet: 0.3 }); play(w[1], 0.5, { t: t + 0.25 }); play(e, 0.55, { t: t + 0.35, wet: 0.3 });
+    play('r_bigbomb', 0.55, { t: hit }); play(e, 0.45, { t: hit + 0.04, wet: 0.3 });
+    if (two) { play(w[0], 0.45, { t: t + ms / 1000 * 0.45 }); play('r_bigbomb', 0.5, { t: t + ms / 1000 * 0.92 }); } };
+  api.cast = function (el = 'light', big = false, th = null) { if (!X('b_lsl')) return; smp('b_lsl', big ? 0.3 : 0.2, { rate: 0.85, wet: 0.2 }); if (big) play('r_aura', 0.3, { wet: 0.3 }); };
+  api.swing = function (k = 0, id = null) { const w = id ? WS[wpn(id)] : null; if (w && X(w[0])) play(w[0], 0.42, { p: k % 2 ? 0.3 : -0.3 }); else if (X('b_sl')) smp('b_sl', 0.45, { p: k % 2 ? 0.3 : -0.3, wet: 0.15 }); };
+  api.elHit = function (el, strong, crit, n = 0) { if (!X('b_hit')) return; const t = ctx.currentTime, gap = t - lastHit; lastHit = t; const k = gap < 0.06 ? 0.55 : 1, p = ((n * 0.37) % 1.2) - 0.6;
+    smp(crit ? 'b_sah' : strong ? 'b_hv' : 'b_hit', (crit ? 0.6 : strong ? 0.5 : 0.4) * k, { p, wet: 0.15 });
+    if (crit) play('r_smash', 0.45 * k, { p }); else if (strong) play('r_blow', 0.3 * k, { p }); };
+  api.hit = function (big) { if (X('b_hit')) smp('b_hit', big ? 0.4 : 0.28, { wet: 0.15 }); };
+  api.ultCut = function (el = 'light', foe = false, two = false) { if (!X('boomx')) return; const t = ctx.currentTime; api.duck(0.22, two ? 4.4 : 3.4);
+    play('r_draw', 0.4); if (X('b_lsl')) smp('b_lsl', 0.35, { rate: 0.75, wet: 0.25 }); smp('boomx', 0.6, { t: t + 0.7 }); if (two) play('r_aura', 0.4, { t: t + 0.2 }); };
+  api.ultBoom = function (el = 'light', foe = false) { play('r_bigbomb', 0.55); play(elS(el), 0.35, { wet: 0.3 }); };
+  api.finish = function (big) { if (!X('boomx')) return; const t = ctx.currentTime; api.duck(0.2, big ? 5 : 3); play('r_smash', 0.6); smp('boomx', 0.7); play('r_bigbomb', big ? 0.55 : 0.42, { t: t + 0.08 }); };
+  api.brk = function () { play('r_glass', 0.45); if (X('b_hv')) smp('b_hv', 0.5); };
+  api.heal = function () { play('r_cure', 0.38, { wet: 0.3 }); };
+  api.buff = function () { play('r_up', 0.36, { wet: 0.3 }); };
+  api.shield = function () { play('r_refl', 0.38, { wet: 0.3 }); };
+  api.debuff = function () { play('r_grav', 0.34); };
+  api.stun = function () { play('r_thunder', 0.38); };
+  api.curse = function () { play('r_dark', 0.36, { wet: 0.3 }); };
+  api.ko = function (foe) { play('r_ko', 0.5); };
+  api.gaugeFull = function () { play('r_aura', 0.22, { wet: 0.3 }); };
+  api.awaken = function () { const t = ctx && ctx.currentTime; play('r_aura', 0.5); if (X('b_gogo')) smp('b_gogo', 0.45, { wet: 0.2 }); play('r_dragon', 0.3, { t: t + 0.2, rate: 0.85 }); };
+  api.warn = function () { play('r_advent', 0.5); };
+  api.cutin = function (big) { if (!X('b_lsl')) return; const t = ctx.currentTime; smp('b_lsl', big ? 0.32 : 0.24, { rate: 0.8, wet: 0.2 }); if (big) smp('boomx', 0.4, { t: t + 0.12, rate: 0.9 }); };
+  api.battleStart = function (boss) { if (boss) { play('r_advent', 0.5); return; } play('r_encount', 0.5); };
+  api.rank = function (r) { if (r === 'S' && X('won')) smp('won', 0.6, { wet: 0.35 }); else if (r === 'A' && X('ach')) smp('ach', 0.5, { wet: 0.35 }); };
+  // ---------- voices: each spirit gets one of the recorded voice types (or a creature roar, or silence for machines and beings without a voice) ----------
+  const VT = {};
+  ('001wz 002wt 003sw 005wz 006cr 007wz 008sm 009wt 010sm 011sw 012sm 013hl 014wz 015hl 016cr 017dr 019sm 022sm 024sm 025hl 026hl 027sm 030pr 031tb 034hl 035dr 037sm 039cr 040wz 041cr 042wz 043tb ' +
+   '044hl 045sw 046wt 047cr 048sm 050wt 052sm 053tb 054sm 055wz 056sm 057pr 059sm 060dr 061sm 063sm 065pt 066hl 067sm 068tb 072hl 073sw 074wt 075pt 080sm 082dr 084sm 085sm 086wt 088wz 089hl 090wz 092sm ' +
+   '093wt 094wz 095wz 097sm 099hl 100sm 102wz 103wt 104wt 105hl 106wt 107wt 108sm 109wz 110wt 111sw 112wt 113sw 114wt 115hl 116wz').split(' ').forEach(x => VT[x.slice(0, 3)] = x.slice(3));
+  const ROAR = { dr: 'r_dragon', pt: 'r_ptero', cr: 'r_beast' };
+  // element-matched spell lines (炎よ / 冷気よ / 雷よ) are only used when they fit the skill
+  const SPL = { fire: 'a', freeze: 'b', water: 'b', thunder: 'c', wind: 'c' };
+  let vLast = 0;
+  api.voice = function (id, type, el = null) { const v = VT[id]; if (!v || !ctx) return false; const t = ctx.currentTime;
+    if (ROAR[v]) { if (type !== 'special' && type !== 'death' && type !== 'start') return false; if (t - vLast < 1.2) return false; vLast = t; play(ROAR[v], 0.45, { rate: type === 'death' ? 0.8 : 1 }); return true; }
+    if (t - vLast < (type === 'death' || type === 'special' ? 0.4 : 1.6)) return false;
+    let k;
+    if (type === 'special') { k = { sw: 'special_c', sm: 'special_c', tb: 'special_c', nc: 'special_c', pr: 'special_c', hl: el === 'light' ? 'special_b' : 'attack_c' }[v];
+      if (v === 'wz' || v === 'wt') k = SPL[el] ? 'special_' + SPL[el] : 'attack_c'; }
+    else if (type === 'heal') k = v === 'hl' ? 'special_a' : null;
+    else if (type === 'attack') k = 'attack_' + 'ab'[Math.floor(Math.random() * 2)];
+    else if (type === 'start') k = 'start_a';
+    else if (type === 'damage') k = 'damage_' + 'ab'[Math.floor(Math.random() * 2)];
+    else k = type + '_a';
+    const n = k && 'v_' + v + '_' + k; if (!n || !X(n)) return false; vLast = t; smp(n, 0.85, { wet: 0.08 }); return true; };
+  api.voiceOf = id => VT[id] || null;
+  // gacha / UI: no accelerating chime runs, eye-glints or sparkle stingers — cinematic riser, magic and orchestra only
+  api.riser = function (dur = 3.2) { if (!X('rise')) return; const t = ctx.currentTime, end = t + dur * 0.9, st = Math.max(0, end - 2.95), g = smp('rise', 0.9, { t: st, wet: 0.35 });
+    if (g) { g.gain.setValueAtTime(0.9, end - 0.04); g.gain.linearRampToValueAtTime(0.0001, end + 0.03); } play('r_aura', 0.3, { wet: 0.35 }); };
+  api.tease = function (s) { if (!X('spell')) return; const t = ctx.currentTime; play(s >= 2 ? 'r_holy' : 'r_magic', 0.25 + s * 0.07, { wet: 0.4 });
+    if (s >= 3) { smp('boomx', 0.5, { wet: 0.3 }); smp('gong', 0.4, { t: t + 0.05, wet: 0.8 }); } };
+  api.fanfare = function (r) { if (!X('won')) return; const t = ctx.currentTime + 0.02;
+    if (r === 'RARE') { play('r_holy', 0.4, { wet: 0.4 }); return; }
+    if (r === 'EPIC') { smp('ach', 0.8, { wet: 0.35 }); smp('boomx', 0.4); return; }
+    smp('won', 0.85, { wet: 0.35 }); smp('boomx', 0.6); smp('gong', 0.4, { wet: 0.8 });
+    if (r === 'GENESIS' || r === 'SECRET') { smp('orch', 0.8, { t: t + 2.3, wet: 0.4 }); smp('boomx', 0.7, { t: t + 2.3 }); smp('fimp', 0.35, { t: t + 2.3 }); } };
+  api.select = function () { if (!X('u_ok')) return; smp('u_ok', 0.4, { wet: 0.2 }); };
+  api.reveal = function () { play('r_holy', 0.3, { wet: 0.4 }); };
   return api;
 })();
 

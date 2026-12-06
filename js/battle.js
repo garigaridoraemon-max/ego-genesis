@@ -173,9 +173,10 @@ function startBattle() {
   $('#s-battle').scrollTop = 0;
   $('#tw-e').querySelectorAll('.bu').forEach(el => el.onclick = () => { const u = uOf(el); if (u.dead || TW.busy) return; TW.target = u; SFX.tick(3); paint(); });
   paint(); const boss = BT.isBoss(TW.floor);
-  if (boss) { banner('warn', 'WARNING', T[lang].twFloor(TW.floor) + '　BOSS'); BFX.vignette('160,0,30', 0.8, 1.8); SFX.cutin(true); SFX.warn && SFX.warn(); FX.shake(8); }
-  else { banner('start', 'BATTLE START', T[lang].twFloor(TW.floor)); SFX.cutin(false); }
+  if (boss) { banner('warn', 'WARNING', T[lang].twFloor(TW.floor) + '　BOSS'); BFX.vignette('160,0,30', 0.8, 1.8); SFX.battleStart ? SFX.battleStart(true) : (SFX.cutin(true), SFX.warn && SFX.warn()); FX.shake(8); }
+  else { banner('start', 'BATTLE START', T[lang].twFloor(TW.floor)); SFX.battleStart ? SFX.battleStart(false) : SFX.cutin(false); }
   FX.flash(0.25, boss ? '255,60,80' : '255,200,160');
+  { const ld = TW.B.p[0]; if (ld && SFX.voice) setTimeout(() => SFX.voice(ld.ch.id, 'start'), 900); }   // the leader's battle cry
   if (TW.B.bond) setTimeout(() => { banner('bond', '絆 LINK', T[lang].twBond(TW.B.bond)); SFX.sparkle(); TW.B.p.forEach(m => { const e = elOf(m); if (e) { const [x, y] = center(e); BFX.heal(x, y); } }); }, boss ? 1600 : 1050);
   const gu = TW.B.p.find(u => u.blessed), gd = (boss ? 1600 : 1050) + (TW.B.bond ? 1300 : 0);
   if (gu) setTimeout(() => { banner('bond', lang === 'ja' ? '守護 BLESSING' : 'GUARDIAN', lang === 'ja' ? `今日の守護英霊 ${L(gu.ch.name)} の力が高まる` : `${L(gu.ch.name)}, today’s Guardian, grows stronger`); SFX.sparkle(); const e = elOf(gu); if (e) { const [x, y] = center(e); BFX.heal(x, y); } }, gd);
@@ -323,7 +324,7 @@ async function ultCut(u, fast, two) {
   ci.innerHTML = `<div class="uc-bg"></div><div class="uc-gl">${esc((gl + ' ').repeat(14))}</div>
     <div class="uc-art">${u.ch.art ? `<img src="${esc(u.ch.art)}" alt="" style="object-position:${esc(u.ch.artPos || '50% 10%')}">` : ''}</div>
     <div class="uc-txt"><small>${foe ? '⚠ ' : '✦ '}${esc(unitName(u))}${foe ? ' ⚠' : ' ✦'}</small>${two ? `<em class="uc-two">${lang === 'ja' ? '真 奥 義' : 'TRUE ULTIMATE'}</em>` : ''}<b>${esc(L(ul.n))}</b></div><i class="uc-flash"></i>`;
-  $('#s-battle').appendChild(ci); SFX.ultCut(TH ? TH.se : u.attr, foe, two); FX.flash(0.4, S.c[2]); FX.shake(two ? 10 : 6);
+  $('#s-battle').appendChild(ci); SFX.ultCut(TH ? TH.se : u.attr, foe, two); if (SFX.voice && (!foe || u.tag === 'boss')) setTimeout(() => SFX.voice(u.ch.id, 'special', TH ? TH.se : u.attr), 250); FX.flash(0.4, S.c[2]); FX.shake(two ? 10 : 6);
   await bw(fast ? 700 : two ? 1900 : 1500); ci.classList.add('out'); SFX.whoosh(); setTimeout(() => ci.remove(), 450);
 }
 const RXN = { vapor: ['蒸発', 'VAPORIZE', '255,150,90'], wildfire: ['延焼', 'WILDFIRE', '255,120,40'], magma: ['溶岩', 'MAGMA', '255,90,30'], frost: ['凍結', 'FREEZE', '150,225,255'],
@@ -383,7 +384,7 @@ async function play(u, ev, awake) {
     await bw(fast ? ms * 0.6 : ms); ultTotal(ev.filter(e => e.t === 'dmg' && e.u.side !== u.side).reduce((a, e) => a + e.v, 0), TH ? TH.sig : SIGFX.sig(u.ch)); FX.flash(0.42, TH ? TH.pal[2] : SIGFX.sig(u.ch).c[2]); FX.shake(16); SFX.ultBoom(TH ? TH.se : u.attr, foe); if (two) setTimeout(() => { SFX.ultBoom(TH ? TH.se : u.attr, foe); FX.shake(20); zoomPunch(); }, 260); hitstop(true); zoomPunch(); letterbox(false, lb);
   }
   else if (use.a === 'guard') { log(`${unitName(u)}${lang === 'ja' ? 'は身を守っている' : ' guards'}`); SFX.shield(); }
-  else if (use.a === 'atk') { log(`${unitName(u)}${lang === 'ja' ? 'の攻撃！' : ' attacks!'}`); src.classList.add(foe ? 'lunge-d' : 'lunge-u'); SFX.swing(TW.B.turn); await bw(200); }
+  else if (use.a === 'atk') { log(`${unitName(u)}${lang === 'ja' ? 'の攻撃！' : ' attacks!'}`); src.classList.add(foe ? 'lunge-d' : 'lunge-u'); SFX.swing(TW.B.turn, u.ch.id); await bw(200); }
   else {
     const sk = use.sk, wide = WIDE.test(sk.k);
     const TH = typeof SKTH !== 'undefined' ? SKTH.sk(u, sk) : null, TK = TH ? TH.key : u.attr;
@@ -391,6 +392,7 @@ async function play(u, ev, awake) {
     if (!foe || u.tag === 'boss' || awake) await skillCut(u, L(sk.s.n), awake, fast);
     log(`${awake ? '✦' : ''}${unitName(u)}${lang === 'ja' ? 'の' : ': '}「${L(sk.s.n)}」${lang === 'ja' ? '！' : '!'}`);
     src.classList.add('cast'); SFX.cast(TH ? TH.se : u.attr, !!awake, TH); BFX.charge(sx, sy, TK, awake ? 40 : 26);
+    if (SFX.voice && !foe && Math.random() < 0.45) SFX.voice(u.ch.id, /^heal/.test(sk.k) ? 'heal' : 'attack');
     if (awake) { SFX.impact(); FX.shake(10); }
     await bw(fast ? 260 : 420);
     const tgs = new Set(), als = new Set();
@@ -434,14 +436,15 @@ async function events(list, fast) {
       else if (C && C.mode === 'custom') { BFX.impact(x, y, at, strong); if (strong) BFX.sparks(x, y, 20, at, 520); }
       else if (C && (C.mode === 'spell' || C.mode === 'ougi')) { if (!C.seen.has(e.u)) { C.seen.add(e.u); if (C.mode === 'spell') BFX.spell(at, x, y, strong || C.wide); } BFX.impact(x, y, at, strong); }
       else { BFX.slash(x, y, C ? at : 'red', C ? C.seen.size : 0); if (C) C.seen.add(e.u); BFX.impact(x, y, C ? at : 'red', strong); }
-      if (e.dot) SFX.hit(false); else SFX.elHit(C && C.hs ? C.hs : C && C.u ? C.u.attr : (e.by === 'e' ? 'dark' : null), strong, e.crit, e.hits || 0); if (strong && !e.dot) { FX.shake(e.crit ? 12 : 7); hitstop(e.crit); big = big || e.crit; } }
+      if (e.dot) SFX.hit(false); else SFX.elHit(C && C.hs ? C.hs : C && C.u ? C.u.attr : (e.by === 'e' ? 'dark' : null), strong, e.crit, e.hits || 0); if (strong && !e.dot) { FX.shake(e.crit ? 12 : 7); hitstop(e.crit); big = big || e.crit; }
+      if (e.crit && !e.dot && e.u.side === 'p' && !e.u.dead && SFX.voice && Math.random() < 0.6) SFX.voice(e.u.ch.id, 'damage'); }
     else if (e.t === 'heal') { num(e.u, '+' + e.v, 'heal'); BFX.heal(x, y); SFX.heal(); }
     else if (e.t === 'shield') { num(e.u, '🛡', 'sh'); BFX.barrier(x, y); SFX.shield(); }
     else if (e.t === 'buff') { num(e.u, '⬆', 'buff'); BFX.buff(x, y); SFX.buff(); }
     else if (e.t === 'weak') { num(e.u, '⬇', 'weak'); BFX.debuff(x, y); SFX.debuff(); }
     else if (e.t === 'stun') { num(e.u, '💫', 'stun'); SFX.stun(); BFX.zap(x + 10, y - 120, x, y, 'light'); BFX.zap(x - 16, y - 110, x + 4, y + 6, 'wind'); }
     else if (e.t === 'revive') { num(e.u, lang === 'ja' ? '復活' : 'REVIVE', 'heal'); BFX.light(x, y, true); BFX.heal(x, y); SFX.reveal(); }
-    else if (e.t === 'ko') { BFX.dissolve(el.getBoundingClientRect(), e.u.side === 'e' ? 'dark' : 'red'); FX.burst(x, y, 30, { colors: ['200,190,230', '120,100,160'], speed: 360, life: 1.4 }); SFX.ko(e.u.side === 'e'); big = true; }
+    else if (e.t === 'ko') { BFX.dissolve(el.getBoundingClientRect(), e.u.side === 'e' ? 'dark' : 'red'); FX.burst(x, y, 30, { colors: ['200,190,230', '120,100,160'], speed: 360, life: 1.4 }); SFX.ko(e.u.side === 'e'); if (SFX.voice && (e.u.side === 'p' || e.u.tag === 'boss')) SFX.voice(e.u.ch.id, 'death'); big = true; }
     else if (e.t === 'break') { num(e.u, t('twBreakEv'), 'crit brk'); BFX.shatter(x, y); breakStamp(); FX.flash(0.45, '255,170,80'); FX.shake(16); hitstop(true); SFX.brk(); log(`${unitName(e.u)} BREAK!`); big = true; await bw(260); }
     else if (e.t === 'guard') { num(e.u, t('twGuard'), 'sh'); BFX.barrier(x, y); SFX.shield(); }
     else if (e.t === 'miss' || e.t === 'block') { num(e.u, W[e.t], 'sh'); if (e.t === 'block') SFX.shield(); else SFX.evade(); if (e.t === 'block') BFX.barrier(x, y); }
@@ -491,7 +494,7 @@ async function killCam(f) {
     $('#modal-box').querySelectorAll('.rs-st b').forEach((b, i) => { const v = +b.dataset.v; setTimeout(() => { const t0 = performance.now(); let tk = 0;
       const step = now => { const q = Math.min(1, (now - t0) / 700); b.textContent = Math.round(v * (1 - Math.pow(1 - q, 3))).toLocaleString(); if (++tk % 4 === 0) SFX.tick(i * 2 + Math.floor(q * 6)); if (q < 1) requestAnimationFrame(step); else b.classList.add('done'); };
       requestAnimationFrame(step); }, 450 + i * 130); });
-    setTimeout(() => { const r = $('#modal-box .rs-rank'); if (r) { r.classList.add('on'); SFX.rank(rank); const b = r.getBoundingClientRect(); FX.burst(b.left + b.width / 2, b.top + b.height / 2, rank === 'S' ? 60 : 30, { kind: 'star', colors: ['255,236,190', '255,210,120', '196,139,255'], speed: 520 }); if (rank === 'S') FX.flash(0.3, '255,230,160'); } }, 1500);
+    setTimeout(() => { const r = $('#modal-box .rs-rank'); if (r) { r.classList.add('on'); SFX.rank(rank); if (SFX.voice) setTimeout(() => SFX.voice(mu.ch.id, 'win'), 350); const b = r.getBoundingClientRect(); FX.burst(b.left + b.width / 2, b.top + b.height / 2, rank === 'S' ? 60 : 30, { kind: 'star', colors: ['255,236,190', '255,210,120', '196,139,255'], speed: 520 }); if (rank === 'S') FX.flash(0.3, '255,230,160'); } }, 1500);
     if ($('#tw-n')) $('#tw-n').onclick = () => { closeModal(); SFX.select(3); TW.floor = f + 1; startBattle(); };
     $('#tw-t').onclick = () => { closeModal(); SFX.tap(); TW.floor = Math.min(BT.MAX_FLOOR, f + (top ? 0 : 1)); renderPrep(); };
     $('#tw-x').onclick = () => { closeModal(); SFX.tap(); openHall(); };
