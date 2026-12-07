@@ -173,7 +173,7 @@ function bless(list) { const g = guardId(); list.forEach(u => { if (g && u.ch.id
 function startBattle() {
   const team = TW.team.map(id => CHARS.find(c => c.id === id)).map(c => { const u = BT.unit(c, 'p', pMul(c)); return typeof LIMIT !== 'undefined' ? LIMIT.equip(u) : u; });
   if (owned.size < 3) helpers(3 - team.length).forEach(c => team.push(BT.unit(c, 'p', 1, 'helper')));
-  TW.B = BT.battle(team, BT.foesOf(TW.floor, CHARS)); bless(TW.B.p); TW.target = null; TW.gauge = 0; TW.st = { dmg: new Map(), hits: 0, rx: 0, crit: 0, ult: 0, last: null };
+  TW.B = BT.battle(team, BT.foesOf(TW.floor, CHARS)); bless(TW.B.p); preArt([...TW.B.p, ...TW.B.e]); TW.target = null; TW.gauge = 0; TW.st = { dmg: new Map(), hits: 0, rx: 0, crit: 0, ult: 0, last: null };
   SFX.bgm(floorBgm(TW.floor));
   $('#tw-h').innerHTML = esc(T[lang].twFloor(TW.floor)) + (BT.isBoss(TW.floor) ? ` <small class="tw-hb">${esc(t('twBoss'))}</small>` : ''); paintAuto();
   $('#tw').innerHTML = `<div class="tw-field">
@@ -323,13 +323,20 @@ function rgbSplit() { const s = $('#s-battle'); s.classList.remove('rgbs'); void
 const SPELLY = /hit|pierce|cleave|aoe|burn|poison|rand|blood|nova|execute|gamble|drain|dream|stun|freeze|weak|silence|mark|blind|charm|judge|dispel|vanish|blaze|gale|flash|erode/;
 const WIDE = /aoe|burn|freeze|nova|stunAll|gale|haste/;
 function hitstop(big) { const f = $('#tw .tw-field'); if (!f) return; f.classList.remove('hs', 'hs2'); void f.offsetWidth; f.classList.add(big ? 'hs2' : 'hs'); }
+// big illustrations (~300KB) can take seconds on mobile data: fetch every unit's art when the battle starts,
+// and until one has arrived show its small thumbnail (already on screen) so a cut-in is never empty
+const ARTOK = new Set();
+function preArt(units) { units.forEach(u => { const a = u && u.ch && u.ch.art; if (!a || ARTOK.has(a)) return; const i = new Image(); i.onload = () => ARTOK.add(a); i.src = a; }); }
+function artImg(ch, pos) { const full = ch.art, now = ARTOK.has(full) || !ch.thumb ? full : ch.thumb;
+  return `<img src="${esc(now)}" alt="" style="object-position:${esc(pos)}"${now !== full ? ` data-full="${esc(full)}"` : ''}>`; }
+function artUp(root) { if (root) root.querySelectorAll('img[data-full]').forEach(im => { const f = im.dataset.full, i = new Image(); i.onload = () => { ARTOK.add(f); if (im.isConnected) im.src = f; }; i.src = f; }); }
 // big skill cut-in: portrait sweeps across with the skill name
 async function skillCut(u, name, awake, fast) {
   const foe = u.side === 'e', at = u.attr, ci = document.createElement('div');
   ci.className = `skcut at-${at} ${foe ? 'foe' : ''} ${awake ? 'awake' : ''}`;
-  ci.innerHTML = `<div class="skc-band"><div class="skc-art">${u.ch.art ? `<img src="${esc(u.ch.art)}" alt="" style="object-position:${esc(u.ch.artPos || '50% 10%')}">` : ''}</div>
+  ci.innerHTML = `<div class="skc-band"><div class="skc-art">${u.ch.art ? artImg(u.ch, u.ch.artPos || '50% 10%') : ''}</div>
     <div class="skc-txt"><small>${awake ? '✦ AWAKEN ✦' : foe && u.tag === 'boss' ? '⚠ WARNING' : esc(BT.ATTR_L[at][2] + ' ' + unitName(u))}</small><b>${esc(name)}</b></div><i class="skc-shine"></i></div>`;
-  $('#s-battle').appendChild(ci); { const im = ci.querySelector('.skc-art img'); if (im) frameArt(im, u.ch.id, 0.44, [im.offsetWidth * 0.22, im.offsetWidth * 0.48], true); } SFX.cutin(!!awake || u.tag === 'boss'); if (awake) { FX.flash(0.35, '255,236,190'); SFX.slams(2); }
+  $('#s-battle').appendChild(ci); artUp(ci); { const im = ci.querySelector('.skc-art img'); if (im) frameArt(im, u.ch.id, 0.44, [im.offsetWidth * 0.22, im.offsetWidth * 0.48], true); } SFX.cutin(!!awake || u.tag === 'boss'); if (awake) { FX.flash(0.35, '255,236,190'); SFX.slams(2); }
   await bw(fast ? 420 : awake ? 900 : 720); ci.classList.add('out'); setTimeout(() => ci.remove(), 400);
 }
 // personal Ultimate cut-in: the spirit's art fills the screen with its name
@@ -340,9 +347,9 @@ async function ultCut(u, fast, two) {
   // the spirit's own line for this Ultimate (player side only: enemies are shadows and stay silent)
   const LN = !foe && typeof ULT_LINES !== 'undefined' && ULT_LINES[u.ch.id], line = LN ? (two && LN[2] ? (lang === 'ja' ? LN[2] : LN[3]) : (lang === 'ja' ? LN[0] : LN[1])) : '';
   ci.innerHTML = `<div class="uc-bg"></div><div class="uc-gl">${esc((gl + ' ').repeat(14))}</div>
-    <div class="uc-art">${u.ch.art ? `<img src="${esc(u.ch.art)}" alt="" style="object-position:${esc(u.ch.artPos || '50% 10%')}">` : ''}</div>
+    <div class="uc-art">${u.ch.art ? artImg(u.ch, u.ch.artPos || '50% 10%') : ''}</div>
     <div class="uc-txt"><small>${foe ? '⚠ ' : '✦ '}${esc(unitName(u))}${foe ? ' ⚠' : ' ✦'}</small>${two ? `<em class="uc-two">${lang === 'ja' ? '真 奥 義' : 'TRUE ULTIMATE'}</em>` : ''}<b>${esc(L(ul.n))}</b>${line ? `<p class="uc-line">${esc(/^[「“]/.test(line) ? line : lang === 'ja' ? `「${line}」` : `“${line}”`)}</p>` : ''}</div><i class="uc-flash"></i>`;
-  $('#s-battle').appendChild(ci); SFX.ultCut(TH ? TH.se : u.attr, foe, two); FX.flash(0.4, S.c[2]); FX.shake(two ? 10 : 6);
+  $('#s-battle').appendChild(ci); artUp(ci); SFX.ultCut(TH ? TH.se : u.attr, foe, two); FX.flash(0.4, S.c[2]); FX.shake(two ? 10 : 6);
   await bw((fast ? 700 : two ? 1900 : 1500) + (line ? (fast ? 500 : 900) : 0)); ci.classList.add('out'); SFX.whoosh(); setTimeout(() => ci.remove(), 450);
 }
 const RXN = { vapor: ['蒸発', 'VAPORIZE', '255,150,90'], wildfire: ['延焼', 'WILDFIRE', '255,120,40'], magma: ['溶岩', 'MAGMA', '255,90,30'], frost: ['凍結', 'FREEZE', '150,225,255'],
@@ -383,9 +390,9 @@ async function play(u, ev, awake) {
     TW.fx.mode = 'ougi'; log(`${t('qzOugi')}！`); SFX.ultCut('light'); BFX.vignette('40,20,0', 0.75, 2.4); FX.lines = 1;
     TW.B.p.forEach(m => { const e = elOf(m); if (e && !m.dead) { e.classList.add('cast'); const [x, y] = center(e); BFX.charge(x, y, m.attr, 30); } });
     const ci = document.createElement('div'); ci.className = 'skcut ougi';
-    ci.innerHTML = `<div class="ougi-arts">${BT.alive(TW.B.p).map((m, i) => `<div class="oa at-${m.attr}" style="animation-delay:${i * 0.12}s">${m.ch.art ? `<img src="${esc(m.ch.art)}" alt="" style="object-position:${esc(m.ch.artPos || '50% 10%')}">` : ''}</div>`).join('')}</div>
+    ci.innerHTML = `<div class="ougi-arts">${BT.alive(TW.B.p).map((m, i) => `<div class="oa at-${m.attr}" style="animation-delay:${i * 0.12}s">${m.ch.art ? artImg(m.ch, m.ch.artPos || '50% 10%') : ''}</div>`).join('')}</div>
       <div class="skc-band"><div class="skc-txt"><small>${esc(t('qzOugiSub'))}</small><b>${esc(t('qzOugi'))}</b></div><i class="skc-shine"></i></div>`;
-    $('#s-battle').appendChild(ci); { const IDS = BT.alive(TW.B.p).map(m => m.ch.id); ci.querySelectorAll('.oa img').forEach((im, i) => frameArt(im, IDS[i], 0.38, [im.offsetWidth * 0.14, im.parentElement.offsetWidth])); } await bw(1300); ci.classList.add('out'); setTimeout(() => ci.remove(), 400); FX.lines = 0;
+    $('#s-battle').appendChild(ci); artUp(ci); { const IDS = BT.alive(TW.B.p).map(m => m.ch.id); ci.querySelectorAll('.oa img').forEach((im, i) => frameArt(im, IDS[i], 0.38, [im.offsetWidth * 0.14, im.parentElement.offsetWidth])); } await bw(1300); ci.classList.add('out'); setTimeout(() => ci.remove(), 400); FX.lines = 0;
     const fe = $('#tw-e'); if (fe) { const r = fe.getBoundingClientRect(); BFX.burstRing(r.left + r.width / 2, r.top + r.height * 0.55, 'gold', 260); }
     BT.alive(TW.B.e).forEach((f, i) => { const e = elOf(f); if (!e) return; const [x, y] = center(e); TW.B.p.filter(m => !m.dead).forEach((m, k) => BFX.meteor(x + (k - 1) * 14, y, m.attr, i * 0.12 + k * 0.18)); });
     await bw(700); FX.flash(0.7, '255,240,210'); FX.shake(18); SFX.ultBoom('light');
@@ -395,11 +402,11 @@ async function play(u, ev, awake) {
     [u, p].forEach(m => { const e = elOf(m); if (e) { e.classList.add('cast'); const [x, y] = center(e); BFX.charge(x, y, m.attr, 36); } });
     const lb = letterbox(true); SFX.ultCut(u.attr, false, true); BFX.vignette('60,20,40', 0.75, 2.6); FX.lines = 1;
     const rv = BT.kindOf(u.ch, p.ch) === 'rival'; const ci = document.createElement('div'); ci.className = 'skcut ougi bondc' + (rv ? ' rivalc' : '');
-    ci.innerHTML = `<div class="ougi-arts">${[u, p].map((m, i) => `<div class="oa at-${m.attr}" style="animation-delay:${i * 0.16}s">${m.ch.art ? `<img src="${esc(m.ch.art)}" alt="" style="object-position:${esc(m.ch.artPos || '50% 10%')}">` : ''}</div>`).join('')}</div>
+    ci.innerHTML = `<div class="ougi-arts">${[u, p].map((m, i) => `<div class="oa at-${m.attr}" style="animation-delay:${i * 0.16}s">${m.ch.art ? artImg(m.ch, m.ch.artPos || '50% 10%') : ''}</div>`).join('')}</div>
       <div class="skc-band"><div class="skc-txt"><small>${rv ? '⚔' : '✦'} ${lang === 'ja' ? (rv ? '宿縁奥義' : '絆奥義') : (rv ? 'FATED ARTE' : 'BOND ARTE')} ${rv ? '⚔' : '✦'}　${esc(L(u.ch.name))} × ${esc(L(p.ch.name))}</small><b>${esc(nm.replace(/^(絆|宿縁)奥義・|^(Bond|Fated) Arte: /, ''))}</b></div><i class="skc-shine"></i></div>${(() => { const D = typeof BOND_LINES !== 'undefined' && BOND_LINES[[u.ch.id, p.ch.id].sort().join('-')]; if (!D || foe) return '';
         const first = D[0] === u.ch.id ? u : p, second = first === u ? p : u, q = s => /^[「“(（]/.test(s) ? s : lang === 'ja' ? `「${s}」` : `“${s}”`;
         return `<div class="bond-talk"><p class="bt1"><em>${esc(L(first.ch.name))}</em>${esc(q(lang === 'ja' ? D[1] : D[2]))}</p><p class="bt2"><em>${esc(L(second.ch.name))}</em>${esc(q(lang === 'ja' ? D[3] : D[4]))}</p></div>`; })()}`;
-    $('#s-battle').appendChild(ci); { const IDS = [u.ch.id, p.ch.id]; ci.querySelectorAll('.oa img').forEach((im, i) => frameArt(im, IDS[i], 0.38, [im.offsetWidth * 0.14, im.parentElement.offsetWidth])); } await bw((fast ? 900 : 1800) + (!foe && typeof BOND_LINES !== 'undefined' && BOND_LINES[[u.ch.id, p.ch.id].sort().join('-')] ? (fast ? 900 : 1700) : 0)); ci.classList.add('out'); setTimeout(() => ci.remove(), 400); FX.lines = 0;
+    $('#s-battle').appendChild(ci); artUp(ci); { const IDS = [u.ch.id, p.ch.id]; ci.querySelectorAll('.oa img').forEach((im, i) => frameArt(im, IDS[i], 0.38, [im.offsetWidth * 0.14, im.parentElement.offsetWidth])); } await bw((fast ? 900 : 1800) + (!foe && typeof BOND_LINES !== 'undefined' && BOND_LINES[[u.ch.id, p.ch.id].sort().join('-')] ? (fast ? 900 : 1700) : 0)); ci.classList.add('out'); setTimeout(() => ci.remove(), 400); FX.lines = 0;
     SFX.cast(u.attr, true); SFX.ultSig && SFX.ultSig(u.ch.id, u.attr, true, 1400);
     const fe = $('#tw-e'); if (fe) { const r = fe.getBoundingClientRect(); BFX.burstRing(r.left + r.width / 2, r.top + r.height * 0.55, u.attr, 240); setTimeout(() => BFX.burstRing(r.left + r.width / 2, r.top + r.height * 0.55, p.attr, 280), 260); }
     BT.alive(TW.B.e).forEach((f, i) => { const e = elOf(f); if (!e) return; const [x, y] = center(e); BFX.meteor(x - 12, y, u.attr, i * 0.12); BFX.meteor(x + 12, y, p.attr, i * 0.12 + 0.22); });

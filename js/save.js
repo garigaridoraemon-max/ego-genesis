@@ -144,8 +144,9 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.06.33';
+const GAME_VER = '2026.12.06.34';
 const NEWS = [
+  { v: '2026.12.06.34', ja: ['奥義のカットインで、頭の上が見切れていた英霊を修正（絵の上に余白を作りました。全員共通）', 'スキルや奥義の演出で、通信が遅いときに英霊の絵が映らないことがあったのを修正（戦闘開始時に絵を先読みし、間に合わないときは小さい絵をすぐ表示します）'], en: ['Ultimate cut-ins no longer cut off the top of some spirits\' heads (all spirits)', 'Skill and Ultimate cut-ins now always show the spirit, even on a slow connection (art is fetched when the battle starts; the small picture fills in until it arrives)'] },
   { v: '2026.12.06.33', ja: ['戦闘画面をコンパクトにして、攻撃・防御・技のボタンがスクロールなしで全部見えるように（iPhone SEでも確認）', '起動を軽く：最初に読み込むデータを約半分に（演出の画像や効果音は、必要になる少し前に読み込みます）', '保存データが一部壊れていても止まらないように修正', 'タイトル画面の「Credits」と注意書きの重なりを修正'], en: ['Compact battle screen: Attack, Guard and every skill now fit on one screen without scrolling (checked on iPhone SE)', 'Faster start: about half as much data before the first screen (effect images and sounds load shortly before they are needed)', 'A partly damaged save no longer stops the game', 'Fixed the Credits label overlapping the notice on the title screen'] },
   { v: '2026.12.06.32', ja: ['スキル・奥義・絆のカットインで、英霊の顔が見切れないように全121体を調整（iPhone SEでも確認）', 'クイズに正解したときの音を変更', '戦闘中の状態アイコン（シールド・毒・眠りなど）を、ファンタジー風のアイコンに統一。強化は金色、弱体は紫で一目でわかります', '攻撃が当たった瞬間のエフェクトを強化：斬撃の軌跡・衝撃・衝撃波に加え、属性ごとの演出（炎のゆらめき・闇の渦など）が重なります', 'タイトル画面のクレジットに、新しく使った素材の作者を追加'], en: ['Skill, Ultimate and Bond cut-ins: all 121 Spirits re-framed so faces are never cut off (checked on iPhone SE too)', 'New sound for a correct quiz answer', 'Battle status icons (shield, poison, sleep…) redrawn as one fantasy icon set; buffs in gold, debuffs in violet', 'Stronger hit effects: blade trails, impact bursts and shockwaves, plus an element touch (flickering flame, dark vortex…)', 'Credits on the title screen now list the authors of the new assets'] },
   { v: '2026.12.06.31', ja: ['【セミオート／フルオート】戦闘のオートボタンを押すたびに「セミオート → フルオート → 手動」と切り替わります',
