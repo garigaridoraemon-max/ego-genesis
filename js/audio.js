@@ -264,7 +264,10 @@ const SFX = (() => {
     const go = async d => { for (const k in d) { const bin = atob(d[k]), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
       const b = await decode(u8.buffer); if (b) { const g = k.replace(/\d+$/, ''); (SMP[g] = SMP[g] || []).push(b); } } };
     const load = (src, key) => { if (window[key]) { go(window[key]); return; } const sc = document.createElement('script'); sc.src = src; sc.async = true; sc.onload = () => window[key] && go(window[key]); document.head.appendChild(sc); };
-    load('audio/sfx.js', 'SFX_DATA'); load('audio/sfx2.js', 'SFX2_DATA'); load('audio/sfx3.js', 'SFX3_DATA'); load('audio/sfx4.js', 'SFX4_DATA'); load('audio/sfx5.js', 'SFX5_DATA'); load('audio/sfx6.js', 'SFX6_DATA'); }
+    // menu and quiz sounds first; the battle/summon packs follow a few seconds later so the title isn't starved
+    load('audio/sfx3.js', 'SFX3_DATA'); load('audio/sfx6.js', 'SFX6_DATA');
+    setTimeout(() => { load('audio/sfx.js', 'SFX_DATA'); load('audio/sfx4.js', 'SFX4_DATA'); }, 5000);
+    setTimeout(() => { load('audio/sfx2.js', 'SFX2_DATA'); load('audio/sfx5.js', 'SFX5_DATA'); }, 9000); }
   function smp(name, vol = 0.6, { t = 0, rate = 1, p = 0, wet = 0.25 } = {}) { const l = SMP[name]; if (!l || !l.length || !ctx) return false;
     const src = ctx.createBufferSource(); src.buffer = l[Math.floor(Math.random() * l.length)]; src.playbackRate.value = rate * (0.97 + Math.random() * 0.06);
     const g = ctx.createGain(); g.gain.value = vol; src.connect(g); out(pan(g, p), wet); src.start(t || ctx.currentTime); return g; }

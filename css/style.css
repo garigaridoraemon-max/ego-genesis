@@ -1152,3 +1152,29 @@ html[lang=en] .qtext,html[lang=en] .pl,html[lang=en] .quote,html[lang=en] .panel
 .bu-st i.gi.dn{background:linear-gradient(#ffb3c8,#c07bff)}
 .bu-st:has(.gi){filter:drop-shadow(0 0 1px #000) drop-shadow(0 1px 2px #000)}
 .bu-st:has(.gi){flex-wrap:wrap-reverse;justify-content:flex-end;max-width:58%;row-gap:2px}
+
+/* ---- 2026.12.07 compact battle: every action button fits on one phone screen without scrolling ---- */
+.tw-acts{grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;min-height:0}
+.tw-acts .tw-btn,.tw-acts .tw-btn.atk,.tw-acts .tw-btn.grd{grid-column:span 1;min-height:46px;padding:5px 3px}
+.tw-acts .tw-btn.ult,.tw-acts .tw-btn.ougi{grid-column:1/-1;min-height:46px}
+.tw-acts .tw-btn.ph{display:none}
+.tw-acts .tw-btn b{font-size:12px;line-height:1.2;letter-spacing:.02em}
+.tw-acts .tw-btn small{font-size:9.5px;letter-spacing:.02em;line-height:1.2}
+.tw-acts .tw-btn.atk b{font-size:15px;letter-spacing:.2em}
+.tw-acts .tw-btn.grd b{letter-spacing:.14em}
+.tw-sp small{display:none}
+.tw-who{gap:8px;line-height:1.3}
+.tw-field{padding-top:6px}
+.tw-hint{margin:8px 0 6px}
+@media (max-height:760px){.tw-mid{height:46px;gap:2px}.bu{max-width:100px}.tw-row{gap:8px}}
+@media (max-height:600px){.tw-mid{height:40px}.bu{max-width:86px}.tw-hint{display:none}.tw-acts .tw-btn{min-height:42px}}
+@media (max-height:760px){.bu-name{margin:3px 0 2px;font-size:10.5px}.bu-hpn{margin:1px 0 0;font-size:10px;line-height:1.1}.bu-int{height:16px;line-height:16px;margin:0 0 2px}.tw-sp{margin:0}}
+@media (max-height:620px){.bu{max-width:78px}.tw-mid{height:36px}.tw-acts{gap:5px;margin-top:6px}.tw-acts .tw-btn{min-height:40px;padding:3px 2px}.tw-who{font-size:11px;letter-spacing:.1em}}
+@media (max-height:620px){#s-battle .dexhead{padding:calc(var(--sat) + 4px) 0 6px}
+  .tw-acts .tw-who{grid-column:1/3;font-size:0;gap:6px;justify-content:flex-start}.tw-acts .tw-who span{font-size:10.5px;letter-spacing:.04em}
+  .tw-acts .tw-sp{grid-column:3/5;justify-content:flex-end;gap:3px}}
+@media (max-height:700px) and (min-height:621px){.bu{max-width:96px}.tw-mid{height:42px}}
+@media (max-height:620px){.bu{max-width:74px}.tw-mid{height:30px}.tw-field{padding-top:2px}}
+#s-title .fine{bottom:calc(var(--sab) + 26px)} .snd-cred{bottom:calc(var(--sab) + 2px)}
+html[lang=en] .tw-acts .tw-btn b{font-size:10px;letter-spacing:.02em;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}html[lang=en] .tw-acts .tw-btn.atk b{font-size:13px;letter-spacing:.12em}html[lang=en] .tw-acts .tw-btn small{font-size:9px}
+@media (max-height:620px){.tw-acts .tw-who{flex-wrap:nowrap;white-space:nowrap}.tw-acts .tw-who span{font-size:10px;letter-spacing:0}}

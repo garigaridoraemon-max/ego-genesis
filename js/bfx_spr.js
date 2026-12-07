@@ -158,7 +158,9 @@ const SPR = (() => {
   // hook into the coded effects so every existing call gets the sprite layer too
   if (typeof BFX !== 'undefined') {
     const o = { slash: BFX.slash, impact: BFX.impact, spell: BFX.spell, heal: BFX.heal, shatter: BFX.shatter, burstRing: BFX.burstRing, init: BFX.init };
-    BFX.init = (...a) => { o.init(...a); init(); setTimeout(load, 2500); };
+    // effect sheets (~4.7MB) are only needed for summons and battles: start fetching them after the player's
+    // second tap (leaving the title), so the title music and screen get the bandwidth first. play() still loads on demand.
+    BFX.init = (...a) => { o.init(...a); init(); let n = 0; const tap = () => { if (++n < 2) return; removeEventListener('pointerdown', tap); setTimeout(load, 1500); }; addEventListener('pointerdown', tap); };
     BFX.slash = (x, y, el, i) => { o.slash(x, y, el, i); api.slash(x, y, el, i); };
     BFX.impact = (x, y, el, big) => { o.impact(x, y, el, big); api.hit(x, y, el, big); };
     // a themed key draws the theme's coded element shape in the theme's colours (a thunder skill never borrows fire)

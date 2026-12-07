@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<base href="../../">
+<script src="proto/chain/proto_boot.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#05030c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EGO GENESIS">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>[試作] EGO GENESIS</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@500;700&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="bgart" aria-hidden="true"><i></i><i></i></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="vignette" aria-hidden="true"></div>
+
+<!-- ornament symbol reused by card frames -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff4d1"/><stop offset=".35" stop-color="#d9ae5e"/><stop offset=".55" stop-color="#8a5f22"/><stop offset=".8" stop-color="#f2d38f"/><stop offset="1" stop-color="#a57631"/>
+    </linearGradient>
+    <symbol id="filigree" viewBox="0 0 100 100">
+      <g fill="none" stroke="url(#gGold)" stroke-linecap="round">
+        <path d="M4 96 V30 Q4 4 30 4 H96" stroke-width="3.2"/>
+        <path d="M11 96 V36 Q11 11 36 11 H96" stroke-width="1.1"/>
+        <path d="M18 60 Q18 18 60 18" stroke-width="1"/>
+        <path d="M14 14 Q30 22 26 36 Q22 48 34 46 Q46 44 40 30 Q36 20 48 18" stroke-width="1.6"/>
+        <path d="M30 30 q8 -10 18 -4 M30 30 q-10 8 -4 18" stroke-width="1.2"/>
+        <circle cx="30" cy="30" r="3.4" fill="url(#gGold)"/>
+        <path d="M60 4 l4 -3 l4 3 l-4 3z M4 60 l-3 4 l3 4 l3 -4z" fill="url(#gGold)" stroke="none"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<main id="app">
+  <!-- BOOT -->
+  <section class="screen on" id="s-boot">
+    <div class="boot-inner">
+      <div class="boot-sigil"></div>
+      <p class="boot-tap" data-i="tap">画面に触れて、魂を目覚めさせる</p>
+      <div class="boot-snd"><p class="boot-note" data-i="sound">🎧 音ありでのプレイがおすすめです</p><p class="boot-sub" data-i="sound2"></p></div>
+    </div>
+  </section>
+
+  <!-- TITLE -->
+  <section class="screen" id="s-title">
+    <div class="topbar">
+      <button class="chip" id="btn-lang" aria-label="Language">EN</button>
+      <button class="chip" id="btn-mute" aria-label="Sound">♪</button>
+    </div>
+    <div class="title-wrap">
+      <p class="title-pre" data-i="pre">魂は、形を持つ。</p>
+      <h1 class="logo"><span class="l1">EGO</span><span class="l2">GENESIS</span></h1>
+      <p class="title-sub" data-i="sub">エゴ・ジェネシス ― 魂の創世記</p>
+    </div>
+    <div class="title-menu">
+      <button class="btn-main" id="btn-start"><span data-i="start">魂の診断を始める</span></button>
+      <button class="btn-ghost" id="btn-dex"><span data-i="dex">英霊図鑑</span></button>
+    </div>
+    <p class="fine" data-i="disclaimer">本作は創作エンターテインメントです。科学的・医学的な性格診断ではありません。</p>
+  </section>
+
+  <!-- PROLOGUE -->
+  <section class="screen" id="s-prologue">
+    <div class="prologue">
+      <p class="pl" data-i="p1">この世界のすべての魂には、ひとつの「英霊」が宿っている。</p>
+      <p class="pl" data-i="p2">三十の問いに答え、あなたの魂の十二の位相を明かすとき――</p>
+      <p class="pl" data-i="p3">眠れる英霊は、あなたの呼び声に応える。</p>
+      <button class="btn-main pl" id="btn-begin"><span data-i="begin">問いを受ける</span></button>
+    </div>
+  </section>
+
+  <!-- QUESTIONS -->
+  <section class="screen" id="s-quiz">
+    <header class="qhead">
+      <button class="chip" id="btn-back" aria-label="Back">‹</button>
+      <div class="qprog"><div class="qprog-bar" id="qbar"></div></div>
+      <span class="qnum" id="qnum">I / XXX</span>
+    </header>
+    <div class="qbody" id="qbody">
+      <p class="qlabel" id="qlabel">QUESTION I</p>
+      <h2 class="qtext" id="qtext"></h2>
+      <div class="opts" id="opts"></div>
+    </div>
+  </section>
+
+  <!-- ANALYSIS -->
+  <section class="screen" id="s-analyze">
+    <div class="an-wrap">
+      <div class="an-radar" id="an-radar"></div>
+      <p class="an-text" id="an-text" data-i="analyzing">魂の位相を解析中</p>
+      <p class="an-axis" id="an-axis"></p>
+    </div>
+  </section>
+
+  <!-- SUMMON -->
+  <section class="screen" id="s-summon">
+    <p class="sm-hint" id="sm-hint" data-i="summonHint">魔法陣に触れ、英霊を召喚せよ</p>
+    <div class="sm-stage" id="sm-stage"></div>
+    <p class="sm-flip" id="sm-flip" data-i="flipHint">カードに触れて、真名を開く</p>
+    <button class="sm-skip" id="sm-skip" data-i="skip">スキップ</button>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen scroll" id="s-result">
+    <div class="res" id="res"></div>
+  </section>
+
+  <!-- DEX -->
+  <section class="screen scroll" id="s-dex">
+    <header class="dexhead">
+      <button class="chip" id="btn-dex-back" aria-label="Back">‹</button>
+      <h2 data-i="dex">英霊図鑑</h2>
+      <span class="dexcount" id="dexcount"></span>
+    </header>
+    <div class="dexgrid" id="dexgrid"></div>
+  </section>
+</main>
+
+<!-- modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-box" id="modal-box"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/faces.js"></script>
+<script src="js/qalt.js"></script>
+<script src="js/bias.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/app.js"></script>
+<script src="js/compat.js"></script>
+<script src="js/collect.js"></script>
+<script src="js/fortune.js"></script>
+<script src="js/battle_core.js"></script>
+<script src="js/battle_ex.js"></script>
+<script src="js/battle_ex2.js"></script>
+<script src="js/lines.js"></script>
+<script src="js/lines_bond.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/quiz_bank1.js"></script>
+<script src="js/quiz_bank2.js"></script>
+<script src="js/quiz_bank3.js"></script>
+<script src="js/quiz_bank4.js"></script>
+<script src="js/quiz_bank5.js"></script>
+<script src="js/bfx.js"></script>
+<script src="js/bfx_sk.js"></script>
+<script src="js/bfx_sig.js"></script>
+<script src="js/skfx_map.js"></script>
+<script src="js/bfx_spr.js"></script>
+<script src="js/bfx_tex.js"></script>
+<script src="js/battle.js"></script>
+<script src="js/secret.js"></script>
+<script src="js/apex.js"></script>
+<script src="js/limit.js"></script>
+<script src="js/forge.js"></script>
+<script src="js/tutorial.js"></script>
+<script src="js/install.js"></script>
+<script src="js/save.js"></script>
+<script src="proto/chain/chain.js"></script>
+<script src="proto/chain/chain_ui.js"></script>
+<script src="proto/chain/proto_start.js"></script>
+</body>
+</html>
