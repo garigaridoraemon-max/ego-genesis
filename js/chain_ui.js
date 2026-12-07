@@ -23,8 +23,9 @@
   .bu.ch-star .bu-art{box-shadow:0 0 14px rgba(255,210,122,.9)}
   .bu .ch-tag{position:absolute;left:50%;top:-9px;transform:translateX(-50%);z-index:8;white-space:nowrap;padding:1px 6px;border-radius:9px;font:700 9px var(--jp,sans-serif);background:linear-gradient(90deg,#5a3a18,#b0702a);color:#fff3d0;border:1px solid #ffd27a;pointer-events:none}
   .bu.foe .ch-tag{left:6px;top:6px;transform:none;padding:1px 5px;font-size:10px}
+  .ch-hud::after{content:"";position:absolute;left:-4px;right:-8px;top:-8px;bottom:-10px}
   .ch-hud{position:absolute;left:2px;top:0;display:flex;flex-direction:row;gap:5px;align-items:center;height:22px;pointer-events:auto;cursor:pointer;line-height:1}
-  .ch-ego{display:flex;align-items:center;gap:3px;font:800 9px var(--disp,serif);letter-spacing:.12em;color:#e8cf98}
+  .ch-ego{display:flex;align-items:center;gap:3px;font:800 10.5px var(--disp,serif);letter-spacing:.12em;color:#e8cf98}
   .ch-ego i{width:9px;height:9px;transform:rotate(45deg);border:1px solid #c9a35a;background:rgba(20,12,30,.8)}
   .ch-ego i.on{background:linear-gradient(135deg,#fff2c0,#ffb84a);box-shadow:0 0 6px #ffb84a;border-color:#ffe2a0}
   .ch-run{font:900 italic 12px var(--disp,serif);letter-spacing:.08em;color:#fff2cc;text-shadow:0 0 8px #ffb347;opacity:0;transition:opacity .2s}

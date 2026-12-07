@@ -11,11 +11,17 @@ const SV = {
   ja: { resumeT: '診断の続きがあります', resumeP: n => `前回は ${n} 問目まで進んでいました。`, resumeGo: '続きから', resumeNew: '最初から',
     xfer: '引き継ぎ', xferT: 'データ引き継ぎ', xferP: 'このコードをメモ帳などに保存しておくと、別の端末や別のURLでも続きから遊べます。',
     xferCopy: 'コードをコピー', xferCopied: 'コピーしました', xferIn: '引き継ぎコードを貼り付け', xferLoad: 'このコードで復元',
-    xferBad: 'コードが正しくありません', xferOk: '復元しました。再読み込みします…', xferWarn: '今のデータは上書きされます。よろしいですか？', close: '閉じる' },
+    xferBad: 'コードが正しくありません', xferOk: '復元しました。再読み込みします…', xferWarn: '今のデータは上書きされます。よろしいですか？', close: '閉じる',
+    xferChk: '復元する前に確認', xferNew: 'このコードのデータ', xferCur: '今のこの端末のデータ', xferSp: n => `英霊 ${n}体`, xferTw: n => `塔 ${n}階まで突破`,
+    xferRep: '今のデータは、このコードの内容に<b>置き換わります</b>（混ざりません）。<br>直前のデータは1回分だけ保管するので、間違えたときは、引き継ぎ画面の「直前のデータに戻す」で戻せます。',
+    xferGo: '復元する', xferNo: 'やめる', xferUndo: '直前のデータに戻す', xferUndoQ: '引き継ぎする前のデータに戻します。よろしいですか？', xferUndone: '元に戻しました。再読み込みします…' },
   en: { resumeT: 'Reading in progress', resumeP: n => `You stopped at question ${n}.`, resumeGo: 'Continue', resumeNew: 'Start over',
     xfer: 'Transfer', xferT: 'Data transfer', xferP: 'Keep this code somewhere safe (e.g. Notes). Paste it on another device or URL to continue your progress.',
     xferCopy: 'Copy code', xferCopied: 'Copied', xferIn: 'Paste a transfer code', xferLoad: 'Restore from code',
-    xferBad: 'That code is not valid', xferOk: 'Restored. Reloading…', xferWarn: 'Your current data will be overwritten. Continue?', close: 'Close' } };
+    xferBad: 'That code is not valid', xferOk: 'Restored. Reloading…', xferWarn: 'Your current data will be overwritten. Continue?', close: 'Close',
+    xferChk: 'Check before restoring', xferNew: 'In this code', xferCur: 'On this device now', xferSp: n => `${n} spirits`, xferTw: n => `Tower floor ${n} cleared`,
+    xferRep: 'Your current data will be <b>replaced</b> by this code (not mixed).<br>The previous data is kept once, so you can undo a mistake with "Undo the last restore" on the Transfer screen.',
+    xferGo: 'Restore', xferNo: 'Cancel', xferUndo: 'Undo the last restore', xferUndoQ: 'Go back to the data from before the last restore?', xferUndone: 'Undone. Reloading…' } };
 const sv = k => SV[lang][k];
 
 // ---------- version + migration (never deletes data) ----------
@@ -91,13 +97,24 @@ function xfExport() {
   const json = JSON.stringify(d), b = btoa(unescape(encodeURIComponent(json)));
   return XF_PRE + xfSum(json) + '-' + b;
 }
-function xfImport(code) {
-  const m = String(code || '').replace(/\s+/g, '').match(/^EGO1-([0-9a-z]+)-([A-Za-z0-9+/=]+)$/); if (!m) return false;
-  let json; try { json = decodeURIComponent(escape(atob(m[2]))); } catch (e) { return false; }
-  if (xfSum(json) !== m[1]) return false;
-  let d; try { d = JSON.parse(json); } catch (e) { return false; }
-  if (!d || typeof d !== 'object' || !Object.keys(d).every(k => k.startsWith('eg_') && typeof d[k] === 'string')) return false;
-  try { Object.keys(d).forEach(k => localStorage.setItem(k, d[k])); } catch (e) { return false; }
+function xfParse(code) {
+  const m = String(code || '').replace(/\s+/g, '').match(/^EGO1-([0-9a-z]+)-([A-Za-z0-9+/=]+)$/); if (!m) return null;
+  let json; try { json = decodeURIComponent(escape(atob(m[2]))); } catch (e) { return null; }
+  if (xfSum(json) !== m[1]) return null;
+  let d; try { d = JSON.parse(json); } catch (e) { return null; }
+  if (!d || typeof d !== 'object' || Array.isArray(d) || !Object.keys(d).length || !Object.keys(d).every(k => k.startsWith('eg_') && typeof d[k] === 'string')) return null;
+  return d;
+}
+// what a save holds, for the check before restoring
+function xfInfo(get) { let n = 0, tw = 0; try { const o = JSON.parse(get('eg_owned') || '[]'); n = Array.isArray(o) ? o.length : 0; } catch (e) {}
+  try { const c = JSON.parse(get('eg_col') || '{}'); tw = +(c && c.tower) || 0; } catch (e) {} return { n, tw }; }
+const XF_BAK = 'egbak_prev';   // not an eg_ key, so it is never part of a transfer code
+// replace (never mix) the save with the code's; the data from just before is kept once for "undo"
+function xfImport(code, keepBak = true) {
+  const d = xfParse(code); if (!d) return false;
+  try { if (keepBak) localStorage.setItem(XF_BAK, xfExport());
+    const ks = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('eg_')) ks.push(k); }
+    ks.forEach(k => localStorage.removeItem(k)); Object.keys(d).forEach(k => localStorage.setItem(k, d[k])); } catch (e) { return false; }
   return true;
 }
 function openXfer() {
@@ -112,10 +129,18 @@ function openXfer() {
   $('#xf-copy').onclick = async () => { let ok = false; try { await navigator.clipboard.writeText(code); ok = true; } catch (e) { out.focus(); out.select(); try { ok = document.execCommand('copy'); } catch (e2) {} }
     msg.textContent = ok ? sv('xferCopied') : ''; SFX.tap(); };
   $('#xf-load').onclick = () => { const v = $('#xf-in').value.trim(); if (!v) return;
-    if (!/^EGO1-/.test(v.replace(/\s+/g, ''))) { msg.textContent = sv('xferBad'); return; }
-    if (!confirm(sv('xferWarn'))) return;
-    if (!xfImport(v)) { msg.textContent = sv('xferBad'); SFX.tap(); return; }
-    msg.textContent = sv('xferOk'); SFX.select(3); setTimeout(() => location.reload(), 900); };
+    const d = xfParse(v); if (!d) { msg.textContent = sv('xferBad'); SFX.tap(); return; }
+    const a = xfInfo(k => d[k]), b = xfInfo(k => localStorage.getItem(k)), row = (t, x) => `<p class="xf-row"><b>${esc(t)}</b>${esc(sv('xferSp')(x.n))}・${esc(sv('xferTw')(x.tw))}</p>`;
+    openModal(`<p class="kick">${esc(sv('xferChk'))}</p>${row(sv('xferNew'), a)}${row(sv('xferCur'), b)}<p style="font-size:13px;line-height:1.7">${sv('xferRep')}</p>
+      <button class="btn-main" id="xf-go"><span>${esc(sv('xferGo'))}</span></button><button class="btn-ghost" id="xf-no">${esc(sv('xferNo'))}</button><p class="xf-msg" id="xf-msg2"></p>`);
+    $('#xf-no').onclick = () => openXfer();
+    $('#xf-go').onclick = () => { const m2 = $('#xf-msg2'); if (!xfImport(v)) { m2.textContent = sv('xferBad'); SFX.tap(); return; }
+      m2.textContent = sv('xferOk'); SFX.select(3); setTimeout(() => location.reload(), 900); }; };
+  const bak = (() => { try { return localStorage.getItem(XF_BAK); } catch (e) { return null; } })();
+  if (bak) { const u = document.createElement('button'); u.className = 'btn-ghost'; u.id = 'xf-undo'; u.textContent = sv('xferUndo'); $('#xf-x').before(u);
+    u.onclick = () => { if (!confirm(sv('xferUndoQ'))) return; const cur = xfExport();
+      if (!xfImport(bak, false)) { msg.textContent = sv('xferBad'); return; } try { localStorage.setItem(XF_BAK, cur); } catch (e) {}
+      msg.textContent = sv('xferUndone'); SFX.select(3); setTimeout(() => location.reload(), 900); }; }
   $('#xf-x').onclick = () => { closeModal(); SFX.tap(); };
 }
 (function mountXfer() {
@@ -144,8 +169,9 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.06.35';
+const GAME_VER = '2026.12.06.36';
 const NEWS = [
+  { v: '2026.12.06.36', ja: ['引き継ぎを安心に：復元する前に「コードの中身（英霊の数・塔の階）」と「今のデータ」を見比べられるように。データは混ざらずに置き換わり、間違えたときは「直前のデータに戻す」で1回分戻せます', '診断結果の画面を短く：長い説明は「もっと読む」で開くようにしました', 'ボタンの絵文字（📖📲🔑🎧）を、ゲームに合う線のアイコンに', '小さいボタン（戦い方・英霊強化・能力・ⓘ EGO）を押しやすく', '行動の演出中にオートへ切り替えると、まれに戦闘が止まることがあったのを修正'], en: ['Safer transfers: before restoring, compare what the code holds (spirits, tower floor) with your current data. Data is replaced, never mixed, and "Undo the last restore" brings back the previous data once', 'Shorter result screen: long write-ups open with "Read more"', 'Emoji on buttons (📖📲🔑🎧) replaced with line icons that suit the game', 'Small buttons (How to play, Forge, Kit, ⓘ EGO) are easier to tap', 'Fixed a rare battle freeze when switching to Auto during an action'] },
   { v: '2026.12.06.35', ja: ['新ルール「EGO CHAIN 鎖砕き」：手動で戦うと、敵が属性の鎖で縛られます。光るマークと同じ属性の英霊で攻撃すると鎖が砕け、全部砕くとBREAK（敵は次の行動ができません）', '1ターンの中で続けて砕くとCHAIN（威力×1.3→×1.6→×2）。砕くたびにEGOが貯まり、3つでEGO BURST（SP+2・敵全体のブレイク値UP・奥義ゲージUP）', '自分の英霊をタップすると、その子を先に動かせます。★おすすめとボタンの「⛓×1.3」が目安になります', 'オートは今までどおり（鎖は使いません）。作戦を立てやすいよう、塔の戦闘は敵も味方も体力が1.6倍になりました'], en: ['New rule "EGO CHAIN": when you command by hand, foes are bound by element chains. Hit the glowing mark with a spirit of that element to shatter a link; shatter them all for a BREAK (the foe loses its next action)', 'Shatter in a row within one turn for a CHAIN (power ×1.3 → ×1.6 → ×2). Each shatter fills EGO; at 3 comes an EGO BURST (SP +2, Break up on all foes, Ultimates up)', 'Tap one of your spirits to make it act first. ★ best and the ⛓×1.3 badges on buttons are your guides', 'Auto plays as before (no chains). To leave room for tactics, both sides in tower battles now have ×1.6 HP'] },
   { v: '2026.12.06.34', ja: ['奥義のカットインで、頭の上が見切れていた英霊を修正（絵の上に余白を作りました。全員共通）', 'スキルや奥義の演出で、通信が遅いときに英霊の絵が映らないことがあったのを修正（戦闘開始時に絵を先読みし、間に合わないときは小さい絵をすぐ表示します）'], en: ['Ultimate cut-ins no longer cut off the top of some spirits\' heads (all spirits)', 'Skill and Ultimate cut-ins now always show the spirit, even on a slow connection (art is fetched when the battle starts; the small picture fills in until it arrives)'] },
   { v: '2026.12.06.33', ja: ['戦闘画面をコンパクトにして、攻撃・防御・技のボタンがスクロールなしで全部見えるように（iPhone SEでも確認）', '起動を軽く：最初に読み込むデータを約半分に（演出の画像や効果音は、必要になる少し前に読み込みます）', '保存データが一部壊れていても止まらないように修正', 'タイトル画面の「Credits」と注意書きの重なりを修正'], en: ['Compact battle screen: Attack, Guard and every skill now fit on one screen without scrolling (checked on iPhone SE)', 'Faster start: about half as much data before the first screen (effect images and sounds load shortly before they are needed)', 'A partly damaged save no longer stops the game', 'Fixed the Credits label overlapping the notice on the title screen'] },
@@ -257,4 +283,19 @@ function newsHTML(since) {
         b.onclick = () => { SFX.tap(); location.reload(); }; document.body.appendChild(b); } } catch (e) {}
   };
   setTimeout(check, 8000); setInterval(check, 10 * 60 * 1000); document.addEventListener('visibilitychange', check);
+})();
+
+// ---------- result screen: fold the long sections behind "Read more" ----------
+// the screen was about five phone screens long; the long write-ups now open on a tap
+(function foldResult() {
+  if (typeof renderResult !== 'function') return;
+  const FOLD = { yourSoul: 560, profile: 190, skills: 170 };   // shown height in px before "Read more"
+  const _rr = renderResult;
+  renderResult = function () { const r = _rr.apply(this, arguments);
+    try { document.querySelectorAll('#res > section.panel').forEach(sec => { const h = sec.querySelector('h3'); if (!h) return;
+      const key = Object.keys(FOLD).find(k => h.textContent.trim() === t(k)); if (!key || sec.scrollHeight <= FOLD[key] + 80) return;
+      sec.classList.add('fold'); sec.style.setProperty('--fold', FOLD[key] + 'px');
+      const b = document.createElement('button'); b.className = 'fold-more'; b.textContent = lang === 'ja' ? 'もっと読む ▾' : 'Read more ▾';
+      b.onclick = () => { SFX.tap(); sec.classList.remove('fold'); b.remove(); }; sec.appendChild(b); }); } catch (e) {}
+    return r; };
 })();

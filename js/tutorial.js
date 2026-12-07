@@ -71,7 +71,7 @@ const TUT = (() => {
   openHall = function () { _oh(); run('hall'); };
   const _rh = renderHall;
   renderHall = function () { _rh();
-    const b = document.createElement('p'); b.className = 'tut-again'; b.innerHTML = `<button class="btn-ghost" id="h-tut">📖 ${J() ? 'チュートリアルをもう一度見る' : 'See the tutorial again'}</button>`;
+    const b = document.createElement('p'); b.className = 'tut-again'; b.innerHTML = `<button class="btn-ghost" id="h-tut"><i class="li li-book"></i>${J() ? 'チュートリアルをもう一度見る' : 'See the tutorial again'}</button>`;
     const note = $('#hall .res-note'); (note || $('#hall').lastElementChild).before(b);
     $('#h-tut').onclick = () => { SFX.tap(); done = {}; store.set('eg_tut', done); run('hall', true); };
   };

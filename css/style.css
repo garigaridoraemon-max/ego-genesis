@@ -1183,3 +1183,24 @@ html[lang=en] .tw-acts .tw-btn b{font-size:10px;letter-spacing:.02em;line-height
 .ultcut .uc-art{left:4%;right:4%;top:6%;bottom:21%;clip-path:none}
 .ultcut .uc-art img{object-position:50% 100%!important}
 @keyframes ucArt2{0%{transform:translateX(60%) scale(1.04);opacity:0}25%{transform:translateX(0) scale(1);opacity:1}100%{transform:translateX(-1.5%) scale(1)}}
+
+/* transfer: the check before restoring */
+.xf-row{margin:6px 0;padding:8px 10px;border:1px solid rgba(255,210,122,.3);border-radius:8px;background:rgba(255,255,255,.04);font-size:13px;text-align:left}
+.xf-row b{display:block;font-size:11px;letter-spacing:.1em;color:var(--gold,#e8c77a);margin-bottom:2px}
+/* result screen: folded sections */
+#res .panel.fold{max-height:var(--fold);overflow:hidden;position:relative;padding-bottom:0}
+#res .panel.fold::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(180deg,transparent,rgba(12,8,22,.96) 75%);pointer-events:none}
+#res .panel .fold-more{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:2;padding:8px 22px;min-height:40px;border-radius:20px;border:1px solid rgba(255,210,122,.55);background:rgba(20,12,30,.9);color:#f3dca6;font:700 13px var(--jp,sans-serif);letter-spacing:.12em}
+
+/* line icons (drawn for this game) in place of emoji on buttons */
+.li{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.35em;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.li-book{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%205.5c3-1.6%206-1.6%209%200v14c-3-1.6-6-1.6-9%200z%22/%3E%3Cpath%20d%3D%22M21%205.5c-3-1.6-6-1.6-9%200v14c3-1.6%206-1.6%209%200z%22/%3E%3C/svg%3E")}
+.li-phone{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%226%22%20y%3D%222.5%22%20width%3D%2212%22%20height%3D%2219%22%20rx%3D%222.5%22/%3E%3Cpath%20d%3D%22M12%208.5v6M9%2011.5h6M10.5%2018.5h3%22/%3E%3C/svg%3E")}
+.li-key{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%227.5%22%20cy%3D%2215.5%22%20r%3D%224%22/%3E%3Cpath%20d%3D%22M10.5%2012.5l9-9M15.5%207.5l3%203M17.5%205.5l2%202%22/%3E%3C/svg%3E")}
+.li-sound{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2015v-3a8%208%200%200%201%2016%200v3%22/%3E%3Crect%20x%3D%223%22%20y%3D%2214%22%20width%3D%224.5%22%20height%3D%227%22%20rx%3D%221.5%22/%3E%3Crect%20x%3D%2216.5%22%20y%3D%2214%22%20width%3D%224.5%22%20height%3D%227%22%20rx%3D%221.5%22/%3E%3C/svg%3E")}
+.boot-note::before{content:"";display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.4em;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.boot-note{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2015v-3a8%208%200%200%201%2016%200v3%22/%3E%3Crect%20x%3D%223%22%20y%3D%2214%22%20width%3D%224.5%22%20height%3D%227%22%20rx%3D%221.5%22/%3E%3Crect%20x%3D%2216.5%22%20y%3D%2214%22%20width%3D%224.5%22%20height%3D%227%22%20rx%3D%221.5%22/%3E%3C/svg%3E")}
+/* easier taps: small buttons get a larger touch area (44px) without moving anything */
+#tw-how,#tw-forge{min-height:44px}
+.tw-info{position:relative}
+.tw-info::after{content:"";position:absolute;left:-6px;right:-6px;top:-9px;bottom:-9px}

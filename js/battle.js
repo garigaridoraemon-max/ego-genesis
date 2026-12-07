@@ -385,9 +385,9 @@ function breakStamp() { const b = document.createElement('div'); b.className = '
 async function play(u, ev, awake) {
   const src = elOf(u), use = ev[0], foe = u.side === 'e'; if (!use || !src) return;
   const [sx, sy] = center(src), fast = TW.auto;
-  TW.fx = { attr: u.attr, mode: 'atk', seen: new Set(), u };
+  const fx = TW.fx = { attr: u.attr, mode: 'atk', seen: new Set(), u };
   if (use.a === 'ougi') {
-    TW.fx.mode = 'ougi'; log(`${t('qzOugi')}！`); SFX.ultCut('light'); BFX.vignette('40,20,0', 0.75, 2.4); FX.lines = 1;
+    fx.mode = 'ougi'; log(`${t('qzOugi')}！`); SFX.ultCut('light'); BFX.vignette('40,20,0', 0.75, 2.4); FX.lines = 1;
     TW.B.p.forEach(m => { const e = elOf(m); if (e && !m.dead) { e.classList.add('cast'); const [x, y] = center(e); BFX.charge(x, y, m.attr, 30); } });
     const ci = document.createElement('div'); ci.className = 'skcut ougi';
     ci.innerHTML = `<div class="ougi-arts">${BT.alive(TW.B.p).map((m, i) => `<div class="oa at-${m.attr}" style="animation-delay:${i * 0.12}s">${m.ch.art ? artImg(m.ch, m.ch.artPos || '50% 10%') : ''}</div>`).join('')}</div>
@@ -398,7 +398,7 @@ async function play(u, ev, awake) {
     await bw(700); FX.flash(0.7, '255,240,210'); FX.shake(18); SFX.ultBoom('light');
   }
   else if (use.a === 'bond') { const p = use.p, nm = BT.bondName(u.ch, p.ch, lang); if (!foe && TW.st) TW.st.ult++;
-    TW.fx.mode = 'ougi'; log(`${unitName(u)} × ${unitName(p)}「${nm}」${lang === 'ja' ? '！' : '!'}`);
+    fx.mode = 'ougi'; log(`${unitName(u)} × ${unitName(p)}「${nm}」${lang === 'ja' ? '！' : '!'}`);
     [u, p].forEach(m => { const e = elOf(m); if (e) { e.classList.add('cast'); const [x, y] = center(e); BFX.charge(x, y, m.attr, 36); } });
     const lb = letterbox(true); SFX.ultCut(u.attr, false, true); BFX.vignette('60,20,40', 0.75, 2.6); FX.lines = 1;
     const rv = BT.kindOf(u.ch, p.ch) === 'rival'; const ci = document.createElement('div'); ci.className = 'skcut ougi bondc' + (rv ? ' rivalc' : '');
@@ -413,7 +413,7 @@ async function play(u, ev, awake) {
     await bw(fast ? 500 : 900); FX.flash(0.7, '255,225,235'); FX.shake(18); SFX.ultBoom(u.attr); letterbox(false, lb);
   }
   else if (use.a === 'ult' || use.a === 'ult2') { const two = use.a === 'ult2', ul = use.ul || u.ul;
-    const TH = typeof SKTH !== 'undefined' ? SKTH.ult(u, two) : null; TW.fx.mode = 'custom'; TW.fx.attr = TH ? TH.key : SIGFX.sig(u.ch).key; TW.fx.hs = TH && TH.hs; if (!foe && TW.st) TW.st.ult++;
+    const TH = typeof SKTH !== 'undefined' ? SKTH.ult(u, two) : null; fx.mode = 'custom'; fx.attr = TH ? TH.key : SIGFX.sig(u.ch).key; fx.hs = TH && TH.hs; if (!foe && TW.st) TW.st.ult++;
     log(`${unitName(u)}${lang === 'ja' ? (two ? 'の真奥義' : 'の奥義') : (two ? '’s TRUE Ultimate' : '’s Ultimate')}「${L(ul.n)}」${lang === 'ja' ? '！' : '!'}`);
     src.classList.add('cast'); const lb = letterbox(true); await ultCut(u, fast, two);
     const tgs = new Set(), als = new Set();
@@ -428,7 +428,7 @@ async function play(u, ev, awake) {
   else {
     const sk = use.sk, wide = WIDE.test(sk.k);
     const TH = typeof SKTH !== 'undefined' ? SKTH.sk(u, sk) : null, TK = TH ? TH.key : u.attr;
-    TW.fx.mode = SPELLY.test(sk.k) ? 'spell' : 'support'; TW.fx.wide = wide; TW.fx.hs = TH && TH.hs;
+    fx.mode = SPELLY.test(sk.k) ? 'spell' : 'support'; fx.wide = wide; fx.hs = TH && TH.hs;
     if (!foe || u.tag === 'boss' || awake) await skillCut(u, L(sk.s.n), awake, fast);
     log(`${awake ? '✦' : ''}${unitName(u)}${lang === 'ja' ? 'の' : ': '}「${L(sk.s.n)}」${lang === 'ja' ? '！' : '!'}`);
     src.classList.add('cast'); SFX.cast(TH ? TH.se : u.attr, !!awake, TH); BFX.charge(sx, sy, TK, awake ? 40 : 26);
@@ -436,24 +436,24 @@ async function play(u, ev, awake) {
     await bw(fast ? 260 : 420);
     const tgs = new Set(), als = new Set();
     ev.slice(1).forEach(e => { if (!e.u || e.self) return; if (e.u.side !== u.side && /dmg|stun|weak|mark|sil|blind|charm|exec|dot/.test(e.t)) tgs.add(e.u); else if (e.u.side === u.side && /heal|shield|buff|revive|cd|taunt|guard/.test(e.t)) als.add(e.u); });
-    if (!tgs.size && TW.fx.mode === 'spell') BT.alive(foe ? TW.B.p : TW.B.e).slice(0, 1).forEach(x => tgs.add(x));
-    if (!als.size && TW.fx.mode !== 'spell') als.add(u);
+    if (!tgs.size && fx.mode === 'spell') BT.alive(foe ? TW.B.p : TW.B.e).slice(0, 1).forEach(x => tgs.add(x));
+    if (!als.size && fx.mode !== 'spell') als.add(u);
     const pos = l => [...l].map(m => elOf(m)).filter(Boolean).map(center), rowR = $(foe ? '#tw-p' : '#tw-e'), mineR = $(foe ? '#tw-e' : '#tw-p');
-    if (rowR && mineR && !SKFX.has(sk.k)) { const sg = SIGFX.sig(u.ch); SIGFX.skill(u, u.sk.indexOf(sk), { c: [sx, sy], T: pos(tgs), A: pos(als), thm: TH, sig: TH && TH.sig }); TW.fx.attr = TH ? TK : sg.key; }
+    if (rowR && mineR && !SKFX.has(sk.k)) { const sg = SIGFX.sig(u.ch); SIGFX.skill(u, u.sk.indexOf(sk), { c: [sx, sy], T: pos(tgs), A: pos(als), thm: TH, sig: TH && TH.sig }); fx.attr = TH ? TK : sg.key; }
     if (SKFX.has(sk.k) && rowR && mineR) {
-      TW.fx.mode = 'custom';
+      fx.mode = 'custom';
       const sg = SIGFX.sig(u.ch), cx = { c: [sx, sy], T: pos(tgs), A: pos(als), row: rowR.getBoundingClientRect(), mine: mineR.getBoundingClientRect(), el: TH ? TK : sk.el ? u.attr : sg.key, big: !!awake, v: sk.v, thm: TH, sig: TH && TH.sig };
-      TW.fx.attr = cx.el; const ms = SKFX.run(sk.k, cx); SIGFX.skill(u, u.sk.indexOf(sk), cx);
+      fx.attr = cx.el; const ms = SKFX.run(sk.k, cx); SIGFX.skill(u, u.sk.indexOf(sk), cx);
       if (WIDE.test(sk.k)) FX.flash(0.3, '255,230,190'); await bw(ms);
     }
-    else if (TW.fx.mode === 'spell') {
+    else if (fx.mode === 'spell') {
       if (wide) { const row = $(foe ? '#tw-p' : '#tw-e'); if (row) { const r = row.getBoundingClientRect(); BFX.burstRing(r.left + r.width / 2, r.top + r.height * 0.5, TK, 200); } FX.flash(0.3, '255,230,190'); }
       else { const d = ev.find(e => e.t === 'dmg' && e.u.side !== u.side); const te = d && elOf(d.u); if (te) { const [tx, ty] = center(te); BFX.bolt(sx, sy, tx, ty, TK); await bw(200); } }
     }
   }
   const big = await events(ev.slice(1), ev.length > 4);
   src && src.classList.remove('lunge-u', 'lunge-d', 'cast'); if (use.a === 'ougi') TW.B.p.forEach(m => { const e = elOf(m); if (e) e.classList.remove('cast'); });
-  TW.fx = null; paint(); await bw(big ? 520 : 360);
+  if (TW.fx === fx) TW.fx = null; paint(); await bw(big ? 520 : 360);
 }
 // animate a list of battle events; returns true if something big happened
 async function events(list, fast) {

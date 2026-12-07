@@ -50,12 +50,12 @@ const A2HS = (() => {
   }
   function open() {
     SFX.tap(); const j = J(), st = steps(), iosNote = ios && !inApp;
-    openModal(`<p class="kick">📲 ${j ? 'ホーム画面に追加する方法' : 'Add to Home Screen'}</p>
+    openModal(`<p class="kick"><i class="li li-phone"></i>${j ? 'ホーム画面に追加する方法' : 'Add to Home Screen'}</p>
       <p>${j ? 'ホーム画面に追加すると、アプリのようにアイコンから一発で開けて、画面も広く使えます。' : 'Add the game to your Home Screen to open it with one tap, like an app, with more room on screen.'}</p>
       ${prompt ? `<div class="res-actions" style="margin-top:14px"><button class="btn-main" id="a2-go"><span>${j ? 'ホーム画面に追加する' : 'Add to Home Screen'}</span></button></div>` : ''}
       <h4 class="a2-h">${st.h}</h4><ol class="a2-steps">${st.s.map(x => `<li>${x}</li>`).join('')}</ol>
       ${iosNote ? `<div class="a2-warn"><b>⚠ ${j ? '追加する前に' : 'Before you add it'}</b><br>${j ? 'iPhoneでは、ホーム画面から開いたゲームは今のブラウザとは<b>別のデータ</b>になります。続きから遊ぶには、先に「引き継ぎコード」をコピーしておき、ホーム画面から開いたあとタイトル画面右上の「引き継ぎ」に貼り付けてください。' : 'On iPhone, the Home Screen game keeps <b>separate data</b> from this browser. Copy your transfer code first, then paste it into “Transfer” (title screen, top right) after opening from the Home Screen.'}</div>
-        <div class="res-actions" style="margin-top:10px"><button class="btn-ghost" id="a2-xf">🔑 ${j ? '引き継ぎコードを出す' : 'Show my transfer code'}</button></div>` : ''}
+        <div class="res-actions" style="margin-top:10px"><button class="btn-ghost" id="a2-xf"><i class="li li-key"></i>${j ? '引き継ぎコードを出す' : 'Show my transfer code'}</button></div>` : ''}
       <div class="res-actions" style="margin-top:14px"><button class="btn-ghost" id="a2-x">${j ? '閉じる' : 'Close'}</button></div>`);
     const g = $('#a2-go'); if (g) g.onclick = async () => { const p = prompt; prompt = null; try { p.prompt(); await p.userChoice; } catch (e) {} closeModal(); };
     const x = $('#a2-xf'); if (x) x.onclick = () => openXfer();
@@ -65,10 +65,10 @@ const A2HS = (() => {
   const _rh = renderHall;
   renderHall = function () { _rh(); if (!avail()) return; const j = J();
     if (!store.get('eg_a2hs', 0)) { const b = document.createElement('div'); b.className = 'a2-bar';
-      b.innerHTML = `<span>📲 ${j ? 'ホーム画面に追加すると、アプリのように遊べます' : 'Add to your Home Screen to play it like an app'}</span><button class="a2-how">${j ? 'やり方' : 'How'}</button><button class="a2-no" aria-label="${j ? '閉じる' : 'Close'}">×</button>`;
+      b.innerHTML = `<span><i class="li li-phone"></i>${j ? 'ホーム画面に追加すると、アプリのように遊べます' : 'Add to your Home Screen to play it like an app'}</span><button class="a2-how">${j ? 'やり方' : 'How'}</button><button class="a2-no" aria-label="${j ? '閉じる' : 'Close'}">×</button>`;
       const top = $('#hall .hall-top'); (top || $('#hall').firstElementChild).after(b);
       b.querySelector('.a2-how').onclick = open; b.querySelector('.a2-no').onclick = () => { store.set('eg_a2hs', 1); b.remove(); SFX.tap(); }; }
-    const p = document.createElement('p'); p.className = 'tut-again'; p.innerHTML = `<button class="btn-ghost" id="h-a2">📲 ${j ? 'ホーム画面に追加する方法' : 'How to add to Home Screen'}</button>`;
+    const p = document.createElement('p'); p.className = 'tut-again'; p.innerHTML = `<button class="btn-ghost" id="h-a2"><i class="li li-phone"></i>${j ? 'ホーム画面に追加する方法' : 'How to add to Home Screen'}</button>`;
     const t = $('#h-tut'); if (t) t.parentElement.after(p); else { const n = $('#hall .res-note'); (n || $('#hall').lastElementChild).before(p); }
     $('#h-a2').onclick = open; };
   return { open, avail, steps };
