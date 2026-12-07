@@ -1204,3 +1204,9 @@ html[lang=en] .tw-acts .tw-btn b{font-size:10px;letter-spacing:.02em;line-height
 #tw-how,#tw-forge{min-height:44px}
 .tw-info{position:relative}
 .tw-info::after{content:"";position:absolute;left:-6px;right:-6px;top:-9px;bottom:-9px}
+/* quick reading */
+#s-prologue .qk-btn{display:block;margin:12px auto 0;padding:10px 18px;font-size:14px;line-height:1.5;max-width:86%}
+#s-prologue .qk-btn small{display:block;font-size:11px;opacity:.75;letter-spacing:.04em}
+#s-prologue.on .pl:nth-child(5){animation-delay:5.2s}
+.qk-note{margin:14px 0;padding:14px;border:1px solid rgba(255,210,122,.45);border-radius:12px;background:rgba(40,24,10,.5);text-align:center}
+.qk-note p{margin:0 0 10px;font-size:13px;line-height:1.7;text-align:left}
