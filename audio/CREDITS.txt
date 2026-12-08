@@ -45,3 +45,9 @@ Full record of every asset: ASSET_LICENSES.md
 assets/icons/el/*.svg: "Icons made by Lorc. Available on https://game-icons.net" — CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
   fire = flame-spin, water = drop, wind = tornado, earth = rock, light = sun, dark = moon, soul crystal = crystal-growth, prism crest = rainbow-star
   Changes: background square removed; recoloured in the game with CSS.
+
+[New battle screen sounds — added 2026-12-08]
+audio/sfx7.js (link break, EGO BURST, boss arrival on the new battle screen). All CC0 1.0 from OpenGameArt.org; no credit required, given anyway.
+  "75 CC0 breaking / falling / hit sfx" by rubberduck — https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx → nb_brk_thud, nb_burst_thud
+  "Metal Impact Sounds" by BMacZero — https://opengameart.org/content/metal-impact-sounds → nb_link_metal, nb_link_bing, nb_burst_bong, nb_boss_bong
+  Changes: trimmed, mono, 96 kbps MP3, loudness matched; nb_boss_bong is a slowed copy.

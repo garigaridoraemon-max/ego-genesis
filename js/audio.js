@@ -284,7 +284,7 @@ const SFX = (() => {
     const load = (src, key) => { if (window[key]) { go(window[key]); return; } const sc = document.createElement('script'); sc.src = src; sc.async = true; sc.onload = () => window[key] && go(window[key]); document.head.appendChild(sc); };
     // menu and quiz sounds first; the battle/summon packs follow a few seconds later so the title isn't starved
     load('audio/sfx3.js', 'SFX3_DATA'); load('audio/sfx6.js', 'SFX6_DATA');
-    setTimeout(() => { load('audio/sfx.js', 'SFX_DATA'); load('audio/sfx4.js', 'SFX4_DATA'); }, 5000);
+    setTimeout(() => { load('audio/sfx.js', 'SFX_DATA'); load('audio/sfx4.js', 'SFX4_DATA'); load('audio/sfx7.js', 'SFX7_DATA'); }, 5000);
     setTimeout(() => { load('audio/sfx2.js', 'SFX2_DATA'); load('audio/sfx5.js', 'SFX5_DATA'); }, 9000); }
   function smp(name, vol = 0.6, { t = 0, rate = 1, p = 0, wet = 0.25 } = {}) { const l = SMP[name]; if (!l || !l.length || !ctx) return false;
     const src = ctx.createBufferSource(); src.buffer = l[Math.floor(Math.random() * l.length)]; src.playbackRate.value = rate * (0.97 + Math.random() * 0.06);
@@ -680,6 +680,13 @@ const SFX = (() => {
   api.awaken = function () { const t = ctx && ctx.currentTime; play('r_aura', 0.5); if (X('b_gogo')) smp('b_gogo', 0.45, { wet: 0.2 }); play('r_dragon', 0.3, { t: t + 0.2, rate: 0.85 }); };
   api.warn = function () { play('r_advent', 0.5); };
   api.cutin = function (big) { if (!X('b_lsl')) return; const t = ctx.currentTime; smp('b_lsl', big ? 0.32 : 0.24, { rate: 0.8, wet: 0.2 }); if (big) smp('boomx', 0.4, { t: t + 0.12, rate: 0.9 }); };
+  // new battle screen (Options): the sounds picked for its big moments, CC0 clips in audio/sfx7.js.
+  // Returns false when the clips have not arrived yet, so the caller plays the usual sound instead.
+  api.nbCue = function (ev, run = 1) { if (muted || !ctx) return false; const t = ctx.currentTime;
+    if (ev === 'link') { if (!X('nb_link_metal')) return false; smp('nb_link_metal', 0.7, { rate: 1 + 0.05 * Math.min(3, run), wet: 0.18 }); smp('nb_link_bing', 0.35, { t: t + 0.03, rate: 1.1, wet: 0.3 }); return true; }
+    if (ev === 'burst') { if (!X('nb_burst_thud')) return false; smp('nb_burst_thud', 0.8, { wet: 0.2 }); smp('nb_burst_bong', 0.7, { t: t + 0.03, wet: 0.35 }); return true; }
+    if (ev === 'boss') { if (!X('nb_boss_bong')) return false; smp('nb_brk_thud', 0.9, { rate: 0.7, wet: 0.2 }); smp('nb_boss_bong', 0.8, { t: t + 0.12, wet: 0.35 }); return true; }
+    return false; };
   api.battleStart = function (boss) { if (boss) { play('r_advent', 0.5); return; } play('r_encount', 0.5); };
   api.rank = function (r) { if (r === 'S' && X('won')) smp('won', 0.6, { wet: 0.35 }); else if (r === 'A' && X('ach')) smp('ach', 0.5, { wet: 0.35 }); };
   // voices were tried and removed by request (2026.12.06.21): spirits do not speak in battle

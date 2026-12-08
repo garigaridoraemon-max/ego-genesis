@@ -95,6 +95,7 @@
     const j = J(), n = store.get(LOGK, []).length;
     openModal(`<p class="kick">${j ? '設定' : 'Options'}</p>
       <div class="opt-row"><div><b>${j ? '演出を控えめに' : 'Calmer effects'}</b><small>${j ? '画面の揺れと白いフラッシュを弱くします。酔いやすい方、目が疲れやすい方に。' : 'Weaker screen shake and white flashes, for players who get motion-sick or tired eyes.'}</small></div>${sw('op-calm', calm)}</div>
+      <div class="opt-row"><div><b>${j ? '新しい戦闘画面' : 'New battle screen'}</b><small>${j ? '塔の戦闘を、全画面の舞台・大きな4つのボタン（防御・技・攻撃・奥義）の新しい見た目にします。ルール・報酬・セーブは同じです。いつでも戻せます。' : 'Shows tower battles on a full-screen stage with four big buttons (Guard, Skills, Attack, Ultimate). Rules, rewards and saves stay the same. Switch back any time.'}</small></div>${sw('op-nb', typeof NB !== 'undefined' && NB.on())}</div>
       <div class="opt-row"><div><b>${j ? 'テストモード' : 'Test mode'}</b><small>${j ? '遊んだ記録（見た画面・戦闘の勝ち負け・かかった時間・エラー）を<b>この端末の中にだけ</b>残します。外部には一切送りません。テストに協力してくれる方向けです。' : 'Keeps a play log (screens, battle results, time taken, errors) <b>only on this device</b>. Nothing is ever sent anywhere. For players helping to test the game.'}</small></div>${sw('op-test', on)}</div>
       ${on || n ? `<div class="opt-log"><p>${j ? `記録：${n}件` : `Log: ${n} entries`}</p>
         <button class="btn-ghost" id="op-copy">${j ? '記録をコピー' : 'Copy the log'}</button>
@@ -103,6 +104,7 @@
         <p class="dim small">${j ? 'コピーした記録は、あなたが自分でメッセージなどに貼り付けて送ってください。ゲームが勝手に送ることはありません。' : 'Paste the copied log into a message yourself. The game never sends it.'}</p></div>` : ''}
       <button class="btn-main" id="mclose"><span>${esc(t('close'))}</span></button>`);
     $('#op-calm').onclick = () => { calm = !calm; store.set('eg_calm', calm); applyCalm(); SFX.tap(); openOptions(); };
+    if ($('#op-nb')) $('#op-nb').onclick = () => { if (typeof NB !== 'undefined') NB.set(!NB.on()); SFX.tap(); openOptions(); };
     $('#op-test').onclick = () => { on = !on; store.set('egtest_on', on); if (on) { startSession('enabled'); scrAt = Date.now(); log({ e: 'scr', id: cur, prev: null, stay: 0 }); } SFX.tap(); openOptions(); };
     const c = $('#op-copy'); if (c) c.onclick = () => { SFX.tap(); copy(logText(), ok => { c.textContent = ok ? (J() ? 'コピーしました' : 'Copied') : (J() ? 'コピーできませんでした（「記録を見る」から選択してください）' : 'Could not copy (use "View the log")'); }); };
     const v = $('#op-view'); if (v) v.onclick = () => { SFX.tap(); openModal(`<p class="kick">${J() ? 'テスト記録' : 'Test log'}</p><textarea class="opt-ta" readonly>${esc(logText())}</textarea><button class="btn-ghost" id="op-back">${J() ? '戻る' : 'Back'}</button>`); $('#op-back').onclick = () => { SFX.tap(); openOptions(); }; };

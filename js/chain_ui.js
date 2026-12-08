@@ -48,6 +48,8 @@
   const manual = () => TW.B && !TW.auto;
   const icon = el => BT.ATTR_L[el] ? aIco(el) : '?';
   const tick = n => { try { if (typeof SFX !== 'undefined' && SFX.tick) SFX.tick(n); } catch (e) {} };
+  // with the new battle screen on, its chosen sounds play instead of the tick (the tick stays if they are not loaded yet)
+  const cue = (ev, n, run) => { try { if (window.NB && NB.on() && SFX.nbCue && SFX.nbCue(ev, run)) return; } catch (e) {} tick(n); };
   // the turn's CHAIN starts over at the start of each of your turns
   const RAW_START = BT.startPhase;
   BT.startPhase = function (B, side) { if (side === 'p' && window.CHAIN) CHAIN.begin(B); return RAW_START.apply(this, arguments); };
@@ -65,11 +67,11 @@
   function announce(r) {
     if (r.burst) {
       const burst = (tries = 0) => { if (cutOn() && tries < 40) { setTimeout(() => burst(tries + 1), 100); return; } const f = document.createElement('div'); f.className = 'ch-flash'; document.body.appendChild(f); setTimeout(() => f.remove(), 950);
-        pop(`EGO BURST<small>${J() ? 'SP +2 ／ 敵全体のブレイク値 +35 ／ 味方の奥義 +20%' : 'SP +2 / all foes Break +35 / allies Ultimate +20%'}</small>`, 'burst', 1600); tick(12); }; setTimeout(burst, r.broke ? 900 : 650);
+        pop(`EGO BURST<small>${J() ? 'SP +2 ／ 敵全体のブレイク値 +35 ／ 味方の奥義 +20%' : 'SP +2 / all foes Break +35 / allies Ultimate +20%'}</small>`, 'burst', 1600); cue('burst', 12); }; setTimeout(burst, r.broke ? 900 : 650);
     }
     if (r.broke) { pop(`BREAK!<small>${J() ? '鎖をすべて砕いた — 次の行動を封じる' : 'Chain shattered — its next action is lost'}</small>`, 'brk'); tick(10); }
     else if (r.hit) { const n = r.tg.ci, L = r.tg.chain.length;
-      pop(`${r.run >= 2 ? 'CHAIN ' + r.run : (J() ? '鎖砕き' : 'LINK BREAK')}<small>${J() ? '鎖' : 'link'} ${n}/${L}　${J() ? '威力' : 'power'} ×${r.mul}</small>`); tick(5 + Math.min(3, r.run)); }
+      pop(`${r.run >= 2 ? 'CHAIN ' + r.run : (J() ? '鎖砕き' : 'LINK BREAK')}<small>${J() ? '鎖' : 'link'} ${n}/${L}　${J() ? '威力' : 'power'} ×${r.mul}</small>`); cue('link', 5 + Math.min(3, r.run), r.run); }
     deco();
   }
   function hud(B) {
