@@ -24,9 +24,9 @@ const ULT2 = (() => {
   const across = (row, y, C, o = {}) => P2FX.line(row.left - 30, y + (o.dy || 0), row.right + 30, y - (o.dy || 0), C, Object.assign({ w: 5, dur: 0.3, head: 4, len: 2 }, o));
 
   // ---- magic (25 spirits): the spell itself differs by what the spirit is — holy light, stars, flame, fox-fire, petals, tide, dream, blood, the dead, wind ----
-  // the test version (/beta/) first; the game keeps the light pillar for magic until this is approved
-  const magicBeta = () => { try { return !!(window.BETA && BETA.ok) || localStorage.getItem('eg_ult2m') === '1'; } catch (e) { return false; } };
-  const magicOf = p => !magicBeta() ? 'pillar' : ({ feather: 'holy', holy: 'holy', star: 'star', flame: 'flame', fox: 'foxfire', flower: 'petal', water: 'tide', dream: 'dream', blood: 'blood', undead: 'grave', dragon: 'gale' })[p.acc]
+  // in the game too since 2026.12.08 (approved); eg_ult2m = '0' brings back the light pillar for magic only
+  const magicOn = () => { try { return localStorage.getItem('eg_ult2m') !== '0'; } catch (e) { return true; } };
+  const magicOf = p => !magicOn() ? 'pillar' : ({ feather: 'holy', holy: 'holy', star: 'star', flame: 'flame', fox: 'foxfire', flower: 'petal', water: 'tide', dream: 'dream', blood: 'blood', undead: 'grave', dragon: 'gale' })[p.acc]
     || ({ fire: 'flame', water: 'tide', wind: 'gale', earth: 'petal', dark: 'grave', light: 'holy' })[p.at] || 'pillar';
   const MAGIC = {
     pillar: { r: (p, C, c, T) => T.forEach((t, i) => sh({ t: 'beam', x: t[0], y: t[1] + 20, w: 56, c: C[0], max: 0.7, delay: i * 0.08 })),

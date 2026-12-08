@@ -169,8 +169,10 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.08.45';
+const GAME_VER = '2026.12.08.46';
 const NEWS = [
+  { v: '2026.12.08.46', ja: ['魔法系25体の奥義を10種類に分けました：聖十字・流星雨・火柱・狐火・花嵐・潮・夢・血の槍・冥火・竜巻。精霊の姿や属性に合わせて決まります'],
+    en: ['The 25 magic users now have 10 kinds of Ultimate: holy cross, meteor rain, fire pillar, fox-fire, petal storm, tide, dream, blood spears, grave-fire and whirlwind, chosen to fit each spirit'] },
   { v: '2026.12.08.45', ja: ['検証版（β）で、魔法系25体の奥義を10種類に分けました（聖十字・流星雨・火柱・狐火・花嵐・潮・夢・血の槍・冥火・竜巻）。本編の魔法系の奥義はまだ変わりません'],
     en: ['In the test version (beta), the 25 magic users now have 10 kinds of Ultimate (holy cross, meteor rain, fire pillar, fox-fire, petal storm, tide, dream, blood spears, grave-fire, whirlwind); the main game is unchanged for now'] },
   { v: '2026.12.08.44', ja: ['奥義を作り直しました：剣・居合・弓・砲・鎖・時・翼など武器ごとに30種類の決め技を、それぞれの精霊の色で放ちます（真・奥義は空間が割れて二撃目）', '絆奥義は2人の光が絡み合って一つに、宿縁奥義は2人の光がぶつかり火花を散らしてから着弾します', '奥義の長さは今までと同じです。オプションの「新しい攻撃演出と効果音」をオフにすると以前の奥義に戻ります'],
