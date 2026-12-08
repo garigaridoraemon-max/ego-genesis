@@ -17,7 +17,7 @@ const T = {
   p1:'この世界のすべての魂には、ひとつの「英霊」が宿っている。', p2:'二十の問いに答え、あなたの魂の十二の位相を明かすとき――', p3:'眠れる英霊は、あなたの呼び声に応える。', begin:'問いを受ける',
   analyzing:'魂の位相を解析中', summonHint:'魔法陣に触れ、英霊を召喚せよ', flipHint:'カードに触れて、真名を開く', skip:'スキップ',
   q:'第', qs:'の問い', resonance:'魂の共鳴率', yourSoul:'あなたの魂の位相', archetype:'魂の型', traits:'際立つ位相', shadow:'眠れる位相',
-  profile:'英霊の記録', race:'種族', element:'属性', rarity:'等級', personality:'性格', story:'伝承', skills:'能力', share:'共有用の画像をつくる', again:'もう一度診断する', toTitle:'タイトルへ',
+  profile:'英霊の記録', race:'種族', element:'属性', rarity:'等級', personality:'性格', story:'伝承', skills:'能力', share:'共有用の画像をつくる', again:'診断をやり直す', toTitle:'タイトルへ',
   awakened:'英霊、顕現', pending:'ILLUSTRATION<br>IN PRODUCTION<small>原画制作中</small>',
   artNote:'※ このキャラクターの原画は制作待ちです。生成済みでない画像は表示していません。',
   resNote:'診断結果は物語上の演出です。あなたの価値や能力を判定するものではありません。',
@@ -350,15 +350,20 @@ function renderResult() {
       <button class="btn-main" id="btn-share"><span>${esc(t('share'))}</span></button>
       <button class="btn-ghost" id="btn-cp2">${esc(t('compat'))}</button>
       <button class="btn-ghost" id="btn-dex2">${esc(t('dex'))}</button>
-      <button class="btn-ghost" id="btn-again">${esc(t('again'))}</button>
       <button class="btn-ghost" id="btn-title">${esc(t('toTitle'))}</button>
     </div>
-    <p class="res-note">${esc(t('resNote'))}<br>${esc(t('disclaimer'))}</p>`;
+    <p class="res-note">${esc(t('resNote'))}<br>${esc(t('disclaimer'))}</p>
+    <button class="res-redo" id="btn-again">${esc(t('again'))}</button>`;
   hydrate($('#res')); bindTilt($('#tilt'), ch.art ? () => { SFX.select(0); openModal(`<img class="fullart" src="${esc(ch.art)}" alt="${esc(L(ch.name))}"><p class="gild" style="font-size:20px;font-weight:800">${esc(L(ch.name))}</p><p>${esc(L(ch.title))}</p><button class="btn-ghost" id="mclose">${esc(t('close'))}</button>`); } : null);
   $('#btn-share').onclick = () => { SFX.select(3); makeShare(); };
   $('#btn-cp2').onclick = () => { SFX.select(2); openCompat(); };
   $('#btn-dex2').onclick = () => { SFX.tap(); renderDex(); show('s-dex'); };
-  $('#btn-again').onclick = () => { SFX.select(1); newQuiz(); qi = 0; show('s-quiz'); renderQ(true); };
+  // redoing the reading is rare: a small link, and it asks first (契約した英霊・塔・アイテムは消えない)
+  $('#btn-again').onclick = () => { SFX.tap(); const J = lang === 'ja';
+    openModal(`<p class="gild" style="font-size:18px;font-weight:800">${J ? '診断をやり直しますか？' : 'Take the reading again?'}</p>
+      <p>${J ? '20問の診断を最初から受け直します。結果の英霊が変わることがあります。<br>契約した英霊・塔の記録・アイテムはそのまま残ります。' : 'You will answer the 20 questions again, and your result may change.<br>Your bound spirits, tower records and items all stay.'}</p>
+      <button class="btn-main" id="rd-go"><span>${J ? 'やり直す' : 'Retake'}</span></button><button class="btn-ghost" id="mclose">${esc(t('cancel'))}</button>`);
+    $('#rd-go').onclick = () => { closeModal(); SFX.select(1); newQuiz(); qi = 0; show('s-quiz'); renderQ(true); }; };
   $('#btn-title').onclick = () => { SFX.tap(); goTitle(); };
 }
 function bindTilt(el, onTap) {

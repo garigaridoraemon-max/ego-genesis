@@ -309,9 +309,17 @@ function renderHall() {
 }
 function openPick() {
   const list = CHARS.filter(c => !c.secret && c.rarity !== 'GENESIS' && c.rarity !== 'SECRET' && !owned.has(c.id));
-  openModal(`<p class="gild" style="font-size:20px;font-weight:800">${esc(t('pickTitle'))}</p><p>${esc(t('pickText'))}</p>
-    <div class="pick-grid">${list.map(c => lockTile(c)).join('')}</div><button class="btn-ghost" id="mclose">${esc(t('cancel'))}</button>`);
-  $('#modal-box').querySelectorAll('.dx').forEach(b => b.onclick = () => { const c = CHARS.find(x => x.id === b.dataset.id); SFX.select(0);
+  const J = lang === 'ja', RS = ['LEGEND', 'EPIC', 'RARE'].filter(r => list.some(c => c.rarity === r));
+  const row = c => `<button class="pk-row" data-id="${c.id}" data-r="${c.rarity}" style="--rc:${RAR_C[c.rarity]}">${c.thumb ? `<img class="sil" src="${esc(c.thumb)}" alt="" loading="lazy" decoding="async">` : '<i class="sil"></i>'}
+    <span class="pk-t"><b>No.${c.id}</b><em>${esc(c.rarity)}</em><small>${esc(FAC_NAME(FAC_OF[c.id]))}</small></span><i class="pk-go">›</i></button>`;
+  openModal(`<p class="gild" style="font-size:20px;font-weight:800">${esc(t('pickTitle'))}</p><p class="pk-txt">${esc(t('pickText'))}</p>
+    <p class="pk-have">${J ? `星の欠片 ${col.shards} 個` : `Star Shards: ${col.shards}`}${col.shards < 50 ? `<small>${J ? '（50個で指名できます）' : ' (50 needed)'}</small>` : ''}</p>
+    <div class="pk-tabs"><button class="on" data-f="">${J ? 'すべて' : 'All'} ${list.length}</button>${RS.map(r => `<button data-f="${r}" style="--rc:${RAR_C[r]}">${r} ${list.filter(c => c.rarity === r).length}</button>`).join('')}</div>
+    <div class="pk-list">${list.map(row).join('')}</div><button class="btn-ghost" id="mclose">${esc(t('cancel'))}</button>`);
+  const box = $('#modal-box');
+  box.querySelectorAll('.pk-tabs button').forEach(b => b.onclick = () => { SFX.tap(); box.querySelectorAll('.pk-tabs button').forEach(x => x.classList.toggle('on', x === b));
+    box.querySelectorAll('.pk-row').forEach(r => r.hidden = !!b.dataset.f && r.dataset.r !== b.dataset.f); box.querySelector('.pk-list').scrollTop = 0; });
+  box.querySelectorAll('.pk-row').forEach(b => b.onclick = () => { const c = CHARS.find(x => x.id === b.dataset.id); SFX.select(0);
     openModal(`${lockBig(c)}<button class="btn-main" id="pk-go"><span>${esc(T[lang].pickConfirm('No.' + c.id))}</span></button><button class="btn-ghost" id="mclose">${esc(t('cancel'))}</button>`);
     $('#pk-go').onclick = () => { if (col.shards < 50) return; col.shards -= 50; saveCol(); closeModal(); SFX.select(3); doSummon(c.id); }; });
 }
