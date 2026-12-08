@@ -10,7 +10,7 @@
   const J = () => lang === 'ja', T = (ja, en) => (J() ? ja : en);
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  const rnd = a => a[Math.floor(Math.random() * a.length)];
+  const rnd = a => a[Math.floor(Math.random() * a.length)], R2 = (a, b) => a + Math.random() * (b - a);
   let MAN = [], STY = { families: {}, spirits: {} }, CRED = '';
   let tab = 'fx', ready = false;
 
@@ -58,7 +58,7 @@
   const pal = c => c.th ? c.th.pal : BFX.PAL[c.base];
 
   // ---------------- effect catalogue ----------------
-  const CAT = { el: ['属性', 'Element'], phys: ['物理', 'Physical'], spec: ['特殊', 'Status'], sup: ['支援', 'Support'], big: ['必殺', 'Finisher'], ego: ['EGO固有', 'EGO'], env: ['環境', 'Ambience'], ui: ['UI', 'UI'], spr: ['連番画像', 'Sprite sheets'] };
+  const CAT = { el: ['属性', 'Element'], phys: ['物理', 'Physical'], spec: ['特殊', 'Status'], sup: ['支援', 'Support'], big: ['必殺', 'Finisher'], ego: ['EGO固有', 'EGO'], env: ['環境', 'Ambience'], ui: ['UI', 'UI'], spr: ['連番画像', 'Sprite sheets'], img: ['CC0画像（新）', 'CC0 images (new)'] };
   const SK_L = { hit: ['単体攻撃', 'Single hit'], pierce: ['貫通', 'Pierce'], cleave: ['薙ぎ払い', 'Cleave'], aoe: ['全体攻撃', 'All foes'], burn: ['燃焼', 'Burn'], poison: ['毒', 'Poison'], rand: ['乱撃', 'Flurry'], blood: ['血の代償', 'Blood price'],
     nova: ['大爆発', 'Nova'], execute: ['処刑', 'Execute'], gamble: ['賭け', 'Gamble'], drain: ['吸収', 'Drain'], dream: ['夢', 'Dream'], stun: ['気絶', 'Stun'], stunAll: ['全体気絶', 'Stun all'], freeze: ['凍結', 'Freeze'], weak: ['弱体', 'Weaken'],
     silence: ['沈黙', 'Silence'], mark: ['標的', 'Mark'], charm: ['魅了', 'Charm'], judge: ['裁き', 'Judgement'], blind: ['暗闇', 'Blind'], heal: ['回復', 'Heal'], healAll: ['全体回復', 'Heal all'], full: ['全快', 'Full heal'], ward: ['守護', 'Ward'],
@@ -109,14 +109,46 @@
     add('ego', '鎖の連結（音）', 'Chain link (sound)', (s, c) => { BFX.zap(s.T[0][0], s.T[0][1], s.T[2][0], s.T[2][1], 'gold'); SFX.nbCue && SFX.nbCue('link', 2); }, { note: 'nbCue link' });
     add('ego', 'EGO BURST（音）', 'EGO BURST (sound)', (s) => { const r = s.row; BFX.burstRing(r.left + r.width / 2, r.top + r.height / 2, 'gold', 260); FX.flash(0.5, '255,220,150'); SFX.nbCue && SFX.nbCue('burst'); }, { note: 'nbCue burst' });
     add('ego', 'ボス登場（音）', 'Boss arrival (sound)', () => { BFX.vignette('80,0,20', 0.7, 1.6); SFX.nbCue && SFX.nbCue('boss'); }, { note: 'nbCue boss' });
-    [['鎖が出てくる', 'Chains appear'], ['属性ごとの鎖の砕け方', 'Chains break by element'], ['鎖の破片', 'Chain shards'], ['CHAINの段階演出', 'CHAIN stages'], ['EGO BURST専用の画面演出', 'EGO BURST screen'], ['魂の共鳴', 'Soul resonance']]
-      .forEach(([ja, en]) => add('ego', ja, en, null, { todo: 1 }));
-    // 環境（まだ無い）
-    [['霧', 'Fog'], ['火の粉', 'Embers'], ['灰', 'Ash'], ['雨', 'Rain'], ['雪', 'Snow'], ['雷', 'Lightning'], ['羽根', 'Feathers'], ['光の粒子', 'Light motes']].forEach(([ja, en]) => add('env', ja, en, null, { todo: 1 }));
+    // ---- P2（新しく作った演出）----
+    const CEL = [['fire', '炎：溶ける', 'Fire: melts', ['magic', 'fire']], ['ice', '氷：割れる', 'Ice: shatters', ['magic', 'ice']], ['thunder', '雷：弾ける', 'Thunder: bursts', ['magic', 'thunder']],
+      ['dark', '闇：霧になる', 'Dark: fades to mist', ['magic', 'dark']], ['wind', '風：吹き飛ぶ', 'Wind: blown apart', ['phys', 'swing']], ['earth', '土：重く落ちる', 'Earth: falls heavy', ['phys', 'blunt']], ['light', '光：光って散る', 'Light: scatters', ['magic', 'thunder']]];
+    CEL.forEach(([el, ja, en, sn]) => add('ego', `鎖・${ja}`, `Chain · ${en}`, async (s, c, snd) => { const ch = P2FX.chain(s.c[0], s.c[1] - 30, s.f[0], s.f[1], el); if (snd) tclip('phys', 'chain', 0.9);
+      await wait(800); P2FX.rattle(ch); if (snd) tclip('phys', 'metal', 0.5); await wait(700); P2FX.breakChain(ch); if (snd) { tclip(sn[0], sn[1], 1); tclip('phys', 'glass', 0.5); } }, { note: 'P2FX.chain / breakChain', neu: 1 }));
+    add('ego', '鎖で3体を縛る→一斉に砕く', 'Bind three, then break all', async (s, c, snd) => { const r = s.row, y = r.top + r.height / 2, chs = [P2FX.chain(r.left - 10, y - 30, r.right + 10, y + 10, 'gold', { sag: 0.04 }), P2FX.chain(r.left - 10, y + 24, r.right + 10, y - 16, 'gold', { sag: 0.04 })];
+      if (snd) tclip('phys', 'chain', 1); await wait(1100); chs.forEach(P2FX.rattle); await wait(500); if (snd) { tclip('phys', 'metal', 1); tclip('big', 'explosion', 0.6); } chs.forEach((h, i) => setTimeout(() => P2FX.breakChain(h, c.base === 'light' ? 'thunder' : c.base), i * 120)); }, { note: tr2('色テーマの属性で砕けます', 'breaks by the chosen colour'), neu: 1 });
+    add('ego', 'CHAIN 1→5', 'CHAIN 1→5', async (s, c, snd) => { for (let k = 1; k <= 5; k++) { P2FX.chainStage(s.f[0], s.f[1], k, c.base === 'light' ? 'gold' : c.base); if (snd) tclip('phys', 'metal', 0.4 + k * 0.1); await wait(520); } }, { note: 'P2FX.chainStage', neu: 1 });
+    add('ego', 'EGO BURST（画面演出）', 'EGO BURST (screen)', (s, c, snd) => { P2FX.egoBurst(s.f[0], s.f[1], c.base === 'light' ? 'gold' : c.base); if (snd) { SFX.nbCue && SFX.nbCue('burst'); } }, { note: 'P2FX.egoBurst', neu: 1 });
+    add('ego', '魂の共鳴', 'Soul resonance', (s, c, snd) => { P2FX.resonance(s.A[0][0], s.A[0][1], s.c[0], s.c[1], 'soul', 'light'); if (snd) tclip('support', 'heal', 0.8); }, { note: 'P2FX.resonance', neu: 1 });
+    add('big', '巨大魔法陣', 'Great magic circle', (s, c, snd) => { const st = $('#stage').getBoundingClientRect(); P2FX.bigCircle(st.left + st.width / 2, s.row.top + s.row.height * 0.75, c.base === 'light' ? 'gold' : c.base); if (snd) { SFX.cast(c.th ? c.th.se : c.base, true, c.th); } }, { note: 'P2FX.bigCircle', neu: 1 });
+    add('big', '空間が割れる', 'Space cracks', (s, c, snd) => { P2FX.spaceCrack(s.f[0], s.f[1], c.base); if (snd) { tclip('phys', 'glass', 1); setTimeout(() => tclip('big', 'explosion', 0.7), 900); } }, { note: 'P2FX.spaceCrack', neu: 1 });
+    add('big', 'エネルギーの収束', 'Energy gathers', (s, c, snd) => { P2FX.gather(s.c[0], s.c[1], c.base === 'light' ? 'gold' : c.base); if (snd) { SFX.cast(c.th ? c.th.se : c.base, true, c.th); setTimeout(() => SFX.awake && SFX.awake(), 1100); } }, { note: 'P2FX.gather', neu: 1 });
+    // 環境（押すたびにON/OFF。舞台の中だけに降ります）
+    [['fog', '霧', 'Fog'], ['embers', '火の粉', 'Embers'], ['ash', '灰', 'Ash'], ['rain', '雨', 'Rain'], ['snow', '雪', 'Snow'], ['storm', '雷雨', 'Storm'], ['feathers', '羽根', 'Feathers'], ['motes', '光の粒子', 'Light motes']].forEach(([k, ja, en]) =>
+      add('env', ja, en, () => { const on = P2FX.weatherKind === k; P2FX.weather(on ? null : k, $('#stage').getBoundingClientRect()); $$('.grid .it').forEach(b => { const f = FXL.find(x => x.id === b.dataset.id); b.classList.toggle('lit', !!f && !!f.wk && f.wk === P2FX.weatherKind); }); }, { note: tr2('押すとON/OFF', 'tap to toggle'), neu: 1, wk: k }));
     // UI
     add('ui', '画面フラッシュ', 'Screen flash', (s, c, snd) => { FX.flash(0.45, '255,250,240'); if (snd) SFX.reveal(); }, { note: 'FX.flash' });
     add('ui', '魔法陣の光', 'Rune glow', (s, c, snd) => { SPR.play('circle', s.c[0], s.c[1], { size: 260, dur: 2, a: 0.8 }); if (snd) SFX.open(); }, { note: 'SPR circle' });
-    [['レベルアップ', 'Level up'], ['限界突破', 'Limit break'], ['報酬', 'Reward'], ['画面の切り替え', 'Screen change']].forEach(([ja, en]) => add('ui', ja, en, null, { todo: 1 }));
+    add('ui', 'レベルアップ', 'Level up', (s, c, snd) => { P2FX.levelUp(s.c[0], s.c[1]); if (snd) tclip('support', 'heal', 0.8); }, { note: 'P2FX.levelUp', neu: 1 });
+    add('ui', '限界突破', 'Limit break', (s, c, snd) => { P2FX.limitBreak(s.c[0], s.c[1]); if (snd) { tclip('phys', 'glass', 0.8, 600); tclip('big', 'explosion', 0.5, 650); } }, { note: 'P2FX.limitBreak', neu: 1 });
+    add('ui', '報酬', 'Reward', (s, c, snd) => { P2FX.reward(s.c[0], s.c[1] - 70); if (snd) tclip('support', 'heal', 0.7, 550); }, { note: tr2('コインやキラキラは使わない', 'no coins, no glitter'), neu: 1 });
+    add('ui', '画面の切り替え', 'Screen change', (s, c, snd) => { P2FX.transition(); if (snd) { tclip('phys', 'swing', 0.6); } }, { note: 'P2FX.transition', neu: 1 });
+    // CC0の画像（OpenGameArt）: そのまま／組み合わせの新案
+    const IMN = { blood: ['血の魔法', 'Blood magic'], holy: ['聖なる光', 'Holy light'], arcane1: ['秘術1', 'Arcane 1'], arcane2: ['秘術2', 'Arcane 2'], arcane3: ['秘術3', 'Arcane 3'], arcane4: ['秘術4', 'Arcane 4'], arcane5: ['秘術5', 'Arcane 5'], arcane6: ['秘術6', 'Arcane 6'],
+      wrath1: ['炎の怒り1', 'Fire wrath 1'], wrath2: ['炎の怒り2', 'Fire wrath 2'], wrath3: ['炎の輪', 'Fire ring'], wrath4: ['炎の怒り4', 'Fire wrath 4'], wrath5: ['炎の怒り5', 'Fire wrath 5'], strike: ['落雷', 'Lightning strike'], swordfire: ['炎の剣筋', 'Flaming cut'],
+      fireball: ['火球', 'Fireball'], sigil: ['炎の印', 'Fire sigil'], twinflame: ['双炎', 'Twin flames'], spiderfire: ['炎の爪', 'Fire claws'], smoke: ['煙・霊気', 'Smoke'], stormball: ['雷球', 'Storm ball'], slashes: ['斬撃の形（38種）', 'Slash shapes (38)'],
+      shockwave: ['衝撃の輪', 'Shockwave'], superblast: ['大爆発の輪', 'Super blast'], explosion: ['爆発', 'Explosion'], lightning: ['稲妻（色を変えられる）', 'Lightning (tintable)'] };
+    Object.keys(IMN).forEach(k => add('img', IMN[k][0], IMN[k][1], (s, c, snd) => { const m = (P2FX.imgs.m || {})[k] || {}, tint = m.tint ? pal(c)[0] : undefined;
+      if (k === 'slashes') { P2FX.play(k, s.f[0], s.f[1], { still: Math.floor(Math.random() * 38), size: 200, dur: 0.45, rot: R2(-0.6, 0.6), flip: Math.random() < 0.5, tint }); if (snd) tclip('phys', 'swing', 0.8); return; }
+      const big = /shockwave|superblast|lightning|strike/.test(k) ? 300 : 230; P2FX.play(k, s.f[0], s.f[1] - (k === 'strike' ? 70 : 0), { size: big, tint });
+      if (snd) tclip(/wrath|fire|sigil|twin|spider/.test(k) ? 'magic' : /explosion|blast|shock/.test(k) ? 'big' : /strike|storm|lightning/.test(k) ? 'magic' : 'magic', /wrath|fire|sigil|twin|spider/.test(k) ? 'fire' : /explosion|blast|shock/.test(k) ? 'explosion' : /strike|storm|lightning/.test(k) ? 'thunder' : /blood|arcane|smoke/.test(k) ? 'dark' : '', 0.9); }, { note: 'OpenGameArt CC0', neu: 1 }));
+    // 組み合わせの新案（画像＋自作＋今の演出）
+    add('img', '新案：斬撃', 'Concept: slash', async (s, c, snd) => { lunge(); if (snd) tclip('phys', 'swing', 0.8); await wait(160); P2FX.play('slashes', s.f[0], s.f[1], { still: 7, size: 230, dur: 0.32, rot: -0.4, tint: pal(c)[3] }); BFX.impact(s.f[0], s.f[1], c.el, false); if (snd) tclip('phys', 'blade', 1); }, { note: tr2('斬撃画像＋今の命中', 'slash image + current hit'), neu: 1 });
+    add('img', '新案：三連斬り', 'Concept: triple cut', async (s, c, snd) => { for (let i = 0; i < 3; i++) { P2FX.play('slashes', s.f[0] + (i - 1) * 10, s.f[1], { still: [3, 12, 21][i], size: 210, dur: 0.3, rot: [-0.5, 0.6, 0][i], flip: i === 1, tint: pal(c)[3] }); BFX.impact(s.f[0], s.f[1], c.el, i === 2); if (snd) tclip('phys', 'blade', 0.9); await wait(140); } }, { note: tr2('斬撃画像×3', 'slash images ×3'), neu: 1 });
+    add('img', '新案：雷の一撃', 'Concept: thunder strike', (s, c, snd) => { P2FX.play('strike', s.f[0], s.f[1] - 80, { size: 300 }); setTimeout(() => { P2FX.play('stormball', s.f[0], s.f[1], { size: 160 }); FX.flash(0.35, '200,210,255'); }, 120); if (snd) { tclip('magic', 'thunder', 1); } }, { note: tr2('落雷＋雷球', 'strike + storm ball'), neu: 1 });
+    add('img', '新案：炎の大技', 'Concept: fire finisher', async (s, c, snd) => { P2FX.play('sigil', s.f[0], s.f[1], { size: 220 }); if (snd) tclip('magic', 'fire', 0.8); await wait(450); s.T.forEach((p, i) => P2FX.play('explosion', p[0], p[1] - 20, { size: 220, delay: i * 0.1 })); P2FX.play('wrath3', s.f[0], s.f[1], { size: 300 }); FX.shake(12); if (snd) tclip('big', 'explosion', 1); P2FX.weather('embers', $('#stage').getBoundingClientRect()); setTimeout(() => { if (P2FX.weatherKind === 'embers') P2FX.weather(null); }, 2200); }, { note: tr2('印→爆発×3＋炎の輪＋火の粉', 'sigil → explosions + ring + embers'), neu: 1 });
+    add('img', '新案：闇の侵蝕', 'Concept: dark erosion', async (s, c, snd) => { P2FX.gather(s.f[0], s.f[1], 'dark', 0.7); if (snd) tclip('magic', 'dark', 0.9); await wait(700); P2FX.play('arcane4', s.f[0], s.f[1], { size: 240 }); P2FX.play('shockwave', s.f[0], s.f[1], { size: 300, a: 0.8 }); BFX.impact(s.f[0], s.f[1], 'dark', true); }, { note: tr2('収束→秘術＋衝撃の輪', 'gather → arcane + shockwave'), neu: 1 });
+    add('img', '新案：聖なる裁き', 'Concept: holy judgement', async (s, c, snd) => { const st = $('#stage').getBoundingClientRect(); P2FX.bigCircle(st.left + st.width / 2, s.row.top + s.row.height * 0.75, 'light', { max: 1.8 }); if (snd) SFX.cast('light', true); await wait(800); s.T.forEach((p, i) => P2FX.play('holy', p[0], p[1], { size: 200, delay: i * 0.08 })); FX.flash(0.4, '255,245,210'); if (snd) tclip('magic', 'thunder', 0.7); }, { note: tr2('巨大魔法陣→聖なる光×3', 'great circle → holy light ×3'), neu: 1 });
+    add('img', '新案：血の代償', 'Concept: blood price', (s, c, snd) => { P2FX.play('blood', s.f[0], s.f[1], { size: 260 }); BFX.vignette('120,0,20', 0.6, 1.2); if (snd) tclip('magic', 'dark', 0.9); }, { note: tr2('血の魔法＋赤い暗転', 'blood + red vignette'), neu: 1 });
     // 連番画像（ぴぽや）
     Object.keys(SPR.SPEC).forEach(k => add('spr', k, k, (s, c, snd) => { SPR.play(k, s.f[0], s.f[1], { size: 230, dur: 0.8, tint: k.startsWith('w_') ? pal(c)[0] : undefined }); if (snd) SFX.elHit(c.base, true); }, { note: 'assets/fx/' + k }));
   }
@@ -150,6 +182,10 @@
     const mg = MAN.filter(m => m.cat === 'magic' && m.tags.includes(EL_TAG[attr])), any = MAN.filter(m => m.cat === 'magic');
     return [null, rnd(mg.length ? mg : any)]; }
 
+  // one random new CC0 clip of a category and tag
+  function tclip(cat, tag, vol = 1, delay = 0) { if (cat === 'phys' && (tag === 'chain' || tag === 'glass')) cat = 'chain';  // those clips are filed under 'chain'
+    const l = MAN.filter(m => (!cat || m.cat === cat) && (!tag || m.tags.includes(tag))); if (!l.length) return; const m = rnd(l);
+    setTimeout(() => clipBuf(m.file).then(b => playBuf(b, vol)).catch(() => {}), delay); }
   async function spiritAct(id, what, idx = 0) {
     const ch = chOf(id); if (!ch) return; setMe(ch); await wait(30); const s = S(), u = unitOf(id), J0 = J();
     if (what === 'atk') { now(`${L(ch.name)} — ${T('通常攻撃（今）', 'normal attack (now)')}`); lunge(); SFX.swing(0, id); await wait(200);
@@ -229,12 +265,12 @@
     if (tab === 'fx') {
       const cnt = c => FXL.filter(f => f.cat === c && !f.todo).length, td = c => FXL.filter(f => f.cat === c && f.todo).length;
       m.innerHTML = `<div class="chips">${Object.keys(CAT).map(c => `<button data-c="${c}" class="${fxCat === c ? 'on' : ''}">${CAT[c][J() ? 0 : 1]}<small>${cnt(c)}${td(c) ? '+' + td(c) : ''}</small></button>`).join('')}</div>
-        <div class="tools">${colourSel()}<label><input type="checkbox" id="ws" ${withSnd ? 'checked' : ''}>${T('音も', 'Sound')}</label></div>
+        <div class="tools">${colourSel()}<label><input type="checkbox" id="ws" ${withSnd ? 'checked' : ''}>${T('音も', 'Sound')}</label><label><input type="checkbox" id="lq" ${P2FX.Q < 1 ? 'checked' : ''}>${T('粒子少なめ', 'Fewer particles')}</label></div>
         <div class="tools"><label><input type="checkbox" id="fm" ${fillMode ? 'checked' : ''}>${T('タップで比較に入れる', 'Tap also fills a slot')}</label>${slotPick()}</div>
-        <p class="note">${T('点線は「まだ無い演出」です（P2以降で作ります）。表示は今のゲームと同じ仕組みです。', 'Dashed = not made yet (from P2). Everything else runs on the game\'s own engine.')}</p>
-        <div class="grid">${FXL.filter(f => f.cat === fxCat).map(f => `<button class="it ${f.todo ? 'todo' : ''}" data-id="${f.id}" ${f.todo ? 'disabled' : ''}><b>${esc(L(f))}</b><small>${f.todo ? T('未作成', 'to make') : esc(typeof f.note === 'string' ? f.note : L(f.note || {}))}</small></button>`).join('')}</div>`;
+        <p class="note">${T('「新」はP2で作った演出です（まだゲームには入っていません）。それ以外は今のゲームと同じ仕組みです。', 'NEW = made in P2 (not in the game yet). Everything else runs on the game\'s own engine.')}</p>
+        <div class="grid">${FXL.filter(f => f.cat === fxCat).map(f => `<button class="it ${f.todo ? 'todo' : ''} ${f.wk && f.wk === P2FX.weatherKind ? 'lit' : ''}" data-id="${f.id}" ${f.todo ? 'disabled' : ''}><b>${f.neu ? '<em class="neu">' + T('新', 'NEW') + '</em>' : ''}${esc(L(f))}</b><small>${f.todo ? T('未作成', 'to make') : esc(typeof f.note === 'string' ? f.note : L(f.note || {}))}</small></button>`).join('')}</div>`;
       $$('.chips button').forEach(b => b.onclick = () => { fxCat = b.dataset.c; render(); });
-      $('#col').onchange = e => { colour = e.target.value; }; $('#ws').onchange = e => { withSnd = e.target.checked; }; $('#fm').onchange = e => { fillMode = e.target.checked; }; bindSlot();
+      $('#col').onchange = e => { colour = e.target.value; }; $('#ws').onchange = e => { withSnd = e.target.checked; }; $('#lq').onchange = e => P2FX.quality(e.target.checked ? 0.5 : 1); $('#fm').onchange = e => { fillMode = e.target.checked; }; bindSlot();
       $$('.grid .it').forEach(b => b.onclick = () => { const f = FXL.find(x => x.id === b.dataset.id); if (!f || !f.run) return; const it = { k: 'fx', id: f.id, label: L(f) + (f.fixed ? '' : ` [${$('#col').selectedOptions[0].textContent}]`) };
         $$('.it.play').forEach(x => x.classList.remove('play')); b.classList.add('play'); playItem(it, withSnd); if (fillMode) put(it); });
       return; }
@@ -317,7 +353,10 @@
         ${Object.keys(by).sort((a, b) => by[b].n - by[a].n).map(k => { const v = by[k]; return `<div class="src"><b>${esc(k)}（${v.n}）</b>${T('作者', 'by')}：${esc(v.x.author)} · ${esc(v.x.license)}<br><a href="${esc(v.x.page)}" target="_blank" rel="noopener">${esc(v.x.page)}</a>${v.orig.size ? `<br><small>${T('元の素材', 'Original sources')}：${esc([...v.orig].join(' / '))}</small>` : ''}</div>`; }).join('')}
         <h2>${T('今のゲームの素材の出典', 'Credits of the game\'s current sounds')}</h2>
         <pre class="cr">${esc(CRED || T('読み込み中…', 'Loading…'))}</pre>
-        <h2>${T('エフェクト画像', 'Effect images')}</h2>
+        <h2>${T('新しいCC0のエフェクト画像（試聴室だけで使用中）', 'New CC0 effect images (used only in this lab)')}</h2>
+        ${(() => { const m = P2FX.imgs.m || {}, by = {}; Object.keys(m).forEach(k => { const v = m[k], key = v.title; (by[key] = by[key] || { v, n: [], kb: 0 }).n.push(k); by[key].kb += v.kb; });
+          return Object.keys(by).map(k => { const b = by[k]; return `<div class="src"><b>${esc(k)}（${b.n.length}）</b>${T('作者', 'by')}：${esc(b.v.author)} · ${esc(b.v.license)} · ${b.kb}KB<br><a href="${esc(b.v.page)}" target="_blank" rel="noopener">${esc(b.v.page)}</a></div>`; }).join(''); })()}
+        <h2>${T('今のゲームのエフェクト画像', 'Effect images in the game now')}</h2>
         <div class="src"><b>ぴぽや（pipoya.net）</b>${T('連番画像のエフェクト（assets/fx）。無料・商用利用可。', 'Sprite-sheet effects (assets/fx). Free, commercial use OK.')}</div>
         <div class="src"><b>Kenney — Particle Pack</b>CC0 1.0 · ${T('光の質感（assets/fx/k）', 'glow textures (assets/fx/k)')}<br><a href="https://kenney.nl/assets/particle-pack" target="_blank" rel="noopener">https://kenney.nl/assets/particle-pack</a></div>
         <p class="note">${T('それ以外の演出は、ゲームのプログラムで描いています（素材なし）。', 'Everything else is drawn by the game\'s own code (no assets).')}</p>`;
@@ -336,18 +375,19 @@
   }
   async function boot() {
     try { FX.init($('#fx')); } catch (e) {}
-    BFX.init(); try { SPR.load(); } catch (e) {}
+    BFX.init(); try { SPR.load(); } catch (e) {} P2FX.init();
     buildFn();
     try { MAN = await (await fetch('lab/sfx/manifest.json')).json(); } catch (e) { MAN = []; }
     try { STY = await (await fetch('lab/spirit_style.json')).json(); } catch (e) {}
     try { CRED = await (await fetch('audio/CREDITS.txt')).text(); } catch (e) {}
+    try { P2FX.imgs.m = await P2FX.imgs(); } catch (e) {}
     buildFx(); tabs(); render(); requestAnimationFrame(fps);
     $('#unlock button').onclick = start;
     document.addEventListener('pointerdown', () => { if (AC && AC.state !== 'running') AC.resume(); }, true);
     $('#vol').oninput = e => { if (MG) MG.gain.value = e.target.value / 100; };
     $('#spd').oninput = e => { spd = e.target.value / 100; $('#spdv').textContent = spd.toFixed(1) + '×'; };
     $('#lng').onclick = () => { lang = J() ? 'en' : 'ja'; try { localStorage.setItem('eg_lab_lang', lang); } catch (e) {} document.documentElement.lang = lang; tabs(); render(); };
-    window.LAB = { S, FXL, FN, playItem, spiritAct, get MAN() { return MAN; }, oldGroups };
+    window.LAB = { P2: P2FX, S, FXL, FN, playItem, spiritAct, get MAN() { return MAN; }, oldGroups };
   }
   boot();
 })();

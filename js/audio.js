@@ -713,6 +713,13 @@ const SFX = (() => {
   // battle quiz, right answer: a short non-melodic power surge (the old one was a held holy chord that sounded like a jingle)
   const QOK = { A: ['r_advent', 0.5], B: ['r_up', 0.55] };
   api.quizOk = function (k = 'B') { const [n, v] = QOK[k] || QOK.A; if (X(n)) smp(n, v, { wet: 0.18 }); else play('r_magic', 0.35); };
+  // optional hook for the test version (beta/): play an already-decoded clip through the same output, mute and recovery.
+  // Nothing in the game calls it.
+  api.ext = { ctx: () => ctx, muted: () => muted,
+    play(buf, vol = 0.6, { t = 0, rate = 1, p = 0, wet = 0.2, lp = 0 } = {}) { if (muted || !ctx || !buf || ctx.state !== 'running') return null;
+      const src = ctx.createBufferSource(); src.buffer = buf; src.playbackRate.value = rate; const g = ctx.createGain(); g.gain.value = vol; let n = src;
+      if (lp) { const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp; src.connect(f); n = f; }
+      n.connect(g); out(pan(g, p), wet); src.start(t || ctx.currentTime); return { src, g }; } };
   return api;
 })();
 
