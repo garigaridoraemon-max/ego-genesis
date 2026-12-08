@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>EGO GENESIS — VFX / SOUND LAB</title>
+<link rel="stylesheet" href="lab/lab.css">
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<!-- the practice stage: three targets above, the caster and two allies below -->
+<div id="stage">
+  <div class="row foes" id="foes"><i class="tg"></i><i class="tg"></i><i class="tg"></i></div>
+  <div class="row mine" id="mine"><i class="al"></i><div class="me" id="me"><span class="crest">✦</span></div><i class="al"></i></div>
+  <div id="cut"></div>
+  <div class="hud"><b id="fps">— fps</b><span id="now"></span></div>
+</div>
+<header id="bar">
+  <h1>LAB</h1>
+  <label class="sl">🔊<input id="vol" type="range" min="0" max="100" value="70"></label>
+  <label class="sl">⏩<input id="spd" type="range" min="50" max="150" value="100"><em id="spdv">1.0×</em></label>
+  <button id="lng">EN</button>
+</header>
+<nav id="tabs"></nav>
+<main id="main"></main>
+<div id="unlock"><button>タップして開始 / Tap to start</button><p>この試験室は本編とは別のページです。セーブデータには触れません。<br>This lab is separate from the game and never touches your save.</p></div>
+<div id="toast"></div>
+<script>
+// small stand-ins for what the game's own screens normally provide
+var lang = (localStorage.getItem('eg_lab_lang') || ((navigator.language || 'ja').startsWith('ja') ? 'ja' : 'en'));
+function L(o) { return o ? (o[lang] || o.ja || '') : ''; }
+function t(k) { return k; }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
+</script>
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/bfx.js"></script>
+<script src="js/bfx_sk.js"></script>
+<script src="js/bfx_sig.js"></script>
+<script src="js/skfx_map.js"></script>
+<script src="js/bfx_spr.js"></script>
+<script src="js/bfx_tex.js"></script>
+<script src="js/battle_core.js"></script>
+<script src="lab/lab.js"></script>
+</body>
+</html>

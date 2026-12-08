@@ -1,0 +1,6247 @@
+[
+{
+"id": "amb_001",
+"cat": "amb",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/amb/amb_001.mp3",
+"dur": 3.63,
+"name": "fire-1",
+"pack": "fire-crackling",
+"author": "antumdeluge",
+"page": "https://opengameart.org/content/fire-crackling",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "big_002",
+"cat": "big",
+"tags": [
+"dark"
+],
+"file": "lab/sfx/big/big_002.mp3",
+"dur": 4.0,
+"name": "dm",
+"pack": "3-dark-magic-spells",
+"author": "qubodup",
+"page": "https://opengameart.org/content/3-dark-magic-spells",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "amb_003",
+"cat": "amb",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/amb/amb_003.mp3",
+"dur": 0.5,
+"name": "flame",
+"pack": "catching-fire",
+"author": "themightyglider",
+"page": "https://opengameart.org/content/catching-fire",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_004",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_004.mp3",
+"dur": 1.23,
+"name": "LEGIT_FIR_Fire_Staff 1-Audio",
+"pack": "fire-staff-sound-effects",
+"author": "legit-audio",
+"page": "https://opengameart.org/content/fire-staff-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_005",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_005.mp3",
+"dur": 2.61,
+"name": "LEGIT_FIR_Fire_Staff 10-Audio",
+"pack": "fire-staff-sound-effects",
+"author": "legit-audio",
+"page": "https://opengameart.org/content/fire-staff-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_006",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_006.mp3",
+"dur": 0.99,
+"name": "LEGIT_FIR_Fire_Staff 11-Audio",
+"pack": "fire-staff-sound-effects",
+"author": "legit-audio",
+"page": "https://opengameart.org/content/fire-staff-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_007",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_007.mp3",
+"dur": 2.9,
+"name": "LEGIT_FIR_Fire_Staff 12-Audio",
+"pack": "fire-staff-sound-effects",
+"author": "legit-audio",
+"page": "https://opengameart.org/content/fire-staff-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_008",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_008.mp3",
+"dur": 1.91,
+"name": "LEGIT_FIR_Fire_Staff 13-Audio",
+"pack": "fire-staff-sound-effects",
+"author": "legit-audio",
+"page": "https://opengameart.org/content/fire-staff-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_009",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_009.mp3",
+"dur": 1.54,
+"name": "LEGIT_FIR_Fire_Staff 14-Audio",
+"pack": "fire-staff-sound-effects",
+"author": "legit-audio",
+"page": "https://opengameart.org/content/fire-staff-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_010",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_010.mp3",
+"dur": 2.95,
+"name": "LEGIT_FIR_Fire_Staff 15-Audio",
+"pack": "fire-staff-sound-effects",
+"author": "legit-audio",
+"page": "https://opengameart.org/content/fire-staff-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_011",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_011.mp3",
+"dur": 1.46,
+"name": "LEGIT_FIR_Fire_Staff 16-Audio",
+"pack": "fire-staff-sound-effects",
+"author": "legit-audio",
+"page": "https://opengameart.org/content/fire-staff-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_012",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_012.mp3",
+"dur": 2.04,
+"name": "LEGIT_FIR_Fire_Staff 17-Audio",
+"pack": "fire-staff-sound-effects",
+"author": "legit-audio",
+"page": "https://opengameart.org/content/fire-staff-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_013",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_013.mp3",
+"dur": 4.02,
+"name": "LEGIT_FIR_Fire_Staff 18-Audio",
+"pack": "fire-staff-sound-effects",
+"author": "legit-audio",
+"page": "https://opengameart.org/content/fire-staff-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_014",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_014.mp3",
+"dur": 1.83,
+"name": "LEGIT_FIR_Fire_Staff 19-Audio",
+"pack": "fire-staff-sound-effects",
+"author": "legit-audio",
+"page": "https://opengameart.org/content/fire-staff-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_015",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_015.mp3",
+"dur": 2.48,
+"name": "LEGIT_FIR_Fire_Staff 2-Audio",
+"pack": "fire-staff-sound-effects",
+"author": "legit-audio",
+"page": "https://opengameart.org/content/fire-staff-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_016",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_016.mp3",
+"dur": 1.46,
+"name": "LEGIT_FIR_Fire_Staff 20-Audio",
+"pack": "fire-staff-sound-effects",
+"author": "legit-audio",
+"page": "https://opengameart.org/content/fire-staff-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_017",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_017.mp3",
+"dur": 3.5,
+"name": "LEGIT_FIR_Fire_Staff 21-Audio",
+"pack": "fire-staff-sound-effects",
+"author": "legit-audio",
+"page": "https://opengameart.org/content/fire-staff-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_018",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_018.mp3",
+"dur": 4.05,
+"name": "LEGIT_FIR_Fire_Staff 22-Audio",
+"pack": "fire-staff-sound-effects",
+"author": "legit-audio",
+"page": "https://opengameart.org/content/fire-staff-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_019",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_019.mp3",
+"dur": 4.05,
+"name": "LEGIT_FIR_Fire_Staff 23-Audio",
+"pack": "fire-staff-sound-effects",
+"author": "legit-audio",
+"page": "https://opengameart.org/content/fire-staff-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_020",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_020.mp3",
+"dur": 4.05,
+"name": "LEGIT_FIR_Fire_Staff 24-Audio",
+"pack": "fire-staff-sound-effects",
+"author": "legit-audio",
+"page": "https://opengameart.org/content/fire-staff-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_021",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_021.mp3",
+"dur": 4.05,
+"name": "LEGIT_FIR_Fire_Staff 25-Audio",
+"pack": "fire-staff-sound-effects",
+"author": "legit-audio",
+"page": "https://opengameart.org/content/fire-staff-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_022",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_022.mp3",
+"dur": 1.7,
+"name": "LEGIT_FIR_Fire_Staff 3-Audio",
+"pack": "fire-staff-sound-effects",
+"author": "legit-audio",
+"page": "https://opengameart.org/content/fire-staff-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_023",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_023.mp3",
+"dur": 4.0,
+"name": "LEGIT_FIR_Fire_Staff 4-Audio",
+"pack": "fire-staff-sound-effects",
+"author": "legit-audio",
+"page": "https://opengameart.org/content/fire-staff-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_024",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_024.mp3",
+"dur": 3.94,
+"name": "LEGIT_FIR_Fire_Staff 5-Audio",
+"pack": "fire-staff-sound-effects",
+"author": "legit-audio",
+"page": "https://opengameart.org/content/fire-staff-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_025",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_025.mp3",
+"dur": 0.91,
+"name": "LEGIT_FIR_Fire_Staff 6-Audio",
+"pack": "fire-staff-sound-effects",
+"author": "legit-audio",
+"page": "https://opengameart.org/content/fire-staff-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_026",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_026.mp3",
+"dur": 0.55,
+"name": "LEGIT_FIR_Fire_Staff 7-Audio",
+"pack": "fire-staff-sound-effects",
+"author": "legit-audio",
+"page": "https://opengameart.org/content/fire-staff-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_027",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_027.mp3",
+"dur": 0.91,
+"name": "LEGIT_FIR_Fire_Staff 8-Audio",
+"pack": "fire-staff-sound-effects",
+"author": "legit-audio",
+"page": "https://opengameart.org/content/fire-staff-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_028",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_028.mp3",
+"dur": 1.49,
+"name": "LEGIT_FIR_Fire_Staff 9-Audio",
+"pack": "fire-staff-sound-effects",
+"author": "legit-audio",
+"page": "https://opengameart.org/content/fire-staff-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_029",
+"cat": "magic",
+"tags": [],
+"file": "lab/sfx/magic/magic_029.mp3",
+"dur": 2.85,
+"name": "flight_sound",
+"pack": "flight-or-spell-sound",
+"author": "pauliuw",
+"page": "https://opengameart.org/content/flight-or-spell-sound",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_030",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_030.mp3",
+"dur": 0.97,
+"name": "monster-1",
+"pack": "monster-sound-effects-2",
+"author": "ogrebane",
+"page": "https://opengameart.org/content/monster-sound-effects-2",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_031",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_031.mp3",
+"dur": 0.37,
+"name": "monster-10",
+"pack": "monster-sound-effects-2",
+"author": "ogrebane",
+"page": "https://opengameart.org/content/monster-sound-effects-2",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_032",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_032.mp3",
+"dur": 0.47,
+"name": "monster-11",
+"pack": "monster-sound-effects-2",
+"author": "ogrebane",
+"page": "https://opengameart.org/content/monster-sound-effects-2",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_033",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_033.mp3",
+"dur": 0.5,
+"name": "monster-12",
+"pack": "monster-sound-effects-2",
+"author": "ogrebane",
+"page": "https://opengameart.org/content/monster-sound-effects-2",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_034",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_034.mp3",
+"dur": 0.52,
+"name": "monster-13",
+"pack": "monster-sound-effects-2",
+"author": "ogrebane",
+"page": "https://opengameart.org/content/monster-sound-effects-2",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_035",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_035.mp3",
+"dur": 0.6,
+"name": "monster-14",
+"pack": "monster-sound-effects-2",
+"author": "ogrebane",
+"page": "https://opengameart.org/content/monster-sound-effects-2",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_036",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_036.mp3",
+"dur": 0.42,
+"name": "monster-15",
+"pack": "monster-sound-effects-2",
+"author": "ogrebane",
+"page": "https://opengameart.org/content/monster-sound-effects-2",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_037",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_037.mp3",
+"dur": 0.52,
+"name": "monster-16",
+"pack": "monster-sound-effects-2",
+"author": "ogrebane",
+"page": "https://opengameart.org/content/monster-sound-effects-2",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_038",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_038.mp3",
+"dur": 0.34,
+"name": "monster-17",
+"pack": "monster-sound-effects-2",
+"author": "ogrebane",
+"page": "https://opengameart.org/content/monster-sound-effects-2",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_039",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_039.mp3",
+"dur": 0.42,
+"name": "monster-2",
+"pack": "monster-sound-effects-2",
+"author": "ogrebane",
+"page": "https://opengameart.org/content/monster-sound-effects-2",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_040",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_040.mp3",
+"dur": 0.39,
+"name": "monster-3",
+"pack": "monster-sound-effects-2",
+"author": "ogrebane",
+"page": "https://opengameart.org/content/monster-sound-effects-2",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_041",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_041.mp3",
+"dur": 0.52,
+"name": "monster-4",
+"pack": "monster-sound-effects-2",
+"author": "ogrebane",
+"page": "https://opengameart.org/content/monster-sound-effects-2",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_042",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_042.mp3",
+"dur": 0.39,
+"name": "monster-5",
+"pack": "monster-sound-effects-2",
+"author": "ogrebane",
+"page": "https://opengameart.org/content/monster-sound-effects-2",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_043",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_043.mp3",
+"dur": 0.34,
+"name": "monster-6",
+"pack": "monster-sound-effects-2",
+"author": "ogrebane",
+"page": "https://opengameart.org/content/monster-sound-effects-2",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_044",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_044.mp3",
+"dur": 0.44,
+"name": "monster-7",
+"pack": "monster-sound-effects-2",
+"author": "ogrebane",
+"page": "https://opengameart.org/content/monster-sound-effects-2",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_045",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_045.mp3",
+"dur": 0.34,
+"name": "monster-8",
+"pack": "monster-sound-effects-2",
+"author": "ogrebane",
+"page": "https://opengameart.org/content/monster-sound-effects-2",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_046",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_046.mp3",
+"dur": 0.5,
+"name": "monster-9",
+"pack": "monster-sound-effects-2",
+"author": "ogrebane",
+"page": "https://opengameart.org/content/monster-sound-effects-2",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_047",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_047.mp3",
+"dur": 3.97,
+"name": "Alarm",
+"pack": "level-up-power-up-coin-get-13-sounds",
+"author": "wobbleboxx",
+"page": "https://opengameart.org/content/level-up-power-up-coin-get-13-sounds",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_048",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/phys_048.mp3",
+"dur": 0.68,
+"name": "Coin01",
+"pack": "level-up-power-up-coin-get-13-sounds",
+"author": "wobbleboxx",
+"page": "https://opengameart.org/content/level-up-power-up-coin-get-13-sounds",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "support_049",
+"cat": "support",
+"tags": [],
+"file": "lab/sfx/support/support_049.mp3",
+"dur": 0.63,
+"name": "Downer01",
+"pack": "level-up-power-up-coin-get-13-sounds",
+"author": "wobbleboxx",
+"page": "https://opengameart.org/content/level-up-power-up-coin-get-13-sounds",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "summon_050",
+"cat": "summon",
+"tags": [],
+"file": "lab/sfx/summon/summon_050.mp3",
+"dur": 0.81,
+"name": "FX01",
+"pack": "level-up-power-up-coin-get-13-sounds",
+"author": "wobbleboxx",
+"page": "https://opengameart.org/content/level-up-power-up-coin-get-13-sounds",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "summon_051",
+"cat": "summon",
+"tags": [],
+"file": "lab/sfx/summon/summon_051.mp3",
+"dur": 0.99,
+"name": "FX02",
+"pack": "level-up-power-up-coin-get-13-sounds",
+"author": "wobbleboxx",
+"page": "https://opengameart.org/content/level-up-power-up-coin-get-13-sounds",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "summon_052",
+"cat": "summon",
+"tags": [],
+"file": "lab/sfx/summon/summon_052.mp3",
+"dur": 0.55,
+"name": "Rise01",
+"pack": "level-up-power-up-coin-get-13-sounds",
+"author": "wobbleboxx",
+"page": "https://opengameart.org/content/level-up-power-up-coin-get-13-sounds",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "summon_053",
+"cat": "summon",
+"tags": [],
+"file": "lab/sfx/summon/summon_053.mp3",
+"dur": 0.63,
+"name": "Rise02",
+"pack": "level-up-power-up-coin-get-13-sounds",
+"author": "wobbleboxx",
+"page": "https://opengameart.org/content/level-up-power-up-coin-get-13-sounds",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "summon_054",
+"cat": "summon",
+"tags": [],
+"file": "lab/sfx/summon/summon_054.mp3",
+"dur": 0.73,
+"name": "Rise03",
+"pack": "level-up-power-up-coin-get-13-sounds",
+"author": "wobbleboxx",
+"page": "https://opengameart.org/content/level-up-power-up-coin-get-13-sounds",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "summon_055",
+"cat": "summon",
+"tags": [],
+"file": "lab/sfx/summon/summon_055.mp3",
+"dur": 1.33,
+"name": "Rise04",
+"pack": "level-up-power-up-coin-get-13-sounds",
+"author": "wobbleboxx",
+"page": "https://opengameart.org/content/level-up-power-up-coin-get-13-sounds",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "summon_056",
+"cat": "summon",
+"tags": [],
+"file": "lab/sfx/summon/summon_056.mp3",
+"dur": 1.99,
+"name": "Rise05",
+"pack": "level-up-power-up-coin-get-13-sounds",
+"author": "wobbleboxx",
+"page": "https://opengameart.org/content/level-up-power-up-coin-get-13-sounds",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "summon_057",
+"cat": "summon",
+"tags": [],
+"file": "lab/sfx/summon/summon_057.mp3",
+"dur": 0.99,
+"name": "Rise06",
+"pack": "level-up-power-up-coin-get-13-sounds",
+"author": "wobbleboxx",
+"page": "https://opengameart.org/content/level-up-power-up-coin-get-13-sounds",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "summon_058",
+"cat": "summon",
+"tags": [],
+"file": "lab/sfx/summon/summon_058.mp3",
+"dur": 1.46,
+"name": "Rise07",
+"pack": "level-up-power-up-coin-get-13-sounds",
+"author": "wobbleboxx",
+"page": "https://opengameart.org/content/level-up-power-up-coin-get-13-sounds",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "summon_059",
+"cat": "summon",
+"tags": [],
+"file": "lab/sfx/summon/summon_059.mp3",
+"dur": 2.04,
+"name": "Upper01",
+"pack": "level-up-power-up-coin-get-13-sounds",
+"author": "wobbleboxx",
+"page": "https://opengameart.org/content/level-up-power-up-coin-get-13-sounds",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_060",
+"cat": "magic",
+"tags": [
+"ice"
+],
+"file": "lab/sfx/magic/magic_060.mp3",
+"dur": 1.91,
+"name": "freeze",
+"pack": "freeze-spell-0",
+"author": "artisticdude",
+"page": "https://opengameart.org/content/freeze-spell-0",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "summon_061",
+"cat": "summon",
+"tags": [],
+"file": "lab/sfx/summon/summon_061.mp3",
+"dur": 1.62,
+"name": "magical_1",
+"pack": "magic-spell-sfx",
+"author": "jaggedstone",
+"page": "https://opengameart.org/content/magic-spell-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "summon_062",
+"cat": "summon",
+"tags": [],
+"file": "lab/sfx/summon/summon_062.mp3",
+"dur": 1.41,
+"name": "magical_2",
+"pack": "magic-spell-sfx",
+"author": "jaggedstone",
+"page": "https://opengameart.org/content/magic-spell-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "summon_063",
+"cat": "summon",
+"tags": [],
+"file": "lab/sfx/summon/summon_063.mp3",
+"dur": 1.41,
+"name": "magical_2_1",
+"pack": "magic-spell-sfx",
+"author": "jaggedstone",
+"page": "https://opengameart.org/content/magic-spell-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "summon_064",
+"cat": "summon",
+"tags": [],
+"file": "lab/sfx/summon/summon_064.mp3",
+"dur": 1.85,
+"name": "magical_3",
+"pack": "magic-spell-sfx",
+"author": "jaggedstone",
+"page": "https://opengameart.org/content/magic-spell-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "summon_065",
+"cat": "summon",
+"tags": [],
+"file": "lab/sfx/summon/summon_065.mp3",
+"dur": 1.85,
+"name": "magical_3_1",
+"pack": "magic-spell-sfx",
+"author": "jaggedstone",
+"page": "https://opengameart.org/content/magic-spell-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "summon_066",
+"cat": "summon",
+"tags": [],
+"file": "lab/sfx/summon/summon_066.mp3",
+"dur": 1.57,
+"name": "magical_4",
+"pack": "magic-spell-sfx",
+"author": "jaggedstone",
+"page": "https://opengameart.org/content/magic-spell-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "summon_067",
+"cat": "summon",
+"tags": [],
+"file": "lab/sfx/summon/summon_067.mp3",
+"dur": 1.57,
+"name": "magical_4_1",
+"pack": "magic-spell-sfx",
+"author": "jaggedstone",
+"page": "https://opengameart.org/content/magic-spell-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "summon_068",
+"cat": "summon",
+"tags": [],
+"file": "lab/sfx/summon/summon_068.mp3",
+"dur": 1.41,
+"name": "magical_5",
+"pack": "magic-spell-sfx",
+"author": "jaggedstone",
+"page": "https://opengameart.org/content/magic-spell-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "summon_069",
+"cat": "summon",
+"tags": [],
+"file": "lab/sfx/summon/summon_069.mp3",
+"dur": 1.41,
+"name": "magical_5_1",
+"pack": "magic-spell-sfx",
+"author": "jaggedstone",
+"page": "https://opengameart.org/content/magic-spell-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "summon_070",
+"cat": "summon",
+"tags": [],
+"file": "lab/sfx/summon/summon_070.mp3",
+"dur": 1.07,
+"name": "magical_6",
+"pack": "magic-spell-sfx",
+"author": "jaggedstone",
+"page": "https://opengameart.org/content/magic-spell-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "summon_071",
+"cat": "summon",
+"tags": [],
+"file": "lab/sfx/summon/summon_071.mp3",
+"dur": 1.33,
+"name": "magical_7",
+"pack": "magic-spell-sfx",
+"author": "jaggedstone",
+"page": "https://opengameart.org/content/magic-spell-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_072",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_072.mp3",
+"dur": 0.05,
+"name": "click1",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_073",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_073.mp3",
+"dur": 0.08,
+"name": "click2",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_074",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_074.mp3",
+"dur": 0.08,
+"name": "click3",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_075",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_075.mp3",
+"dur": 0.05,
+"name": "click4",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_076",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_076.mp3",
+"dur": 0.05,
+"name": "click5",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_077",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_077.mp3",
+"dur": 0.13,
+"name": "rollover1",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_078",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_078.mp3",
+"dur": 0.05,
+"name": "rollover2",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_079",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_079.mp3",
+"dur": 0.1,
+"name": "rollover3",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_080",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_080.mp3",
+"dur": 0.05,
+"name": "rollover5",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_081",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_081.mp3",
+"dur": 0.13,
+"name": "rollover6",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_082",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_082.mp3",
+"dur": 0.13,
+"name": "switch1",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_083",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_083.mp3",
+"dur": 0.08,
+"name": "switch10",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_084",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_084.mp3",
+"dur": 0.08,
+"name": "switch11",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_085",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_085.mp3",
+"dur": 0.08,
+"name": "switch12",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_086",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_086.mp3",
+"dur": 0.05,
+"name": "switch13",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_087",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_087.mp3",
+"dur": 0.05,
+"name": "switch14",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_088",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_088.mp3",
+"dur": 0.08,
+"name": "switch15",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_089",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_089.mp3",
+"dur": 0.1,
+"name": "switch16",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_090",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_090.mp3",
+"dur": 0.08,
+"name": "switch17",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_091",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_091.mp3",
+"dur": 0.1,
+"name": "switch18",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_092",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_092.mp3",
+"dur": 0.08,
+"name": "switch19",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_093",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_093.mp3",
+"dur": 0.1,
+"name": "switch2",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_094",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_094.mp3",
+"dur": 0.24,
+"name": "switch20",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_095",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_095.mp3",
+"dur": 0.29,
+"name": "switch21",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_096",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_096.mp3",
+"dur": 0.13,
+"name": "switch22",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_097",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_097.mp3",
+"dur": 0.13,
+"name": "switch23",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_098",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_098.mp3",
+"dur": 0.1,
+"name": "switch24",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_099",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_099.mp3",
+"dur": 0.13,
+"name": "switch25",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_100",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_100.mp3",
+"dur": 0.08,
+"name": "switch26",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_101",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_101.mp3",
+"dur": 0.1,
+"name": "switch27",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_102",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_102.mp3",
+"dur": 0.08,
+"name": "switch28",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_103",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_103.mp3",
+"dur": 0.08,
+"name": "switch29",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_104",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_104.mp3",
+"dur": 0.16,
+"name": "switch3",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_105",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_105.mp3",
+"dur": 0.13,
+"name": "switch30",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_106",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_106.mp3",
+"dur": 0.21,
+"name": "switch31",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_107",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_107.mp3",
+"dur": 0.26,
+"name": "switch32",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_108",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_108.mp3",
+"dur": 0.21,
+"name": "switch33",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_109",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_109.mp3",
+"dur": 0.21,
+"name": "switch34",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_110",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_110.mp3",
+"dur": 0.08,
+"name": "switch35",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_111",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_111.mp3",
+"dur": 0.08,
+"name": "switch36",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_112",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_112.mp3",
+"dur": 0.05,
+"name": "switch37",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_113",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_113.mp3",
+"dur": 0.26,
+"name": "switch38",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_114",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_114.mp3",
+"dur": 0.1,
+"name": "switch4",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_115",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_115.mp3",
+"dur": 0.16,
+"name": "switch5",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_116",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_116.mp3",
+"dur": 0.08,
+"name": "switch6",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_117",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_117.mp3",
+"dur": 0.1,
+"name": "switch7",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_118",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_118.mp3",
+"dur": 0.05,
+"name": "switch8",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_119",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_119.mp3",
+"dur": 0.05,
+"name": "switch9",
+"pack": "51-ui-sound-effects-buttons-switches-and-clicks",
+"author": "kenney",
+"page": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_120",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_120.mp3",
+"dur": 0.24,
+"name": "bookClose",
+"pack": "50-rpg-sound-effects",
+"author": "kenney",
+"page": "https://opengameart.org/content/50-rpg-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_121",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_121.mp3",
+"dur": 0.65,
+"name": "bookFlip1",
+"pack": "50-rpg-sound-effects",
+"author": "kenney",
+"page": "https://opengameart.org/content/50-rpg-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_122",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_122.mp3",
+"dur": 0.39,
+"name": "bookFlip2",
+"pack": "50-rpg-sound-effects",
+"author": "kenney",
+"page": "https://opengameart.org/content/50-rpg-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_123",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_123.mp3",
+"dur": 0.21,
+"name": "bookFlip3",
+"pack": "50-rpg-sound-effects",
+"author": "kenney",
+"page": "https://opengameart.org/content/50-rpg-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_124",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_124.mp3",
+"dur": 0.1,
+"name": "bookOpen",
+"pack": "50-rpg-sound-effects",
+"author": "kenney",
+"page": "https://opengameart.org/content/50-rpg-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_125",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_125.mp3",
+"dur": 0.24,
+"name": "bookPlace1",
+"pack": "50-rpg-sound-effects",
+"author": "kenney",
+"page": "https://opengameart.org/content/50-rpg-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_126",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_126.mp3",
+"dur": 0.26,
+"name": "bookPlace2",
+"pack": "50-rpg-sound-effects",
+"author": "kenney",
+"page": "https://opengameart.org/content/50-rpg-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_127",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_127.mp3",
+"dur": 0.24,
+"name": "bookPlace3",
+"pack": "50-rpg-sound-effects",
+"author": "kenney",
+"page": "https://opengameart.org/content/50-rpg-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_128",
+"cat": "phys",
+"tags": [],
+"file": "lab/sfx/phys/phys_128.mp3",
+"dur": 0.29,
+"name": "chop",
+"pack": "50-rpg-sound-effects",
+"author": "kenney",
+"page": "https://opengameart.org/content/50-rpg-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_129",
+"cat": "phys",
+"tags": [
+"blade"
+],
+"file": "lab/sfx/phys/phys_129.mp3",
+"dur": 0.21,
+"name": "drawKnife1",
+"pack": "50-rpg-sound-effects",
+"author": "kenney",
+"page": "https://opengameart.org/content/50-rpg-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_130",
+"cat": "phys",
+"tags": [
+"blade"
+],
+"file": "lab/sfx/phys/phys_130.mp3",
+"dur": 0.34,
+"name": "drawKnife2",
+"pack": "50-rpg-sound-effects",
+"author": "kenney",
+"page": "https://opengameart.org/content/50-rpg-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_131",
+"cat": "phys",
+"tags": [
+"blade"
+],
+"file": "lab/sfx/phys/phys_131.mp3",
+"dur": 0.26,
+"name": "drawKnife3",
+"pack": "50-rpg-sound-effects",
+"author": "kenney",
+"page": "https://opengameart.org/content/50-rpg-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_132",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_132.mp3",
+"dur": 0.73,
+"name": "handleCoins",
+"pack": "50-rpg-sound-effects",
+"author": "kenney",
+"page": "https://opengameart.org/content/50-rpg-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_133",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_133.mp3",
+"dur": 0.26,
+"name": "handleCoins2",
+"pack": "50-rpg-sound-effects",
+"author": "kenney",
+"page": "https://opengameart.org/content/50-rpg-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_134",
+"cat": "phys",
+"tags": [
+"ice",
+"blade"
+],
+"file": "lab/sfx/phys/phys_134.mp3",
+"dur": 0.37,
+"name": "knifeSlice",
+"pack": "50-rpg-sound-effects",
+"author": "kenney",
+"page": "https://opengameart.org/content/50-rpg-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_135",
+"cat": "phys",
+"tags": [
+"ice",
+"blade"
+],
+"file": "lab/sfx/phys/phys_135.mp3",
+"dur": 0.44,
+"name": "knifeSlice2",
+"pack": "50-rpg-sound-effects",
+"author": "kenney",
+"page": "https://opengameart.org/content/50-rpg-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_136",
+"cat": "ui",
+"tags": [
+"metal"
+],
+"file": "lab/sfx/ui/ui_136.mp3",
+"dur": 0.37,
+"name": "metalClick",
+"pack": "50-rpg-sound-effects",
+"author": "kenney",
+"page": "https://opengameart.org/content/50-rpg-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_137",
+"cat": "ui",
+"tags": [
+"metal"
+],
+"file": "lab/sfx/ui/ui_137.mp3",
+"dur": 0.21,
+"name": "metalLatch",
+"pack": "50-rpg-sound-effects",
+"author": "kenney",
+"page": "https://opengameart.org/content/50-rpg-sound-effects",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_144",
+"cat": "phys",
+"tags": [
+"bow"
+],
+"file": "lab/sfx/phys/phys_144.mp3",
+"dur": 0.44,
+"name": "arrow-feathers-01",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_145",
+"cat": "phys",
+"tags": [
+"bow"
+],
+"file": "lab/sfx/phys/phys_145.mp3",
+"dur": 0.52,
+"name": "arrow-grab-from-quiver-01",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_146",
+"cat": "phys",
+"tags": [
+"bow"
+],
+"file": "lab/sfx/phys/phys_146.mp3",
+"dur": 1.23,
+"name": "arrow-grab-from-quiver-02",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_147",
+"cat": "phys",
+"tags": [
+"bow"
+],
+"file": "lab/sfx/phys/phys_147.mp3",
+"dur": 0.63,
+"name": "arrow-return-to-quiver-01",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_148",
+"cat": "phys",
+"tags": [
+"bow"
+],
+"file": "lab/sfx/phys/phys_148.mp3",
+"dur": 0.52,
+"name": "arrow-return-to-quiver-02",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_149",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_149.mp3",
+"dur": 1.36,
+"name": "book-page-01",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_150",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_150.mp3",
+"dur": 0.73,
+"name": "book-page-02",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_151",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_151.mp3",
+"dur": 4.05,
+"name": "chimes-wood-rattle",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_152",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/phys_152.mp3",
+"dur": 1.31,
+"name": "coin-spin-fall-01",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_153",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/phys_153.mp3",
+"dur": 0.31,
+"name": "coinflip-01",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_154",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_154.mp3",
+"dur": 0.84,
+"name": "coins-shake-01",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "chain_157",
+"cat": "chain",
+"tags": [
+"metal"
+],
+"file": "lab/sfx/chain/chain_157.mp3",
+"dur": 0.37,
+"name": "handcuffs-metal-lock-01",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "chain_158",
+"cat": "chain",
+"tags": [
+"metal"
+],
+"file": "lab/sfx/chain/chain_158.mp3",
+"dur": 0.71,
+"name": "handcuffs-metal-lock-02",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "chain_159",
+"cat": "chain",
+"tags": [
+"metal"
+],
+"file": "lab/sfx/chain/chain_159.mp3",
+"dur": 0.76,
+"name": "handcuffs-metal-open-01",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_160",
+"cat": "phys",
+"tags": [
+"blade"
+],
+"file": "lab/sfx/phys/phys_160.mp3",
+"dur": 0.44,
+"name": "knife-sheathe-01",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_161",
+"cat": "phys",
+"tags": [
+"blade"
+],
+"file": "lab/sfx/phys/phys_161.mp3",
+"dur": 0.31,
+"name": "knife-unsheathe-02",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_165",
+"cat": "phys",
+"tags": [
+"blunt",
+"metal"
+],
+"file": "lab/sfx/phys/phys_165.mp3",
+"dur": 0.97,
+"name": "metal-hammer-hit-01",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_166",
+"cat": "phys",
+"tags": [
+"blunt",
+"metal"
+],
+"file": "lab/sfx/phys/phys_166.mp3",
+"dur": 1.18,
+"name": "metal-hammer-hit-02",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_167",
+"cat": "phys",
+"tags": [
+"blade",
+"metal"
+],
+"file": "lab/sfx/phys/phys_167.mp3",
+"dur": 0.97,
+"name": "metal-knife-scrape-01",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_168",
+"cat": "phys",
+"tags": [
+"blade",
+"metal"
+],
+"file": "lab/sfx/phys/phys_168.mp3",
+"dur": 1.1,
+"name": "metal-knife-scrape-02",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_169",
+"cat": "phys",
+"tags": [
+"blade",
+"metal"
+],
+"file": "lab/sfx/phys/phys_169.mp3",
+"dur": 0.84,
+"name": "metal-knife-scrape-03",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "support_170",
+"cat": "support",
+"tags": [],
+"file": "lab/sfx/support/support_170.mp3",
+"dur": 0.84,
+"name": "paralyzer-discharge-01",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "support_171",
+"cat": "support",
+"tags": [],
+"file": "lab/sfx/support/support_171.mp3",
+"dur": 1.31,
+"name": "paralyzer-discharge-02",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_173",
+"cat": "phys",
+"tags": [],
+"file": "lab/sfx/phys/phys_173.mp3",
+"dur": 0.24,
+"name": "seax-sheathe-01",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_174",
+"cat": "phys",
+"tags": [],
+"file": "lab/sfx/phys/phys_174.mp3",
+"dur": 0.71,
+"name": "seax-sheathe-02",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_175",
+"cat": "phys",
+"tags": [],
+"file": "lab/sfx/phys/phys_175.mp3",
+"dur": 0.47,
+"name": "seax-unsheathe-01",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_176",
+"cat": "phys",
+"tags": [],
+"file": "lab/sfx/phys/phys_176.mp3",
+"dur": 0.29,
+"name": "seax-unsheathe-02",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_179",
+"cat": "phys",
+"tags": [],
+"file": "lab/sfx/phys/phys_179.mp3",
+"dur": 0.42,
+"name": "sword-clash-01",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_180",
+"cat": "phys",
+"tags": [],
+"file": "lab/sfx/phys/phys_180.mp3",
+"dur": 0.5,
+"name": "sword-clash-02",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_181",
+"cat": "phys",
+"tags": [],
+"file": "lab/sfx/phys/phys_181.mp3",
+"dur": 0.57,
+"name": "sword-clash-03",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_182",
+"cat": "phys",
+"tags": [],
+"file": "lab/sfx/phys/phys_182.mp3",
+"dur": 0.34,
+"name": "sword-clash-04",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_183",
+"cat": "phys",
+"tags": [],
+"file": "lab/sfx/phys/phys_183.mp3",
+"dur": 0.52,
+"name": "sword-clash-05",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_184",
+"cat": "phys",
+"tags": [],
+"file": "lab/sfx/phys/phys_184.mp3",
+"dur": 0.18,
+"name": "tin-whistle-whoosh-01",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_185",
+"cat": "phys",
+"tags": [],
+"file": "lab/sfx/phys/phys_185.mp3",
+"dur": 0.21,
+"name": "tin-whistle-whoosh-02",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "amb_186",
+"cat": "amb",
+"tags": [
+"water"
+],
+"file": "lab/sfx/amb/amb_186.mp3",
+"dur": 0.39,
+"name": "water-drop-01",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "amb_187",
+"cat": "amb",
+"tags": [
+"water"
+],
+"file": "lab/sfx/amb/amb_187.mp3",
+"dur": 0.44,
+"name": "water-drop-02",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "amb_188",
+"cat": "amb",
+"tags": [
+"water"
+],
+"file": "lab/sfx/amb/amb_188.mp3",
+"dur": 0.63,
+"name": "water-drop-03",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_189",
+"cat": "phys",
+"tags": [
+"water"
+],
+"file": "lab/sfx/phys/phys_189.mp3",
+"dur": 1.44,
+"name": "water-pour-01",
+"pack": "fantasy-sound-effects-tinysized-sfx",
+"author": "vehicle",
+"page": "https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "amb_192",
+"cat": "amb",
+"tags": [],
+"file": "lab/sfx/amb/amb_192.mp3",
+"dur": 20.04,
+"name": "Heavenly Loop",
+"pack": "heavenly-loop",
+"author": "isaiah658",
+"page": "https://opengameart.org/content/heavenly-loop",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_193",
+"cat": "phys",
+"tags": [
+"swing"
+],
+"file": "lab/sfx/phys/phys_193.mp3",
+"dur": 0.13,
+"name": "swish-1",
+"pack": "swishes-sound-pack",
+"author": "artisticdude",
+"page": "https://opengameart.org/content/swishes-sound-pack",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_194",
+"cat": "phys",
+"tags": [
+"swing"
+],
+"file": "lab/sfx/phys/phys_194.mp3",
+"dur": 0.1,
+"name": "swish-10",
+"pack": "swishes-sound-pack",
+"author": "artisticdude",
+"page": "https://opengameart.org/content/swishes-sound-pack",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_195",
+"cat": "phys",
+"tags": [
+"swing"
+],
+"file": "lab/sfx/phys/phys_195.mp3",
+"dur": 0.1,
+"name": "swish-11",
+"pack": "swishes-sound-pack",
+"author": "artisticdude",
+"page": "https://opengameart.org/content/swishes-sound-pack",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_196",
+"cat": "phys",
+"tags": [
+"swing"
+],
+"file": "lab/sfx/phys/phys_196.mp3",
+"dur": 0.1,
+"name": "swish-12",
+"pack": "swishes-sound-pack",
+"author": "artisticdude",
+"page": "https://opengameart.org/content/swishes-sound-pack",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_197",
+"cat": "phys",
+"tags": [
+"swing"
+],
+"file": "lab/sfx/phys/phys_197.mp3",
+"dur": 0.1,
+"name": "swish-13",
+"pack": "swishes-sound-pack",
+"author": "artisticdude",
+"page": "https://opengameart.org/content/swishes-sound-pack",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_198",
+"cat": "phys",
+"tags": [
+"swing"
+],
+"file": "lab/sfx/phys/phys_198.mp3",
+"dur": 0.1,
+"name": "swish-2",
+"pack": "swishes-sound-pack",
+"author": "artisticdude",
+"page": "https://opengameart.org/content/swishes-sound-pack",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_199",
+"cat": "phys",
+"tags": [
+"swing"
+],
+"file": "lab/sfx/phys/phys_199.mp3",
+"dur": 0.13,
+"name": "swish-3",
+"pack": "swishes-sound-pack",
+"author": "artisticdude",
+"page": "https://opengameart.org/content/swishes-sound-pack",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_200",
+"cat": "phys",
+"tags": [
+"swing"
+],
+"file": "lab/sfx/phys/phys_200.mp3",
+"dur": 0.13,
+"name": "swish-4",
+"pack": "swishes-sound-pack",
+"author": "artisticdude",
+"page": "https://opengameart.org/content/swishes-sound-pack",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_201",
+"cat": "phys",
+"tags": [
+"swing"
+],
+"file": "lab/sfx/phys/phys_201.mp3",
+"dur": 0.13,
+"name": "swish-5",
+"pack": "swishes-sound-pack",
+"author": "artisticdude",
+"page": "https://opengameart.org/content/swishes-sound-pack",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_202",
+"cat": "phys",
+"tags": [
+"swing"
+],
+"file": "lab/sfx/phys/phys_202.mp3",
+"dur": 0.13,
+"name": "swish-6",
+"pack": "swishes-sound-pack",
+"author": "artisticdude",
+"page": "https://opengameart.org/content/swishes-sound-pack",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_203",
+"cat": "phys",
+"tags": [
+"swing"
+],
+"file": "lab/sfx/phys/phys_203.mp3",
+"dur": 0.16,
+"name": "swish-7",
+"pack": "swishes-sound-pack",
+"author": "artisticdude",
+"page": "https://opengameart.org/content/swishes-sound-pack",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_204",
+"cat": "phys",
+"tags": [
+"swing"
+],
+"file": "lab/sfx/phys/phys_204.mp3",
+"dur": 0.16,
+"name": "swish-8",
+"pack": "swishes-sound-pack",
+"author": "artisticdude",
+"page": "https://opengameart.org/content/swishes-sound-pack",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_205",
+"cat": "phys",
+"tags": [
+"swing"
+],
+"file": "lab/sfx/phys/phys_205.mp3",
+"dur": 0.16,
+"name": "swish-9",
+"pack": "swishes-sound-pack",
+"author": "artisticdude",
+"page": "https://opengameart.org/content/swishes-sound-pack",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "summon_206",
+"cat": "summon",
+"tags": [],
+"file": "lab/sfx/summon/summon_206.mp3",
+"dur": 3.16,
+"name": "fantasy_magic_button_1",
+"pack": "fantasy-magic-spell",
+"author": "almitory",
+"page": "https://opengameart.org/content/fantasy-magic-spell",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_207",
+"cat": "phys",
+"tags": [
+"gun"
+],
+"file": "lab/sfx/phys/phys_207.mp3",
+"dur": 0.44,
+"name": "HeavyShot_01",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "phys_208",
+"cat": "phys",
+"tags": [
+"gun"
+],
+"file": "lab/sfx/phys/phys_208.mp3",
+"dur": 0.39,
+"name": "HeavyShot_02",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "phys_209",
+"cat": "phys",
+"tags": [
+"gun"
+],
+"file": "lab/sfx/phys/phys_209.mp3",
+"dur": 0.44,
+"name": "HeavyShot_03",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "phys_210",
+"cat": "phys",
+"tags": [
+"gun"
+],
+"file": "lab/sfx/phys/phys_210.mp3",
+"dur": 3.34,
+"name": "Laser Beam 1",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Sci-Fi Weapon Shots / lentikula",
+"origUrl": "https://lentikula.itch.io/sci-fi-weapon-shots-sfx-freecc0"
+},
+{
+"id": "phys_211",
+"cat": "phys",
+"tags": [
+"gun"
+],
+"file": "lab/sfx/phys/phys_211.mp3",
+"dur": 3.94,
+"name": "Laser Beam 2",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Sci-Fi Weapon Shots / lentikula",
+"origUrl": "https://lentikula.itch.io/sci-fi-weapon-shots-sfx-freecc0"
+},
+{
+"id": "phys_212",
+"cat": "phys",
+"tags": [
+"gun"
+],
+"file": "lab/sfx/phys/phys_212.mp3",
+"dur": 4.05,
+"name": "Laser Beam 3",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Sci-Fi Weapon Shots / lentikula",
+"origUrl": "https://lentikula.itch.io/sci-fi-weapon-shots-sfx-freecc0"
+},
+{
+"id": "phys_213",
+"cat": "phys",
+"tags": [
+"gun"
+],
+"file": "lab/sfx/phys/phys_213.mp3",
+"dur": 4.05,
+"name": "Laser Beam 4",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Sci-Fi Weapon Shots / lentikula",
+"origUrl": "https://lentikula.itch.io/sci-fi-weapon-shots-sfx-freecc0"
+},
+{
+"id": "phys_214",
+"cat": "phys",
+"tags": [
+"gun"
+],
+"file": "lab/sfx/phys/phys_214.mp3",
+"dur": 4.05,
+"name": "Laser Beam 5",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Sci-Fi Weapon Shots / lentikula",
+"origUrl": "https://lentikula.itch.io/sci-fi-weapon-shots-sfx-freecc0"
+},
+{
+"id": "phys_215",
+"cat": "phys",
+"tags": [
+"gun"
+],
+"file": "lab/sfx/phys/phys_215.mp3",
+"dur": 0.39,
+"name": "Laser Pistol 1",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Sci-Fi Weapon Shots / lentikula",
+"origUrl": "https://lentikula.itch.io/sci-fi-weapon-shots-sfx-freecc0"
+},
+{
+"id": "phys_216",
+"cat": "phys",
+"tags": [
+"gun"
+],
+"file": "lab/sfx/phys/phys_216.mp3",
+"dur": 0.68,
+"name": "Laser Pistol 2",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Sci-Fi Weapon Shots / lentikula",
+"origUrl": "https://lentikula.itch.io/sci-fi-weapon-shots-sfx-freecc0"
+},
+{
+"id": "phys_217",
+"cat": "phys",
+"tags": [
+"gun"
+],
+"file": "lab/sfx/phys/phys_217.mp3",
+"dur": 0.71,
+"name": "Laser Pistol 3",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Sci-Fi Weapon Shots / lentikula",
+"origUrl": "https://lentikula.itch.io/sci-fi-weapon-shots-sfx-freecc0"
+},
+{
+"id": "phys_218",
+"cat": "phys",
+"tags": [
+"gun"
+],
+"file": "lab/sfx/phys/phys_218.mp3",
+"dur": 0.6,
+"name": "Laser Pistol 4",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Sci-Fi Weapon Shots / lentikula",
+"origUrl": "https://lentikula.itch.io/sci-fi-weapon-shots-sfx-freecc0"
+},
+{
+"id": "phys_219",
+"cat": "phys",
+"tags": [
+"gun"
+],
+"file": "lab/sfx/phys/phys_219.mp3",
+"dur": 0.86,
+"name": "Laser Pistol 5",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Sci-Fi Weapon Shots / lentikula",
+"origUrl": "https://lentikula.itch.io/sci-fi-weapon-shots-sfx-freecc0"
+},
+{
+"id": "phys_220",
+"cat": "phys",
+"tags": [
+"gun"
+],
+"file": "lab/sfx/phys/phys_220.mp3",
+"dur": 1.44,
+"name": "Laser Rifle 1",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Sci-Fi Weapon Shots / lentikula",
+"origUrl": "https://lentikula.itch.io/sci-fi-weapon-shots-sfx-freecc0"
+},
+{
+"id": "phys_221",
+"cat": "phys",
+"tags": [
+"gun"
+],
+"file": "lab/sfx/phys/phys_221.mp3",
+"dur": 1.49,
+"name": "Laser Rifle 2",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Sci-Fi Weapon Shots / lentikula",
+"origUrl": "https://lentikula.itch.io/sci-fi-weapon-shots-sfx-freecc0"
+},
+{
+"id": "phys_222",
+"cat": "phys",
+"tags": [
+"gun"
+],
+"file": "lab/sfx/phys/phys_222.mp3",
+"dur": 1.23,
+"name": "Laser Rifle 3",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Sci-Fi Weapon Shots / lentikula",
+"origUrl": "https://lentikula.itch.io/sci-fi-weapon-shots-sfx-freecc0"
+},
+{
+"id": "phys_223",
+"cat": "phys",
+"tags": [
+"gun"
+],
+"file": "lab/sfx/phys/phys_223.mp3",
+"dur": 1.59,
+"name": "Laser Rifle 4",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Sci-Fi Weapon Shots / lentikula",
+"origUrl": "https://lentikula.itch.io/sci-fi-weapon-shots-sfx-freecc0"
+},
+{
+"id": "phys_224",
+"cat": "phys",
+"tags": [
+"gun"
+],
+"file": "lab/sfx/phys/phys_224.mp3",
+"dur": 1.38,
+"name": "Laser Rifle 5",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Sci-Fi Weapon Shots / lentikula",
+"origUrl": "https://lentikula.itch.io/sci-fi-weapon-shots-sfx-freecc0"
+},
+{
+"id": "phys_225",
+"cat": "phys",
+"tags": [
+"gun"
+],
+"file": "lab/sfx/phys/phys_225.mp3",
+"dur": 0.21,
+"name": "ShootShort",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "phys_226",
+"cat": "phys",
+"tags": [
+"gun"
+],
+"file": "lab/sfx/phys/phys_226.mp3",
+"dur": 0.52,
+"name": "Shoot_01",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "phys_227",
+"cat": "phys",
+"tags": [
+"gun"
+],
+"file": "lab/sfx/phys/phys_227.mp3",
+"dur": 0.52,
+"name": "Shoot_02",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "phys_228",
+"cat": "phys",
+"tags": [
+"gun"
+],
+"file": "lab/sfx/phys/phys_228.mp3",
+"dur": 0.52,
+"name": "Shoot_03",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "phys_229",
+"cat": "phys",
+"tags": [
+"gun"
+],
+"file": "lab/sfx/phys/phys_229.mp3",
+"dur": 0.6,
+"name": "Shoot_04",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "magic_230",
+"cat": "magic",
+"tags": [
+"thunder"
+],
+"file": "lab/sfx/magic/magic_230.mp3",
+"dur": 0.65,
+"name": "ZapLauncher_01",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "magic_231",
+"cat": "magic",
+"tags": [
+"thunder"
+],
+"file": "lab/sfx/magic/magic_231.mp3",
+"dur": 0.81,
+"name": "ZapLauncher_02",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "magic_232",
+"cat": "magic",
+"tags": [
+"thunder"
+],
+"file": "lab/sfx/magic/magic_232.mp3",
+"dur": 0.89,
+"name": "ZapLauncher_03",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "big_233",
+"cat": "big",
+"tags": [
+"impact"
+],
+"file": "lab/sfx/big/big_233.mp3",
+"dur": 0.42,
+"name": "BlastImpact_01",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "big_234",
+"cat": "big",
+"tags": [
+"impact"
+],
+"file": "lab/sfx/big/big_234.mp3",
+"dur": 0.5,
+"name": "BlastImpact_02",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "big_235",
+"cat": "big",
+"tags": [
+"impact"
+],
+"file": "lab/sfx/big/big_235.mp3",
+"dur": 0.42,
+"name": "BlastImpact_03",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "chain_236",
+"cat": "chain",
+"tags": [
+"glass"
+],
+"file": "lab/sfx/chain/chain_236.mp3",
+"dur": 0.24,
+"name": "BreakGlass_01",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "chain_237",
+"cat": "chain",
+"tags": [
+"glass"
+],
+"file": "lab/sfx/chain/chain_237.mp3",
+"dur": 0.26,
+"name": "BreakGlass_02",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "chain_238",
+"cat": "chain",
+"tags": [
+"glass"
+],
+"file": "lab/sfx/chain/chain_238.mp3",
+"dur": 0.24,
+"name": "BreakGlass_03",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "chain_239",
+"cat": "chain",
+"tags": [],
+"file": "lab/sfx/chain/chain_239.mp3",
+"dur": 0.13,
+"name": "Break_01",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "chain_240",
+"cat": "chain",
+"tags": [],
+"file": "lab/sfx/chain/chain_240.mp3",
+"dur": 0.18,
+"name": "Break_02",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "big_241",
+"cat": "big",
+"tags": [
+"ice",
+"thunder",
+"explosion"
+],
+"file": "lab/sfx/big/big_241.mp3",
+"dur": 1.38,
+"name": "ElectricExplosion",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "big_242",
+"cat": "big",
+"tags": [
+"gravity"
+],
+"file": "lab/sfx/big/big_242.mp3",
+"dur": 0.52,
+"name": "GravityBomb_01",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "big_243",
+"cat": "big",
+"tags": [
+"gravity"
+],
+"file": "lab/sfx/big/big_243.mp3",
+"dur": 0.52,
+"name": "GravityBomb_02",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "big_244",
+"cat": "big",
+"tags": [
+"gravity"
+],
+"file": "lab/sfx/big/big_244.mp3",
+"dur": 0.65,
+"name": "GravityBomb_03",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "big_245",
+"cat": "big",
+"tags": [
+"explosion"
+],
+"file": "lab/sfx/big/big_245.mp3",
+"dur": 3.97,
+"name": "Retro Explosion Long 02",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "200 Free SFX / Kronbits",
+"origUrl": "https://kronbits.itch.io/freesfx"
+},
+{
+"id": "big_246",
+"cat": "big",
+"tags": [
+"explosion"
+],
+"file": "lab/sfx/big/big_246.mp3",
+"dur": 0.91,
+"name": "Retro Explosion Short 01",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "200 Free SFX / Kronbits",
+"origUrl": "https://kronbits.itch.io/freesfx"
+},
+{
+"id": "big_247",
+"cat": "big",
+"tags": [
+"explosion"
+],
+"file": "lab/sfx/big/big_247.mp3",
+"dur": 0.94,
+"name": "Retro Explosion Short 15",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "200 Free SFX / Kronbits",
+"origUrl": "https://kronbits.itch.io/freesfx"
+},
+{
+"id": "big_248",
+"cat": "big",
+"tags": [
+"explosion"
+],
+"file": "lab/sfx/big/big_248.mp3",
+"dur": 2.98,
+"name": "Retro Explosion Swoshes 04",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "200 Free SFX / Kronbits",
+"origUrl": "https://kronbits.itch.io/freesfx"
+},
+{
+"id": "big_249",
+"cat": "big",
+"tags": [
+"explosion"
+],
+"file": "lab/sfx/big/big_249.mp3",
+"dur": 0.78,
+"name": "explosion_crunch_000",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Sci-fi Sounds / Kenney",
+"origUrl": "https://kenney.nl/assets/sci-fi-sounds"
+},
+{
+"id": "big_250",
+"cat": "big",
+"tags": [
+"explosion"
+],
+"file": "lab/sfx/big/big_250.mp3",
+"dur": 1.38,
+"name": "explosion_crunch_001",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Sci-fi Sounds / Kenney",
+"origUrl": "https://kenney.nl/assets/sci-fi-sounds"
+},
+{
+"id": "big_251",
+"cat": "big",
+"tags": [
+"explosion"
+],
+"file": "lab/sfx/big/big_251.mp3",
+"dur": 1.23,
+"name": "explosion_crunch_002",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Sci-fi Sounds / Kenney",
+"origUrl": "https://kenney.nl/assets/sci-fi-sounds"
+},
+{
+"id": "big_252",
+"cat": "big",
+"tags": [
+"explosion"
+],
+"file": "lab/sfx/big/big_252.mp3",
+"dur": 1.59,
+"name": "explosion_crunch_003",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Sci-fi Sounds / Kenney",
+"origUrl": "https://kenney.nl/assets/sci-fi-sounds"
+},
+{
+"id": "big_253",
+"cat": "big",
+"tags": [
+"explosion"
+],
+"file": "lab/sfx/big/big_253.mp3",
+"dur": 1.99,
+"name": "explosion_crunch_004",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Sci-fi Sounds / Kenney",
+"origUrl": "https://kenney.nl/assets/sci-fi-sounds"
+},
+{
+"id": "big_254",
+"cat": "big",
+"tags": [
+"explosion"
+],
+"file": "lab/sfx/big/big_254.mp3",
+"dur": 2.01,
+"name": "low_frequency_explosion_000",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Sci-fi Sounds / Kenney",
+"origUrl": "https://kenney.nl/assets/sci-fi-sounds"
+},
+{
+"id": "big_255",
+"cat": "big",
+"tags": [
+"explosion"
+],
+"file": "lab/sfx/big/big_255.mp3",
+"dur": 1.02,
+"name": "low_frequency_explosion_001",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Sci-fi Sounds / Kenney",
+"origUrl": "https://kenney.nl/assets/sci-fi-sounds"
+},
+{
+"id": "phys_256",
+"cat": "phys",
+"tags": [
+"impact"
+],
+"file": "lab/sfx/phys/phys_256.mp3",
+"dur": 0.21,
+"name": "Impact_01",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "phys_257",
+"cat": "phys",
+"tags": [
+"impact"
+],
+"file": "lab/sfx/phys/phys_257.mp3",
+"dur": 0.18,
+"name": "Impact_02",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "phys_258",
+"cat": "phys",
+"tags": [
+"impact"
+],
+"file": "lab/sfx/phys/phys_258.mp3",
+"dur": 1.1,
+"name": "Retro Impact 20",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "200 Free SFX / Kronbits",
+"origUrl": "https://kronbits.itch.io/freesfx"
+},
+{
+"id": "phys_259",
+"cat": "phys",
+"tags": [
+"impact"
+],
+"file": "lab/sfx/phys/phys_259.mp3",
+"dur": 0.18,
+"name": "SmallImpact_01",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "phys_260",
+"cat": "phys",
+"tags": [
+"impact"
+],
+"file": "lab/sfx/phys/phys_260.mp3",
+"dur": 0.13,
+"name": "SmallImpact_02",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "phys_261",
+"cat": "phys",
+"tags": [
+"impact"
+],
+"file": "lab/sfx/phys/phys_261.mp3",
+"dur": 0.18,
+"name": "SmallImpact_03",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "phys_262",
+"cat": "phys",
+"tags": [
+"blade"
+],
+"file": "lab/sfx/phys/phys_262.mp3",
+"dur": 0.21,
+"name": "draw_knife1",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "RPG Audio / Kenney",
+"origUrl": "https://kenney.nl/assets/rpg-audio"
+},
+{
+"id": "phys_263",
+"cat": "phys",
+"tags": [
+"blade"
+],
+"file": "lab/sfx/phys/phys_263.mp3",
+"dur": 0.34,
+"name": "draw_knife2",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "RPG Audio / Kenney",
+"origUrl": "https://kenney.nl/assets/rpg-audio"
+},
+{
+"id": "phys_264",
+"cat": "phys",
+"tags": [
+"blade"
+],
+"file": "lab/sfx/phys/phys_264.mp3",
+"dur": 0.26,
+"name": "draw_knife3",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "RPG Audio / Kenney",
+"origUrl": "https://kenney.nl/assets/rpg-audio"
+},
+{
+"id": "phys_265",
+"cat": "phys",
+"tags": [
+"blunt",
+"impact"
+],
+"file": "lab/sfx/phys/phys_265.mp3",
+"dur": 0.47,
+"name": "impact_punch_heavy_000",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Impact Sounds / Kenney",
+"origUrl": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "phys_266",
+"cat": "phys",
+"tags": [
+"blunt",
+"impact"
+],
+"file": "lab/sfx/phys/phys_266.mp3",
+"dur": 0.39,
+"name": "impact_punch_heavy_001",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Impact Sounds / Kenney",
+"origUrl": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "phys_267",
+"cat": "phys",
+"tags": [
+"blunt",
+"impact"
+],
+"file": "lab/sfx/phys/phys_267.mp3",
+"dur": 0.37,
+"name": "impact_punch_heavy_002",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Impact Sounds / Kenney",
+"origUrl": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "phys_268",
+"cat": "phys",
+"tags": [
+"blunt",
+"impact"
+],
+"file": "lab/sfx/phys/phys_268.mp3",
+"dur": 0.37,
+"name": "impact_punch_heavy_003",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Impact Sounds / Kenney",
+"origUrl": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "phys_269",
+"cat": "phys",
+"tags": [
+"blunt",
+"impact"
+],
+"file": "lab/sfx/phys/phys_269.mp3",
+"dur": 0.39,
+"name": "impact_punch_heavy_004",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Impact Sounds / Kenney",
+"origUrl": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "phys_270",
+"cat": "phys",
+"tags": [
+"blunt",
+"impact"
+],
+"file": "lab/sfx/phys/phys_270.mp3",
+"dur": 0.26,
+"name": "impact_punch_medium_000",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Impact Sounds / Kenney",
+"origUrl": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "phys_271",
+"cat": "phys",
+"tags": [
+"blunt",
+"impact"
+],
+"file": "lab/sfx/phys/phys_271.mp3",
+"dur": 0.26,
+"name": "impact_punch_medium_001",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Impact Sounds / Kenney",
+"origUrl": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "phys_272",
+"cat": "phys",
+"tags": [
+"blunt",
+"impact"
+],
+"file": "lab/sfx/phys/phys_272.mp3",
+"dur": 0.31,
+"name": "impact_punch_medium_002",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Impact Sounds / Kenney",
+"origUrl": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "phys_273",
+"cat": "phys",
+"tags": [
+"blunt",
+"impact"
+],
+"file": "lab/sfx/phys/phys_273.mp3",
+"dur": 0.29,
+"name": "impact_punch_medium_003",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Impact Sounds / Kenney",
+"origUrl": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "phys_274",
+"cat": "phys",
+"tags": [
+"blunt",
+"impact"
+],
+"file": "lab/sfx/phys/phys_274.mp3",
+"dur": 0.31,
+"name": "impact_punch_medium_004",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Impact Sounds / Kenney",
+"origUrl": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "phys_275",
+"cat": "phys",
+"tags": [
+"ice",
+"blade"
+],
+"file": "lab/sfx/phys/phys_275.mp3",
+"dur": 0.44,
+"name": "knife_slice2",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "RPG Audio / Kenney",
+"origUrl": "https://kenney.nl/assets/rpg-audio"
+},
+{
+"id": "phys_276",
+"cat": "phys",
+"tags": [
+"ice",
+"blade"
+],
+"file": "lab/sfx/phys/phys_276.mp3",
+"dur": 0.37,
+"name": "knife_slice",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "RPG Audio / Kenney",
+"origUrl": "https://kenney.nl/assets/rpg-audio"
+},
+{
+"id": "phys_277",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/phys_277.mp3",
+"dur": 0.52,
+"name": "slime_000",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Sci-fi Sounds / Kenney",
+"origUrl": "https://kenney.nl/assets/sci-fi-sounds"
+},
+{
+"id": "phys_278",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/phys_278.mp3",
+"dur": 4.05,
+"name": "slime_001",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Sci-fi Sounds / Kenney",
+"origUrl": "https://kenney.nl/assets/sci-fi-sounds"
+},
+{
+"id": "big_279",
+"cat": "big",
+"tags": [
+"thunder"
+],
+"file": "lab/sfx/big/big_279.mp3",
+"dur": 1.02,
+"name": "EMP_01",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "big_280",
+"cat": "big",
+"tags": [
+"thunder"
+],
+"file": "lab/sfx/big/big_280.mp3",
+"dur": 0.99,
+"name": "EMP_02",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "big_281",
+"cat": "big",
+"tags": [
+"thunder"
+],
+"file": "lab/sfx/big/big_281.mp3",
+"dur": 0.94,
+"name": "EMP_03",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "magic_282",
+"cat": "magic",
+"tags": [
+"earth",
+"impact"
+],
+"file": "lab/sfx/magic/magic_282.mp3",
+"dur": 1.52,
+"name": "Earth Spell Impact 1",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Druid Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/druid-spell-impacts"
+},
+{
+"id": "magic_283",
+"cat": "magic",
+"tags": [
+"earth",
+"impact"
+],
+"file": "lab/sfx/magic/magic_283.mp3",
+"dur": 1.18,
+"name": "Earth Spell Impact 2",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Druid Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/druid-spell-impacts"
+},
+{
+"id": "magic_284",
+"cat": "magic",
+"tags": [
+"earth",
+"impact"
+],
+"file": "lab/sfx/magic/magic_284.mp3",
+"dur": 1.65,
+"name": "Earth Spell Impact 3",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Druid Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/druid-spell-impacts"
+},
+{
+"id": "magic_285",
+"cat": "magic",
+"tags": [
+"earth",
+"impact"
+],
+"file": "lab/sfx/magic/magic_285.mp3",
+"dur": 1.57,
+"name": "Earth Spell Impact 4",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Druid Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/druid-spell-impacts"
+},
+{
+"id": "magic_286",
+"cat": "magic",
+"tags": [
+"earth",
+"impact"
+],
+"file": "lab/sfx/magic/magic_286.mp3",
+"dur": 1.85,
+"name": "Earth Spell Impact 5",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Druid Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/druid-spell-impacts"
+},
+{
+"id": "magic_287",
+"cat": "magic",
+"tags": [
+"thunder"
+],
+"file": "lab/sfx/magic/magic_287.mp3",
+"dur": 0.26,
+"name": "ElectroZap",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "magic_288",
+"cat": "magic",
+"tags": [
+"thunder"
+],
+"file": "lab/sfx/magic/magic_288.mp3",
+"dur": 0.26,
+"name": "EnergyZap",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "magic_289",
+"cat": "magic",
+"tags": [
+"fire",
+"impact"
+],
+"file": "lab/sfx/magic/magic_289.mp3",
+"dur": 1.7,
+"name": "Fire Spell Impact 1",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Basic Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/freecc0-basic-spell-impacts-sfx"
+},
+{
+"id": "magic_290",
+"cat": "magic",
+"tags": [
+"fire",
+"impact"
+],
+"file": "lab/sfx/magic/magic_290.mp3",
+"dur": 2.56,
+"name": "Fire Spell Impact 2",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Basic Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/freecc0-basic-spell-impacts-sfx"
+},
+{
+"id": "magic_291",
+"cat": "magic",
+"tags": [
+"fire",
+"impact"
+],
+"file": "lab/sfx/magic/magic_291.mp3",
+"dur": 1.91,
+"name": "Fire Spell Impact 3",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Basic Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/freecc0-basic-spell-impacts-sfx"
+},
+{
+"id": "magic_292",
+"cat": "magic",
+"tags": [
+"fire",
+"impact"
+],
+"file": "lab/sfx/magic/magic_292.mp3",
+"dur": 1.44,
+"name": "Fire Spell Impact 4",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Basic Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/freecc0-basic-spell-impacts-sfx"
+},
+{
+"id": "magic_293",
+"cat": "magic",
+"tags": [
+"fire",
+"impact"
+],
+"file": "lab/sfx/magic/magic_293.mp3",
+"dur": 1.57,
+"name": "Fire Spell Impact 5",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Basic Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/freecc0-basic-spell-impacts-sfx"
+},
+{
+"id": "support_294",
+"cat": "support",
+"tags": [
+"heal",
+"impact"
+],
+"file": "lab/sfx/support/support_294.mp3",
+"dur": 0.84,
+"name": "Healing Spell Impact 10",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Healing Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/healing-spell-impacts"
+},
+{
+"id": "support_295",
+"cat": "support",
+"tags": [
+"heal",
+"impact"
+],
+"file": "lab/sfx/support/support_295.mp3",
+"dur": 2.46,
+"name": "Healing Spell Impact 11",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Healing Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/healing-spell-impacts"
+},
+{
+"id": "support_296",
+"cat": "support",
+"tags": [
+"heal",
+"impact"
+],
+"file": "lab/sfx/support/support_296.mp3",
+"dur": 1.25,
+"name": "Healing Spell Impact 12",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Healing Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/healing-spell-impacts"
+},
+{
+"id": "support_297",
+"cat": "support",
+"tags": [
+"heal",
+"impact"
+],
+"file": "lab/sfx/support/support_297.mp3",
+"dur": 1.38,
+"name": "Healing Spell Impact 13",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Healing Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/healing-spell-impacts"
+},
+{
+"id": "support_298",
+"cat": "support",
+"tags": [
+"heal",
+"impact"
+],
+"file": "lab/sfx/support/support_298.mp3",
+"dur": 1.46,
+"name": "Healing Spell Impact 14",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Healing Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/healing-spell-impacts"
+},
+{
+"id": "support_299",
+"cat": "support",
+"tags": [
+"heal",
+"impact"
+],
+"file": "lab/sfx/support/support_299.mp3",
+"dur": 1.18,
+"name": "Healing Spell Impact 15",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Healing Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/healing-spell-impacts"
+},
+{
+"id": "support_300",
+"cat": "support",
+"tags": [
+"heal",
+"impact"
+],
+"file": "lab/sfx/support/support_300.mp3",
+"dur": 1.75,
+"name": "Healing Spell Impact 1",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Healing Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/healing-spell-impacts"
+},
+{
+"id": "support_301",
+"cat": "support",
+"tags": [
+"heal",
+"impact"
+],
+"file": "lab/sfx/support/support_301.mp3",
+"dur": 1.54,
+"name": "Healing Spell Impact 2",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Healing Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/healing-spell-impacts"
+},
+{
+"id": "support_302",
+"cat": "support",
+"tags": [
+"heal",
+"impact"
+],
+"file": "lab/sfx/support/support_302.mp3",
+"dur": 1.65,
+"name": "Healing Spell Impact 3",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Healing Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/healing-spell-impacts"
+},
+{
+"id": "support_303",
+"cat": "support",
+"tags": [
+"heal",
+"impact"
+],
+"file": "lab/sfx/support/support_303.mp3",
+"dur": 1.1,
+"name": "Healing Spell Impact 4",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Healing Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/healing-spell-impacts"
+},
+{
+"id": "support_304",
+"cat": "support",
+"tags": [
+"heal",
+"impact"
+],
+"file": "lab/sfx/support/support_304.mp3",
+"dur": 1.65,
+"name": "Healing Spell Impact 5",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Healing Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/healing-spell-impacts"
+},
+{
+"id": "support_305",
+"cat": "support",
+"tags": [
+"heal",
+"impact"
+],
+"file": "lab/sfx/support/support_305.mp3",
+"dur": 1.96,
+"name": "Healing Spell Impact 6",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Healing Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/healing-spell-impacts"
+},
+{
+"id": "support_306",
+"cat": "support",
+"tags": [
+"heal",
+"impact"
+],
+"file": "lab/sfx/support/support_306.mp3",
+"dur": 1.36,
+"name": "Healing Spell Impact 7",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Healing Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/healing-spell-impacts"
+},
+{
+"id": "support_307",
+"cat": "support",
+"tags": [
+"heal",
+"impact"
+],
+"file": "lab/sfx/support/support_307.mp3",
+"dur": 1.07,
+"name": "Healing Spell Impact 9",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Healing Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/healing-spell-impacts"
+},
+{
+"id": "support_308",
+"cat": "support",
+"tags": [
+"heal",
+"impact"
+],
+"file": "lab/sfx/support/support_308.mp3",
+"dur": 1.33,
+"name": "Healing Spell impact 8",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Healing Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/healing-spell-impacts"
+},
+{
+"id": "magic_309",
+"cat": "magic",
+"tags": [
+"thunder"
+],
+"file": "lab/sfx/magic/magic_309.mp3",
+"dur": 0.55,
+"name": "HeavyZap",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "magic_310",
+"cat": "magic",
+"tags": [
+"ice",
+"impact"
+],
+"file": "lab/sfx/magic/magic_310.mp3",
+"dur": 1.88,
+"name": "Ice Spell Impact 1",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Basic Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/freecc0-basic-spell-impacts-sfx"
+},
+{
+"id": "magic_311",
+"cat": "magic",
+"tags": [
+"ice",
+"impact"
+],
+"file": "lab/sfx/magic/magic_311.mp3",
+"dur": 2.19,
+"name": "Ice Spell Impact 2",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Basic Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/freecc0-basic-spell-impacts-sfx"
+},
+{
+"id": "magic_312",
+"cat": "magic",
+"tags": [
+"ice",
+"impact"
+],
+"file": "lab/sfx/magic/magic_312.mp3",
+"dur": 1.7,
+"name": "Ice Spell Impact 3",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Basic Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/freecc0-basic-spell-impacts-sfx"
+},
+{
+"id": "magic_313",
+"cat": "magic",
+"tags": [
+"ice",
+"impact"
+],
+"file": "lab/sfx/magic/magic_313.mp3",
+"dur": 1.04,
+"name": "Ice Spell Impact 4",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Basic Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/freecc0-basic-spell-impacts-sfx"
+},
+{
+"id": "magic_314",
+"cat": "magic",
+"tags": [
+"ice",
+"impact"
+],
+"file": "lab/sfx/magic/magic_314.mp3",
+"dur": 1.04,
+"name": "Ice Spell Impact 5",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Basic Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/freecc0-basic-spell-impacts-sfx"
+},
+{
+"id": "magic_315",
+"cat": "magic",
+"tags": [
+"thunder",
+"impact"
+],
+"file": "lab/sfx/magic/magic_315.mp3",
+"dur": 2.9,
+"name": "Lightning Spell Impact 1",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Basic Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/freecc0-basic-spell-impacts-sfx"
+},
+{
+"id": "magic_316",
+"cat": "magic",
+"tags": [
+"thunder",
+"impact"
+],
+"file": "lab/sfx/magic/magic_316.mp3",
+"dur": 3.81,
+"name": "Lightning Spell Impact 2",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Basic Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/freecc0-basic-spell-impacts-sfx"
+},
+{
+"id": "magic_317",
+"cat": "magic",
+"tags": [
+"thunder",
+"impact"
+],
+"file": "lab/sfx/magic/magic_317.mp3",
+"dur": 3.27,
+"name": "Lightning Spell Impact 3",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Basic Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/freecc0-basic-spell-impacts-sfx"
+},
+{
+"id": "magic_318",
+"cat": "magic",
+"tags": [
+"thunder",
+"impact"
+],
+"file": "lab/sfx/magic/magic_318.mp3",
+"dur": 2.82,
+"name": "Lightning Spell Impact 4",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Basic Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/freecc0-basic-spell-impacts-sfx"
+},
+{
+"id": "magic_319",
+"cat": "magic",
+"tags": [
+"thunder",
+"impact"
+],
+"file": "lab/sfx/magic/magic_319.mp3",
+"dur": 3.55,
+"name": "Lightning Spell Impact 5",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Basic Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/freecc0-basic-spell-impacts-sfx"
+},
+{
+"id": "magic_320",
+"cat": "magic",
+"tags": [
+"nature",
+"impact"
+],
+"file": "lab/sfx/magic/magic_320.mp3",
+"dur": 1.67,
+"name": "Plant Spell Impact 1",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Druid Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/druid-spell-impacts"
+},
+{
+"id": "magic_321",
+"cat": "magic",
+"tags": [
+"nature",
+"impact"
+],
+"file": "lab/sfx/magic/magic_321.mp3",
+"dur": 1.83,
+"name": "Plant Spell Impact 2",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Druid Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/druid-spell-impacts"
+},
+{
+"id": "magic_322",
+"cat": "magic",
+"tags": [
+"nature",
+"impact"
+],
+"file": "lab/sfx/magic/magic_322.mp3",
+"dur": 1.91,
+"name": "Plant Spell Impact 3",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Druid Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/druid-spell-impacts"
+},
+{
+"id": "magic_323",
+"cat": "magic",
+"tags": [
+"nature",
+"impact"
+],
+"file": "lab/sfx/magic/magic_323.mp3",
+"dur": 2.82,
+"name": "Plant Spell Impact 4",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Druid Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/druid-spell-impacts"
+},
+{
+"id": "magic_324",
+"cat": "magic",
+"tags": [
+"nature",
+"impact"
+],
+"file": "lab/sfx/magic/magic_324.mp3",
+"dur": 1.75,
+"name": "Plant Spell Impact 5",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Druid Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/druid-spell-impacts"
+},
+{
+"id": "magic_325",
+"cat": "magic",
+"tags": [
+"thunder"
+],
+"file": "lab/sfx/magic/magic_325.mp3",
+"dur": 1.52,
+"name": "PowerZap_01",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "CoMiGo's Bleeps and Bloops / Cosmo Myzrail Gorynych",
+"origUrl": "https://comigo.itch.io/bleeps-n-bloops"
+},
+{
+"id": "support_326",
+"cat": "support",
+"tags": [],
+"file": "lab/sfx/support/support_326.mp3",
+"dur": 1.46,
+"name": "Retro Charge 07",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "200 Free SFX / Kronbits",
+"origUrl": "https://kronbits.itch.io/freesfx"
+},
+{
+"id": "support_327",
+"cat": "support",
+"tags": [],
+"file": "lab/sfx/support/support_327.mp3",
+"dur": 3.76,
+"name": "Retro Charge 13",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "200 Free SFX / Kronbits",
+"origUrl": "https://kronbits.itch.io/freesfx"
+},
+{
+"id": "support_328",
+"cat": "support",
+"tags": [
+"thunder"
+],
+"file": "lab/sfx/support/support_328.mp3",
+"dur": 2.87,
+"name": "Retro Charge Electric Off 07",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "200 Free SFX / Kronbits",
+"origUrl": "https://kronbits.itch.io/freesfx"
+},
+{
+"id": "support_329",
+"cat": "support",
+"tags": [
+"thunder"
+],
+"file": "lab/sfx/support/support_329.mp3",
+"dur": 3.63,
+"name": "Retro Charge Electric Off StereoUP 03",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "200 Free SFX / Kronbits",
+"origUrl": "https://kronbits.itch.io/freesfx"
+},
+{
+"id": "support_330",
+"cat": "support",
+"tags": [],
+"file": "lab/sfx/support/support_330.mp3",
+"dur": 1.12,
+"name": "Retro Charge Magic 11",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "200 Free SFX / Kronbits",
+"origUrl": "https://kronbits.itch.io/freesfx"
+},
+{
+"id": "support_331",
+"cat": "support",
+"tags": [],
+"file": "lab/sfx/support/support_331.mp3",
+"dur": 3.0,
+"name": "Retro Charge Off 11",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "200 Free SFX / Kronbits",
+"origUrl": "https://kronbits.itch.io/freesfx"
+},
+{
+"id": "support_332",
+"cat": "support",
+"tags": [],
+"file": "lab/sfx/support/support_332.mp3",
+"dur": 2.85,
+"name": "Retro Charge Off StereoUP 02",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "200 Free SFX / Kronbits",
+"origUrl": "https://kronbits.itch.io/freesfx"
+},
+{
+"id": "support_333",
+"cat": "support",
+"tags": [],
+"file": "lab/sfx/support/support_333.mp3",
+"dur": 2.43,
+"name": "Retro Charge Off StereoUP 05",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "200 Free SFX / Kronbits",
+"origUrl": "https://kronbits.itch.io/freesfx"
+},
+{
+"id": "support_334",
+"cat": "support",
+"tags": [],
+"file": "lab/sfx/support/support_334.mp3",
+"dur": 1.49,
+"name": "Retro Charge StereoUP 01",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "200 Free SFX / Kronbits",
+"origUrl": "https://kronbits.itch.io/freesfx"
+},
+{
+"id": "support_335",
+"cat": "support",
+"tags": [],
+"file": "lab/sfx/support/support_335.mp3",
+"dur": 1.38,
+"name": "Retro Charge StereoUP 12",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "200 Free SFX / Kronbits",
+"origUrl": "https://kronbits.itch.io/freesfx"
+},
+{
+"id": "magic_336",
+"cat": "magic",
+"tags": [
+"thunder"
+],
+"file": "lab/sfx/magic/magic_336.mp3",
+"dur": 3.66,
+"name": "Retro Electric 02",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "200 Free SFX / Kronbits",
+"origUrl": "https://kronbits.itch.io/freesfx"
+},
+{
+"id": "magic_337",
+"cat": "magic",
+"tags": [
+"thunder"
+],
+"file": "lab/sfx/magic/magic_337.mp3",
+"dur": 2.69,
+"name": "Retro Electric 21",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "200 Free SFX / Kronbits",
+"origUrl": "https://kronbits.itch.io/freesfx"
+},
+{
+"id": "magic_338",
+"cat": "magic",
+"tags": [
+"thunder"
+],
+"file": "lab/sfx/magic/magic_338.mp3",
+"dur": 3.94,
+"name": "Retro Electric 32",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "200 Free SFX / Kronbits",
+"origUrl": "https://kronbits.itch.io/freesfx"
+},
+{
+"id": "magic_339",
+"cat": "magic",
+"tags": [
+"thunder"
+],
+"file": "lab/sfx/magic/magic_339.mp3",
+"dur": 3.63,
+"name": "Retro Electric LoFi 01",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "200 Free SFX / Kronbits",
+"origUrl": "https://kronbits.itch.io/freesfx"
+},
+{
+"id": "magic_340",
+"cat": "magic",
+"tags": [
+"thunder"
+],
+"file": "lab/sfx/magic/magic_340.mp3",
+"dur": 4.05,
+"name": "Retro Electric Long 09",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "200 Free SFX / Kronbits",
+"origUrl": "https://kronbits.itch.io/freesfx"
+},
+{
+"id": "magic_341",
+"cat": "magic",
+"tags": [
+"thunder"
+],
+"file": "lab/sfx/magic/magic_341.mp3",
+"dur": 0.52,
+"name": "Retro Electric Short 03",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "200 Free SFX / Kronbits",
+"origUrl": "https://kronbits.itch.io/freesfx"
+},
+{
+"id": "magic_342",
+"cat": "magic",
+"tags": [
+"thunder"
+],
+"file": "lab/sfx/magic/magic_342.mp3",
+"dur": 0.78,
+"name": "Retro Electric Short 17",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "200 Free SFX / Kronbits",
+"origUrl": "https://kronbits.itch.io/freesfx"
+},
+{
+"id": "magic_343",
+"cat": "magic",
+"tags": [
+"thunder"
+],
+"file": "lab/sfx/magic/magic_343.mp3",
+"dur": 0.6,
+"name": "Retro Electric Sparks 01",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "200 Free SFX / Kronbits",
+"origUrl": "https://kronbits.itch.io/freesfx"
+},
+{
+"id": "magic_344",
+"cat": "magic",
+"tags": [
+"thunder"
+],
+"file": "lab/sfx/magic/magic_344.mp3",
+"dur": 0.73,
+"name": "Retro Electric Sparks 22",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "200 Free SFX / Kronbits",
+"origUrl": "https://kronbits.itch.io/freesfx"
+},
+{
+"id": "magic_345",
+"cat": "magic",
+"tags": [],
+"file": "lab/sfx/magic/magic_345.mp3",
+"dur": 1.59,
+"name": "Retro Electronic Burst 05",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "200 Free SFX / Kronbits",
+"origUrl": "https://kronbits.itch.io/freesfx"
+},
+{
+"id": "magic_346",
+"cat": "magic",
+"tags": [],
+"file": "lab/sfx/magic/magic_346.mp3",
+"dur": 2.48,
+"name": "Retro Electronic Burst StereoUP 04",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "200 Free SFX / Kronbits",
+"origUrl": "https://kronbits.itch.io/freesfx"
+},
+{
+"id": "magic_347",
+"cat": "magic",
+"tags": [
+"water",
+"impact"
+],
+"file": "lab/sfx/magic/magic_347.mp3",
+"dur": 1.75,
+"name": "Water Spell Impact 1",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Basic Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/freecc0-basic-spell-impacts-sfx"
+},
+{
+"id": "magic_348",
+"cat": "magic",
+"tags": [
+"water",
+"impact"
+],
+"file": "lab/sfx/magic/magic_348.mp3",
+"dur": 1.75,
+"name": "Water Spell Impact 2",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Basic Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/freecc0-basic-spell-impacts-sfx"
+},
+{
+"id": "magic_349",
+"cat": "magic",
+"tags": [
+"water",
+"impact"
+],
+"file": "lab/sfx/magic/magic_349.mp3",
+"dur": 1.93,
+"name": "Water Spell Impact 3",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Basic Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/freecc0-basic-spell-impacts-sfx"
+},
+{
+"id": "magic_350",
+"cat": "magic",
+"tags": [
+"water",
+"impact"
+],
+"file": "lab/sfx/magic/magic_350.mp3",
+"dur": 1.8,
+"name": "Water Spell Impact 4",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Basic Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/freecc0-basic-spell-impacts-sfx"
+},
+{
+"id": "magic_351",
+"cat": "magic",
+"tags": [
+"water",
+"impact"
+],
+"file": "lab/sfx/magic/magic_351.mp3",
+"dur": 1.88,
+"name": "Water Spell Impact 5",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Basic Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/freecc0-basic-spell-impacts-sfx"
+},
+{
+"id": "magic_352",
+"cat": "magic",
+"tags": [
+"wind",
+"impact"
+],
+"file": "lab/sfx/magic/magic_352.mp3",
+"dur": 2.56,
+"name": "Wind Spell Impact 1",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Druid Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/druid-spell-impacts"
+},
+{
+"id": "magic_353",
+"cat": "magic",
+"tags": [
+"wind",
+"impact"
+],
+"file": "lab/sfx/magic/magic_353.mp3",
+"dur": 2.25,
+"name": "Wind Spell Impact 2",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Druid Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/druid-spell-impacts"
+},
+{
+"id": "magic_354",
+"cat": "magic",
+"tags": [
+"wind",
+"impact"
+],
+"file": "lab/sfx/magic/magic_354.mp3",
+"dur": 2.27,
+"name": "Wind Spell Impact 3",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Druid Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/druid-spell-impacts"
+},
+{
+"id": "magic_355",
+"cat": "magic",
+"tags": [
+"wind",
+"impact"
+],
+"file": "lab/sfx/magic/magic_355.mp3",
+"dur": 2.53,
+"name": "Wind Spell Impact 4",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Druid Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/druid-spell-impacts"
+},
+{
+"id": "magic_356",
+"cat": "magic",
+"tags": [
+"wind",
+"impact"
+],
+"file": "lab/sfx/magic/magic_356.mp3",
+"dur": 1.52,
+"name": "Wind Spell Impact 5",
+"pack": "150-combat-sound-effects",
+"author": "untamedpixels",
+"page": "https://opengameart.org/content/150-combat-sound-effects",
+"license": "CC0 1.0",
+"orig": "Druid Spell Impacts / lentikula",
+"origUrl": "https://lentikula.itch.io/druid-spell-impacts"
+},
+{
+"id": "amb_357",
+"cat": "amb",
+"tags": [],
+"file": "lab/sfx/amb/amb_357.mp3",
+"dur": 3.03,
+"name": "qubodup-PowerDrain",
+"pack": "energy-drain",
+"author": "qubodup",
+"page": "https://opengameart.org/content/energy-drain",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "big_358",
+"cat": "big",
+"tags": [
+"earth"
+],
+"file": "lab/sfx/big/big_358.mp3",
+"dur": 1.83,
+"name": "Earth Element Magic Spell_3",
+"pack": "earth-element-magic-spell",
+"author": "qubodup",
+"page": "https://opengameart.org/content/earth-element-magic-spell",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "big_359",
+"cat": "big",
+"tags": [
+"earth"
+],
+"file": "lab/sfx/big/big_359.mp3",
+"dur": 1.83,
+"name": "Earth Element Magic Spell_4",
+"pack": "earth-element-magic-spell",
+"author": "qubodup",
+"page": "https://opengameart.org/content/earth-element-magic-spell",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "support_360",
+"cat": "support",
+"tags": [
+"heal"
+],
+"file": "lab/sfx/support/support_360.mp3",
+"dur": 0.78,
+"name": "Cure1",
+"pack": "cure-magic",
+"author": "someoneman",
+"page": "https://opengameart.org/content/cure-magic",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "support_361",
+"cat": "support",
+"tags": [
+"heal"
+],
+"file": "lab/sfx/support/support_361.mp3",
+"dur": 0.89,
+"name": "Cure2",
+"pack": "cure-magic",
+"author": "someoneman",
+"page": "https://opengameart.org/content/cure-magic",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "support_362",
+"cat": "support",
+"tags": [
+"heal"
+],
+"file": "lab/sfx/support/support_362.mp3",
+"dur": 0.81,
+"name": "Cure3",
+"pack": "cure-magic",
+"author": "someoneman",
+"page": "https://opengameart.org/content/cure-magic",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "support_363",
+"cat": "support",
+"tags": [
+"heal"
+],
+"file": "lab/sfx/support/support_363.mp3",
+"dur": 0.84,
+"name": "Cure4",
+"pack": "cure-magic",
+"author": "someoneman",
+"page": "https://opengameart.org/content/cure-magic",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "support_364",
+"cat": "support",
+"tags": [
+"heal"
+],
+"file": "lab/sfx/support/support_364.mp3",
+"dur": 1.04,
+"name": "Cure5",
+"pack": "cure-magic",
+"author": "someoneman",
+"page": "https://opengameart.org/content/cure-magic",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "support_365",
+"cat": "support",
+"tags": [
+"heal"
+],
+"file": "lab/sfx/support/support_365.mp3",
+"dur": 1.1,
+"name": "Cure6",
+"pack": "cure-magic",
+"author": "someoneman",
+"page": "https://opengameart.org/content/cure-magic",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "support_366",
+"cat": "support",
+"tags": [
+"heal"
+],
+"file": "lab/sfx/support/support_366.mp3",
+"dur": 1.23,
+"name": "Cure7",
+"pack": "cure-magic",
+"author": "someoneman",
+"page": "https://opengameart.org/content/cure-magic",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "support_367",
+"cat": "support",
+"tags": [
+"heal"
+],
+"file": "lab/sfx/support/support_367.mp3",
+"dur": 0.78,
+"name": "Cure8",
+"pack": "cure-magic",
+"author": "someoneman",
+"page": "https://opengameart.org/content/cure-magic",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_368",
+"cat": "phys",
+"tags": [
+"blade"
+],
+"file": "lab/sfx/phys/phys_368.mp3",
+"dur": 0.21,
+"name": "blade_01",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_369",
+"cat": "phys",
+"tags": [
+"blade"
+],
+"file": "lab/sfx/phys/phys_369.mp3",
+"dur": 0.29,
+"name": "blade_02",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_370",
+"cat": "phys",
+"tags": [
+"blade"
+],
+"file": "lab/sfx/phys/phys_370.mp3",
+"dur": 0.26,
+"name": "blade_03",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_371",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_371.mp3",
+"dur": 0.6,
+"name": "book_01",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_372",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_372.mp3",
+"dur": 0.68,
+"name": "book_02",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_373",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_373.mp3",
+"dur": 1.04,
+"name": "book_03",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_374",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_374.mp3",
+"dur": 0.97,
+"name": "book_04",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "chain_375",
+"cat": "chain",
+"tags": [
+"chain"
+],
+"file": "lab/sfx/chain/chain_375.mp3",
+"dur": 0.42,
+"name": "chain_01",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "chain_376",
+"cat": "chain",
+"tags": [
+"chain"
+],
+"file": "lab/sfx/chain/chain_376.mp3",
+"dur": 0.37,
+"name": "chain_02",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "chain_377",
+"cat": "chain",
+"tags": [
+"chain"
+],
+"file": "lab/sfx/chain/chain_377.mp3",
+"dur": 0.71,
+"name": "chain_03",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_378",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_378.mp3",
+"dur": 0.73,
+"name": "creature_die_01",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_379",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_379.mp3",
+"dur": 0.47,
+"name": "creature_hurt_01",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_380",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_380.mp3",
+"dur": 0.42,
+"name": "creature_hurt_02",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_389",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_389.mp3",
+"dur": 0.16,
+"name": "creature_monster_01",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_390",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_390.mp3",
+"dur": 0.13,
+"name": "creature_monster_02",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_391",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_391.mp3",
+"dur": 0.78,
+"name": "creature_monster_03",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_392",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_392.mp3",
+"dur": 0.6,
+"name": "creature_monster_04",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_393",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_393.mp3",
+"dur": 0.57,
+"name": "creature_roar_01",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_394",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_394.mp3",
+"dur": 0.89,
+"name": "creature_roar_02",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_395",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_395.mp3",
+"dur": 0.86,
+"name": "creature_roar_03",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_396",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_396.mp3",
+"dur": 0.52,
+"name": "creature_slime_01",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_397",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_397.mp3",
+"dur": 0.44,
+"name": "creature_slime_02",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_398",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_398.mp3",
+"dur": 0.37,
+"name": "creature_slime_03",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "foe_399",
+"cat": "foe",
+"tags": [],
+"file": "lab/sfx/foe/foe_399.mp3",
+"dur": 0.47,
+"name": "creature_slime_04",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_400",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_400.mp3",
+"dur": 0.37,
+"name": "item_coins_01",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_401",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_401.mp3",
+"dur": 0.57,
+"name": "item_coins_02",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_402",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_402.mp3",
+"dur": 0.47,
+"name": "item_coins_03",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "ui_403",
+"cat": "ui",
+"tags": [],
+"file": "lab/sfx/ui/ui_403.mp3",
+"dur": 1.52,
+"name": "item_coins_04",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "summon_404",
+"cat": "summon",
+"tags": [],
+"file": "lab/sfx/summon/summon_404.mp3",
+"dur": 0.24,
+"name": "item_gem_01",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "summon_405",
+"cat": "summon",
+"tags": [],
+"file": "lab/sfx/summon/summon_405.mp3",
+"dur": 0.1,
+"name": "item_gem_02",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "summon_406",
+"cat": "summon",
+"tags": [],
+"file": "lab/sfx/summon/summon_406.mp3",
+"dur": 0.16,
+"name": "item_gem_03",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "summon_407",
+"cat": "summon",
+"tags": [],
+"file": "lab/sfx/summon/summon_407.mp3",
+"dur": 0.55,
+"name": "item_gem_04",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "chain_414",
+"cat": "chain",
+"tags": [],
+"file": "lab/sfx/chain/chain_414.mp3",
+"dur": 0.39,
+"name": "item_stone_01",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "chain_415",
+"cat": "chain",
+"tags": [],
+"file": "lab/sfx/chain/chain_415.mp3",
+"dur": 0.16,
+"name": "item_stone_02",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "chain_416",
+"cat": "chain",
+"tags": [],
+"file": "lab/sfx/chain/chain_416.mp3",
+"dur": 0.34,
+"name": "item_stone_03",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "chain_417",
+"cat": "chain",
+"tags": [],
+"file": "lab/sfx/chain/chain_417.mp3",
+"dur": 0.24,
+"name": "item_stone_04",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "chain_418",
+"cat": "chain",
+"tags": [],
+"file": "lab/sfx/chain/chain_418.mp3",
+"dur": 0.34,
+"name": "lock_01",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "chain_419",
+"cat": "chain",
+"tags": [],
+"file": "lab/sfx/chain/chain_419.mp3",
+"dur": 0.16,
+"name": "lock_02",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "chain_420",
+"cat": "chain",
+"tags": [],
+"file": "lab/sfx/chain/chain_420.mp3",
+"dur": 0.26,
+"name": "lock_03",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_421",
+"cat": "phys",
+"tags": [
+"metal"
+],
+"file": "lab/sfx/phys/phys_421.mp3",
+"dur": 0.44,
+"name": "metal_01",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_422",
+"cat": "phys",
+"tags": [
+"metal"
+],
+"file": "lab/sfx/phys/phys_422.mp3",
+"dur": 0.52,
+"name": "metal_02",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "phys_423",
+"cat": "phys",
+"tags": [
+"metal"
+],
+"file": "lab/sfx/phys/phys_423.mp3",
+"dur": 0.34,
+"name": "metal_03",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_427",
+"cat": "magic",
+"tags": [],
+"file": "lab/sfx/magic/magic_427.mp3",
+"dur": 0.55,
+"name": "spell_01",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_428",
+"cat": "magic",
+"tags": [],
+"file": "lab/sfx/magic/magic_428.mp3",
+"dur": 0.42,
+"name": "spell_02",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_429",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_429.mp3",
+"dur": 0.68,
+"name": "spell_fire_01",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_430",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_430.mp3",
+"dur": 0.57,
+"name": "spell_fire_02",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_431",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_431.mp3",
+"dur": 1.36,
+"name": "spell_fire_03",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_432",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_432.mp3",
+"dur": 0.94,
+"name": "spell_fire_04",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_433",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_433.mp3",
+"dur": 0.91,
+"name": "spell_fire_05",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_434",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_434.mp3",
+"dur": 0.78,
+"name": "spell_fire_06",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "magic_435",
+"cat": "magic",
+"tags": [
+"fire"
+],
+"file": "lab/sfx/magic/magic_435.mp3",
+"dur": 0.44,
+"name": "spell_fire_07",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "chain_436",
+"cat": "chain",
+"tags": [],
+"file": "lab/sfx/chain/chain_436.mp3",
+"dur": 0.44,
+"name": "stones_01",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "chain_437",
+"cat": "chain",
+"tags": [],
+"file": "lab/sfx/chain/chain_437.mp3",
+"dur": 0.57,
+"name": "stones_02",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "chain_438",
+"cat": "chain",
+"tags": [],
+"file": "lab/sfx/chain/chain_438.mp3",
+"dur": 0.6,
+"name": "stones_03",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "chain_439",
+"cat": "chain",
+"tags": [],
+"file": "lab/sfx/chain/chain_439.mp3",
+"dur": 0.24,
+"name": "stones_04",
+"pack": "80-cc0-rpg-sfx",
+"author": "rubberduck",
+"page": "https://opengameart.org/content/80-cc0-rpg-sfx",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "amb_440",
+"cat": "amb",
+"tags": [],
+"file": "lab/sfx/amb/amb_440.mp3",
+"dur": 20.04,
+"name": "rain-thunder",
+"pack": "rain-long-thunder",
+"author": "wuxiascrub",
+"page": "https://opengameart.org/content/rain-long-thunder",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+},
+{
+"id": "amb_441",
+"cat": "amb",
+"tags": [
+"dark"
+],
+"file": "lab/sfx/amb/amb_441.mp3",
+"dur": 20.04,
+"name": "dark_ambient_drone",
+"pack": "dark-ambient-drone",
+"author": "tsorthan-grove",
+"page": "https://opengameart.org/content/dark-ambient-drone",
+"license": "CC0 1.0",
+"orig": null,
+"origUrl": null
+}
+]
