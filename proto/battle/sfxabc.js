@@ -9,7 +9,7 @@ const ABC = (() => {
   const DIR = 'proto/battle/sfx/', FILES = ['link_clink', 'link_clink2', 'link_winch', 'link_metal', 'link_bing', 'brk_rock', 'brk_thud', 'brk_metal', 'brk_shard',
     'burst_bong', 'burst_swell', 'burst_thud', 'ult_rock', 'boss_chain', 'boss_bong'];
   let ac = null, out = null; const buf = {}, KEY = 'eg_proto_sfx';
-  const pick = (() => { try { return Object.assign({ link: 'B', brk: 'B', burst: 'B', ult: 'B', boss: 'B' }, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { return { link: 'B', brk: 'B', burst: 'B', ult: 'B', boss: 'B' }; } })();
+  const pick = (() => { try { return Object.assign({ link: 'C', brk: 'A', burst: 'B', ult: 'A', boss: 'B' }, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { return { link: 'C', brk: 'A', burst: 'B', ult: 'A', boss: 'B' }; } })();
   function init() {
     if (typeof SFX !== 'undefined' && SFX.init) try { SFX.init(); } catch (e) {}
     if (ac) { if (ac.state === 'suspended') ac.resume(); return; }

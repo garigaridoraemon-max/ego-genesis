@@ -23,6 +23,12 @@ Object.assign(G, store.get('eg_proto_setup', {}));
 const byId = id => CHARS.find(c => c.id === id);
 G.team = (G.team || []).filter(byId).slice(0, 3); if (G.team.length < 3) G.team = ['001', '101', '037'];
 document.addEventListener('pointerdown', () => ABC.init(), { capture: true });
+// the game's skill effects (bfx*.js, skfx_map.js) call FX.flash / FX.shake: here they use this screen's own, gentler versions
+const FX = { flash(v = 1, c) { wash(c || '255,250,240', Math.min(0.22, v * 0.3), 420); }, shake(v = 14) { shake(v >= 14); }, lines: 0, ring() {} };
+new MutationObserver(() => { ['bfx', 'bspr'].forEach(id => { const c = document.getElementById(id); if (c && c.parentNode === document.body) { c.style.zIndex = 9; $('#v-battle').appendChild(c); } }); }).observe(document.body, { childList: true });
+BFX.init();
+const rowRect = side => (side === 'e' ? $('#foes') : $('#party')).getBoundingClientRect();
+const posOf = l => [...l].filter(m => elOf(m)).map(m => ctr(m, m.side === 'e' ? 0.42 : 0.35));
 
 // ===================== setup =====================
 const FLOORS = [[7, '通常', 'Normal'], [14, '通常', 'Normal'], [15, 'ボス', 'Boss'], [20, 'ボス', 'Boss'], [30, 'ボス', 'Boss']];
@@ -279,9 +285,18 @@ async function present(u, r) {
   else if (use.a === 'ult' || use.a === 'ult2') { o.kind = 'ult'; await ultCut(u, use.a === 'ult2'); }
   else if (use.a === 'bond') { o.kind = 'ult'; await bondCut(u, use.p); }
   else if (use.sk) { o.kind = 'sk'; const sk = use.sk; log(`${short(u)}「${L(sk.s.n)}」`, 1300);
-    el.classList.add(foe ? 'lunge' : 'cast'); SFX.cast(u.attr, foe && u.tag === 'boss'); const [x, y] = ctr(u); ring(x, y, C, 4, 500);
+    const TH = SKTH.sk(u, sk), TK = TH ? TH.key : u.attr, [sx, sy] = ctr(u, foe ? 0.42 : 0.35);
+    o.mode = /hit|pierce|cleave|aoe|burn|poison|rand|blood|nova|execute|gamble|drain|dream|stun|freeze|weak|silence|mark|blind|charm|judge|dispel|vanish|blaze|gale|flash|erode/.test(sk.k) ? 'spell' : 'support'; o.wide = /aoe|burn|freeze|nova|stunAll|gale|haste/.test(sk.k); o.hs = TH && TH.hs; o.fa = TK;
     if (foe && u.tag === 'boss') { $('#darken').classList.add('on'); await wait(450); $('#darken').classList.remove('on'); }
-    await wait(280); }
+    el.classList.add(foe ? 'lunge' : 'cast'); SFX.cast(TH ? TH.se : u.attr, false, TH); BFX.charge(sx, sy, TK, 26);
+    await wait(260);
+    const tgs = new Set(), als = new Set();
+    rest.forEach(e => { if (!e.u || e.self) return; if (e.u.side !== u.side && /dmg|stun|weak|mark|sil|blind|charm|exec|dot/.test(e.t)) tgs.add(e.u); else if (e.u.side === u.side && /heal|shield|buff|revive|cd|taunt|guard/.test(e.t)) als.add(e.u); });
+    if (!tgs.size && o.mode === 'spell') BT.alive(foe ? B.p : B.e).slice(0, 1).forEach(x => tgs.add(x));
+    if (!als.size && o.mode !== 'spell') als.add(u);
+    const cx = { c: [sx, sy], T: posOf(tgs), A: posOf(als), row: rowRect(foe ? 'p' : 'e'), mine: rowRect(u.side), el: TK, big: false, v: sk.v, thm: TH, sig: TH && TH.sig };
+    if (SKFX.has(sk.k)) { o.mode = 'custom'; const ms = SKFX.run(sk.k, cx); SIGFX.skill(u, u.sk.indexOf(sk), cx); await wait(Math.min(ms, 900)); }
+    else { SIGFX.skill(u, u.sk.indexOf(sk), cx); if (o.mode === 'spell' && !o.wide && cx.T[0]) { BFX.bolt(sx, sy, cx.T[0][0], cx.T[0][1], TK); await wait(200); } else await wait(160); } }
   await hits(u, rest, o);
   el.classList.remove('lunge', 'cast'); if (foe) { el.classList.add('back'); setTimeout(() => el.classList.remove('back'), 400); }
   if (!foe && r.tg) await chainCalls(r);
@@ -294,11 +309,14 @@ async function hits(u, list, o) {
     if (e.t === 'dmg') {
       const [x, y] = ctr(tu, tu.side === 'e' ? 0.42 : 0.35), C = o.c || '255,255,255', big = o.kind === 'ult' || e.crit || e.v >= tu.max * 0.25;
       if (u && G.st && u.side === 'p' && tu.side === 'e') G.st.dmg.set(u, (G.st.dmg.get(u) || 0) + e.v);
-      if (first && o.kind === 'atk' && !e.dot) slash(x, y, C, 170, n % 2 ? 24 : -22);
-      if (!e.dot) { sparks(x, y, C, big ? 16 : 9, big ? 110 : 70); if (big) ring(x, y, C, 7, 520); }
+      const at = o.fa || (u ? u.attr : 'red'), strong = e.crit || e.af > 1;
+      if (e.dot) BFX.sparks(x, y, 10, 'dark', 160, { up: 80 });
+      else if (o.mode === 'custom' || o.kind === 'ult') { BFX.impact(x, y, at, strong || o.kind === 'ult'); if (strong) BFX.sparks(x, y, 20, at, 520); }
+      else if (o.mode === 'spell') { if (first) BFX.spell(at, x, y, strong || o.wide); BFX.impact(x, y, at, strong); }
+      else { BFX.slash(x, y, at, n); BFX.impact(x, y, at, strong); }
       // hit-stop: the whole stage holds for a moment on contact, the target flashes white
       tel.classList.add('flash-w'); const hs = e.dot ? 0 : o.kind === 'ult' && first ? 150 : e.crit ? 110 : 65;
-      if (u && u.side === 'p') SFX.elHit(u.attr, big, e.crit, n); else if (!e.dot) SFX.hit(big);
+      if (e.dot) SFX.hit(false); else SFX.elHit(o.hs || (u ? u.attr : 'dark'), big, e.crit, n);
       if (first && o.r && o.r.hit && tu === o.r.tg) { ABC.play('link', o.r.run); shards(x, y - 40, RGB[u.attr] || C, 8, 80); }
       if (first && o.kind === 'ult') { ABC.play('ult', u ? u.attr : 'light'); wash(C, 0.16, 420); }
       if (hs) await hitstop(hs); tel.classList.remove('flash-w');
@@ -307,13 +325,13 @@ async function hits(u, list, o) {
       num(tu, e.v.toLocaleString(), (e.crit ? 'crit' : '') + (tu.side === 'p' ? ' foe' : '') + (e.v >= tu.max * 0.3 ? ' big' : ''), RGB[u && u.attr] || '255,255,255');
       first = false; n++; paint(); await wait(o.kind === 'ult' ? 110 : 90); continue;
     }
-    if (e.t === 'heal') { num(tu, '+' + (e.v || 0).toLocaleString(), 'heal'); if (!healed) { SFX.heal(); healed = true; } await wait(60); continue; }
-    if (e.t === 'ko') { await wait(120); SFX.ko(tu.side === 'e'); paint(); if (tu.side === 'e') { const [x, y] = ctr(tu, 0.45); sparks(x, y, '255,255,255', 14, 90); await wait(380); } continue; }
+    if (e.t === 'heal') { num(tu, '+' + (e.v || 0).toLocaleString(), 'heal'); BFX.heal(...ctr(tu, 0.4)); if (!healed) { SFX.heal(); healed = true; } await wait(60); continue; }
+    if (e.t === 'ko') { await wait(120); SFX.ko(tu.side === 'e'); { const bd = tel.querySelector('.body') || tel.querySelector('.art'); if (bd) BFX.dissolve(bd.getBoundingClientRect(), tu.side === 'e' ? 'dark' : 'red'); } paint(); if (tu.side === 'e') { const [x, y] = ctr(tu, 0.45); sparks(x, y, '255,255,255', 14, 90); await wait(380); } continue; }
     if (e.t === 'break') { const [x, y] = ctr(tu, 0.4); shards(x, y, '255,236,180', 16, 140); ABC.play('brk'); shake(true); paint(); call('BREAK', tx('崩れた ― 次の行動を封じる', 'Broken — its next action is lost'), 'brk', 950); await callQ; continue; }
     if (e.t === 'react') { const R = RXN[e.r]; if (R) { num(tu, J() ? R[0] : R[1], 'sm', R[2]); const [x, y] = ctr(tu, 0.42); ring(x, y, R[2], 8, 600); } await wait(140); continue; }
     if (e.t === 'phase') { SFX.awaken && SFX.awaken(); wash('255,40,70', 0.35, 700); shake(true); await call(tx('覚醒', 'AWAKENED'), esc(tx(`${nm(tu)}が真の力を解放した`, `${nm(tu)} unleashes true power`)), 'lose', 1300, '255,60,90'); continue; }
     const lb = LBL[e.t]; if (lb && !e.self) { num(tu, J() ? lb[0] : lb[1], 'sm', lb[2] ? '150,210,255' : '255,120,140');
-      if (lb[2] && (e.t === 'shield' || e.t === 'buff')) { const [x, y] = ctr(tu, 0.4); ring(x, y, '150,210,255', 5, 500); }
+      { const [x, y] = ctr(tu, 0.4); if (e.t === 'shield' || e.t === 'block' || e.t === 'refl') BFX.barrier(x, y); else if (lb[2]) BFX.buff(x, y); else BFX.debuff(x, y); }
       if (e.t === 'stun' || e.t === 'sleep') SFX.stun(); else if (e.t === 'buff' || e.t === 'critup' || e.t === 'gup') SFX.buff(); else if (e.t === 'weak' || e.t === 'curse' || e.t === 'mark') SFX.debuff();
       await wait(70); }
   }
@@ -352,9 +370,11 @@ async function ultCut(u, two) {
   SFX.ultCut(u.attr, u.side === 'e', two); $('#stage').classList.add('dim');
   const sm = (u.side === 'e' ? 'ENEMY ' : '') + (two ? 'TRUE ULTIMATE' : 'ULTIMATE');
   await showCut('', [u], cutHTML([u], sm, esc(L(ul.n)), line ? [['', line]] : [], RGB[u.attr]), RGB[u.attr], line ? 2000 : 1400);
-  $('#stage').classList.remove('dim'); SFX.cast(u.attr, true);
-  const tg = u.side === 'e' ? G.B.p : G.B.e; BT.alive(tg).forEach((f, i) => { const [x, y] = ctr(f, 0.42); setTimeout(() => ring(x, y, RGB[u.attr], 10, 700), i * 90); });
-  await wait(300);
+  $('#stage').classList.remove('dim');
+  const TH = SKTH.ult(u, two), foe = u.side === 'e', tg = BT.alive(foe ? G.B.p : G.B.e);
+  SFX.cast(TH ? TH.se : u.attr, true, TH);
+  const ms = SIGFX.ult(u, { c: ctr(u, 0.35), T: posOf(tg), A: [], row: rowRect(foe ? 'p' : 'e'), thm: TH, sig: TH && TH.sig }, two);
+  await wait(Math.min(ms, 1500) * 0.75);
 }
 async function bondCut(u, p) {
   const rv = BT.kindOf(u.ch, p.ch) === 'rival', name = BT.bondName(u.ch, p.ch, lang), D = typeof BOND_LINES !== 'undefined' && BOND_LINES[[u.ch.id, p.ch.id].sort().join('-')];
@@ -362,8 +382,9 @@ async function bondCut(u, p) {
   log(`${short(u)} × ${short(p)}`, 1800); SFX.ultCut(u.attr, false, true); $('#stage').classList.add('dim');
   await showCut('duo', [u, p], cutHTML([u, p], (rv ? 'FATED ARTE' : 'BOND ARTE') + ` ・ ${esc(short(u))} × ${esc(short(p))}`, esc(name), lines, rv ? '255,120,120' : '255,190,220'), rv ? '255,120,120' : '255,190,220', lines.length ? 2800 : 1600);
   $('#stage').classList.remove('dim'); SFX.cast(u.attr, true);
-  BT.alive(G.B.e).forEach((f, i) => { const [x, y] = ctr(f, 0.42); ring(x, y, RGB[u.attr], 9, 700); setTimeout(() => ring(x, y, RGB[p.attr], 11, 760), 200); });
-  await wait(320);
+  const r = rowRect('e'); BFX.burstRing(r.left + r.width / 2, r.top + r.height * 0.55, u.attr, 240); setTimeout(() => BFX.burstRing(r.left + r.width / 2, r.top + r.height * 0.55, p.attr, 280), 260);
+  BT.alive(G.B.e).forEach((f, i) => { const [x, y] = ctr(f, 0.42); BFX.meteor(x - 12, y, u.attr, i * 0.12); BFX.meteor(x + 12, y, p.attr, i * 0.12 + 0.22); });
+  await wait(900);
 }
 
 // ===================== end =====================
