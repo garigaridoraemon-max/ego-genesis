@@ -48,10 +48,21 @@ const BHOOK = (() => {
       if (CUR && CUR.pre && C && C.mode === 'atk' && C.u === CUR.u) { RCP.hit(CUR.u, x, y, k || 0, false, posOf(CUR.u)); return; }
       return RAW_SLASH.apply(this, arguments);
     };
-    // ---- skills / Ultimates: the spirit's accent at each hit ----
+    // ---- attacking skills: the spirit's own weapon — its windup at the cast, its strike on each foe (beta first) ----
+    const skOn = () => { try { return !!(window.BETA && BETA.ok) || localStorage.getItem('eg_sk2') === '1'; } catch (e) { return false; } };
+    const hurts = () => CUR && CUR.use.sk && CUR.use.a !== 'ult' && CUR.use.a !== 'bond' && CUR.t.length && typeof SPELLY !== 'undefined' && SPELLY.test(CUR.use.sk.k);
+    const RAW_CHG = BFX.charge;
+    BFX.charge = function (x, y) {
+      const r = RAW_CHG.apply(this, arguments);
+      if (ON && skOn() && hurts() && !CUR.skPre) { CUR.skPre = 1; CUR.hitSeen = new Set(); try { const s = posOf(CUR.u); if (s) RCP.soft(0.6, () => RCP.pre(CUR.u, s, CUR.t[0])); } catch (e) {} }
+      return r;
+    };
+    // ---- skills / Ultimates: the spirit's accent at each hit; on attacking skills, its weapon's strike on each foe once ----
     const RAW_IMP = BFX.impact;
     BFX.impact = function (x, y, el, strong) {
       const r = RAW_IMP.apply(this, arguments);
+      if (CUR && CUR.skPre && CUR.hitSeen) { const key = Math.round(x / 20) + ':' + Math.round(y / 20);
+        if (!CUR.hitSeen.has(key)) { CUR.hitSeen.add(key); try { ULT2.skill(CUR.u, x, y, CUR.hitSeen.size === 1); } catch (e) {} return r; } }
       if (CUR && CUR.use.a !== 'atk' && CUR.use.a !== 'guard' && !lite()) { try { RCP.accent(RCP.profile(CUR.u), x, y, strong ? 0.8 : 0.5); } catch (e) {} }
       return r;
     };

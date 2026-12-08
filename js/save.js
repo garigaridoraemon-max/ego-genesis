@@ -169,8 +169,10 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.08.46';
+const GAME_VER = '2026.12.08.47';
 const NEWS = [
+  { v: '2026.12.08.47', ja: ['検証版（β）で、敵に当てる技にも精霊の武器の演出をつけました（構えと、命中時の小さな決め技）。本編の技はまだ変わりません'],
+    en: ['In the test version (beta), attacking skills now show the spirit\'s own weapon too (its windup, and a small finisher on the foe it hits); the main game is unchanged for now'] },
   { v: '2026.12.08.46', ja: ['魔法系25体の奥義を10種類に分けました：聖十字・流星雨・火柱・狐火・花嵐・潮・夢・血の槍・冥火・竜巻。精霊の姿や属性に合わせて決まります'],
     en: ['The 25 magic users now have 10 kinds of Ultimate: holy cross, meteor rain, fire pillar, fox-fire, petal storm, tide, dream, blood spears, grave-fire and whirlwind, chosen to fit each spirit'] },
   { v: '2026.12.08.45', ja: ['検証版（β）で、魔法系25体の奥義を10種類に分けました（聖十字・流星雨・火柱・狐火・花嵐・潮・夢・血の槍・冥火・竜巻）。本編の魔法系の奥義はまだ変わりません'],

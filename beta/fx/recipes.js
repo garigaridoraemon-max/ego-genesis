@@ -42,7 +42,9 @@ const RCP = (() => {
   // ---------- sounds (pool names from beta/fx/pools.json) ----------
   const ELS = { fire: 'fire', water: 'water', wind: 'wind', earth: 'earth', light: 'heal', dark: 'dark', thunder: 'zap', ice: 'ice', soul: 'heal', gold: 'heal' };  // light magic: clear Cure tones (the short 'spell' clips were harsh)
   const elSnd = p => p.acc === 'thunder' ? 'zap' : p.acc === 'ice' ? 'ice' : p.acc === 'flower' && p.at === 'wind' ? 'plant' : ELS[p.at] || 'heal';
-  const S = (n, v, o) => { try { SND2.play(n, v, o); } catch (e) {} };
+  let VK = 1;   // volume scale: skills set it lower, because the game's own spell sound plays at the same time
+  const S = (n, v, o) => { try { SND2.play(n, v * VK, o); } catch (e) {} };
+  const soft = (k, fn) => { const o = VK; VK = k; try { fn(); } finally { VK = o; } };
   const FAM_POOLS = { slash: ['swish', 'blade'], heavy: ['swish', 'heavy', 'clash'], iai: ['draw', 'sheathe', 'blade'], dual: ['swish', 'blade'], thrust: ['swish', 'tap'],
     lance: ['swish', 'heavy'], arrow: ['bow', 'tap'], shot: ['shoot', 'gun', 'tap'], cannon: ['gun', 'blast', 'boom'], cast: ['charge', 'heal'], chain: ['chain', 'lock'],
     claw: ['swish', 'blade'], bite: ['punch', 'crack'], fist: ['punch', 'heavy'], body: ['heavy', 'swish'], horn: ['heavy', 'stone'], breath: ['wind'], beam: ['laser', 'zap'],
@@ -152,5 +154,5 @@ const RCP = (() => {
   function pre(u, s, t) { const p = profile(u), f = FAM[p.fam] || FAM.slash; try { f.pre(p, s, t || s); } catch (e) {} }
   function hit(u, x, y, k = 0, strong = false, s = null) { const p = profile(u), f = FAM[p.fam] || FAM.slash;
     try { f.hit(p, x, y, k, strong, s || [x, y + 200]); if (p.fam !== 'iai') accent(p, x, y, k ? 0.6 : 1); if (strong) P2FX.glowAt(x, y, p.el, { s: 34, dur: 0.22, core: 1 }); } catch (e) {} }
-  return { load, profile, pre, hit, accent, poolsFor, imgsFor, elSnd, FAM, get families() { return Object.keys(FAM); } };
+  return { load, profile, pre, hit, accent, poolsFor, imgsFor, elSnd, soft, FAM, get families() { return Object.keys(FAM); } };
 })();

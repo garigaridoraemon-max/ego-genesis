@@ -12,7 +12,8 @@
 // ============================================================================
 const ULT2 = (() => {
   const R = (a, b) => a + Math.random() * (b - a), PI = Math.PI;
-  const S = (n, v, o) => { try { SND2.play(n, v, o); } catch (e) {} };
+  let VK = 1;   // volume scale (skills play these smaller and quieter)
+  const S = (n, v, o) => { try { SND2.play(n, v * VK, o); } catch (e) {} };
   const sh = o => BFX.shape(o);
   // colours: the spirit's art palette (SIGFX) as [main, glow, deep, pale]
   const palOf = u => { const s = SIGFX.sig(u.ch); return [s.c[0], s.c[1], s.c[2], s.c[3] || '255,255,255']; };
@@ -179,6 +180,16 @@ const ULT2 = (() => {
     return two ? 1850 : 1350;
   }
 
+
+  // ---- attacking skills: the same weapon finisher, small, around the foe that is hit (first foe: release + finish; others: finish) ----
+  function skill(u, x, y, first) {
+    const p = RCP.profile(u), C = palOf(u), fam = F[p.fam] || F.slash, s0 = (() => { try { const e = elOf(u); return e ? center(e) : [x, y + 220]; } catch (e) { return [x, y + 220]; } })();
+    const row = { left: x - 95, right: x + 95, top: y - 75, bottom: y + 75, width: 190, height: 150 }, T = [[x, y]], m = [x, y];
+    const quiet = fn => { const vk = VK, sh0 = FX.shake, fl0 = FX.flash; VK = 0.5; FX.shake = k => sh0.call(FX, (k || 0) * 0.35); FX.flash = (a, c) => fl0.call(FX, (a || 0) * 0.4, c);
+      try { fn(); } catch (e) {} finally { VK = vk; FX.shake = sh0; FX.flash = fl0; } };
+    if (first) quiet(() => fam.r(p, C, s0, T, row, m));
+    setTimeout(() => quiet(() => fam.f(p, C, s0, T, row, m)), first ? 260 : 60);
+  }
   // ---- 絆奥義 / 宿縁奥義 (Bond / Fated Ultimate): two colours that twine (bond) or clash (rivals) on their way ----
   function bond(u, q, rival) {
     const a = elOf(u), b = elOf(q), fr = document.querySelector('#tw-e'); if (!a || !b || !fr) return;
@@ -194,5 +205,5 @@ const ULT2 = (() => {
       setTimeout(() => { P2FX.ring(m[0], m[1], CA, { r: r.width * 0.5, w: 6 }); P2FX.ring(m[0], m[1], CB, { r: r.width * 0.42, w: 4, delay: 0.08 }); S('heal', 0.32, { rate: 0.9, cut: 0.8 }); }, 520);
     }
   }
-  return { run, bond, active, F, MAGIC, magicOf, get families() { return Object.keys(F); } };
+  return { run, bond, skill, active, F, MAGIC, magicOf, get families() { return Object.keys(F); } };
 })();
