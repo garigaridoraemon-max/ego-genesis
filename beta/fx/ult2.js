@@ -22,6 +22,50 @@ const ULT2 = (() => {
   // ---- the 30 finishers: build(p, C, c, T, row, mid) at 0.05 s, release at ~0.45 s, finish at ~0.85 s ----
   // c = caster [x,y], T = foe positions, row = foe row rect, mid = [x,y] centre of the foe row
   const across = (row, y, C, o = {}) => P2FX.line(row.left - 30, y + (o.dy || 0), row.right + 30, y - (o.dy || 0), C, Object.assign({ w: 5, dur: 0.3, head: 4, len: 2 }, o));
+
+  // ---- magic (25 spirits): the spell itself differs by what the spirit is — holy light, stars, flame, fox-fire, petals, tide, dream, blood, the dead, wind ----
+  // the test version (/beta/) first; the game keeps the light pillar for magic until this is approved
+  const magicBeta = () => { try { return !!(window.BETA && BETA.ok) || localStorage.getItem('eg_ult2m') === '1'; } catch (e) { return false; } };
+  const magicOf = p => !magicBeta() ? 'pillar' : ({ feather: 'holy', holy: 'holy', star: 'star', flame: 'flame', fox: 'foxfire', flower: 'petal', water: 'tide', dream: 'dream', blood: 'blood', undead: 'grave', dragon: 'gale' })[p.acc]
+    || ({ fire: 'flame', water: 'tide', wind: 'gale', earth: 'petal', dark: 'grave', light: 'holy' })[p.at] || 'pillar';
+  const MAGIC = {
+    pillar: { r: (p, C, c, T) => T.forEach((t, i) => sh({ t: 'beam', x: t[0], y: t[1] + 20, w: 56, c: C[0], max: 0.7, delay: i * 0.08 })),
+      f: (p, C, c, T) => T.forEach(t => P2FX.ring(t[0], t[1], C, { r: 110, w: 5, fill: 1, dur: 0.55 })) },
+    // 聖なる十字: a cross of light stands on each foe, feathers fall
+    holy: { r: (p, C, c, T) => T.forEach((t, i) => { const y = t[1] - 40, d = i * 0.08, o = { w: 9, dur: 0.5, head: 5, len: 9, glow: 3 };   // four arms grow out from the centre and stand
+        [[0, -110], [0, 130], [-70, 0], [70, 0]].forEach(([dx, dy], k) => P2FX.line(t[0], y, t[0] + dx, y + dy, 'light', Object.assign({ delay: d + (k > 1 ? 0.08 : 0) }, o))); P2FX.glowAt(t[0], y, 'light', { s: 30, dur: 0.5, core: 1, delay: d }); }),
+      f: (p, C, c, T, row, m) => { T.forEach(t => P2FX.glowAt(t[0], t[1] - 40, 'light', { s: 70, dur: 0.5, core: 1 })); P2FX.burst(m[0], row.top - 40, C, { n: 22, t: 'feather', c: '255,250,235', add: false, speed: 80, ay: 90, life: 1.4, s: 5, wob: [3, 40], r: row.width * 0.45 }); } },
+    // 流星雨: stars fall slanting onto the foes and burst
+    star: { r: (p, C, c, T, row) => { for (let i = 0; i < 9; i++) { const t = T[i % T.length], x = t[0] + R(-40, 40), y = t[1] + R(-30, 30); P2FX.line(x + 120, y - 190, x, y, C, { w: 5, dur: 0.22, delay: i * 0.05, head: 6, len: 1.2, glow: 3 }); } S('charge', 0.2, { rate: 1.5, cut: 0.4 }); },
+      f: (p, C, c, T) => T.forEach(t => { P2FX.burst(t[0], t[1], C, { n: 18, t: 'core', speed: 260, life: 0.6, s: 2.6 }); P2FX.ring(t[0], t[1], C, { r: 90, w: 3 }); }) },
+    // 火柱: fire rises from under each foe
+    flame: { r: (p, C, c, T) => T.forEach((t, i) => { sh({ t: 'beam', x: t[0], y: t[1] + 40, w: 70, c: '255,120,40', max: 0.75, delay: i * 0.07 }); P2FX.burst(t[0], t[1] + 40, 'fire', { n: 30, dir: -PI / 2, spread: 0.35, speed: 520, drag: 1, ay: -200, life: 0.7, s: 6, stagger: 0.3 }); }),
+      f: (p, C, c, T) => T.forEach(t => P2FX.burst(t[0], t[1], 'fire', { n: 20, t: 'core', c: '255,190,80', speed: 120, ay: -180, life: 1, s: 2.4, r: 40 })) },
+    // 狐火: will-o'-wisps circle the foes, then dive in
+    foxfire: { r: (p, C, c, T, row, m) => { const n = 9; for (let i = 0; i < n; i++) { const a = i / n * 2 * PI, rx = row.width * 0.42, ry = row.height * 0.3;
+        for (let k = 0; k < 5; k++) { const b = a + k * 0.22; P2FX.glowAt(m[0] + Math.cos(b) * rx, m[1] + Math.sin(b) * ry, C, { s: 22 - k * 2, dur: 0.22, delay: k * 0.06 + i * 0.01 }); } } },
+      f: (p, C, c, T) => T.forEach((t, i) => { P2FX.glowAt(t[0], t[1], C, { s: 60, dur: 0.4, core: 1, delay: i * 0.05 }); P2FX.burst(t[0], t[1], C, { n: 14, t: 'core', speed: 160, ay: -120, life: 0.8, s: 3 }); }) },
+    // 花嵐: a whirl of petals sweeps the row
+    petal: { r: (p, C, c, T, row, m) => { for (let i = 0; i < 3; i++) P2FX.arc(m[0], m[1], row.width * (0.3 + i * 0.09), i * 2, i * 2 + 2 * PI - 0.5, C, { w: 4, tilt: 0.45, dur: 0.5, delay: i * 0.08 });
+        P2FX.burst(m[0], m[1], 'soul', { n: 40, t: 'feather', c: '255,190,215', add: false, speed: 380, drag: 1, ay: 60, life: 1.1, s: 5, wob: [5, 60], r: row.width * 0.2, stagger: 0.3 }); S('wind', 0.3, { cut: 0.8 }); },
+      f: (p, C, c, T) => T.forEach(t => P2FX.burst(t[0], t[1], 'wind', { n: 14, t: 'feather', c: '200,255,210', add: false, speed: 200, life: 0.9, s: 4, wob: [4, 40] })) },
+    // 潮: a wave crosses the whole row, then spray rises on each foe
+    tide: { r: (p, C, c, T, row, m) => { for (let i = 0; i < 3; i++) P2FX.line(row.left - 40, m[1] + 36 + i * 16, row.right + 40, m[1] + 20 + i * 16, 'water', { w: 13 - i * 3, dur: 0.45, delay: i * 0.07, head: 2.2, len: 0.9, glow: 3 });
+        P2FX.burst(row.left, m[1] + 30, 'water', { n: 30, t: 'core', c: '220,245,255', dir: -0.15, spread: 0.3, speed: 700, drag: 1, life: 0.6, s: 2.6, stagger: 0.3 }); S('water', 0.4, { cut: 0.9 }); },
+      f: (p, C, c, T) => T.forEach(t => { P2FX.burst(t[0], t[1] + 30, 'water', { n: 26, t: 'core', c: '220,245,255', dir: -PI / 2, spread: 0.9, speed: 420, ay: 900, life: 0.8, s: 3 }); P2FX.ring(t[0], t[1] + 30, 'water', { r: 80, w: 4, tilt: 0.35 }); }) },
+    // 夢: soft bubbles drift up around the foes and burst together
+    dream: { r: (p, C, c, T, row, m) => { P2FX.burst(m[0], m[1], C, { n: 16, t: 'mist', speed: 60, life: 1.1, s: 20, r: row.width * 0.35 }); for (let i = 0; i < 14; i++) P2FX.ring(R(row.left + 20, row.right - 20), R(row.top + 20, row.bottom - 10), C, { r: R(10, 24), w: 2, dur: 0.5, delay: i * 0.03 }); },
+      f: (p, C, c, T) => T.forEach(t => { P2FX.ring(t[0], t[1], C, { r: 100, w: 3, fill: 1 }); P2FX.glowAt(t[0], t[1], C, { s: 46, dur: 0.4 }); }) },
+    // 血の槍: crimson spikes thrust up from beneath the foes
+    blood: { r: (p, C, c, T) => T.forEach((t, k) => { for (let i = 0; i < 5; i++) { const x = t[0] - 50 + i * 25; P2FX.line(x, t[1] + 110, x + R(-12, 12), t[1] - 40 - R(0, 40), ['200,20,40', '255,80,90', '110,0,20', '255,200,200'], { w: 5, dur: 0.22, delay: k * 0.05 + i * 0.04, head: 5 }); } }),
+      f: (p, C, c, T) => T.forEach(t => P2FX.burst(t[0], t[1], ['200,20,40', '255,80,90', '110,0,20', '255,200,200'], { n: 16, t: 'core', speed: 220, ay: 600, life: 0.7, s: 3 })) },
+    // 冥火: pale fire of the dead burns on each foe
+    grave: { r: (p, C, c, T) => T.forEach((t, i) => { P2FX.burst(t[0], t[1] + 30, C, { n: 24, t: 'mist', speed: 60, ay: -260, life: 0.9, s: 14, r: 30, stagger: 0.3 }); P2FX.glowAt(t[0], t[1], C, { s: 50, dur: 0.6, delay: i * 0.06 }); }),
+      f: (p, C, c, T) => T.forEach(t => { P2FX.ring(t[0], t[1], 'dark', { r: 90, w: 4 }); P2FX.burst(t[0], t[1], C, { n: 12, t: 'core', speed: 90, ay: -200, life: 1, s: 2.4 }); }) },
+    // 竜巻: a whirlwind rises from the middle of the row
+    gale: { r: (p, C, c, T, row, m) => { for (let i = 0; i < 7; i++) P2FX.arc(m[0], row.bottom - i * row.height * 0.16, row.width * (0.18 + i * 0.05), i, i + 2 * PI - 0.8, 'wind', { w: 4, tilt: 0.3, dur: 0.5, delay: i * 0.05 }); S('wind', 0.4, { cut: 0.9 }); },
+      f: (p, C, c, T, row, m) => P2FX.burst(m[0], m[1], 'wind', { n: 30, t: 'streak', speed: 500, life: 0.4, s: 2 }) },
+  };
   const F = {
     slash: { b: (p, C, c) => { P2FX.glowAt(c[0] + 16, c[1] - 26, C, { s: 26, dur: 0.4, core: 1 }); S('draw', 0.5); },
       r: (p, C, c, T, row, m) => { for (let i = 0; i < 5; i++) { const a = i % 2 ? -0.5 : -2.6; P2FX.arc(m[0], m[1], row.width * 0.42, a, a + (i % 2 ? -2.2 : 2.2), C, { w: 18, tilt: 0.45, dur: 0.32, delay: i * 0.07 }); S('blade', 0.45, { t: i * 0.07, rate: 0.9 + i * 0.05 }); } },
@@ -52,8 +96,8 @@ const ULT2 = (() => {
       r: (p, C, c, T, row, m) => { P2FX.glowAt(c[0], c[1] - 20, 'fire', { s: 60, dur: 0.2, core: 1 }); P2FX.line(c[0], c[1] - 20, m[0], m[1], 'fire', { w: 12, dur: 0.25, head: 5 }); S('gun', 0.6, { rate: 0.6 }); },
       f: (p, C, c, T, row) => { T.forEach((t, i) => P2FX.play('explosion', t[0], t[1] - 10, { size: 240, delay: i * 0.08 })); for (let i = 0; i < 3; i++) P2FX.play('explosion', R(row.left, row.right), R(row.top, row.bottom), { size: 160, delay: 0.15 + i * 0.1 }); S('blast', 0.55); S('boom', 0.5, { t: 0.15 }); FX.shake(12); } },
     cast: { b: (p, C, c) => { P2FX.ring(c[0], c[1] - 10, C, { r: 70, w: 3, tilt: 0.4, dur: 0.6 }); P2FX.burst(c[0], c[1], C, { n: 20, t: 'core', speed: 60, ay: -160, life: 0.7, s: 2.2 }); S('charge', 0.3, { cut: 0.7, lp: 3200 }); },
-      r: (p, C, c, T) => T.forEach((t, i) => sh({ t: 'beam', x: t[0], y: t[1] + 20, w: 56, c: C[0], max: 0.7, delay: i * 0.08 })),
-      f: (p, C, c, T) => { T.forEach(t => { P2FX.ring(t[0], t[1], C, { r: 110, w: 5, fill: 1, dur: 0.55 }); }); S(RCP.elSnd(p), 0.45, { cut: 1, lp: 4500 }); } },
+      r: (p, C, c, T, row, m) => (MAGIC[magicOf(p)] || MAGIC.pillar).r(p, C, c, T, row, m),
+      f: (p, C, c, T, row, m) => { (MAGIC[magicOf(p)] || MAGIC.pillar).f(p, C, c, T, row, m); S(RCP.elSnd(p), 0.45, { cut: 1, lp: 4500 }); } },
     chain: { b: (p, C, c) => { S('chain', 0.55); },
       r: (p, C, c, T) => { const hs = T.map(t => P2FX.chain(c[0], c[1] - 20, t[0], t[1], 'gold', { hold: 0.35 })); setTimeout(() => hs.forEach(h => P2FX.rattle(h)), 200); setTimeout(() => hs.forEach(h => P2FX.breakChain(h, Array.isArray(C) ? 'gold' : C)), 420); S('lock', 0.5, { t: 0.2 }); S('glass', 0.45, { t: 0.42 }); },
       f: (p, C, c, T) => T.forEach(t => P2FX.ring(t[0], t[1], C, { r: 90, w: 5 })) },
@@ -150,5 +194,5 @@ const ULT2 = (() => {
       setTimeout(() => { P2FX.ring(m[0], m[1], CA, { r: r.width * 0.5, w: 6 }); P2FX.ring(m[0], m[1], CB, { r: r.width * 0.42, w: 4, delay: 0.08 }); S('heal', 0.32, { rate: 0.9, cut: 0.8 }); }, 520);
     }
   }
-  return { run, bond, active, F, get families() { return Object.keys(F); } };
+  return { run, bond, active, F, MAGIC, magicOf, get families() { return Object.keys(F); } };
 })();
