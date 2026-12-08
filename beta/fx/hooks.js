@@ -48,8 +48,9 @@ const BHOOK = (() => {
       if (CUR && CUR.pre && C && C.mode === 'atk' && C.u === CUR.u) { RCP.hit(CUR.u, x, y, k || 0, false, posOf(CUR.u)); return; }
       return RAW_SLASH.apply(this, arguments);
     };
-    // ---- attacking skills: the spirit's own weapon — its windup at the cast, its strike on each foe (beta first) ----
-    const skOn = () => { try { return !!(window.BETA && BETA.ok) || localStorage.getItem('eg_sk2') === '1'; } catch (e) { return false; } };
+    // ---- attacking skills: the spirit's own weapon — its windup at the cast, its strike on each foe ----
+    // in the game too since 2026.12.08 (approved); eg_sk2 = '0' turns only this off
+    const skOn = () => { try { return localStorage.getItem('eg_sk2') !== '0'; } catch (e) { return true; } };
     const hurts = () => CUR && CUR.use.sk && CUR.use.a !== 'ult' && CUR.use.a !== 'bond' && CUR.t.length && typeof SPELLY !== 'undefined' && SPELLY.test(CUR.use.sk.k);
     const RAW_CHG = BFX.charge;
     BFX.charge = function (x, y) {
