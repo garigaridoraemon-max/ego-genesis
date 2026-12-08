@@ -6,7 +6,7 @@
 const C = 'eg-v2', M = 'eg-media-v1';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== M).map(k => caches.delete(k)))).then(() => self.clients.claim())));
-const isMedia = u => /\/(assets\/|audio\/bgm\/|lab\/sfx\/|lab\/fx2\/)/.test(u.pathname) && /\.(webp|png|jpe?g|svg|mp3)$/i.test(u.pathname);
+const isMedia = u => (/\/(assets\/|audio\/bgm\/|lab\/sfx\/|lab\/fx2\/)/.test(u.pathname) && /\.(webp|png|jpe?g|svg|mp3)$/i.test(u.pathname)) || /\/beta\/fx\/snd\/\w+\.json$/.test(u.pathname);
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return; const u = new URL(r.url); if (u.origin !== location.origin) return;
   if (isMedia(u) && !r.headers.has('range')) {

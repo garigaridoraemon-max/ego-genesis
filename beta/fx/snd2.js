@@ -4,7 +4,7 @@
 //  · CC0 clips from lab/sfx (see lab/sfx/SOURCES.txt), grouped into named pools
 //    (beta/fx/pools.json: clip id + a gain measured with ffmpeg so the pools sit at
 //    similar loudness and none peaks above -1 dBFS)
-//  · nothing is fetched at start: a battle asks only for the pools its party uses
+//  · nothing is fetched at start: a battle asks only for the pools its party uses (one file per pool)
 //  · plays through the game's own output (SFX.ext), so mute, volume and the iPhone
 //    audio recovery work exactly as for every other sound
 //  · at most 8 voices at once, the same pool is not stacked within 40 ms, and a pool
@@ -18,25 +18,21 @@ const SND2 = (() => {
   const MAXV = 6, VOL = 0.55;   // lowered 2026-12-08: layered with the game's own hit sound it was overdriving the limiter
   const ext = () => (typeof SFX !== 'undefined' && SFX.ext) || null;
   function pools() { if (poolsP) return poolsP; poolsP = fetch('beta/fx/pools.json').then(r => r.json()).then(j => (POOLS = j)).catch(() => (POOLS = {})); return poolsP; }
-  const fileOf = id => `lab/sfx/${id.split('_')[0]}/${id}.mp3`;
-  function load(id) {
-    if (BUF.has(id)) return BUF.get(id);
-    const e = ext(), ctx = e && e.ctx(); if (!ctx) return null;            // the game starts its audio on the first tap
-    const p = fetch(fileOf(id)).then(r => r.arrayBuffer()).then(ab => new Promise(res => { try { const pr = ctx.decodeAudioData(ab, res, () => res(null)); if (pr && pr.catch) pr.catch(() => res(null)); } catch (er) { res(null); } }))
-      .then(b => { BUF.set(id, b); return b; }).catch(() => { BUF.delete(id); return null; });
-    BUF.set(id, p); return p;
-  }
-  // fetch every clip of these pools (a few at a time, so the battle's own start is not slowed)
-  // at most 4 clips of each pool (picked at random), so a battle fetches ~60 small files, not all 154
-  async function need(names) { await pools(); const ids = []; names.forEach(n => { const L = (POOLS[n] || []).slice().sort(() => Math.random() - 0.5);
-      if (L.filter(c => BUF.has(c[0])).length >= 4) return; L.slice(0, 4).forEach(c => { if (!BUF.has(c[0])) ids.push(c[0]); }); });
-    for (let i = 0; i < ids.length; i += 4) await Promise.all(ids.slice(i, i + 4).map(load)); }
-  const ready = n => !!(POOLS && POOLS[n] && POOLS[n].some(c => { const b = BUF.get(c[0]); return b && !(b instanceof Promise); }));
+  // each pool is one file (beta/fx/snd/<pool>.json: clip id → base64 mp3), fetched the first time a battle needs it
+  const BUND = {};
+  const b64 = t => { const bin = atob(t), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; };
+  const dec = (ctx, ab) => new Promise(res => { try { const pr = ctx.decodeAudioData(ab, res, () => res(null)); if (pr && pr.catch) pr.catch(() => res(null)); } catch (er) { res(null); } });
+  function loadPool(name) { if (BUND[name]) return BUND[name];
+    const e = ext(), ctx = e && e.ctx(); if (!ctx) return Promise.resolve();            // the game starts its audio on the first tap
+    BUND[name] = fetch(`beta/fx/snd/${name}.json`).then(r => r.json()).then(async d => { for (const id of Object.keys(d)) { if (BUF.has(id)) continue; BUF.set(id, null); const b = await dec(ctx, b64(d[id])); if (b) BUF.set(id, b); else BUF.delete(id); } })
+      .catch(() => { delete BUND[name]; }); return BUND[name]; }
+  async function need(names) { await pools(); for (const n of names) if (POOLS[n]) await loadPool(n); }
+  const ready = n => !!(POOLS && POOLS[n] && POOLS[n].some(c => { const b = BUF.get(c[0]); return !!b; }));
   // dry by default (the game's long reverb turned bright clips into a hiss) and softened above 6 kHz
   // play(pool, vol, { t: delay in s, rate, p: pan, wet, cut: fade out after s, lp: low-pass Hz })
   function play(name, vol = 0.6, o = {}) {
     const e = ext(); if (!e || e.muted() || !POOLS) return false; const ctx = e.ctx(); if (!ctx) return false;
-    const L = (POOLS[name] || []).filter(c => { const b = BUF.get(c[0]); return b && !(b instanceof Promise); });
+    const L = (POOLS[name] || []).filter(c => { const b = BUF.get(c[0]); return !!b; });
     if (!L.length) { need([name]); return false; }
     const now = ctx.currentTime, at = now + (o.t || 0);
     if (LASTT[name] && Math.abs(at - LASTT[name]) < 0.04) return false; LASTT[name] = at;
@@ -49,5 +45,5 @@ const SND2 = (() => {
     if (o.cut && o.cut < buf.duration / rate) { const ce = at + o.cut; n.g.gain.setValueAtTime(vol * c[1] * VOL, ce - 0.12); n.g.gain.linearRampToValueAtTime(0.0001, ce); try { n.src.stop(ce + 0.02); } catch (er) {} end = ce; }
     live.push({ src: n.src, g: n.g, end }); return true;
   }
-  return { pools, need, play, ready, get loaded() { let k = 0; BUF.forEach(b => { if (b && !(b instanceof Promise)) k++; }); return k; }, get voices() { return live.length; } };
+  return { pools, need, play, ready, get loaded() { let k = 0; BUF.forEach(b => { if (b) k++; }); return k; }, get voices() { return live.length; } };
 })();
