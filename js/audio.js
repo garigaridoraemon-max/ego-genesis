@@ -15,6 +15,8 @@ const SFX = (() => {
     if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     ctx = new AC();
+    // iOS: a context made again after coming back can start paused; resume it and play one silent sample inside this tap
+    try { if (ctx.state !== 'running') ctx.resume(); const sb = ctx.createBuffer(1, 1, 22050), ss = ctx.createBufferSource(); ss.buffer = sb; ss.connect(ctx.destination); ss.start(0); } catch (e) {}
     // start silent and fade in: a sound engine switched on at full volume can pop on phone speakers
     master = ctx.createGain(); master.gain.setValueAtTime(0.0001, ctx.currentTime); if (!muted) master.gain.setTargetAtTime(MV, ctx.currentTime + 0.05, 0.12);
     const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -20; comp.knee.value = 12; comp.ratio.value = 3; comp.attack.value = 0.008; comp.release.value = 0.3;
@@ -166,12 +168,12 @@ const SFX = (() => {
   // iOS often leaves the audio engine dead after the app was in the background (state 'interrupted'/'suspended',
   // or 'running' with the clock frozen). Try a soft resume first; if the clock does not move, rebuild the whole
   // engine on the next touch (a touch is required by iOS) and restart the current music.
-  let broken = false, hiddenAt = 0;
+  let broken = false, hiddenAt = 0, back = false;
   function rebuild() {
     const old = ctx; if (!old) return; fadeOut();
     // don't stop the music mid-wave here (that cut is a click): the old engine fades out and is closed 150 ms later
     fileNow = null; if (timer) { clearInterval(timer); timer = null; } bgmOn = false; nextT = 0; step = 0;
-    bgmBus = padBus = dryBus = dlyIn = null; shaper = null; ctx = master = verb = null; broken = false;
+    bgmBus = padBus = dryBus = dlyIn = null; shaper = null; ctx = master = verb = null; broken = false; back = false; hiddenAt = 0;
     setTimeout(() => { try { old.close(); } catch (e) {} }, 150);
     pendingBgm = true; init();                                  // decoded music/sample buffers are reused
   }
@@ -188,6 +190,7 @@ const SFX = (() => {
   const hush = () => { if (!ctx || !master) return; try { const t = ctx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(0.0001, t); master.gain.value = 0.0001; } catch (e) {} };
   document.addEventListener('visibilitychange', () => { if (!ctx) return; clearTimeout(susT);
     if (document.hidden) { hiddenAt = Date.now(); fadeOut(); susT = setTimeout(() => { if (document.hidden && ctx) { try { ctx.suspend(); } catch (e) {} } }, 90); return; }
+    back = !!hiddenAt && Date.now() - hiddenAt > 400;
     // coming back: before, the volume was faded down only after the engine restarted, so the first moment played at full volume (the "プツン")
     if (ctx.state !== 'running') hush(); else fadeOut();
     const p = ctx.resume(); if (p && p.then) p.then(() => { fadeIn(); check(); }, () => { broken = true; }); else { fadeIn(); check(); } });
@@ -199,7 +202,9 @@ const SFX = (() => {
   addEventListener('pageshow', e => { if (e.persisted && ctx) { broken = true; } });
   addEventListener('focus', () => { if (!ctx || document.hidden) return; if (ctx.state !== 'running') { hush(); const p = ctx.resume(); if (p && p.then) p.then(() => { fadeIn(); check(); }, () => { broken = true; }); } else if (master && !muted && master.gain.value < MV * 0.5) fadeIn(); });
   ['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (!ctx || document.hidden) return;
-    if (broken) { rebuild(); return; }
+    // the first touch after coming back from another app: iOS can report the engine as running while it stays silent
+    // for good, and that cannot be detected, so it is always rebuilt inside this touch (the music starts again from silence)
+    if (back || broken) { back = false; rebuild(); return; }
     // still paused after coming back (iOS can refuse to resume until a tap, and sometimes for good): rebuild the engine
     // inside this tap, which iOS always allows, so the music is back on the first touch instead of staying silent
     if (ctx.state !== 'running') { if (hiddenAt) { rebuild(); return; } const p = ctx.resume(); if (p && p.then) p.then(() => { fadeIn(); check(); }, () => { broken = true; }); }
