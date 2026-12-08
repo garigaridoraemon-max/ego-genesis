@@ -169,8 +169,10 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.08.42';
+const GAME_VER = '2026.12.08.43';
 const NEWS = [
+  { v: '2026.12.08.43', ja: ['検証版（β）で、奥義を武器ごとの30種類の決め技に作り直しました。絆奥義・宿縁奥義にも2人の関係に合わせた演出をつけています（本編の奥義はまだ変わりません）'],
+    en: ['In the test version (beta), Ultimates now have 30 finishers, one per weapon type, and Bond / Fated Artes show the pair\'s bond or rivalry (the main game is unchanged for now)'] },
   { v: '2026.12.08.42', ja: ['指名契約を見やすく：1体ずつ大きな行で並べ、LEGEND・EPIC・RAREで絞り込めるようにしました', '診断結果の「もう一度診断する」を目立たない「診断をやり直す」に変え、押すと確認が出るようにしました（契約した英霊などは消えません）'],
     en: ['Chosen Pact is easier to use: one large row per spirit, with LEGEND / EPIC / RARE filters', 'On the result screen, "Take the reading again" is now a small link that asks first (your spirits and records stay)'] },
   { v: '2026.12.08.41', ja: ['116体すべての通常攻撃に、それぞれの武器や姿に合わせた新しい演出と効果音をつけました（剣・大剣・居合・銃・弓・魔法・爪・翼など30種類＋種族ごとの飾り）', '奥義の前に魔法陣、EGO CHAINで鎖が砕ける演出、EGO BURSTの衝撃波、塔の階ごとの天候を追加しました', '強化・限界突破・報酬・召喚にも光の演出を追加し、報酬のコインの音をやわらかい音に変えました', '新しい戦闘画面と新しい演出を標準にしました（どちらも設定で前の形に戻せます）'],

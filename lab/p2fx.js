@@ -24,7 +24,7 @@ const P2FX = (() => {
     earth: ['220,170,100', '250,215,150', '140,95,50', '255,240,210'], light: ['255,235,150', '255,250,215', '255,190,70', '255,255,240'],
     thunder: ['255,240,120', '255,255,220', '160,190,255', '255,255,240'], dark: ['175,110,255', '220,180,255', '90,30,190', '240,220,255'],
     gold: ['255,215,130', '255,245,210', '230,160,60', '255,255,235'], soul: ['255,140,200', '255,210,235', '200,60,150', '255,240,250'] };
-  const col = el => EL[el] || EL.gold;
+  const col = el => Array.isArray(el) ? el : EL[el] || EL.gold;   // an element key, or a spirit's own palette [main, glow, deep, pale]
   const sprites = new Map();
   function glow(c) { let s = sprites.get(c); if (s) return s; s = document.createElement('canvas'); s.width = s.height = 64; const x = s.getContext('2d'), r = x.createRadialGradient(32, 32, 0, 32, 32, 32);
     r.addColorStop(0, `rgba(${c},1)`); r.addColorStop(0.35, `rgba(${c},.45)`); r.addColorStop(1, `rgba(${c},0)`); x.fillStyle = r; x.fillRect(0, 0, 64, 64); sprites.set(c, s); return s; }
@@ -185,7 +185,7 @@ const P2FX = (() => {
       // a star of two triangles and a hexagram of lines
       if (f > 0.2) { const q = ease(cl((f - 0.2) / 0.3)); x2.save(); x2.rotate(-sp * 0.6); x2.strokeStyle = `rgba(${C[0]},${a})`; x2.lineWidth = 1.8; for (let t = 0; t < 2; t++) { x2.beginPath(); for (let i = 0; i <= 3; i++) { const an = i / 3 * 6.283 + t * Math.PI / 3; const px = Math.cos(an) * Rr * 0.62 * q, py = Math.sin(an) * Rr * 0.62 * q; i ? x2.lineTo(px, py) : x2.moveTo(px, py); } x2.stroke(); } x2.restore(); }
     } });
-    shape({ delay: max * 0.35, max: max * 0.55, draw: (x2, f) => { x2.globalCompositeOperation = 'lighter'; const a = Math.sin(f * Math.PI); const w = Rr * 0.9; x2.globalAlpha = a * 0.75; x2.drawImage(glow(C[1]), x - w / 2, y - H * 1.1, w, H * 2.2); x2.globalAlpha = a; x2.drawImage(glow(C[3]), x - w * 0.18, y - H * 0.9, w * 0.36, H * 1.8); } });
+    if (o.pillar !== false) shape({ delay: max * 0.35, max: max * 0.55, draw: (x2, f) => { x2.globalCompositeOperation = 'lighter'; const a = Math.sin(f * Math.PI); const w = Rr * 0.9; x2.globalAlpha = a * 0.75; x2.drawImage(glow(C[1]), x - w / 2, y - H * 1.1, w, H * 2.2); x2.globalAlpha = a; x2.drawImage(glow(C[3]), x - w * 0.18, y - H * 0.9, w * 0.36, H * 1.8); } });
     for (let i = 0; i < n(36); i++) { const an = R(0, 6.28), d = R(0.2, 1) * Rr; part({ x: x + Math.cos(an) * d, y: y + Math.sin(an) * d * tilt, vx: 0, vy: R(-120, -40), drag: 0.6, t: 'dot', s: R(1.4, 2.6), c: pick(C), max: R(0.8, 1.6), delay: R(0.3, max * 0.6), fade: 'in' }); }
   }
   function spaceCrack(x, y, el = 'dark') { const C = col(el), cr = [];

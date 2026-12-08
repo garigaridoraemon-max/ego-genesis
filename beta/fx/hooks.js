@@ -30,7 +30,8 @@ const BHOOK = (() => {
       const use = ev && ev[0]; CUR = ON && use ? { u, use, ev, awake, t: [] } : null;
       if (CUR) { (ev || []).slice(1).forEach(e => { if (e && e.t === 'dmg' && e.u && e.u.side !== u.side) { const p = posOf(e.u); if (p) CUR.t.push(p); } });
         const s = posOf(u);
-        if (s && use.a === 'bond' && use.p) { const q = posOf(use.p); if (q) setTimeout(() => P2FX.resonance(s[0], s[1], q[0], q[1], P2FX.EL[u.attr] ? u.attr : 'soul', P2FX.EL[use.p.attr] ? use.p.attr : 'light'), 250); }
+        if (s && use.a === 'bond' && use.p && ULT2.active()) { const rv = BT.kindOf(u.ch, use.p.ch) === 'rival'; setTimeout(() => { try { ULT2.bond(u, use.p, rv); } catch (e) {} }, 250); }
+        else if (s && use.a === 'bond' && use.p) { const q = posOf(use.p); if (q) setTimeout(() => P2FX.resonance(s[0], s[1], q[0], q[1], P2FX.EL[u.attr] ? u.attr : 'soul', P2FX.EL[use.p.attr] ? use.p.attr : 'light'), 250); }
         if (s && use.sk && awake) P2FX.gather(s[0], s[1], RCP.profile(u).el, 0.6); }
       try { return await RAW_PLAY.apply(this, arguments); } finally { CUR = null; }
     };
@@ -57,6 +58,7 @@ const BHOOK = (() => {
     // ---- Ultimate: a great magic circle under the foes and light gathering at the caster ----
     if (typeof SIGFX !== 'undefined') { const RAW_ULT = SIGFX.ult;
       SIGFX.ult = function (u, cx, two) {
+        if (ON && cx && cx.row && typeof ULT2 !== 'undefined' && ULT2.active()) { try { return ULT2.run(u, cx, two); } catch (e) {} }   // the spirit's own finisher (beta first)
         try { if (ON && cx && cx.row) { const r = cx.row, p = RCP.profile(u); P2FX.bigCircle(r.left + r.width / 2, r.top + r.height * 0.72, p.el, { max: two ? 2.2 : 1.7, r: Math.min(innerWidth, 460) * (two ? 0.44 : 0.38) });
           if (cx.c) P2FX.gather(cx.c[0], cx.c[1], p.el, 0.5); SND2.play('charge', 0.3, { cut: 1 }); } } catch (e) {}
         return RAW_ULT.apply(this, arguments); }; }
