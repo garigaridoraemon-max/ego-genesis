@@ -193,13 +193,16 @@ const SFX = (() => {
     const p = ctx.resume(); if (p && p.then) p.then(() => { fadeIn(); check(); }, () => { broken = true; }); else { fadeIn(); check(); } });
   // leaving: iOS sends blur / pagehide / freeze before the page is hidden, so the fade starts earlier and has time to finish
   addEventListener('pagehide', () => fadeOut());
-  addEventListener('blur', () => { if (ctx && ctx.state === 'running') fadeOut(); });
+  // (not inside claude.ai's frame: there a tap on the page around the game also blurs it, and the music would go quiet)
+  if (window.self === window.top) addEventListener('blur', () => { if (ctx && ctx.state === 'running') fadeOut(); });
   document.addEventListener('freeze', () => fadeOut());
   addEventListener('pageshow', e => { if (e.persisted && ctx) { broken = true; } });
   addEventListener('focus', () => { if (!ctx || document.hidden) return; if (ctx.state !== 'running') { hush(); const p = ctx.resume(); if (p && p.then) p.then(() => { fadeIn(); check(); }, () => { broken = true; }); } else if (master && !muted && master.gain.value < MV * 0.5) fadeIn(); });
   ['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (!ctx || document.hidden) return;
     if (broken) { rebuild(); return; }
-    if (ctx.state !== 'running') { const p = ctx.resume(); if (p && p.then) p.then(check, () => { broken = true; }); }
+    // still paused after coming back (iOS can refuse to resume until a tap, and sometimes for good): rebuild the engine
+    // inside this tap, which iOS always allows, so the music is back on the first touch instead of staying silent
+    if (ctx.state !== 'running') { if (hiddenAt) { rebuild(); return; } const p = ctx.resume(); if (p && p.then) p.then(() => { fadeIn(); check(); }, () => { broken = true; }); }
     else if (master && !muted && master.gain.value < MV * 0.5) fadeIn(); }, true));   // never stay silent after a fade-out
   // ---------- composed tracks (user-made, loaded as script files so they work in any sandbox) ----------
   const TRACKS = { title: 'audio/title.js', hall: 'audio/hall.js', quiz: 'audio/quiz.js', result: 'audio/result.js', battle: 'audio/battle.js', boss: 'audio/boss.js', boss2: 'audio/boss2.js', boss3: 'audio/boss3.js' }, FILE_VOL = 0.64, VOL = { quiz: 0.46 };
