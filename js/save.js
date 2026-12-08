@@ -169,8 +169,10 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.08.49';
+const GAME_VER = '2026.12.08.50';
 const NEWS = [
+  { v: '2026.12.08.50', ja: ['検証版（β）で、回復・守り・強化の技にも精霊ごとの加護の演出（20種類）をつけました。本編の補助の技はまだ変わりません'],
+    en: ['In the test version (beta), heal / shield / buff skills now show a blessing in each spirit\'s own style (20 kinds); the main game is unchanged for now'] },
   { v: '2026.12.08.49', ja: ['ほかのアプリに切り替えたときに音が残って鳴ることがあったのを抑えました（効果音をすぐ止め、音量を下げきってから音を止めるようにしました）'],
     en: ['Switching to another app could leave a sound ringing; effects now stop at once and the volume fully fades before the sound pauses'] },
   { v: '2026.12.08.48', ja: ['敵に当てる技にも、精霊の武器の演出がつきました：構えのあと、命中した敵に武器の小さな決め技（剣の弧・居合の一閃・砲撃・火柱など）が出ます。オプションの「新しい攻撃演出と効果音」をオフにすると以前の演出に戻ります'],

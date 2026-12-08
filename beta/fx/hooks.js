@@ -67,6 +67,13 @@ const BHOOK = (() => {
       if (CUR && CUR.use.a !== 'atk' && CUR.use.a !== 'guard' && !lite()) { try { RCP.accent(RCP.profile(CUR.u), x, y, strong ? 0.8 : 0.5); } catch (e) {} }
       return r;
     };
+    // ---- support skills: a blessing in the spirit's own style on each ally healed, shielded or strengthened (beta first) ----
+    const supOn = () => { try { return !!(window.BETA && BETA.ok) || localStorage.getItem('eg_sup2') === '1'; } catch (e) { return false; } };
+    [['heal', 'heal'], ['barrier', 'shield'], ['buff', 'buff']].forEach(([fn, kind]) => { const RAW = BFX[fn]; if (!RAW) return;
+      BFX[fn] = function (x, y) { const r = RAW.apply(this, arguments);
+        if (ON && supOn() && CUR && CUR.use.sk && CUR.use.a !== 'ult' && CUR.use.a !== 'bond' && !hurts()) { CUR.supSeen = CUR.supSeen || new Set(); const key = Math.round(x / 20) + ':' + Math.round(y / 20);
+          if (!CUR.supSeen.has(key)) { CUR.supSeen.add(key); try { ULT2.support(CUR.u, x, y, kind); } catch (e) {} } }
+        return r; }; });
     // ---- Ultimate: a great magic circle under the foes and light gathering at the caster ----
     if (typeof SIGFX !== 'undefined') { const RAW_ULT = SIGFX.ult;
       SIGFX.ult = function (u, cx, two) {

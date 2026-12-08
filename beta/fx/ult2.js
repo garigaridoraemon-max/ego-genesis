@@ -190,6 +190,44 @@ const ULT2 = (() => {
     if (first) quiet(() => fam.r(p, C, s0, T, row, m));
     setTimeout(() => quiet(() => fam.f(p, C, s0, T, row, m)), first ? 260 : 60);
   }
+
+  // ---- support skills (heal / shield / buff): a blessing in the spirit's own style on each ally it reaches ----
+  const supMotif = p => { const f = p.fam;
+    if (f === 'cast') return 'm_' + MAGIC_K(p);
+    if (f === 'time') return 'time'; if (f === 'mirror') return 'mirror'; if (f === 'ghost' || f === 'erase') return 'veil';
+    if (f === 'song' || f === 'bell') return 'song'; if (f === 'wing' || p.acc === 'feather') return 'wing';
+    if (/^(slash|heavy|iai|dual|thrust|lance)$/.test(f)) return 'blade'; if (/^(claw|bite|horn|body|breath|fist)$/.test(f)) return 'beast';
+    if (/^(shot|cannon|beam)$/.test(f) || p.acc === 'mech') return 'mech'; if (/^(thread|chain|whip)$/.test(f)) return 'thread';
+    return 'spiral'; };
+  const MAGIC_K = p => ({ feather: 'holy', holy: 'holy', star: 'star', flame: 'flame', fox: 'foxfire', flower: 'petal', water: 'tide', dream: 'dream', blood: 'blood', undead: 'grave', dragon: 'gale' })[p.acc]
+    || ({ fire: 'flame', water: 'tide', wind: 'gale', earth: 'petal', dark: 'grave', light: 'holy' })[p.at] || 'holy';
+  const SUP = {
+    song: (C, x, y) => { for (let i = 0; i < 3; i++) P2FX.ring(x, y - 10, C, { r: 70, w: 2, tilt: 0.5, dur: 0.6, delay: i * 0.12 }); P2FX.burst(x, y, C, { n: 8, t: 'core', speed: 60, ay: -120, life: 1, s: 2.4, wob: [3, 20] }); },
+    wing: (C, x, y, p) => { P2FX.arc(x - 18, y - 10, 50, PI * 0.6, PI * 1.45, C, { w: 9, dur: 0.5 }); P2FX.arc(x + 18, y - 10, 50, PI * 0.4, -PI * 0.45, C, { w: 9, dur: 0.5 });
+      P2FX.burst(x, y - 60, C, { n: 8, t: 'feather', c: p.dark ? '45,35,60' : '250,246,255', add: false, speed: 50, ay: 70, life: 1.3, s: 5, wob: [3, 30], r: 30 }); },
+    blade: (C, x, y) => { P2FX.line(x - 34, y - 70, x + 34, y + 20, C, { w: 4, dur: 0.4, head: 4, len: 9, glow: 3 }); P2FX.line(x + 34, y - 70, x - 34, y + 20, C, { w: 4, dur: 0.4, head: 4, len: 9, glow: 3, delay: 0.06 }); P2FX.glowAt(x, y - 25, C, { s: 26, dur: 0.4, core: 1, delay: 0.1 }); },
+    beast: (C, x, y) => { P2FX.ring(x, y + 20, C, { r: 70, w: 8, tilt: 0.35, dur: 0.5 }); P2FX.burst(x, y + 30, 'earth', { n: 8, t: 'mist', c: '150,130,110', add: false, speed: 90, life: 0.7, s: 10 }); P2FX.burst(x, y, C, { n: 10, t: 'streak', dir: -PI / 2, spread: 0.6, speed: 260, life: 0.4, s: 2 }); },
+    mech: (C, x, y) => { const r = 44; for (let i = 0; i < 6; i++) { const a = i / 6 * 2 * PI, b = (i + 1) / 6 * 2 * PI; P2FX.line(x + Math.cos(a) * r, y + Math.sin(a) * r, x + Math.cos(b) * r, y + Math.sin(b) * r, 'gold', { w: 2.5, dur: 0.5, head: 5, len: 9, glow: 3, delay: i * 0.03 }); } P2FX.burst(x, y, 'gold', { n: 8, t: 'streak', speed: 200, life: 0.35, s: 1.6 }); },
+    thread: (C, x, y) => { for (let i = 0; i < 3; i++) P2FX.arc(x, y - 10 + i * 8, 40 + i * 6, i * 2, i * 2 + 2 * PI - 0.6, C, { w: 2, tilt: 0.4, dur: 0.55, delay: i * 0.08 }); },
+    time: (C, x, y) => { P2FX.ring(x, y, C, { r: 50, w: 2, dur: 0.7 }); P2FX.line(x, y, x, y - 36, 'light', { w: 2.5, dur: 0.6, head: 5, len: 9 }); P2FX.line(x, y, x + 24, y, 'light', { w: 3, dur: 0.6, head: 5, len: 9 }); },
+    mirror: (C, x, y) => { P2FX.burst(x, y, 'ice', { n: 10, t: 'shard', speed: 90, life: 0.8, s: 4 }); P2FX.ring(x, y, C, { r: 56, w: 3, fill: 1, dur: 0.5 }); },
+    veil: (C, x, y) => { P2FX.burst(x, y + 20, C, { n: 10, t: 'mist', speed: 40, ay: -60, life: 1, s: 14, r: 24 }); P2FX.glowAt(x, y, C, { s: 34, dur: 0.6 }); },
+    spiral: (C, x, y) => { for (let i = 0; i < 10; i++) { const a = i * 0.9; P2FX.glowAt(x + Math.cos(a) * 34, y + 30 - i * 9, C, { s: 14, dur: 0.45, core: 1, delay: i * 0.04 }); } },
+    m_holy: (C, x, y) => { [[0, -60], [0, 50], [-36, -10], [36, -10]].forEach(([dx, dy], k) => P2FX.line(x, y - 10, x + dx, y - 10 + dy, 'light', { w: 4, dur: 0.45, head: 5, len: 9, glow: 3, delay: k > 1 ? 0.06 : 0 })); },
+    m_star: (C, x, y) => { for (let i = 0; i < 6; i++) P2FX.glowAt(x + R(-40, 40), y + R(-60, 20), C, { s: 14, dur: 0.5, core: 1, delay: i * 0.06 }); },
+    m_flame: (C, x, y) => P2FX.burst(x, y + 30, 'fire', { n: 14, t: 'core', c: '255,190,80', speed: 60, ay: -200, life: 0.9, s: 2.4, r: 30 }),
+    m_foxfire: (C, x, y) => { for (let i = 0; i < 5; i++) { const a = i / 5 * 2 * PI; P2FX.glowAt(x + Math.cos(a) * 44, y + Math.sin(a) * 22, C, { s: 22, core: 1, dur: 0.6, delay: i * 0.05 }); } },
+    m_petal: (C, x, y) => P2FX.burst(x, y - 50, 'soul', { n: 20, t: 'feather', c: '255,170,205', add: false, speed: 70, ay: 60, life: 1.3, s: 6, wob: [4, 40], r: 40 }),
+    m_tide: (C, x, y) => { P2FX.ring(x, y + 30, 'water', { r: 64, w: 5, tilt: 0.35 }); P2FX.burst(x, y + 30, 'water', { n: 10, t: 'core', c: '220,245,255', dir: -PI / 2, spread: 0.7, speed: 220, ay: 600, life: 0.7, s: 2.4 }); },
+    m_dream: (C, x, y) => { for (let i = 0; i < 6; i++) P2FX.ring(x + R(-36, 36), y + R(-40, 20), C, { r: R(8, 16), w: 1.6, dur: 0.6, delay: i * 0.06 }); },
+    m_blood: (C, x, y) => P2FX.ring(x, y, ['200,20,40', '255,80,90', '110,0,20', '255,200,200'], { r: 58, w: 4, fill: 1 }),
+    m_grave: (C, x, y) => P2FX.burst(x, y + 20, C, { n: 8, t: 'mist', speed: 30, ay: -80, life: 1, s: 12 }),
+    m_gale: (C, x, y) => { for (let i = 0; i < 3; i++) P2FX.arc(x, y + 30 - i * 22, 26 + i * 10, i, i + 2 * PI - 0.8, 'wind', { w: 4, tilt: 0.35, dur: 0.45, delay: i * 0.06 }); },
+  };
+  function support(u, x, y, kind) {
+    const p = RCP.profile(u), C = palOf(u), f = SUP[supMotif(p)] || SUP.spiral;
+    try { f(C, x, y, p); if (kind === 'shield') P2FX.ring(x, y, C, { r: 62, w: 3, tilt: 0.9, dur: 0.6, delay: 0.1 }); } catch (e) {}
+  }
   // ---- 絆奥義 / 宿縁奥義 (Bond / Fated Ultimate): two colours that twine (bond) or clash (rivals) on their way ----
   function bond(u, q, rival) {
     const a = elOf(u), b = elOf(q), fr = document.querySelector('#tw-e'); if (!a || !b || !fr) return;
@@ -205,5 +243,5 @@ const ULT2 = (() => {
       setTimeout(() => { P2FX.ring(m[0], m[1], CA, { r: r.width * 0.5, w: 6 }); P2FX.ring(m[0], m[1], CB, { r: r.width * 0.42, w: 4, delay: 0.08 }); S('heal', 0.32, { rate: 0.9, cut: 0.8 }); }, 520);
     }
   }
-  return { run, bond, skill, active, F, MAGIC, magicOf, get families() { return Object.keys(F); } };
+  return { run, bond, skill, support, supMotif, active, F, MAGIC, magicOf, get families() { return Object.keys(F); } };
 })();
