@@ -46,7 +46,7 @@
   document.head.appendChild(css);
 
   const manual = () => TW.B && !TW.auto;
-  const icon = el => (BT.ATTR_L[el] || ['', '', '?'])[2];
+  const icon = el => BT.ATTR_L[el] ? aIco(el) : '?';
   const tick = n => { try { if (typeof SFX !== 'undefined' && SFX.tick) SFX.tick(n); } catch (e) {} };
   // the turn's CHAIN starts over at the start of each of your turns
   const RAW_START = BT.startPhase;
@@ -57,11 +57,15 @@
     if (!B || u.side !== 'p' || B !== TW.B || !manual()) return RAW_ACT.apply(this, arguments);
     const r = CHAIN.act(B, u, which, target, pow); setTimeout(() => announce(r), 80); return r.ev;
   };
-  function pop(html, cls, ms) { const d = document.createElement('div'); d.className = 'ch-pop ' + (cls || ''); d.innerHTML = html; document.body.appendChild(d); setTimeout(() => d.remove(), ms || 1100); }
+  // a call-out never shows over a skill / Ultimate / Bond cut-in: it waits for the cut-in to close (at most ~4 s)
+  const cutOn = () => !!document.querySelector('.skcut, .ultcut');
+  function pop(html, cls, ms, tries = 0) {
+    if (cutOn() && tries < 40) { setTimeout(() => pop(html, cls, ms, tries + 1), 100); return; }
+    const d = document.createElement('div'); d.className = 'ch-pop ' + (cls || ''); d.innerHTML = html; document.body.appendChild(d); setTimeout(() => d.remove(), ms || 1100); }
   function announce(r) {
     if (r.burst) {
-      setTimeout(() => { const f = document.createElement('div'); f.className = 'ch-flash'; document.body.appendChild(f); setTimeout(() => f.remove(), 950);
-        pop(`EGO BURST<small>${J() ? 'SP +2 ／ 敵全体のブレイク値 +35 ／ 味方の奥義 +20%' : 'SP +2 / all foes Break +35 / allies Ultimate +20%'}</small>`, 'burst', 1600); tick(12); }, r.broke ? 900 : 650);
+      const burst = (tries = 0) => { if (cutOn() && tries < 40) { setTimeout(() => burst(tries + 1), 100); return; } const f = document.createElement('div'); f.className = 'ch-flash'; document.body.appendChild(f); setTimeout(() => f.remove(), 950);
+        pop(`EGO BURST<small>${J() ? 'SP +2 ／ 敵全体のブレイク値 +35 ／ 味方の奥義 +20%' : 'SP +2 / all foes Break +35 / allies Ultimate +20%'}</small>`, 'burst', 1600); tick(12); }; setTimeout(burst, r.broke ? 900 : 650);
     }
     if (r.broke) { pop(`BREAK!<small>${J() ? '鎖をすべて砕いた — 次の行動を封じる' : 'Chain shattered — its next action is lost'}</small>`, 'brk'); tick(10); }
     else if (r.hit) { const n = r.tg.ci, L = r.tg.chain.length;

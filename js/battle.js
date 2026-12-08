@@ -21,7 +21,7 @@ Object.assign(T.ja, {
   twGuard: '防御', twGuardSub: '被ダメ半減', twBreakEv: 'BREAK!', twWeakEv: '弱点!', twResEv: '軽減',
   twIntAtk: n => `⚔ ${n}`, twIntStun: '💫 行動不能', twIntBroken: '💥 ブレイク中',
   twHow: '戦い方', twAttr: '属性', twStrong: '強い', twWeakTo: '弱い',
-  twHowBody: [['属性の相性', '🔥炎 → 🌪風 → ⛰地 → 💧水 → 🔥炎 の順に強く、✨光と🌑闇はお互いが弱点です。弱点を突くとダメージ1.4倍、ブレイクも大きく削れます。逆に不利な相手には0.75倍です。敵の属性を見て編成を組みましょう。'],
+  twHowBody: [['属性の相性', '炎 → 風 → 地 → 水 → 炎 の順に強く、光と闇はお互いが弱点です。弱点を突くとダメージ1.4倍、ブレイクも大きく削れます。逆に不利な相手には0.75倍です。敵の属性を見て編成を組みましょう。'],
     ['ブレイク', 'HPの下の橙色のゲージがブレイクゲージです。攻撃を当てるほどたまり、満タンになると「BREAK!」。その敵は1回行動できなくなり、しばらく受けるダメージが1.6倍になります。弱点攻撃や「閃光」「疾風」はゲージを大きく削ります。同じ敵に攻撃を集中させるのがコツです。'],
     ['敵の行動予告', '敵の頭上に、次のターンに何をするかが出ています（⚔は通常攻撃と狙う相手、✦はスキル、⚠はボスの大技）。行動不能や技封じで大技を止めたり、狙われた味方に防御させたりしましょう。挑発すると狙いを自分に向けられます。'],
     ['防御', '受けるダメージが半分になり、自分のブレイクゲージも減ります。さらにスキルの待ち時間が1短くなります。危ない味方は防御させて、次のターンに備えましょう。'],
@@ -52,7 +52,7 @@ Object.assign(T.en, {
   twGuard: 'Guard', twGuardSub: 'Half damage', twBreakEv: 'BREAK!', twWeakEv: 'WEAK!', twResEv: 'RESIST',
   twIntAtk: n => `⚔ ${n}`, twIntStun: '💫 Stunned', twIntBroken: '💥 Broken',
   twHow: 'How to fight', twAttr: 'Element', twStrong: 'strong vs', twWeakTo: 'weak to',
-  twHowBody: [['Elements', '🔥Fire beats 🌪Wind, Wind beats ⛰Earth, Earth beats 💧Water, Water beats Fire; ✨Light and 🌑Dark beat each other. Hitting a weakness deals ×1.4 damage and fills the break gauge fast; a bad matchup deals ×0.75. Check the foes’ elements when you build your party.'],
+  twHowBody: [['Elements', 'Fire beats Wind, Wind beats Earth, Earth beats Water, Water beats Fire; Light and Dark beat each other. Hitting a weakness deals ×1.4 damage and fills the break gauge fast; a bad matchup deals ×0.75. Check the foes’ elements when you build your party.'],
     ['Break', 'The orange bar under HP is the break gauge. It fills as a unit is hit. When full: BREAK! The unit loses a turn and takes ×1.6 damage for a while. Weakness hits, Flash and Gale fill it fast — focus your attacks on one foe.'],
     ['Enemy intents', 'Above each foe you can see what it will do next turn (⚔ attack and its target, ✦ a skill, ⚠ a boss’s big move). Stun or silence it to stop a big move, guard the ally being targeted, or taunt to draw the attack.'],
     ['Guard', 'Take half damage, reduce your own break gauge, and recharge your skills by 1. Guard a unit in danger and strike next turn.'],
@@ -109,7 +109,9 @@ function howHTML() {
   const ch = ['fire', 'wind', 'earth', 'water'].map(a => attrTag(a)).join(' → ') + ' → ' + attrTag('fire') + '<br>' + attrTag('light') + ' ⇄ ' + attrTag('dark');
   return `<p class="gild" style="font-size:20px;font-weight:800;margin:4px 0 10px">${esc(t('twHow'))}</p><p class="tw-chart">${ch}</p>${t('twHowBody').map(([h, b]) => `<section class="panel kit"><h3>${esc(h)}</h3><p>${esc(b)}</p></section>`).join('')}<button class="btn-ghost" id="mclose">${esc(t('close'))}</button>`;
 }
-const attrTag = a => `<span class="at at-${a}">${BT.ATTR_L[a][2]}${esc(BT.ATTR_L[a][lang === 'ja' ? 0 : 1])}</span>`;
+// element icons: line drawings from game-icons.net (Lorc, CC BY 3.0) in assets/icons/el, tinted by CSS
+function aIco(a) { return BT.ATTR_L[a] ? `<i class="ai ai-${a}" aria-hidden="true"></i>` : ''; }
+const attrTag = a => `<span class="at at-${a}">${aIco(a)}${esc(BT.ATTR_L[a][lang === 'ja' ? 0 : 1])}</span>`;
 const strength = c => BT.RMUL[c.rarity] * (c.stats.atk + c.stats.hp);
 
 // ---------- party prep ----------
@@ -161,7 +163,7 @@ function renderPrep() {
 function unitHTML(u, still, slot) {
   const foe = u.side === 'e', known = !foe || owned.has(u.ch.id) || u.ch.apex, pct = Math.round(u.hp / u.max * 100);
   return `<div class="bu ${foe ? 'foe' : 'ally'} ${known ? '' : 'unk'} ${u.tag}" data-cid="${u.ch.id}" style="--rc:${RAR_C[u.ch.rarity]}" ${still ? '' : `data-k="${u.side}${(foe ? TW.B.e : TW.B.p).indexOf(u)}"`}>
-    ${foe && !still ? '<p class="bu-int"></p>' : ''}<div class="bu-art"><span class="bu-at at-${u.attr}">${BT.ATTR_L[u.attr][2]}</span><span class="bu-aim"></span>${u.side === 'p' && u.tag !== 'helper' && typeof FORGE !== 'undefined' ? `<span class="bu-lv">Lv${FORGE.lv(u.ch.id)}</span>` : ''}${u.ch.apex && !u.ch.thumb ? `<span class="bu-sigil ${u.tag === 'boss' ? 'king' : ''}">${u.ch.sigil || '♛'}</span>` : ''}${u.ch.thumb ? `<img src="${esc(u.ch.thumb)}" alt="" style="object-position:${esc(u.ch.artPos || '50% 10%')}">` : ''}${u.side === 'p' && guardId() === u.ch.id && u.tag !== 'helper' ? `<span class="bu-guard">${lang === 'ja' ? '守護' : 'GUARD'}</span>` : ''}${u.tag === 'boss' ? `<span class="bu-tag boss">${esc(t('twBoss'))}</span>` : u.tag === 'helper' ? `<span class="bu-tag">${esc(t('twHelper'))}</span>` : ''}<div class="bu-st"></div></div>
+    ${foe && !still ? '<p class="bu-int"></p>' : ''}<div class="bu-art"><span class="bu-at at-${u.attr}">${aIco(u.attr)}</span><span class="bu-aim"></span>${u.side === 'p' && u.tag !== 'helper' && typeof FORGE !== 'undefined' ? `<span class="bu-lv">Lv${FORGE.lv(u.ch.id)}</span>` : ''}${u.ch.apex && !u.ch.thumb ? `<span class="bu-sigil ${u.tag === 'boss' ? 'king' : ''}">${u.ch.sigil || '♛'}</span>` : ''}${u.ch.thumb ? `<img src="${esc(u.ch.thumb)}" alt="" style="object-position:${esc(u.ch.artPos || '50% 10%')}">` : ''}${u.side === 'p' && guardId() === u.ch.id && u.tag !== 'helper' ? `<span class="bu-guard">${lang === 'ja' ? '守護' : 'GUARD'}</span>` : ''}${u.tag === 'boss' ? `<span class="bu-tag boss">${esc(t('twBoss'))}</span>` : u.tag === 'helper' ? `<span class="bu-tag">${esc(t('twHelper'))}</span>` : ''}<div class="bu-st"></div></div>
     <p class="bu-name">${esc(unitName(u))}</p>
     <div class="bu-hp"><i style="width:${pct}%"></i><b style="width:0"></b></div><div class="bu-brk"><i style="width:0"></i></div><div class="bu-ug"><i style="width:${Math.round(u.ug)}%"></i></div><p class="bu-hpn">${u.hp}<small>/${u.max}</small></p></div>`;
 }
@@ -207,7 +209,7 @@ function paint() {
     el.classList.toggle('vanish', !!u.vanish); el.classList.toggle('broken', !!u.broken); el.classList.toggle('guarding', !!u.guard);
     el.querySelector('.bu-brk i').style.width = (u.broken ? 100 : u.brk) + '%';
     const ug = el.querySelector('.bu-ug i'); if (ug) ug.style.width = Math.round(u.ug / (u.ugMax || 100) * 100) + '%'; el.classList.toggle('ug2full', !u.dead && u.ugMax > 100 && u.ug >= 200);
-    let au = el.querySelector('.bu-aura'); if (!au) { au = document.createElement('i'); au.className = 'bu-aura'; el.appendChild(au); } au.textContent = u.aura && !u.dead ? BT.ATTR_L[u.aura][2] : ''; au.className = 'bu-aura' + (u.aura && !u.dead ? ' on at-' + u.aura : ''); const full = !u.dead && u.ug >= 100; if (full && !el.classList.contains('ugfull') && u.side === 'p') SFX.gaugeFull(); el.classList.toggle('ugfull', full);
+    let au = el.querySelector('.bu-aura'); if (!au) { au = document.createElement('i'); au.className = 'bu-aura'; el.appendChild(au); } au.innerHTML = u.aura && !u.dead ? aIco(u.aura) : ''; au.className = 'bu-aura' + (u.aura && !u.dead ? ' on at-' + u.aura : ''); const full = !u.dead && u.ug >= 100; if (full && !el.classList.contains('ugfull') && u.side === 'p') SFX.gaugeFull(); el.classList.toggle('ugfull', full);
     const ip = el.querySelector('.bu-int'); if (ip) ip.innerHTML = intentHTML(u);
     const aim = B.side === 'p' && !B.over ? B.e.filter(f => !f.dead && !f.stun && f.intent && f.intent.target === u).length : 0;
     el.querySelector('.bu-aim').textContent = aim ? '⚠' + (aim > 1 ? '×' + aim : '') : ''; });
@@ -264,7 +266,7 @@ function renderActs(u) {
     ${g >= 3 ? `<button class="tw-btn ougi" data-a="ougi"><b>${esc(t('qzOugi'))}</b><small>${esc(t('qzOugiSub'))}</small></button>` : ''}
     <button class="tw-btn atk" data-a="atk"><b>${esc(t('twAtk'))}</b></button>
     <button class="tw-btn grd" data-a="guard"><b>${esc(t('twGuard'))}</b><small>${esc(t('twGuardSub'))}</small></button>
-    ${u.sk.map((s, i) => { const c = BT.costOf(s), no = s.cd <= 0 && c > TW.B.sp.p; return `<button class="tw-btn sk ${s.lim ? 'lim' : ''} ${s.cd > 0 ? 'cd' : ''} ${no ? 'nosp' : ''} ${s.el ? 'el at-' + u.attr : ''}" data-a="${i}" ${s.cd > 0 || no ? 'disabled' : ''}><em class="sp-c">${c ? '◆'.repeat(c) : 'FREE'}</em><b>${s.el ? BT.ATTR_L[u.attr][2] : ''}${esc(L(s.s.n))}</b><small>${s.cd > 0 ? esc(T[lang].twCd(s.cd)) : no ? (lang === 'ja' ? 'SP不足' : 'Need SP') : esc(BT.labelOf(s, lang))}</small></button>`; }).join('')}
+    ${u.sk.map((s, i) => { const c = BT.costOf(s), no = s.cd <= 0 && c > TW.B.sp.p; return `<button class="tw-btn sk ${s.lim ? 'lim' : ''} ${s.cd > 0 ? 'cd' : ''} ${no ? 'nosp' : ''} ${s.el ? 'el at-' + u.attr : ''}" data-a="${i}" ${s.cd > 0 || no ? 'disabled' : ''}><em class="sp-c">${c ? '◆'.repeat(c) : 'FREE'}</em><b>${s.el ? aIco(u.attr) : ''}${esc(L(s.s.n))}</b><small>${s.cd > 0 ? esc(T[lang].twCd(s.cd)) : no ? (lang === 'ja' ? 'SP不足' : 'Need SP') : esc(BT.labelOf(s, lang))}</small></button>`; }).join('')}
     ${[0, 1, 2, 3, 4, 5].slice(u.sk.length).map(() => '<div class="tw-btn sk ph"></div>').join('')}
     <div class="tw-traits">${u.kit.filter(k => k.p).map(k => `<span class="tw-trait">${esc(t('twPassive'))}・${esc(BT.labelOf(k, lang))}</span>`).join('')}<button class="tw-info" id="tw-info">ⓘ ${esc(t('twInfo'))}</button></div>`;
   $('#tw-info').onclick = () => { SFX.tap(); openModal(`${kitHTML(u.ch)}<button class="btn-ghost" id="mclose">${esc(t('close'))}</button>`); };
@@ -335,7 +337,7 @@ async function skillCut(u, name, awake, fast) {
   const foe = u.side === 'e', at = u.attr, ci = document.createElement('div');
   ci.className = `skcut at-${at} ${foe ? 'foe' : ''} ${awake ? 'awake' : ''}`;
   ci.innerHTML = `<div class="skc-band"><div class="skc-art">${u.ch.art ? artImg(u.ch, u.ch.artPos || '50% 10%') : ''}</div>
-    <div class="skc-txt"><small>${awake ? '✦ AWAKEN ✦' : foe && u.tag === 'boss' ? '⚠ WARNING' : esc(BT.ATTR_L[at][2] + ' ' + unitName(u))}</small><b>${esc(name)}</b></div><i class="skc-shine"></i></div>`;
+    <div class="skc-txt"><small>${awake ? '✦ AWAKEN ✦' : foe && u.tag === 'boss' ? '⚠ WARNING' : aIco(at) + ' ' + esc(unitName(u))}</small><b>${esc(name)}</b></div><i class="skc-shine"></i></div>`;
   $('#s-battle').appendChild(ci); artUp(ci); { const im = ci.querySelector('.skc-art img'); if (im) frameArt(im, u.ch.id, 0.44, [im.offsetWidth * 0.22, im.offsetWidth * 0.48], true); } SFX.cutin(!!awake || u.tag === 'boss'); if (awake) { FX.flash(0.35, '255,236,190'); SFX.slams(2); }
   await bw(fast ? 420 : awake ? 900 : 720); ci.classList.add('out'); setTimeout(() => ci.remove(), 400);
 }
@@ -531,7 +533,7 @@ async function killCam(f) {
       <div class="rs-mvp"><div class="rs-art">${mu.ch.art ? `<img src="${esc(mu.ch.art)}" alt="" style="object-position:${esc(mu.ch.artPos || '50% 10%')}">` : ''}<i class="rs-shine"></i></div>
         <div class="rs-mvpt"><small>MVP</small><b>${esc(L(mu.ch.name))}</b><em>${esc(mvp ? mvp[1].toLocaleString() : '—')} DMG</em></div><div class="rs-rank r-${rank}"><b>${rank}</b><small>RANK</small></div></div>
       <div class="rs-st">${rows.map(([n, v], i) => `<p style="animation-delay:${0.35 + i * 0.12}s"><span>${esc(n)}</span><b data-v="${v}">0</b></p>`).join('')}</div>
-      <p class="rw-h">${esc(t(first ? 'twFirst' : 'twRepeat'))}</p><p class="tw-rw">${esc(T[lang].twReward(s, k))}${fr ? `<br><span class="fg-rw">💠 ${esc(FORGE.rewardText(fr))}</span>` : ''}${sp.length ? `<span class="ap-sp"><small>✦ ${J ? '特別報酬' : 'SPECIAL REWARD'} ✦</small>${sp.map(x => `<b>${esc(x)}</b>`).join('')}</span>` : ''}${rank === 'S' ? `<br><small class="rs-bonus">${J ? 'Sランクボーナス 星の欠片+1' : 'S-rank bonus: +1 Star Shard'}</small>` : ''}</p>${top && first ? `<p>${esc(t('twTop'))}</p>` : ''}
+      <p class="rw-h">${esc(t(first ? 'twFirst' : 'twRepeat'))}</p><p class="tw-rw">${esc(T[lang].twReward(s, k))}${fr ? `<br><span class="fg-rw"><i class="ai ai-soul" aria-hidden="true"></i> ${FORGE.rewardText(fr)}</span>` : ''}${sp.length ? `<span class="ap-sp"><small>✦ ${J ? '特別報酬' : 'SPECIAL REWARD'} ✦</small>${sp.map(x => `<b>${esc(x)}</b>`).join('')}</span>` : ''}${rank === 'S' ? `<br><small class="rs-bonus">${J ? 'Sランクボーナス 星の欠片+1' : 'S-rank bonus: +1 Star Shard'}</small>` : ''}</p>${top && first ? `<p>${esc(t('twTop'))}</p>` : ''}
       ${!top ? `<button class="btn-main" id="tw-n"><span>${esc(t('twNext'))}</span></button>` : ''}<button class="btn-ghost" id="tw-t">${esc(t('twToTeam'))}</button><button class="btn-ghost" id="tw-x">${esc(t('twExit'))}</button></div>`);
     SFX.reveal();
     $('#modal-box').querySelectorAll('.rs-st b').forEach((b, i) => { const v = +b.dataset.v; setTimeout(() => { const t0 = performance.now(); let tk = 0;

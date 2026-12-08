@@ -29,7 +29,7 @@ const TUT = (() => {
       ['#tw-auto', 'オートと倍速', 'オートを押すたびに「セミオート（自動で戦い、ときどきクイズ）」→「フルオート（クイズなし）」→「手動」と切り替わります。×2で倍速にもできます。', 'Auto and speed', 'Each tap of Auto switches Semi-auto (fights by itself, with a quiz now and then) → Full auto (no quizzes) → manual. ×2 doubles the speed.'],
     ],
     forge: [
-      ['.fg-inv', '持っているアイテム', '💠霊晶はレベル上げに、属性の紋章は限界突破に使います。', 'Your items', '💠 Soul Crystals raise levels; elemental crests break level caps.'],
+      ['.fg-inv', '持っているアイテム', '霊晶はレベル上げに、属性の紋章は限界突破に使います。', 'Your items', 'Soul Crystals raise levels; elemental crests break level caps.'],
       ['.fg-btns', 'レベルを上げる', 'Lv+1・+10・上げられるだけ、から選べます。HPと攻撃が上がります。', 'Level up', 'Choose +1, +10 or as far as you can afford. HP and attack go up.'],
       ['.fg-lb', '限界突破', 'レベルが上限に届いたら、その英霊の属性の紋章で限界突破。上限が上がり、その英霊だけの「限界突破技」を覚えます。', 'Limit Break', 'At the level cap, use crests of the spirit’s element to break it: the cap rises and the spirit learns its own Limit Arte.'],
       ['.fg-list', '英霊を選ぶ', 'ここで強化する英霊を切り替えられます。⚔は今のパーティです。', 'Pick a spirit', 'Switch spirits here. ⚔ marks your current party.'],

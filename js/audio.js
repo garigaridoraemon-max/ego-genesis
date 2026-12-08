@@ -198,8 +198,15 @@ const SFX = (() => {
   const TRACKS = { title: 'audio/title.js', hall: 'audio/hall.js', quiz: 'audio/quiz.js', result: 'audio/result.js', battle: 'audio/battle.js', boss: 'audio/boss.js', boss2: 'audio/boss2.js', boss3: 'audio/boss3.js' }, FILE_VOL = 0.64, VOL = { quiz: 0.46 };
   const fvol = m => VOL[m] || FILE_VOL;
   const trk = {}, bufs = {}, failed = {}; let fileNow = null;
-  function loadTrack(m) { if (!trk[m]) trk[m] = new Promise(res => { const s = document.createElement('script'); s.src = TRACKS[m]; s.async = true;
-    s.onload = () => res((window.BGM_DATA || {})[m] || null); s.onerror = () => res(null); document.head.appendChild(s); }); return trk[m]; }
+  // Each track is fetched as a plain MP3 (audio/bgm/<mode>.mp3, the very same bytes, about 25% smaller than the script copy).
+  // If that cannot be fetched here (some sandboxes block it, or it takes over 12 s), the script copy (audio/<mode>.js) is used instead.
+  const viaScript = m => new Promise(res => { const s = document.createElement('script'); s.src = TRACKS[m]; s.async = true;
+    s.onload = () => res((window.BGM_DATA || {})[m] || null); s.onerror = () => res(null); document.head.appendChild(s); });
+  const viaFetch = m => new Promise(res => { let done = false; const ac = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const tm = setTimeout(() => { if (!done) { done = true; try { ac && ac.abort(); } catch (e) {} res(null); } }, 12000);
+    try { fetch('audio/bgm/' + m + '.mp3', ac ? { signal: ac.signal } : undefined).then(r => r.ok ? r.arrayBuffer() : null).then(ab => { if (done) return; done = true; clearTimeout(tm); res(ab && ab.byteLength > 1000 ? ab : null); }, () => { if (!done) { done = true; clearTimeout(tm); res(null); } }); }
+    catch (e) { done = true; clearTimeout(tm); res(null); } });
+  function loadTrack(m) { if (!trk[m]) trk[m] = (location.protocol === 'file:' ? Promise.resolve(null) : viaFetch(m)).then(ab => ab || viaScript(m)); return trk[m]; }
   // title first, then the rest one by one in the background (keeps the first launch light on phones)
   // only the title theme is fetched up front; every other track is fetched when it is about to be needed
   // (each is 2.5–3.7 MB: fetching all eight at start-up made the first minutes heavy on phones)
@@ -211,9 +218,10 @@ const SFX = (() => {
   const decode = ab => new Promise(res => { try { const pr = ctx.decodeAudioData(ab, res, () => res(null)); if (pr && pr.catch) pr.catch(() => res(null)); } catch (e) { res(null); } });
   async function getBuf(m) {
     if (bufs[m]) return bufs[m];
-    const b64 = await loadTrack(m); if (!b64) return null;
-    const bin = atob(b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
-    const buf = await decode(u8.buffer); if (!buf) return null;
+    const got = await loadTrack(m); if (!got) return null;
+    let ab = got; if (typeof got === 'string') { const bin = atob(got), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); ab = u8.buffer; }
+    else ab = got.slice(0);                            // decodeAudioData detaches its buffer; keep the fetched copy reusable
+    const buf = await decode(ab); if (!buf) return null;
     bufs[m] = buf; Object.keys(bufs).forEach(k => { if (k !== m && (!fileNow || fileNow.mode !== k)) delete bufs[k]; }); // keep phone memory low
     return buf;
   }

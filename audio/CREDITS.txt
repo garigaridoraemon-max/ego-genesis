@@ -40,3 +40,8 @@ Battle status icons (assets/icons/st/*.svg): "Icons made by Lorc and Delapouite.
 Kenney — "Particle Pack (80+ sprites)" (CC0 1.0) — https://opengameart.org/content/particle-pack-80-sprites (uploaded by Kenney).
   13 textures converted to 256px alpha WebP in assets/fx/k/ and tinted in js/bfx_tex.js.
 Full record of every asset: ASSET_LICENSES.md
+
+[Element icons — added 2026-12-08]
+assets/icons/el/*.svg: "Icons made by Lorc. Available on https://game-icons.net" — CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
+  fire = flame-spin, water = drop, wind = tornado, earth = rock, light = sun, dark = moon, soul crystal = crystal-growth, prism crest = rainbow-star
+  Changes: background square removed; recoloured in the game with CSS.

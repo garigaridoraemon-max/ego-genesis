@@ -123,7 +123,7 @@ const _renderResult = renderResult;
 renderResult = function () { const r = _renderResult.apply(this, arguments);
   if (result && result.at && !result._mid) { result._mid = 1; const fresh = Date.now() - result.at < 3600000;
     if (fresh && new Date(result.at).getHours() === 0 && !col.midnight) { col.midnight = true; saveCol(); }
-    // S03: every one of the 30 questions answered with the same numeral (Ⅰ–Ⅳ)
+    // S03: every one of the 20 questions answered with the same numeral (Ⅰ–Ⅳ)
     if (fresh && !col.mirror && answers.length >= 20 && answers[0] != null && answers.every(a => a === answers[0])) { col.mirror = true; saveCol(); } }
   setTimeout(() => { if (cur === 's-result') secretCheck(); }, 2200); return r; };
 

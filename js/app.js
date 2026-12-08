@@ -316,7 +316,7 @@ $('#sm-skip').onclick = e => { e.stopPropagation(); skipFlag = true; const c = F
 // ---------- RESULT ----------
 // why this Spirit: the phases where both you and the Spirit stand out the most
 function whyHTML(ch, sc) {
-  const sh = AXES.map(a => ({ a, v: Math.min(sc[a.k] - 50, ch.profile[a.k] - 50) })).sort((x, y) => y.v - x.v).filter(x => x.v > 2).slice(0, 3);
+  const ps = (typeof PROFILE_SHIFT !== 'undefined' && PROFILE_SHIFT[ch.id]) || 0, sh = AXES.map(a => ({ a, v: Math.min(sc[a.k] - 50, ch.profile[a.k] + ps - 50) })).sort((x, y) => y.v - x.v).filter(x => x.v > 2).slice(0, 3);
   if (!sh.length) return '';
   const names = sh.map(x => lang === 'ja' ? x.a.ja : x.a.en), J = lang === 'ja';
   return `<p class="reso-why"><small>${J ? '共鳴した位相' : 'Shared phases'}</small>${names.map(n => `<b>${esc(n)}</b>`).join('')}<br><span>${J ? 'あなたの魂のこの部分が、この英霊と最も強く重なりました。' : 'These parts of your soul overlap most strongly with this Spirit.'}</span></p>`;

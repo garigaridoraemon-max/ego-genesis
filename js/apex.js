@@ -64,7 +64,7 @@ const APEX = (() => {
   // ---- special rewards (first clear of a master's floor)
   function grant(f) { const m = MASTERS[f]; if (!m || !m.reward) return []; const r = m.reward, J = lang === 'ja', out = [];
     if (r.ticket) { col.tix = (col.tix || 0) + r.ticket; out.push(J ? `🎫 LEGEND以上確定召喚券 ×${r.ticket}` : `🎫 LEGEND+ Summon Ticket ×${r.ticket}`); }
-    if (r.any && typeof FORGE !== 'undefined') { FORGE.items().any = (FORGE.items().any || 0) + r.any; out.push(J ? `🌈 万能の紋章 ×${r.any}` : `🌈 Prism Crest ×${r.any}`); }
+    if (r.any && typeof FORGE !== 'undefined') { FORGE.items().any = (FORGE.items().any || 0) + r.any; out.push(J ? `万能の紋章 ×${r.any}` : `Prism Crest ×${r.any}`); }
     if (r.badge) { col.badges = col.badges || []; if (!col.badges.some(b => b.ja === r.badge.ja)) col.badges.push(r.badge); out.push(J ? `👑 称号「${r.badge.ja}」` : `👑 Title: “${r.badge.en}”`); }
     saveCol(); return out; }
   // a LEGEND+ ticket: one spirit of LEGEND or GENESIS rarity you do not have yet (GENESIS 20%); shards if none are left

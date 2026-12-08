@@ -1210,3 +1210,39 @@ html[lang=en] .tw-acts .tw-btn b{font-size:10px;letter-spacing:.02em;line-height
 #s-prologue.on .pl:nth-child(5){animation-delay:5.2s}
 .qk-note{margin:14px 0;padding:14px;border:1px solid rgba(255,210,122,.45);border-radius:12px;background:rgba(40,24,10,.5);text-align:center}
 .qk-note p{margin:0 0 10px;font-size:13px;line-height:1.7;text-align:left}
+
+/* ---- options (js/options.js): sliders button, switches, test log; second/third resonance; calmer effects ---- */
+.li-opt{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M4%207h9M17%207h3M4%2017h3M11%2017h9%22/%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%227%22%20r%3D%222.2%22/%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2217%22%20r%3D%222.2%22/%3E%3C/svg%3E")}
+#btn-opt .li{margin:0;width:18px;height:18px;vertical-align:-3px}
+.opt-row{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 2px;border-bottom:1px solid rgba(227,191,120,.18)}
+.opt-row>div{flex:1;min-width:0}.opt-row b{display:block;color:var(--gold2);font-size:15px}
+.opt-row small{display:block;font-size:12.5px;line-height:1.6;opacity:.8;margin-top:3px}.opt-row small b{display:inline;color:inherit;font-size:inherit}
+.opt-sw{flex:none;display:flex;align-items:center;gap:6px;min-width:76px;min-height:44px;padding:0 10px;border-radius:22px;border:1px solid rgba(227,191,120,.4);background:rgba(10,6,22,.6);color:#bba;font:600 12px var(--disp,serif);letter-spacing:.1em}
+.opt-sw i{width:14px;height:14px;border-radius:50%;background:#665;transition:background .2s}
+.opt-sw.on{border-color:var(--gold);color:var(--gold2)}.opt-sw.on i{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.opt-log{margin:12px 0 4px}.opt-log .btn-ghost{width:100%;margin:6px 0}
+.opt-ta{width:100%;height:52vh;box-sizing:border-box;font:11px/1.5 ui-monospace,Menlo,monospace;background:rgba(0,0,0,.45);color:#ddd;border:1px solid rgba(227,191,120,.3);border-radius:8px;padding:8px;margin:6px 0 10px;user-select:text;-webkit-user-select:text}
+.reso2 .r2-lead{font-size:13px;opacity:.85;margin:0 0 10px}
+.r2-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.r2-i{text-align:center;border:1px solid color-mix(in srgb,var(--rc) 55%,transparent);border-radius:10px;padding:8px 6px 10px;background:rgba(6,4,13,.45)}
+.r2-art{position:relative;aspect-ratio:3/4;border-radius:7px;overflow:hidden;background:#0a0716}
+.r2-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.r2-art .sil{filter:blur(7px) brightness(.32) saturate(.7);transform:scale(1.15)}
+.r2-art em{position:absolute;inset:0;display:grid;place-items:center;font:700 34px var(--disp,serif);color:var(--rc);font-style:normal;text-shadow:0 0 12px var(--rc)}
+.r2-n{margin:8px 0 2px;font-weight:700;font-size:13.5px;line-height:1.35;color:var(--gold2)}
+.r2-p{margin:0;font-size:12px}.r2-p b{font-size:17px;color:var(--gold2)}
+.r2-s{margin:2px 0 0;font-size:11px;opacity:.7}
+body.calm .ultcut .uc-flash{animation:none;opacity:0}
+body.calm #s-battle.zpunch{animation:none}
+body.calm .ch-flash{opacity:.35}
+.r2-art{aspect-ratio:auto;height:min(150px,36vw)}
+.r2-s{white-space:nowrap;letter-spacing:0}
+.r2-s{white-space:normal}
+.r2-r{position:absolute;left:0;right:0;bottom:6px;font:700 10.5px var(--disp,serif);letter-spacing:.12em;color:var(--rc);font-style:normal}
+
+/* element icons (assets/icons/el: game-icons.net by Lorc, CC BY 3.0), tinted with the element colour */
+.ai{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.12em;background:currentColor;font-style:normal;-webkit-mask:var(--ai) center/contain no-repeat;mask:var(--ai) center/contain no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+.ai-fire{--ai:url(../assets/icons/el/fire.svg);color:#ff9a6a}.ai-water{--ai:url(../assets/icons/el/water.svg);color:#7cc8ff}.ai-wind{--ai:url(../assets/icons/el/wind.svg);color:#9af0c8}
+.ai-earth{--ai:url(../assets/icons/el/earth.svg);color:#e0b878}.ai-light{--ai:url(../assets/icons/el/light.svg);color:#ffe89a}.ai-dark{--ai:url(../assets/icons/el/dark.svg);color:#c8a0ff}
+.ai-soul{--ai:url(../assets/icons/el/soul.svg);color:#8fe3ff}.ai-any{--ai:url(../assets/icons/el/any.svg);color:#ffd9f2}
+.bu-at .ai,.bu-aura .ai,.ch-links .ai{margin:0}

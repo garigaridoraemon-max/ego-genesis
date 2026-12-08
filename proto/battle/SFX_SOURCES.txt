@@ -1,0 +1,14 @@
+Battle screen prototype — sound candidates B / C (proto/battle/sfx/*.mp3)
+All are CC0 (public domain) works from OpenGameArt.org. No credit is required; it is given here anyway.
+Edits: trimmed, mono, 96 kbps MP3, loudness matched (-14 LUFS); burst_swell is a reversed copy of bong1, boss_bong is a slowed copy.
+
+  75 CC0 breaking / falling / hit sfx — rubberduck — https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+      → brk_rock, brk_thud, brk_metal, burst_thud, ult_rock
+  Metal Impact Sounds — BMacZero — https://opengameart.org/content/metal-impact-sounds
+      → link_clink, link_clink2, link_metal (clink1-3), link_bing (bing1), burst_bong / burst_swell / boss_bong (bong1)
+  Ice breaking/shattering — IgnasD — https://opengameart.org/content/ice-breakingshattering
+      → brk_shard
+  Chain winch sounds — bart — https://opengameart.org/content/chain-winch-sounds
+      → link_winch, boss_chain
+
+Element icons and every other picture/sound on the page are the game's own files (see audio/CREDITS.txt and ASSET_LICENSES.md).

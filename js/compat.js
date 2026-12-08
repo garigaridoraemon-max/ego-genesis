@@ -10,7 +10,7 @@ Object.assign(T.ja, {
   cpMyCode: 'あなたのソウルコード', cpMyHint: 'このコードを相手に送ってください。相手のコードと合わせると、二人の相性がわかります。',
   cpCopy: 'コードをコピー', cpCopied: 'コピーしました', cpShareCode: 'コードを送る',
   cpEnter: '相手のソウルコードを入力', cpPlaceholder: '例）ABCDE-FGHJK-LMNPQ', cpGo: '相性を見る', cpBad: 'コードが読み取れませんでした。もう一度確かめてください。',
-  cpHere: 'この端末で相手も診断する', cpHereHint: '相手にスマホを渡して、30の問いに答えてもらいます。あなたの診断結果は消えません。', cpHereBtn: '相手の診断を始める',
+  cpHere: 'この端末で相手も診断する', cpHereHint: '相手にスマホを渡して、20の問いに答えてもらいます。あなたの診断結果は消えません。', cpHereBtn: '相手の診断を始める',
   cpBond: 'あなたの英霊と縁の深い英霊', cpBondHint: 'すべての英霊の中で、あなたの魂と特に響き合う3体です。',
   cpPartnerTurn: '相手の診断中',
   cpYou: 'あなた', cpThem: '相手', cpRate: '魂の相性', cpType: '二人の縁', cpShared: '共鳴する位相', cpFill: '補い合う位相', cpRadar: '二人の魂の位相',

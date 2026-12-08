@@ -26,7 +26,7 @@ const FORGE = (() => {
   const elOf = ch => BT.attrOf(ch);
   const CREST = { fire: ['炎の紋章', 'Fire Crest'], water: ['水の紋章', 'Water Crest'], wind: ['風の紋章', 'Wind Crest'], earth: ['地の紋章', 'Earth Crest'], light: ['光の紋章', 'Light Crest'], dark: ['闇の紋章', 'Dark Crest'] };
   const crestName = e => CREST[e][J() ? 0 : 1];
-  const ico = e => BT.ATTR_L[e][2];
+  const ico = e => e === 'soul' ? '<i class="ai ai-soul" aria-hidden="true"></i>' : e === 'any' ? '<i class="ai ai-any" aria-hidden="true"></i>' : aIco(e);
   // how far n levels go and what they cost
   function plan(id, want) { let l = lv(id), c = 0; const top = cap(id);
     while (l < top && (want === 'max' ? true : l < lv(id) + want)) { const s = stepCost(l); if (c + s > it().soul) break; c += s; l++; } return { to: l, cost: c }; }
@@ -40,7 +40,8 @@ const FORGE = (() => {
     else { add(els[Math.floor(Math.random() * els.length)] || 'light'); if (boss) add((foes.find(u => u.tag === 'boss') || foes[0]).attr); }
     it().soul += r.soul; for (const e in r.cr) it()[e] += r.cr[e]; saveCol(); return r;
   }
-  const rewardText = r => `${J() ? '霊晶' : 'Soul Crystal'} ×${r.soul}　${Object.entries(r.cr).map(([e, n]) => `${ico(e)}×${n}`).join(' ')}`;
+  // returns HTML (icons); the numbers and the fixed names in it are safe to insert as they are
+  const rewardText = r => `${J() ? '霊晶' : 'Soul Crystal'} ×${r.soul}　${Object.entries(r.cr).filter(([e]) => BT.ATTR_L[e] || e === 'any').map(([e, n]) => `${ico(e)}×${+n}`).join(' ')}`;
 
   // players who climbed before the Forge existed get what those first clears would have paid
   function backpay() {
@@ -63,9 +64,9 @@ const FORGE = (() => {
     const p1 = plan(id, 1), p10 = plan(id, 10), pm = plan(id, 'max'), n = statsAt(ch, Math.min(top, l + 1));
     const atCap = l >= top, br = canBreak(id) ? lbCost(lb(id)) : null, have = it()[e] + (it().any || 0), okBr = br && atCap && have >= br.crest && it().soul >= br.soul;
     const stars = CAPS.slice(1).map((_, i) => `<i class="${i < lb(id) ? 'on' : ''}">◆</i>`).join('');
-    const btn = (k, p, lab) => `<button class="fg-b" data-k="${k}" ${p.to > l ? '' : 'disabled'}><b>${lab}</b><small>${p.to > l ? `→Lv${p.to}　💠${p.cost}` : (atCap ? (J() ? '上限' : 'Cap') : (J() ? '霊晶不足' : 'Need more'))}</small></button>`;
+    const btn = (k, p, lab) => `<button class="fg-b" data-k="${k}" ${p.to > l ? '' : 'disabled'}><b>${lab}</b><small>${p.to > l ? `→Lv${p.to}　${ico('soul')}${p.cost}` : (atCap ? (J() ? '上限' : 'Cap') : (J() ? '霊晶不足' : 'Need more'))}</small></button>`;
     return `<p class="gild fg-h">⚒ ${J() ? '英霊強化' : 'Spirit Forge'}</p>
-      <div class="fg-inv"><span class="fg-soul">💠 ${J() ? '霊晶' : 'Soul'} <b>${it().soul}</b></span>${EL.map(x => `<span class="${x === e ? 'me' : ''}">${ico(x)}<b>${it()[x]}</b></span>`).join('')}${it().any ? `<span class="me">🌈<b>${it().any}</b></span>` : ''}</div>
+      <div class="fg-inv"><span class="fg-soul">${ico('soul')} ${J() ? '霊晶' : 'Soul'} <b>${it().soul}</b></span>${EL.map(x => `<span class="${x === e ? 'me' : ''}">${ico(x)}<b>${it()[x]}</b></span>`).join('')}${it().any ? `<span class="me">${ico('any')}<b>${it().any}</b></span>` : ''}</div>
       <div class="fg-card" style="--rc:${RAR_C[ch.rarity]}">
         <div class="fg-art">${ch.thumb ? `<img src="${esc(ch.thumb)}" alt="" style="object-position:${esc(ch.artPos || '50% 10%')}">` : ''}</div>
         <div class="fg-info"><p class="fg-name">${esc(L(ch.name))}</p><p class="fg-rar" style="color:${RAR_C[ch.rarity]}">${esc(ch.rarity)}　${ico(e)}<span class="fg-stars">${stars}</span></p>
@@ -75,7 +76,7 @@ const FORGE = (() => {
       <div class="fg-btns">${btn('1', p1, 'Lv +1')}${btn('10', p10, 'Lv +10')}${btn('max', pm, J() ? '上げられるだけ' : 'As far as I can')}</div>
       ${arteHTML(id)}
       ${br ? `<div class="fg-lb ${atCap ? 'ready' : ''}"><p><b>${J() ? '限界突破' : 'Limit Break'}</b>　${J() ? `上限 Lv${top} → Lv${CAPS[lb(id) + 1]}` : `Cap Lv${top} → Lv${CAPS[lb(id) + 1]}`}</p>
-        <p class="fg-need">${ico(e)} ${esc(crestName(e))} <b class="${have >= br.crest ? '' : 'short'}">${it()[e]}${it().any ? `+🌈${it().any}` : ''}/${br.crest}</b>　💠 <b class="${it().soul >= br.soul ? '' : 'short'}">${it().soul}/${br.soul}</b></p>
+        <p class="fg-need">${ico(e)} ${esc(crestName(e))} <b class="${have >= br.crest ? '' : 'short'}">${it()[e]}${it().any ? `+${ico('any')}${it().any}` : ''}/${br.crest}</b>　${ico('soul')} <b class="${it().soul >= br.soul ? '' : 'short'}">${it().soul}/${br.soul}</b></p>
         <button class="btn-main" id="fg-lb" ${okBr ? '' : 'disabled'}><span>${atCap ? (J() ? '限界突破する' : 'Break the limit') : (J() ? `Lv${top}で解放` : `Opens at Lv${top}`)}</span></button>
         ${atCap && have < br.crest ? `<button class="btn-ghost fg-x3" id="fg-ex" ${col.shards >= SHARD_PER_CREST ? '' : 'disabled'}>✦${J() ? `星の欠片${SHARD_PER_CREST} → ${esc(crestName(e))}1` : `${SHARD_PER_CREST} Star Shards → 1 ${esc(crestName(e))}`}</button>` : ''}</div>`
         : `<p class="fg-done gild">${J() ? '✦ 現在の最大レベルに到達 ✦' : '✦ Highest level reached ✦'}</p>`}
@@ -111,7 +112,7 @@ const FORGE = (() => {
   openHall = function () { _oh(); const had = col.tower || 0, bp = backpay(); if (!bp) return; renderHall(); if (!had) return;
     let n = 0; const show = () => { if ($('#modal').classList.contains('on') && n++ < 120) return setTimeout(show, 500);
       openModal(`<p class="gild" style="font-size:20px;font-weight:800">⚒ ${J() ? '英霊強化が解放されました' : 'The Spirit Forge is open'}</p><p>${J() ? `これまで塔で突破した${had}階ぶんの報酬として、強化アイテムを受け取りました。` : `For the ${had} floors you have already cleared, you receive Forge items.`}</p>
-        <p class="fg-inv big"><span class="fg-soul">💠 ${J() ? '霊晶' : 'Soul'} <b>×${bp.soul}</b></span>${EL.filter(e => bp.cr[e]).map(e => `<span>${ico(e)}<b>×${bp.cr[e]}</b></span>`).join('')}</p>
+        <p class="fg-inv big"><span class="fg-soul">${ico('soul')} ${J() ? '霊晶' : 'Soul'} <b>×${bp.soul}</b></span>${EL.filter(e => bp.cr[e]).map(e => `<span>${ico(e)}<b>×${bp.cr[e]}</b></span>`).join('')}</p>
         <button class="btn-main" id="bp-go"><span>${J() ? '強化してみる' : 'Try the Forge'}</span></button><button class="btn-ghost" id="mclose">${esc(t('close'))}</button>`); SFX.reveal();
       $('#bp-go').onclick = () => { SFX.select(2); open(null, () => renderHall()); }; };
     setTimeout(show, 900); };
@@ -120,7 +121,7 @@ const FORGE = (() => {
   renderHall = function () { _rh();
     const p = document.createElement('section'); p.className = 'panel fg-panel';
     p.innerHTML = `<h3>⚒ ${J() ? '英霊強化' : 'Spirit Forge'}</h3><p>${J() ? '試練の塔で手に入る霊晶と紋章で、英霊のレベルを上げられます。レア度が低い英霊ほど大きく伸びるので、お気に入りの英霊で頂を目指せます。' : 'Raise your spirits’ levels with Soul Crystals and crests from the Trial Tower. Lower rarities grow the most, so you can climb with your favourites.'}</p>
-      <div class="fg-inv">${`<span class="fg-soul">💠 <b>${it().soul}</b></span>` + EL.map(x => `<span>${ico(x)}<b>${it()[x]}</b></span>`).join('')}</div>
+      <div class="fg-inv">${`<span class="fg-soul">${ico('soul')} <b>${it().soul}</b></span>` + EL.map(x => `<span>${ico(x)}<b>${it()[x]}</b></span>`).join('')}</div>
       <div class="res-actions" style="margin-top:12px"><button class="btn-main" id="h-forge" ${owned.size ? '' : 'disabled'}><span>${J() ? '強化する' : 'Open the Forge'}</span></button></div>`;
     const tw = $('#hall .tw-panel'); (tw || $('#hall .hall-daily')).after(p);
     $('#h-forge').onclick = () => { SFX.select(2); open(null, () => renderHall()); };
