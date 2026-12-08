@@ -104,7 +104,8 @@ const BHOOK = (() => {
       try { const us = [...TW.B.p, ...TW.B.e]; SND2.need(RCP.poolsFor(us)); RCP.imgsFor(us).forEach(k => P2FX.loadImg(k)); weather(); } catch (e) {}
       return r; };
     // ---- tower weather: light, inside the battle field only, and off when the battle ends ----
-    setInterval(() => { if (P2FX.weatherKind && (!ON || !inBattle())) P2FX.weather(null); }, 700);
+    // also off at once when 「演出を控えめに」 is switched on in the middle of a battle (it is only checked at the start otherwise)
+    setInterval(() => { if (P2FX.weatherKind && (!ON || !inBattle() || lite())) P2FX.weather(null); }, 700);
     return true;
   }
   function kindOf(f) { const boss = typeof BT !== 'undefined' && BT.isBoss(f); if (f % 10 === 0) return 'storm'; if (boss) return 'ash';
