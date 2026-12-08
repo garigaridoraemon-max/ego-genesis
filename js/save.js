@@ -169,8 +169,10 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.08.48';
+const GAME_VER = '2026.12.08.49';
 const NEWS = [
+  { v: '2026.12.08.49', ja: ['ほかのアプリに切り替えたときに音が残って鳴ることがあったのを抑えました（効果音をすぐ止め、音量を下げきってから音を止めるようにしました）'],
+    en: ['Switching to another app could leave a sound ringing; effects now stop at once and the volume fully fades before the sound pauses'] },
   { v: '2026.12.08.48', ja: ['敵に当てる技にも、精霊の武器の演出がつきました：構えのあと、命中した敵に武器の小さな決め技（剣の弧・居合の一閃・砲撃・火柱など）が出ます。オプションの「新しい攻撃演出と効果音」をオフにすると以前の演出に戻ります'],
     en: ['Attacking skills now show the spirit\'s own weapon: a windup, then a small finisher on each foe hit (a blade arc, an iai flash, a cannon shot, a fire pillar …). Turning off "New attack effects & sounds" in Options brings back the old ones'] },
   { v: '2026.12.08.47', ja: ['検証版（β）で、敵に当てる技にも精霊の武器の演出をつけました（構えと、命中時の小さな決め技）。本編の技はまだ変わりません'],

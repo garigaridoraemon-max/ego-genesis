@@ -31,6 +31,7 @@ const SND2 = (() => {
   // dry by default (the game's long reverb turned bright clips into a hiss) and softened above 6 kHz
   // play(pool, vol, { t: delay in s, rate, p: pan, wet, cut: fade out after s, lp: low-pass Hz })
   function play(name, vol = 0.6, o = {}) {
+    if (document.hidden) return false;   // leaving the app: no new sound (a sound started while iOS pauses the engine can ring on)
     const e = ext(); if (!e || e.muted() || !POOLS) return false; const ctx = e.ctx(); if (!ctx) return false;
     const L = (POOLS[name] || []).filter(c => { const b = BUF.get(c[0]); return !!b; });
     if (!L.length) { need([name]); return false; }
@@ -45,5 +46,10 @@ const SND2 = (() => {
     if (o.cut && o.cut < buf.duration / rate) { const ce = at + o.cut; n.g.gain.setValueAtTime(vol * c[1] * VOL, ce - 0.12); n.g.gain.linearRampToValueAtTime(0.0001, ce); try { n.src.stop(ce + 0.02); } catch (er) {} end = ce; }
     live.push({ src: n.src, g: n.g, end }); return true;
   }
-  return { pools, need, play, ready, get loaded() { let k = 0; BUF.forEach(b => { if (b) k++; }); return k; }, get voices() { return live.length; } };
+  // leaving the app: every sound of this layer stops at once, with a short fade (also the ones scheduled for later)
+  function hush() { const e = ext(), ctx = e && e.ctx(); if (!ctx) { live.length = 0; return; } const now = ctx.currentTime;
+    live.forEach(v => { try { v.g.gain.cancelScheduledValues(now); v.g.gain.setValueAtTime(v.g.gain.value, now); v.g.gain.linearRampToValueAtTime(0.0001, now + 0.04); v.src.stop(now + 0.05); } catch (er) {} }); live.length = 0; }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) hush(); });
+  addEventListener('pagehide', hush); document.addEventListener('freeze', hush);
+  return { pools, need, play, ready, hush, get loaded() { let k = 0; BUF.forEach(b => { if (b) k++; }); return k; }, get voices() { return live.length; } };
 })();

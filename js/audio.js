@@ -183,22 +183,24 @@ const SFX = (() => {
       if (master && !muted && master.gain.value < MV * 0.5) fadeIn(); }, 450); }
   // leaving / coming back: fade the whole mix out before the engine is paused and in again after it resumes,
   // so the sound is never cut or started mid-wave (that cut is the "zap" / "beep" heard on phone speakers)
-  const fadeOut = () => { if (!ctx || !master) return; const t = ctx.currentTime; try { master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(0.0001, t + 0.08); } catch (e) {} };
+  // fast = leaving the app: iPhone freezes the sound engine almost at once when another app opens, and whatever is still
+  // sounding at that moment can ring on as a steady tone (the "ツーン"), so the volume has to be down within ~20 ms
+  const fadeOut = fast => { if (!ctx || !master) return; const t = ctx.currentTime; try { master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(0.0001, t + (fast === true ? 0.02 : 0.08)); } catch (e) {} };
   const fadeIn = () => { if (!ctx || !master) return; const t = ctx.currentTime; try { master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(0.0001, t); if (!muted) master.gain.setTargetAtTime(MV, t + 0.12, 0.15); } catch (e) {} };
   let susT = 0;
   // silent at once while the engine is paused (nothing is playing, so no click), so it restarts from silence
   const hush = () => { if (!ctx || !master) return; try { const t = ctx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(0.0001, t); master.gain.value = 0.0001; } catch (e) {} };
   document.addEventListener('visibilitychange', () => { if (!ctx) return; clearTimeout(susT);
-    if (document.hidden) { hiddenAt = Date.now(); fadeOut(); susT = setTimeout(() => { if (document.hidden && ctx) { try { ctx.suspend(); } catch (e) {} } }, 90); return; }
+    if (document.hidden) { hiddenAt = Date.now(); fadeOut(true); susT = setTimeout(() => { if (document.hidden && ctx) { try { ctx.suspend(); } catch (e) {} } }, 220); return; }   // 220 ms: the 80 ms fade has surely reached silence before the pause (90 ms could catch it mid-way on a busy phone)
     back = !!hiddenAt && Date.now() - hiddenAt > 400;
     // coming back: before, the volume was faded down only after the engine restarted, so the first moment played at full volume (the "プツン")
     if (ctx.state !== 'running') hush(); else fadeOut();
     const p = ctx.resume(); if (p && p.then) p.then(() => { fadeIn(); check(); }, () => { broken = true; }); else { fadeIn(); check(); } });
   // leaving: iOS sends blur / pagehide / freeze before the page is hidden, so the fade starts earlier and has time to finish
-  addEventListener('pagehide', () => fadeOut());
+  addEventListener('pagehide', () => fadeOut(true));
   // (not inside claude.ai's frame: there a tap on the page around the game also blurs it, and the music would go quiet)
-  if (window.self === window.top) addEventListener('blur', () => { if (ctx && ctx.state === 'running') fadeOut(); });
-  document.addEventListener('freeze', () => fadeOut());
+  if (window.self === window.top) addEventListener('blur', () => { if (ctx && ctx.state === 'running') fadeOut(true); });
+  document.addEventListener('freeze', () => fadeOut(true));
   addEventListener('pageshow', e => { if (e.persisted && ctx) { broken = true; } });
   addEventListener('focus', () => { if (!ctx || document.hidden) return; if (ctx.state !== 'running') { hush(); const p = ctx.resume(); if (p && p.then) p.then(() => { fadeIn(); check(); }, () => { broken = true; }); } else if (master && !muted && master.gain.value < MV * 0.5) fadeIn(); });
   ['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (!ctx || document.hidden) return;
