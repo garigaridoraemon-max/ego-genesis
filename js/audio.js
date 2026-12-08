@@ -504,6 +504,9 @@ const SFX = (() => {
   api.impact = function () { if (!X('orch')) return S0.impact(); const t = ctx.currentTime; api.duck(0.25, 3);
     smp('orch', 0.9, { wet: 0.35 }); smp('boomx', 0.8, { wet: 0.2 }); smp('fimp', 0.4, { wet: 0.3 }); smp('gong', 0.35, { wet: 0.8 });
     smp('shine', 0.45, { t: t + 0.25, wet: 0.7 }); tone(N(26), t, 2.2, { type: 'sine', vol: 0.3, att: 0.004, glide: 0.5, wet: 0.1 }); };
+  // battle: an awakened skill's surge — a heavy, non-melodic hit (the orchestral stinger of impact() sounded like a fanfare mid-battle)
+  api.awake = function () { if (!ctx) return; if (!X('boomx')) { if (X('heavy')) smp('heavy', 0.6); return; } const t = ctx.currentTime; api.duck(0.2, 1.6);
+    smp('boomx', 0.75, { wet: 0.2 }); if (X('fimp')) smp('fimp', 0.45, { wet: 0.25 }); tone(N(26), t, 1.4, { type: 'sine', vol: 0.3, att: 0.004, glide: 0.5, wet: 0.1 }); };
   api.tease = function (s) { if (!X('spell')) return S0.tease(s); const t = ctx.currentTime, root = [62, 67, 71, 74, 70][s];
     if (s >= 1) smp(s >= 2 ? 'spellb' : 'spell', 0.18 + s * 0.08, { wet: 0.5 });
     if (s >= 2) smp('shine', 0.25 + s * 0.08, { wet: 0.7 }); if (s >= 3) { smp('boomx', 0.5, { wet: 0.3 }); smp('gong', 0.45, { wet: 0.8 }); }

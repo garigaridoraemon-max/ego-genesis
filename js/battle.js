@@ -434,7 +434,7 @@ async function play(u, ev, awake) {
     if (!foe || u.tag === 'boss' || awake) await skillCut(u, L(sk.s.n), awake, fast);
     log(`${awake ? '✦' : ''}${unitName(u)}${lang === 'ja' ? 'の' : ': '}「${L(sk.s.n)}」${lang === 'ja' ? '！' : '!'}`);
     src.classList.add('cast'); SFX.cast(TH ? TH.se : u.attr, !!awake, TH); BFX.charge(sx, sy, TK, awake ? 40 : 26);
-    if (awake) { SFX.impact(); FX.shake(10); }
+    if (awake) { (SFX.awake || SFX.impact)(); FX.shake(10); }
     await bw(fast ? 260 : 420);
     const tgs = new Set(), als = new Set();
     ev.slice(1).forEach(e => { if (!e.u || e.self) return; if (e.u.side !== u.side && /dmg|stun|weak|mark|sil|blind|charm|exec|dot/.test(e.t)) tgs.add(e.u); else if (e.u.side === u.side && /heal|shield|buff|revive|cd|taunt|guard/.test(e.t)) als.add(e.u); });

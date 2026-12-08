@@ -88,7 +88,7 @@
     add('phys', '三連斬撃', 'Triple slash', async (s, c, snd) => { for (let i = 0; i < 3; i++) { BFX.slash(s.f[0], s.f[1], c.el, i); BFX.impact(s.f[0], s.f[1], c.el, i === 2); if (snd) SFX.elHit(c.base, i === 2, false, i); await wait(150); } }, { note: 'BFX.slash ×3' });
     add('phys', '命中（弱）', 'Hit (light)', (s, c, snd) => { BFX.impact(s.f[0], s.f[1], c.el, false); if (snd) SFX.hit(false); }, { note: 'BFX.impact' });
     add('phys', '命中（強）', 'Hit (heavy)', (s, c, snd) => { BFX.impact(s.f[0], s.f[1], c.el, true); BFX.sparks(s.f[0], s.f[1], 20, c.el, 520); FX.shake(10); if (snd) SFX.elHit(c.base, true, true); }, { note: 'BFX.impact big + sparks' });
-    add('phys', '火花', 'Sparks', (s, c, snd) => { BFX.sparks(s.f[0], s.f[1], 26, c.el, 420); if (snd) SFX.impact(); }, { note: 'BFX.sparks' });
+    add('phys', '火花', 'Sparks', (s, c, snd) => { BFX.sparks(s.f[0], s.f[1], 26, c.el, 420); if (snd) SFX.elHit(c.base, false, false); }, { note: 'BFX.sparks' });
     // 特殊・支援
     [['buff', '強化', 'Buff', 'buff'], ['debuff', '弱体', 'Debuff', 'debuff'], ['barrier', '結界', 'Barrier', 'shield'], ['heal', '回復', 'Heal', 'heal']].forEach(([f, ja, en, sn]) =>
       add(f === 'debuff' ? 'spec' : 'sup', ja, en, (s, c, snd) => { const p = f === 'debuff' ? s.f : s.c; BFX[f](p[0], p[1]); if (snd) SFX[sn](); }, { note: 'BFX.' + f }));
@@ -101,7 +101,7 @@
     add('big', '光の輪', 'Burst ring', (s, c, snd) => { const r = s.row; BFX.burstRing(r.left + r.width / 2, r.top + r.height / 2, c.el, 220); if (snd) SFX.ultBoom(c.th ? c.th.se : c.base); }, { note: 'BFX.burstRing' });
     add('big', '画面の暗転', 'Vignette', (s, c, snd) => { BFX.vignette('60,20,40', 0.75, 2.2); if (snd) SFX.ultCut(c.base); }, { note: 'BFX.vignette' });
     add('big', '集中線', 'Speed lines', (s, c) => { SKFX.speedLines(s.f[0], s.f[1], pal(c)[3], 0.6); }, { note: 'SKFX.speedLines' });
-    add('big', '衝撃の波', 'Screen wave', (s, c, snd) => { SKFX.screenWave(s.f[0], s.f[1], pal(c)[0]); if (snd) SFX.impact(); }, { note: 'SKFX.screenWave' });
+    add('big', '衝撃の波', 'Screen wave', (s, c, snd) => { SKFX.screenWave(s.f[0], s.f[1], pal(c)[0]); if (snd) (SFX.awake || SFX.impact)(); }, { note: 'SKFX.screenWave' });
     add('big', 'フラッシュ＋揺れ', 'Flash + shake', (s, c, snd) => { FX.flash(0.6, pal(c)[2]); FX.shake(16); if (snd) SFX.finish(true); }, { note: 'FX.flash / shake' });
     add('big', '奥義（今の型）', 'Ultimate (current)', () => spiritAct(demoId(), 'ult'), { note: tr2('ためしに選んだ英霊で', 'with a sample spirit') });
     add('big', '絆奥義（今の型）', 'Bond Arte (current)', () => spiritAct(demoId(), 'bond'), { note: tr2('ためしに選んだ英霊で', 'with a sample spirit') });
@@ -203,7 +203,7 @@
     fn('tap', 'タップ', 'Tap', () => SFX.tap()); fn('select', '選択', 'Select', () => SFX.select(0)); fn('page', 'ページ', 'Page', () => SFX.page()); fn('open', '開く', 'Open', () => SFX.open()); fn('close', '閉じる', 'Close', () => SFX.close());
     fn('reveal', '登場', 'Reveal', () => SFX.reveal()); fn('stamp', 'スタンプ', 'Stamp', () => SFX.stamp()); fn('coin', 'コイン', 'Coin', () => SFX.coin()); fn('tick', 'カウント', 'Tick', () => SFX.tick(3)); fn('heart', 'ハート', 'Heart', () => SFX.heart(1));
     fn('rank', '評価', 'Rank', () => SFX.rank('S')); fn('fanfare', '召喚ファンファーレ', 'Summon fanfare', () => SFX.fanfare('LEGEND')); fn('riser', '高まり', 'Riser', () => SFX.riser(2)); fn('slowmo', 'スロー', 'Slow-mo', () => SFX.slowmo());
-    fn('swing', '空振り（武器別）', 'Swing (by weapon)', () => SFX.swing(0, demoId())); fn('hit', '命中', 'Hit', () => SFX.hit(false)); fn('hit_big', '命中（強）', 'Hit (big)', () => SFX.hit(true)); fn('impact', '衝撃', 'Impact', () => SFX.impact());
+    fn('swing', '空振り（武器別）', 'Swing (by weapon)', () => SFX.swing(0, demoId())); fn('hit', '命中', 'Hit', () => SFX.hit(false)); fn('hit_big', '命中（強）', 'Hit (big)', () => SFX.hit(true)); fn('impact', '衝撃（診断結果の演出）', 'Impact (diagnosis reveal)', () => SFX.impact()); fn('awake', '覚醒スキルの衝撃', 'Awakened skill surge', () => SFX.awake());
     fn('whoosh', '風切り', 'Whoosh', () => SFX.whoosh());
     ELS.concat(['thunder', 'freeze']).forEach(e => { fn('cast_' + e, `詠唱・${(EL_L[e] || [e === 'thunder' ? '雷' : '氷'])[0]}`, `Cast · ${e}`, () => SFX.cast(e, false)); fn('elHit_' + e, `属性命中・${(EL_L[e] || [e === 'thunder' ? '雷' : '氷'])[0]}`, `Element hit · ${e}`, () => SFX.elHit(e, true, false)); });
     fn('heal', '回復', 'Heal', () => SFX.heal()); fn('buff', '強化', 'Buff', () => SFX.buff()); fn('shield', '盾', 'Shield', () => SFX.shield()); fn('debuff', '弱体', 'Debuff', () => SFX.debuff()); fn('stun', '気絶', 'Stun', () => SFX.stun());
