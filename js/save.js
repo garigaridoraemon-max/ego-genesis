@@ -169,8 +169,10 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.08.40';
+const GAME_VER = '2026.12.08.41';
 const NEWS = [
+  { v: '2026.12.08.41', ja: ['116体すべての通常攻撃に、それぞれの武器や姿に合わせた新しい演出と効果音をつけました（剣・大剣・居合・銃・弓・魔法・爪・翼など30種類＋種族ごとの飾り）', '奥義の前に魔法陣、EGO CHAINで鎖が砕ける演出、EGO BURSTの衝撃波、塔の階ごとの天候を追加しました', '強化・限界突破・報酬・召喚にも光の演出を追加し、報酬のコインの音をやわらかい音に変えました', '新しい戦闘画面と新しい演出を標準にしました（どちらも設定で前の形に戻せます）'],
+    en: ['Every one of the 116 spirits now attacks with its own effects and sounds, fitted to its weapon or body (30 kinds such as swords, greatswords, iaido, guns, bows, magic, claws and wings, plus touches by race)', 'Added a magic circle before Ultimates, chains that shatter in EGO CHAIN, the EGO BURST shockwave, and weather on each tower floor', 'Added light for leveling, limit breaks, rewards and summons, and the reward coin sound is now a soft tone', 'The new battle screen and the new effects are now the default (both can be switched back in Options)'] },
   { v: '2026.12.08.40', ja: ['戦闘で覚醒したスキルを使ったときの音から、ファンファーレのような音を外し、重い衝撃音に変えました'], en: ['Awakened skills in battle no longer play a fanfare-like sting; they now hit with a heavy, non-melodic impact'] },
   { v: '2026.12.08.39', ja: ['「新しい戦闘画面」を追加（設定、または塔の「戦闘開始」の下のボタンでON/OFF）：全画面の舞台に敵が立ち、味方は下に並ぶ新しい見た目と、大きな4つのボタン（防御・技・攻撃・奥義）で戦えます', '技と奥義はボタンを押すと一覧が開きます。ルール・報酬・クイズ・セーブは今までと同じで、いつでも元の画面に戻せます', '新しい戦闘画面では、鎖砕き・EGO BURST・ボス登場の効果音が新しい音（CC0素材）になります'],
     en: ['Added the "New battle screen" (Options, or the button under "Start Battle" in the tower): foes stand on a full-screen stage, your party lines up below, and you fight with four big buttons — Guard, Skills, Attack, Ultimate', 'Skills and Ultimates open a list when tapped. Rules, rewards, quizzes and saves are unchanged, and you can switch back any time', 'On the new screen, link breaks, EGO BURST and a boss\'s arrival use new sounds (CC0)'] },

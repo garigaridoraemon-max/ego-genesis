@@ -15,7 +15,7 @@
 const SND2 = (() => {
   let POOLS = null, poolsP = null;
   const BUF = new Map(), LAST = {}, LASTT = {}, live = [];
-  const MAXV = 8, VOL = 0.85;
+  const MAXV = 6, VOL = 0.55;   // lowered 2026-12-08: layered with the game's own hit sound it was overdriving the limiter
   const ext = () => (typeof SFX !== 'undefined' && SFX.ext) || null;
   function pools() { if (poolsP) return poolsP; poolsP = fetch('beta/fx/pools.json').then(r => r.json()).then(j => (POOLS = j)).catch(() => (POOLS = {})); return poolsP; }
   const fileOf = id => `lab/sfx/${id.split('_')[0]}/${id}.mp3`;
@@ -32,6 +32,7 @@ const SND2 = (() => {
       if (L.filter(c => BUF.has(c[0])).length >= 4) return; L.slice(0, 4).forEach(c => { if (!BUF.has(c[0])) ids.push(c[0]); }); });
     for (let i = 0; i < ids.length; i += 4) await Promise.all(ids.slice(i, i + 4).map(load)); }
   const ready = n => !!(POOLS && POOLS[n] && POOLS[n].some(c => { const b = BUF.get(c[0]); return b && !(b instanceof Promise); }));
+  // dry by default (the game's long reverb turned bright clips into a hiss) and softened above 6 kHz
   // play(pool, vol, { t: delay in s, rate, p: pan, wet, cut: fade out after s, lp: low-pass Hz })
   function play(name, vol = 0.6, o = {}) {
     const e = ext(); if (!e || e.muted() || !POOLS) return false; const ctx = e.ctx(); if (!ctx) return false;
@@ -43,7 +44,7 @@ const SND2 = (() => {
     if (live.length >= MAXV) { const v = live.shift(); try { v.g.gain.setTargetAtTime(0.0001, now, 0.02); v.src.stop(now + 0.1); } catch (er) {} }
     let pick = L; if (L.length > 1) pick = L.filter(c => c[0] !== LAST[name]); const c = pick[Math.floor(Math.random() * pick.length)]; LAST[name] = c[0];
     const buf = BUF.get(c[0]), rate = (o.rate || 1) * (0.97 + Math.random() * 0.06);
-    const n = e.play(buf, vol * c[1] * VOL, { t: at, rate, p: o.p || 0, wet: o.wet == null ? 0.18 : o.wet, lp: o.lp || 0 }); if (!n) return false;
+    const n = e.play(buf, vol * c[1] * VOL, { t: at, rate, p: o.p || 0, wet: o.wet || 0, lp: o.lp || 6000 }); if (!n) return false;
     let end = at + buf.duration / rate;
     if (o.cut && o.cut < buf.duration / rate) { const ce = at + o.cut; n.g.gain.setValueAtTime(vol * c[1] * VOL, ce - 0.12); n.g.gain.linearRampToValueAtTime(0.0001, ce); try { n.src.stop(ce + 0.02); } catch (er) {} end = ce; }
     live.push({ src: n.src, g: n.g, end }); return true;

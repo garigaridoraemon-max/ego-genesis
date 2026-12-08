@@ -12,8 +12,8 @@
 // ============================================================================
 const BHOOK = (() => {
   let ON = true, CUR = null;
-  try { ON = localStorage.getItem('eg_beta_fx') !== '0'; } catch (e) {}
-  const set = v => { ON = !!v; try { localStorage.setItem('eg_beta_fx', ON ? '1' : '0'); } catch (e) {} if (!ON) P2FX.weather(null); };
+  try { ON = localStorage.getItem('eg_fx2') !== '0'; } catch (e) {}
+  const set = v => { ON = !!v; try { localStorage.setItem('eg_fx2', ON ? '1' : '0'); } catch (e) {} if (!ON) P2FX.weather(null); };
   const ctr = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
   const posOf = u => { try { const e = elOf(u); return e ? center(e) : null; } catch (e) { return null; } };
   const inBattle = () => { const sb = document.getElementById('s-battle'); return !!(sb && sb.classList.contains('on') && typeof TW !== 'undefined' && TW.B && !TW.B.over); };

@@ -1,7 +1,7 @@
 'use strict';
 // ============================================================================
 //  New battle screen — a switchable skin over the tower battle (Options, or the switch on
-//  the tower's preparation screen). Kept on this phone in localStorage 'eg_nb'; off by default.
+//  the tower's preparation screen). Kept on this phone in localStorage 'eg_nb'; on by default since 2026.12.08.41 (everyone is moved to it once).
 //
 //  It changes only how the battle looks and how its buttons are laid out:
 //   · the field fills the screen: the tower hall behind, foes standing as illustrations
@@ -14,7 +14,8 @@
 // ============================================================================
 const NB = (() => {
   const J = () => lang === 'ja';
-  let on = (() => { try { return localStorage.getItem('eg_nb') === '1'; } catch (e) { return false; } })();
+  try { if (!localStorage.getItem('eg_nb_v2')) { localStorage.setItem('eg_nb', '1'); localStorage.setItem('eg_nb_v2', '1'); } } catch (e) {}
+  let on = (() => { try { return localStorage.getItem('eg_nb') !== '0'; } catch (e) { return false; } })();
   const apply = () => { document.body.classList.toggle('nb', on); mark(); };
   function set(v) { on = !!v; try { localStorage.setItem('eg_nb', on ? '1' : '0'); } catch (e) {} apply();
     // switching during a battle: lay out the current turn's commands again

@@ -40,13 +40,13 @@ const RCP = (() => {
     PROF.set(id, p); return p; }
 
   // ---------- sounds (pool names from beta/fx/pools.json) ----------
-  const ELS = { fire: 'fire', water: 'water', wind: 'wind', earth: 'earth', light: 'spell', dark: 'dark', thunder: 'zap', ice: 'ice', soul: 'spell', gold: 'spell' };
-  const elSnd = p => p.acc === 'thunder' ? 'zap' : p.acc === 'ice' ? 'ice' : p.acc === 'flower' && p.at === 'wind' ? 'plant' : ELS[p.at] || 'spell';
+  const ELS = { fire: 'fire', water: 'water', wind: 'wind', earth: 'earth', light: 'heal', dark: 'dark', thunder: 'zap', ice: 'ice', soul: 'heal', gold: 'heal' };  // light magic: clear Cure tones (the short 'spell' clips were harsh)
+  const elSnd = p => p.acc === 'thunder' ? 'zap' : p.acc === 'ice' ? 'ice' : p.acc === 'flower' && p.at === 'wind' ? 'plant' : ELS[p.at] || 'heal';
   const S = (n, v, o) => { try { SND2.play(n, v, o); } catch (e) {} };
   const FAM_POOLS = { slash: ['swish', 'blade'], heavy: ['swish', 'heavy', 'clash'], iai: ['draw', 'sheathe', 'blade'], dual: ['swish', 'blade'], thrust: ['swish', 'tap'],
-    lance: ['swish', 'heavy'], arrow: ['bow', 'tap'], shot: ['shoot', 'gun', 'tap'], cannon: ['gun', 'blast', 'boom'], cast: ['spell', 'charge'], chain: ['chain', 'lock'],
+    lance: ['swish', 'heavy'], arrow: ['bow', 'tap'], shot: ['shoot', 'gun', 'tap'], cannon: ['gun', 'blast', 'boom'], cast: ['charge', 'heal'], chain: ['chain', 'lock'],
     claw: ['swish', 'blade'], bite: ['punch', 'crack'], fist: ['punch', 'heavy'], body: ['heavy', 'swish'], horn: ['heavy', 'stone'], breath: ['wind'], beam: ['laser', 'zap'],
-    bell: ['heal'], song: ['heal', 'spell'], dance: ['swish'], ghost: ['dark', 'gravity'], erase: ['gravity'], mirror: ['glass', 'spell'], swarm: ['tap', 'swish'],
+    bell: ['heal'], song: ['heal'], dance: ['swish'], ghost: ['dark', 'gravity'], erase: ['gravity'], mirror: ['glass', 'heal'], swarm: ['tap', 'swish'],
     thread: ['scrape', 'swish'], throw: ['swish', 'tap', 'glass'], time: ['lock'], whip: ['swish', 'crack'], wing: ['swish', 'wind'] };
   const ACC_POOLS = { mech: ['clash'], blood: [], ice: ['ice'], thunder: ['zap'] };
   function poolsFor(units) { const set = new Set(['tap', 'chain', 'lock', 'glass', 'crack', 'boom', 'charge']);
@@ -104,8 +104,8 @@ const RCP = (() => {
       hit: (p, x, y) => { P2FX.burst(x, y, 'gold', { n: 7, t: 'streak', speed: 360, life: 0.25, s: 1.6 }); S('tap', 0.38, { rate: 1.2 }); } },
     cannon: { pre: (p, s, t) => { const a = ang(s, t); P2FX.glowAt(s[0] + Math.cos(a) * 30, s[1] + Math.sin(a) * 30, 'fire', { s: 34, dur: 0.14, core: 1 }); P2FX.line(s[0], s[1], t[0], t[1], 'fire', { w: 5, dur: 0.2, head: 6 }); S('gun', 0.5, { rate: 0.75 }); },
       hit: (p, x, y, k) => { P2FX.play('explosion', x, y - 10, { size: 160 }); P2FX.ring(x, y, 'fire', { r: 80, w: 4 }); P2FX.burst(x, y, 'earth', { n: 8, t: 'rock', c: '90,80,80', add: false, speed: 360, ay: 800, life: 0.8, s: 4 }); S('blast', 0.45); if (!k) FX.shake(6); } },
-    cast: { pre: (p, s, t) => { P2FX.ring(s[0], s[1] - 6, p.el, { r: 36, w: 2, tilt: 0.45, dur: 0.4 }); P2FX.line(s[0], s[1] - 20, t[0], t[1], p.el, { w: 5, dur: 0.32, head: 2.4, len: 0.6, glow: 3 }); S('spell', 0.4, { rate: 0.9 + p.v(1) * 0.3 }); },
-      hit: (p, x, y) => { P2FX.ring(x, y, p.el, { r: 64, w: 3, fill: 1 }); S(elSnd(p), 0.38, { cut: 0.8 }); } },
+    cast: { pre: (p, s, t) => { P2FX.ring(s[0], s[1] - 6, p.el, { r: 36, w: 2, tilt: 0.45, dur: 0.4 }); P2FX.line(s[0], s[1] - 20, t[0], t[1], p.el, { w: 5, dur: 0.32, head: 2.4, len: 0.6, glow: 3 }); S('charge', 0.22, { rate: 1 + p.v(1) * 0.2, cut: 0.45, lp: 3200 }); },
+      hit: (p, x, y) => { P2FX.ring(x, y, p.el, { r: 64, w: 3, fill: 1 }); S(elSnd(p), 0.34, { cut: 0.8, lp: 4500 }); } },
     chain: { pre: (p, s, t) => { P2FX.line(s[0], s[1], t[0], t[1], 'gold', { w: 3, dur: 0.3, head: 3, len: 0.9, glow: 2 }); S('chain', 0.5); },
       hit: (p, x, y) => { P2FX.burst(x, y, 'gold', { n: 4, t: 'half', speed: 200, ay: 500, life: 0.7, s: 7, add: false }); P2FX.ring(x, y, p.el, { r: 56, w: 3 }); S('lock', 0.45); } },
     claw: { pre: p => S('swish', 0.5, { rate: 1.1 }),
@@ -125,7 +125,7 @@ const RCP = (() => {
     bell: { pre: (p, s) => { for (let i = 0; i < 3; i++) P2FX.ring(s[0], s[1] - 20, p.el, { r: 110, w: 2, dur: 0.7, delay: i * 0.12, a: 0.8 }); S('heal', 0.35, { rate: 0.75, cut: 0.9 }); },
       hit: (p, x, y) => { P2FX.ring(x, y, p.el, { r: 56, w: 3, dur: 0.5 }); P2FX.ring(x, y, p.el, { r: 80, w: 2, dur: 0.6, delay: 0.1 }); } },
     song: { pre: (p, s, t) => { for (let i = 0; i < 3; i++) P2FX.ring(s[0], s[1] - 24, p.el, { r: 90, w: 2, tilt: 0.6, dur: 0.6, delay: i * 0.1, a: 0.7 }); P2FX.line(s[0], s[1] - 24, t[0], t[1], p.el, { w: 2, dur: 0.4, head: 2, len: 0.4, glow: 5 }); S('heal', 0.3, { rate: 1.15, cut: 0.8 }); },
-      hit: (p, x, y) => { P2FX.burst(x, y, p.el, { n: 8, t: 'core', speed: 90, ay: -40, life: 0.8, s: 2 }); S('spell', 0.3, { rate: 1.2 }); } },
+      hit: (p, x, y) => { P2FX.burst(x, y, p.el, { n: 8, t: 'core', speed: 90, ay: -40, life: 0.8, s: 2 }); S('heal', 0.26, { rate: 1.2, cut: 0.6, lp: 4500 }); } },
     dance: { pre: (p, s) => { P2FX.arc(s[0], s[1], 40, 0, 2 * PI - 0.4, p.el, { w: 4, tilt: 0.4, dur: 0.35 }); S('swish', 0.4, { rate: 1.05 }); S('swish', 0.35, { t: 0.1, rate: 1.2 }); },
       hit: (p, x, y, k) => { P2FX.arc(x, y, 46, -PI, 0.4, p.el, { w: 6, tilt: 0.6, dur: 0.28 }); S('swish', 0.35, { rate: 1.3 }); } },
     ghost: { pre: p => S('dark', 0.35, { cut: 0.6, rate: 1.2 }),
@@ -134,7 +134,7 @@ const RCP = (() => {
       hit: (p, x, y) => { for (let i = 0; i < 14; i++) { const a = i / 14 * 2 * PI, d = 70; P2FX.burst(x + Math.cos(a) * d, y + Math.sin(a) * d, 'dark', { n: 1, dir: a + PI, spread: 0, speed: d * 3.2, drag: 0, life: 0.3, s: 3 }); }
         P2FX.glowAt(x, y, 'dark', { s: 30, dur: 0.45, ci: 2 }); P2FX.burst(x, y, 'dark', { n: 6, t: 'mist', c: '20,10,35', add: false, speed: 30, life: 0.8, s: 14 }); } },
     mirror: { pre: (p, s, t) => { const mx = (s[0] + t[0]) / 2 + 70, my = (s[1] + t[1]) / 2; P2FX.line(s[0], s[1] - 20, mx, my, p.el, { w: 3, dur: 0.2, head: 6 }); P2FX.line(mx, my, t[0], t[1], p.el, { w: 3, dur: 0.2, head: 6, delay: 0.1 }); P2FX.glowAt(mx, my, 'light', { s: 18, dur: 0.2, delay: 0.1 }); S('glass', 0.35, { rate: 1.3 }); },
-      hit: (p, x, y) => { P2FX.burst(x, y, 'ice', { n: 6, t: 'shard', speed: 260, ay: 300, life: 0.6, s: 4 }); S('spell', 0.35, { rate: 1.1 }); } },
+      hit: (p, x, y) => { P2FX.burst(x, y, 'ice', { n: 6, t: 'shard', speed: 260, ay: 300, life: 0.6, s: 4 }); S('heal', 0.28, { rate: 1.3, cut: 0.5, lp: 4500 }); } },
     swarm: { pre: (p, s, t) => { for (let i = 0; i < 6; i++) P2FX.line(s[0] + R(-30, 30), s[1] + R(-20, 10), t[0] + R(-20, 20), t[1] + R(-20, 20), p.el, { w: 1.6, dur: 0.18, head: 6, delay: i * 0.04 }); S('swish', 0.35, { rate: 1.4 }); },
       hit: (p, x, y) => { for (let i = 0; i < 3; i++) S('tap', 0.3, { t: i * 0.05, rate: 1.2 + i * 0.1 }); P2FX.burst(x, y, p.el, { n: 10, t: 'streak', speed: 300, life: 0.25, s: 1.6, stagger: 0.15 }); } },
     thread: { pre: (p, s, t) => { for (let i = 0; i < 3; i++) P2FX.line(s[0], s[1] - 20, t[0] + (i - 1) * 24, t[1] - 30 + i * 20, p.at === 'dark' ? 'soul' : p.el, { w: 1.2, dur: 0.5, head: 2.5, len: 0.2, glow: 4, delay: i * 0.05 }); S('scrape', 0.25, { rate: 1.3, cut: 0.4 }); },
