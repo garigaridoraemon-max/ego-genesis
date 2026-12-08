@@ -67,8 +67,9 @@ const BHOOK = (() => {
       if (CUR && CUR.use.a !== 'atk' && CUR.use.a !== 'guard' && !lite()) { try { RCP.accent(RCP.profile(CUR.u), x, y, strong ? 0.8 : 0.5); } catch (e) {} }
       return r;
     };
-    // ---- support skills: a blessing in the spirit's own style on each ally healed, shielded or strengthened (beta first) ----
-    const supOn = () => { try { return !!(window.BETA && BETA.ok) || localStorage.getItem('eg_sup2') === '1'; } catch (e) { return false; } };
+    // ---- support skills: a blessing in the spirit's own style on each ally healed, shielded or strengthened ----
+    // in the game too since 2026.12.08 (approved); eg_sup2 = '0' turns only this off
+    const supOn = () => { try { return localStorage.getItem('eg_sup2') !== '0'; } catch (e) { return true; } };
     [['heal', 'heal'], ['barrier', 'shield'], ['buff', 'buff']].forEach(([fn, kind]) => { const RAW = BFX[fn]; if (!RAW) return;
       BFX[fn] = function (x, y) { const r = RAW.apply(this, arguments);
         if (ON && supOn() && CUR && CUR.use.sk && CUR.use.a !== 'ult' && CUR.use.a !== 'bond' && !hurts()) { CUR.supSeen = CUR.supSeen || new Set(); const key = Math.round(x / 20) + ':' + Math.round(y / 20);
