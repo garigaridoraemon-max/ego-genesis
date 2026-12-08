@@ -8,7 +8,7 @@
 //    0.85  the finisher on every foe, the spirit's accent (feathers, sparks, blood, petals …)
 //    1.20  a shockwave and the afterglow — the game's own impact, number and sound follow
 //  TRUE Ultimate: a second wave on top and a crack in space.
-//  Only the test version (/beta/) uses this until it is approved for the game.
+//  Used by the game and the test version alike; off with the 「新しい攻撃演出と効果音」 switch in Options.
 // ============================================================================
 const ULT2 = (() => {
   const R = (a, b) => a + Math.random() * (b - a), PI = Math.PI;
@@ -16,7 +16,8 @@ const ULT2 = (() => {
   const sh = o => BFX.shape(o);
   // colours: the spirit's art palette (SIGFX) as [main, glow, deep, pale]
   const palOf = u => { const s = SIGFX.sig(u.ch); return [s.c[0], s.c[1], s.c[2], s.c[3] || '255,255,255']; };
-  const active = () => { try { return !!(window.BETA && BETA.ok) || localStorage.getItem('eg_ult2') === '1'; } catch (e) { return false; } };
+  // on in the game too (2026.12.08, approved); follows the 「新しい攻撃演出と効果音」 switch through BHOOK, and eg_ult2 = '0' turns only this off
+  const active = () => { try { return localStorage.getItem('eg_ult2') !== '0'; } catch (e) { return true; } };
 
   // ---- the 30 finishers: build(p, C, c, T, row, mid) at 0.05 s, release at ~0.45 s, finish at ~0.85 s ----
   // c = caster [x,y], T = foe positions, row = foe row rect, mid = [x,y] centre of the foe row
