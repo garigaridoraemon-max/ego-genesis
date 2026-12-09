@@ -9,3 +9,7 @@
 #beta-menu button,#beta-menu a{display:block;width:100%;box-sizing:border-box;margin:6px 0 0;padding:9px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);
   background:rgba(255,255,255,.06);color:#f3e8ff;font:600 13px system-ui,sans-serif;text-align:center;text-decoration:none}
 #beta-menu em{font-style:normal;color:#ffd27a}
+/* GLFX: the Ultimate cut-in drawn on the GPU (the <img> stays underneath, hidden, as the fallback) */
+.ultcut canvas.glfx{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.ultcut.gl .uc-art img{opacity:0}
+#beta-menu .gl-ab{display:flex;gap:6px}#beta-menu .gl-ab button{flex:1}

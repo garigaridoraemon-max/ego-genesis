@@ -169,8 +169,10 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.09.55';
+const GAME_VER = '2026.12.09.56';
 const NEWS = [
+  { v: '2026.12.09.56', ja: ['検証版（β）で、奥義のカットインをスマホのGPUで描く試作を始めました。光のにじみ・背後の光の筋・衝撃の波紋・舞い上がる光の粒が加わり、英霊の髪や衣が風に揺れます（顔は動かしません）。βのメニューから、今の演出と見比べられます。'],
+    en: ['The beta is trying a GPU-drawn Ultimate cut-in: glowing light, rays behind the spirit, a shockwave ripple, rising sparks, and hair and cloth that sway in the wind (the face stays still). Compare it with the current one from the beta menu.'] },
   { v: '2026.12.09.55', ja: ['裏ボス「黒陽の熾天騎士 ソル＝ネメシス」が本編に登場しました。試練の塔の編成画面の「☀ 黒陽の間へ」から、いつでも挑めます。今の英霊たちでは倒せないかもしれないほど強いので、属性・ブレイク・防御を総動員して挑んでください。初めて倒すと、新レア度「ORIGIN」の英霊として仲間になります。'],
     en: ['The hidden super boss Sol Nemesis, Seraph Knight of the Black Sun, has arrived in the main game. Challenge it any time from “☀ Black Sun Sanctum” on the Trial Tower party screen. It may be beyond today’s spirits, so bring every trick you have — elements, BREAK, guarding. Beat it once and it joins you as the first spirit of the new ORIGIN rarity.'] },
   { v: '2026.12.09.54', ja: ['検証版（β）の黒陽の間に、専用の戦闘BGM「Wrath of the Final God」をつけました。'],
