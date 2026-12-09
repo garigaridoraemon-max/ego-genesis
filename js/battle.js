@@ -119,7 +119,7 @@ function helpers(n) { // guest allies for players with fewer than three spirits
   const l = CHARS.filter(c => c.rarity === 'RARE' && !owned.has(c.id)).sort((a, b) => a.id.localeCompare(b.id));
   return l.slice(0, n);
 }
-const floorBgm = f => typeof NEM !== 'undefined' && NEM.is(f) ? 'boss3' : typeof APEX !== 'undefined' && APEX.isMaster(f) ? 'boss3' : f % 10 === 0 ? 'boss2' : BT.isBoss(f) ? 'boss' : 'battle';
+const floorBgm = f => typeof NEM !== 'undefined' && NEM.is(f) ? 'nemesis' : typeof APEX !== 'undefined' && APEX.isMaster(f) ? 'boss3' : f % 10 === 0 ? 'boss2' : BT.isBoss(f) ? 'boss' : 'battle';
 function renderPrep() {
   if (SFX.prefetch) SFX.prefetch(floorBgm(TW.floor));   // fetch this floor's music while the party is being chosen
   TW.B = null; TW.busy = false; paintAuto(); SFX.bgm('battle'); if (typeof SCENE !== 'undefined' && cur === 's-battle') SCENE.refresh();

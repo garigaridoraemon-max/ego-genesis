@@ -212,7 +212,7 @@ const SFX = (() => {
     if (ctx.state !== 'running') { if (hiddenAt) { rebuild(); return; } const p = ctx.resume(); if (p && p.then) p.then(() => { fadeIn(); check(); }, () => { broken = true; }); }
     else if (master && !muted && master.gain.value < MV * 0.5) fadeIn(); }, true));   // never stay silent after a fade-out
   // ---------- composed tracks (user-made, loaded as script files so they work in any sandbox) ----------
-  const TRACKS = { title: 'audio/title.js', hall: 'audio/hall.js', quiz: 'audio/quiz.js', result: 'audio/result.js', battle: 'audio/battle.js', boss: 'audio/boss.js', boss2: 'audio/boss2.js', boss3: 'audio/boss3.js' }, FILE_VOL = 0.64, VOL = { quiz: 0.46 };
+  const TRACKS = { title: 'audio/title.js', hall: 'audio/hall.js', quiz: 'audio/quiz.js', result: 'audio/result.js', battle: 'audio/battle.js', boss: 'audio/boss.js', boss2: 'audio/boss2.js', boss3: 'audio/boss3.js', nemesis: 'audio/nemesis.js' }, FILE_VOL = 0.64, VOL = { quiz: 0.46 };
   const fvol = m => VOL[m] || FILE_VOL;
   const trk = {}, bufs = {}, failed = {}; let fileNow = null;
   // Each track is fetched as a plain MP3 (audio/bgm/<mode>.mp3, the very same bytes, about 25% smaller than the script copy).

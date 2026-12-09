@@ -51,3 +51,6 @@ audio/sfx7.js (link break, EGO BURST, boss arrival on the new battle screen). Al
   "75 CC0 breaking / falling / hit sfx" by rubberduck — https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx → nb_brk_thud, nb_burst_thud
   "Metal Impact Sounds" by BMacZero — https://opengameart.org/content/metal-impact-sounds → nb_link_metal, nb_link_bing, nb_burst_bong, nb_boss_bong
   Changes: trimmed, mono, 96 kbps MP3, loudness matched; nb_boss_bong is a slowed copy.
+
+[Added 2026-12-09]
+Black Sun Sanctum battle theme "Wrath of the Final God" (audio/bgm/nemesis.mp3, audio/nemesis.js): supplied by the game's author, made with Suno. Trimmed of its final silence, matched in loudness to the other boss themes and re-encoded.

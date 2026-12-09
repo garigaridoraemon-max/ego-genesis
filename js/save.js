@@ -169,8 +169,10 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.09.53';
+const GAME_VER = '2026.12.09.54';
 const NEWS = [
+  { v: '2026.12.09.54', ja: ['検証版（β）の黒陽の間に、専用の戦闘BGM「Wrath of the Final God」をつけました。'],
+    en: ['The beta’s Black Sun Sanctum now has its own battle theme, “Wrath of the Final God”.'] },
   { v: '2026.12.09.53', ja: ['検証版（β）に裏ボス「黒陽の熾天騎士 ソル＝ネメシス」を追加しました。試練の塔の編成画面の「☀ 黒陽の間へ」から、いつでも挑めます。とても強いので、属性・ブレイク・防御を総動員して挑んでください。初めて倒すと、新レア度「ORIGIN」の英霊として仲間になります。', '図鑑の英霊数やコンプリートの判定に、シークレット英霊を数えないように直しました。'],
     en: ['The beta now has a hidden super boss, Sol Nemesis, Seraph Knight of the Black Sun. Challenge it any time from “☀ Black Sun Sanctum” on the Trial Tower party screen. It is extremely strong: bring every trick you have — elements, BREAK, guarding. Beat it once and it joins you as the first spirit of the new ORIGIN rarity.', 'Secret spirits no longer count toward the Codex total or the completion check.'] },
   { v: '2026.12.08.52', ja: ['戦闘中に「演出を控えめに」をオンにしたとき、塔の天候（雨・雪など）もすぐ止まるようにしました'],
