@@ -13,3 +13,12 @@
 .ultcut canvas.glfx{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .ultcut.gl .uc-art img{opacity:0}
 #beta-menu .gl-ab{display:flex;gap:6px}#beta-menu .gl-ab button{flex:1}
+/* stage 0/1: volume sliders and the performance meter */
+#beta-menu .b-vol{margin:6px 0;padding:8px 10px;border:1px solid rgba(255,210,122,.25);border-radius:10px;text-align:left}
+#beta-menu .b-vol b{display:block;font-size:12px;margin-bottom:4px}
+#beta-menu .b-vol label{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0}
+#beta-menu .b-vol label span{width:5.5em;flex:none}#beta-menu .b-vol input{flex:1;accent-color:#e8c06a}#beta-menu .b-vol em{width:2.4em;text-align:right;font-style:normal;color:#f0c870}
+#perf-hud{position:fixed;right:4px;top:calc(env(safe-area-inset-top,0px) + 40px);z-index:9990;pointer-events:none;padding:4px 7px;border-radius:6px;background:rgba(0,0,0,.72);color:#bff5c8;font:11px/1.35 ui-monospace,Menlo,monospace;white-space:nowrap}
+#perf-hud b{font-size:14px;color:#fff}
+/* the menu grew: keep it inside the screen and let it scroll (iPhone SE) */
+#beta-menu{max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}

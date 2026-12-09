@@ -1,0 +1,8 @@
+{
+  "_note": "検証版 sound bank. id -> files (variations), vol, bus (se|ui), pri (1 low .. 3 high), cool (ms), wet (reverb send). The test_* entries are CC0 placeholders from lab/sfx (see lab/sfx/SOURCES.txt) used only by the beta menu tests.",
+  "test_hit":   { "files": ["lab/sfx/phys/phys_129.mp3", "lab/sfx/phys/phys_130.mp3", "lab/sfx/phys/phys_131.mp3"], "vol": 0.7, "pri": 1, "cool": 30, "wet": 0.1 },
+  "test_magic": { "files": ["lab/sfx/magic/magic_006.mp3"], "vol": 0.6, "pri": 2, "cool": 60, "wet": 0.25 },
+  "test_boom":  { "files": ["lab/sfx/big/big_002.mp3"], "vol": 0.7, "pri": 3, "cool": 200, "wet": 0.3 },
+  "test_long":  { "files": ["lab/sfx/big/big_002.mp3"], "vol": 0.25, "pri": 1, "cool": 0 },
+  "test_aac":   { "files": ["beta/se/test_aac.m4a"], "vol": 0.7, "pri": 1, "cool": 30 }
+}
