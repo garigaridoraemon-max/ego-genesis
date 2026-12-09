@@ -2309,6 +2309,8 @@ const CHARS = [
 
 // every spirit in the Codex (secret spirits, ids 'S..', are added later and never counted)
 const TOTAL_CHARS = CHARS.length;
+// spirits counted toward the Codex (secret and ORIGIN spirits sit outside it)
+const ownedMain = () => CHARS.reduce((n, c) => n + (!c.secret && owned.has(c.id) ? 1 : 0), 0);
 
 // 2026-12-08: 34 profiles that were high on every phase were lowered (same shape) so the reading can match them.
 // The result screen adds this back when it lists shared phases, so readings already made look exactly as before.

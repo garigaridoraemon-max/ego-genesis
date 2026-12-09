@@ -67,6 +67,7 @@ const LIMIT = (() => {
     '115': ['C', '紅糸舞踏・スカーレットステップ', 'Scarlet Step'], '116': ['A', '紅鏃狙撃・クリムゾンショット', 'Crimson Shot'],
     S01: ['D', '終焉観測・エンドオブタイム', 'End of Time'], S02: ['C', '零時の舞踏・ミッドナイトワルツ', 'Midnight Waltz'],
     S03: ['A', '自我投影・エゴリフレクション', 'Ego Reflection'],
+    X01: ['W', '黒陽終剣・ブラックサンオリジン', 'Black Sun Origin'],
   };
   // role → [kind, …args] at break 1, 2, 3
   const POW = {

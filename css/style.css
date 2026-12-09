@@ -1265,3 +1265,50 @@ body.calm .ch-flash{opacity:.35}
 .ai-earth{--ai:url(../assets/icons/el/earth.svg);color:#e0b878}.ai-light{--ai:url(../assets/icons/el/light.svg);color:#ffe89a}.ai-dark{--ai:url(../assets/icons/el/dark.svg);color:#c8a0ff}
 .ai-soul{--ai:url(../assets/icons/el/soul.svg);color:#8fe3ff}.ai-any{--ai:url(../assets/icons/el/any.svg);color:#ffd9f2}
 .bu-at .ai,.bu-aura .ai,.ch-links .ai{margin:0}
+/* ---- ORIGIN rank (the Black Sun): jet black with a burning gold rim, one step above SECRET ---- */
+.rar-ORIGIN{color:#ffe6a8;background:linear-gradient(90deg,#030203,#2a1a04 30%,#000 50%,#2a1a04 70%,#030203);box-shadow:0 0 0 .5cqw #e8a838 inset,0 0 4.5cqw rgba(255,170,60,.9),0 0 1.5cqw rgba(255,255,255,.55);text-shadow:0 0 1.2cqw #ffb84a;animation:none;letter-spacing:.12em}
+.drop[data-glow=ORIGIN]::after{inset:-50%;background:conic-gradient(from 0deg,#000,#e8a838,#050308,#fff1cf,#000,#ffb84a,#050308,#7fb0ff,#000)}
+.drop[data-glow=ORIGIN] .back{box-shadow:0 0 50px 14px rgba(255,170,60,.95),0 0 100px 20px rgba(40,20,0,.9)}
+.rays.r-ORIGIN::before{background:repeating-conic-gradient(from 0deg,rgba(0,0,0,0) 0deg 4deg,rgba(255,180,70,.65) 7deg,rgba(255,240,200,.45) 10deg,rgba(0,0,0,.8) 13deg,rgba(0,0,0,0) 16deg 20deg)}
+.rarity-burst.r-ORIGIN span{background-image:linear-gradient(90deg,#fff1cf,#e8a838,#fff6d8,#ffb84a,#fff1cf);background-size:400% 100%}
+.rarity-burst.r-ORIGIN{filter:drop-shadow(0 0 18px rgba(255,170,60,.95)) drop-shadow(0 2px 0 #000)}
+.c-ORIGIN .ci-band{background:linear-gradient(90deg,transparent,rgba(0,0,0,.97) 12%,rgba(0,0,0,.97) 88%,transparent);box-shadow:0 -2px 0 #e8a838,0 2px 0 #e8a838}
+.c-ORIGIN .ci-band b{background:linear-gradient(90deg,#fff1cf,#e8a838,#fff6d8,#ffb84a,#fff1cf);background-size:400% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.r-ORIGIN .card,.sum-card.r-ORIGIN .card{box-shadow:0 0 0 2px #e8a838,0 0 30px rgba(255,170,60,.85),0 0 70px rgba(0,0,0,.9)}
+.r-ORIGIN .holo::before{background:linear-gradient(115deg,transparent 34%,rgba(255,200,110,.45) 44%,rgba(255,246,220,.7) 50%,rgba(255,170,60,.45) 56%,transparent 66%)}
+.dexsecret .org-h b{background:linear-gradient(90deg,#fff1cf,#e8a838,#ffb84a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dexorigin{margin-top:16px}
+.dx.lock.sec.org,.lock-big.sec.org{--rc:#e8a838;background:radial-gradient(circle at 50% 38%,#3a2404,#000 68%)}
+.dx.lock.sec.org{box-shadow:inset 0 0 0 1px rgba(232,168,56,.8),0 0 16px rgba(255,170,60,.45)}
+/* ---- the Black Sun Sanctum ---- */
+.tw-howbtn.nem-go{color:#ffe6a8;border-color:rgba(232,168,56,.75);background:linear-gradient(90deg,#000,#2a1a04,#000);box-shadow:0 0 12px rgba(255,170,60,.45)}
+.tw-floorsel.nem-sel{grid-template-columns:auto 1fr auto}
+.tw-floorsel.nem-sel .chip{width:auto;padding:0 12px;font-size:12px}
+.tw-bosstag.nem-tag{letter-spacing:.2em;color:#ffe6a8;background:linear-gradient(90deg,#000,#3a2404,#000);box-shadow:0 0 10px rgba(255,170,60,.55)}
+.nem-lore{margin-top:12px;display:grid;gap:8px;text-align:left}
+.nem-lore p{margin:0;font-size:12.5px;line-height:1.55;color:rgba(240,230,210,.85)}
+.nem-lore b{display:block;font-size:12px;letter-spacing:.12em;color:#ffcf6a}
+.nem-lore .nem-rec{color:#ffe6a8;text-align:center}
+.bu-int .nem-cd{background:linear-gradient(90deg,#000,#5a3a06,#000);color:#ffe6a8;box-shadow:0 0 10px rgba(255,170,60,.7);animation:none}
+.bu-int .nem-cd.now{background:#b8202f;color:#fff;box-shadow:0 0 14px rgba(255,60,60,.9);animation:ougiP .8s ease-in-out infinite}
+.bu-int .nem-dr{color:#ffe6a8;background:rgba(0,0,0,.75);box-shadow:inset 0 0 0 1px rgba(232,168,56,.7)}
+.nem-win .ap-art{box-shadow:0 0 0 1.5px #e8a838,0 0 40px rgba(255,170,60,.5)}
+/* ---- the Black Sun Sanctum's otherworld (drawn by js/nemesis.js) ---- */
+#nemworld{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 0s 1.2s}
+body.nemw #nemworld{opacity:1;visibility:visible;transition:opacity 1.2s ease}
+#nemworld canvas{position:absolute;inset:0;width:100%;height:100%}
+#nemworld::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,3,12,.25) 0%,rgba(5,3,12,0) 30%,rgba(5,3,12,.2) 60%,rgba(5,3,12,.85) 100%)}
+.nw-rays{position:absolute;left:calc(var(--sx) - var(--sr) * 3.4);top:calc(var(--sy) - var(--sr) * 3.4);width:calc(var(--sr) * 6.8);height:calc(var(--sr) * 6.8);border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,200,110,0) 0deg 7deg,rgba(255,200,110,.22) 8deg,rgba(255,200,110,0) 9.5deg 15deg);
+  -webkit-mask:radial-gradient(closest-side,transparent 30%,#000 34%,transparent 100%);mask:radial-gradient(closest-side,transparent 30%,#000 34%,transparent 100%);animation:nwSpin 90s linear infinite}
+.nw-rays.b{background:repeating-conic-gradient(from 4deg,rgba(255,240,200,0) 0deg 19deg,rgba(255,240,200,.16) 20deg,rgba(255,240,200,0) 21deg 30deg);animation:nwSpin 140s linear infinite reverse}
+@keyframes nwSpin{to{transform:rotate(360deg)}}
+/* motes of light that fall upward */
+.nw-m{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:#ffd892;box-shadow:0 0 6px 2px rgba(255,190,90,.7);opacity:0;animation:nwRise 11s linear infinite}
+@keyframes nwRise{0%{transform:translate3d(0,0,0);opacity:0}10%{opacity:.9}80%{opacity:.6}100%{transform:translate3d(18px,-92vh,0);opacity:0}}
+body.calm .nw-rays,body.calm .nw-m{animation:none}body.calm .nw-m{display:none}
+@media (prefers-reduced-motion:reduce){.nw-rays{animation:none}.nw-m{display:none}}
+/* the tower art underneath fades out while the otherworld is up */
+body.nemw #bgart{opacity:0}
+#nemworld .nw-img{position:absolute;inset:-4%;background:50% 0%/cover no-repeat;animation:bgDrift 30s ease-in-out infinite alternate}
+#nemworld.img .nw-rays{display:none}

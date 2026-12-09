@@ -329,7 +329,7 @@ const SFX = (() => {
       bell(m, t, 0.09, 1.1); tone(N(m + 7), t + 0.05, 0.8, { vol: 0.04, type: 'triangle' }); tone(N(m + 12 + [0, 4, 7, 12][i % 4]), t + 0.09, 0.6, { vol: 0.03, type: 'triangle' });
       if ((q + 1) % 5 === 0) { [62, 66, 69, 74, 78].forEach((n, j) => tone(N(n + 12), t + 0.12 + j * 0.05, 1.8, { vol: 0.05, type: j % 2 ? 'triangle' : 'sine' })); noise(t + 0.1, 0.8, { vol: 0.06, f0: 3000, f1: 9000, q: 0.8 }); } },
     // rarity tease on the sealed card: stage 0..3, each one higher and brighter
-    tease(s) { if (!ctx) return; const t = ctx.currentTime, root = [62, 67, 71, 74, 70][s];
+    tease(s) { if (!ctx) return; const t = ctx.currentTime, root = [62, 67, 71, 74, 70, 64][s];
       if (s >= 1) smp('cast', 0.25 + s * 0.08, { rate: 0.9 + s * 0.1, wet: 0.6 });
       if (s >= 2) smp('light', 0.3 + s * 0.08, { wet: 0.7 }); if (s >= 3) { smp('gong', 0.5, { wet: 0.8 }); smp('boom', 0.35, { rate: 0.85 }); }
       [0, 4, 7, 12].forEach((d, j) => bell(root + d + 12, t + j * 0.045, 0.06 + s * 0.012, 1 + s * 0.3));
@@ -340,7 +340,7 @@ const SFX = (() => {
       smp('light', r === 'RARE' ? 0.3 : 0.55, { wet: 0.8 }); if (r !== 'RARE') smp('gong', r === 'EPIC' ? 0.3 : 0.5, { wet: 0.9 });
       if (r === 'RARE') { [74, 78, 81, 86].forEach((m, j) => bell(m, t + j * 0.08, 0.07)); crash(t, 0.08, 1.2); return; }
       if (r === 'EPIC') { [74, 78, 81, 86, 90].forEach((m, j) => bell(m, t + j * 0.07, 0.07)); [62, 66, 69].forEach(m => brass(N(m), t + 0.36, 1.2, 0.05)); crash(t, 0.14, 1.8); kick(t, 0.5, master); return; }
-      const big = r === 'GENESIS' || r === 'SECRET';
+      const big = r === 'GENESIS' || r === 'SECRET' || r === 'ORIGIN';
       kick(t, 0.7, master); crash(t, big ? 0.35 : 0.24, big ? 3.2 : 2.4);
       // ta-ta-ta TAAA  (D major)
       [[69, 0, 0.14], [69, 0.15, 0.14], [69, 0.3, 0.14], [74, 0.46, 1.6]].forEach(([m, d, l]) => { brass(N(m), t + d, l, 0.08); brass(N(m - 12), t + d, l, 0.05); });
@@ -509,7 +509,7 @@ const SFX = (() => {
   // battle: an awakened skill's surge — a heavy, non-melodic hit (the orchestral stinger of impact() sounded like a fanfare mid-battle)
   api.awake = function () { if (!ctx) return; if (!X('boomx')) { if (X('heavy')) smp('heavy', 0.6); return; } const t = ctx.currentTime; api.duck(0.2, 1.6);
     smp('boomx', 0.75, { wet: 0.2 }); if (X('fimp')) smp('fimp', 0.45, { wet: 0.25 }); tone(N(26), t, 1.4, { type: 'sine', vol: 0.3, att: 0.004, glide: 0.5, wet: 0.1 }); };
-  api.tease = function (s) { if (!X('spell')) return S0.tease(s); const t = ctx.currentTime, root = [62, 67, 71, 74, 70][s];
+  api.tease = function (s) { if (!X('spell')) return S0.tease(s); const t = ctx.currentTime, root = [62, 67, 71, 74, 70, 64][s];
     if (s >= 1) smp(s >= 2 ? 'spellb' : 'spell', 0.18 + s * 0.08, { wet: 0.5 });
     if (s >= 2) smp('shine', 0.25 + s * 0.08, { wet: 0.7 }); if (s >= 3) { smp('boomx', 0.5, { wet: 0.3 }); smp('gong', 0.45, { wet: 0.8 }); }
     [0, 4, 7, 12].forEach((d, j) => bell(root + d + 12, t + j * 0.045, 0.035 + s * 0.008, 1 + s * 0.3)); };
@@ -520,7 +520,7 @@ const SFX = (() => {
     if (r === 'RARE') { smp('shine', 0.55, { wet: 0.6 }); [74, 78, 81, 86].forEach((m, j) => bell(m, t + j * 0.08, 0.05)); return; }
     if (r === 'EPIC') { smp('ach', 0.8, { wet: 0.35 }); smp('shine', 0.4, { wet: 0.7 }); smp('boomx', 0.4); return; }
     smp('won', 0.85, { wet: 0.35 }); smp('boomx', 0.6); smp('shine', 0.5, { t: t + 0.2, wet: 0.7 }); smp('gong', 0.4, { wet: 0.8 });
-    if (r === 'GENESIS' || r === 'SECRET') { smp('orch', 0.8, { t: t + 2.3, wet: 0.4 }); smp('boomx', 0.7, { t: t + 2.3 }); smp('fimp', 0.35, { t: t + 2.3 }); smp('shine', 0.55, { t: t + 2.6, wet: 0.8 }); } };
+    if (r === 'GENESIS' || r === 'SECRET' || r === 'ORIGIN') { smp('orch', 0.8, { t: t + 2.3, wet: 0.4 }); smp('boomx', 0.7, { t: t + 2.3 }); smp('fimp', 0.35, { t: t + 2.3 }); smp('shine', 0.55, { t: t + 2.6, wet: 0.8 }); } };
   // battle: recorded layers on top of the existing hits (the synth brass/choir drop out once the orchestra is loaded)
   const B0 = { cast: api.cast, ultCut: api.ultCut, ultBoom: api.ultBoom, finish: api.finish, brk: api.brk, hit: api.hit, rank: api.rank };
   api.cast = function (el = 'light', big = false) { B0.cast(el, big); if (X('spell')) smp(big ? 'spellb' : 'spell', big ? 0.42 : 0.26, { wet: 0.4 }); };
@@ -583,7 +583,7 @@ const SFX = (() => {
   api.fanfare = function (r) { L0.fanfare(r); if (!R()) return; const t = ctx.currentTime;
     if (r === 'RARE') { smp('u_kira', 0.45, { wet: 0.4 }); smp('u_chest', 0.35); }
     else if (r === 'EPIC') smp('u_lvup', 0.5, { wet: 0.3 });
-    else { smp('u_trump', 0.5, { wet: 0.3 }); if (r === 'GENESIS' || r === 'SECRET') smp('u_bell', 0.45, { t: t + 2.3, wet: 0.5 }); } };
+    else { smp('u_trump', 0.5, { wet: 0.3 }); if (r === 'GENESIS' || r === 'SECRET' || r === 'ORIGIN') smp('u_bell', 0.45, { t: t + 2.3, wet: 0.5 }); } };
   // ---------- per-skill / per-spirit voices: every skill kind has its own recorded layers, and every spirit plays them in its own key,
   // with its own seeded extra layer and a short personal motif on its element's scale; every Ultimate gets its own seeded "signature" ----------
   const hsh = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
@@ -709,7 +709,7 @@ const SFX = (() => {
     if (r === 'RARE') { play('r_holy', 0.4, { wet: 0.4 }); return; }
     if (r === 'EPIC') { smp('ach', 0.8, { wet: 0.35 }); smp('boomx', 0.4); return; }
     smp('won', 0.85, { wet: 0.35 }); smp('boomx', 0.6); smp('gong', 0.4, { wet: 0.8 });
-    if (r === 'GENESIS' || r === 'SECRET') { smp('orch', 0.8, { t: t + 2.3, wet: 0.4 }); smp('boomx', 0.7, { t: t + 2.3 }); smp('fimp', 0.35, { t: t + 2.3 }); } };
+    if (r === 'GENESIS' || r === 'SECRET' || r === 'ORIGIN') { smp('orch', 0.8, { t: t + 2.3, wet: 0.4 }); smp('boomx', 0.7, { t: t + 2.3 }); smp('fimp', 0.35, { t: t + 2.3 }); } };
   api.select = function () { if (!X('u_ok')) return; smp('u_ok', 0.4, { wet: 0.2 }); };
   api.reveal = function () { play('r_holy', 0.3, { wet: 0.4 }); };
   // battle quiz, right answer: a short non-melodic power surge (the old one was a held holy chord that sounded like a jingle)

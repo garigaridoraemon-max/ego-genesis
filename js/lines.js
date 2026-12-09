@@ -121,4 +121,5 @@ const ULT_LINES = {
   S01: ['……さあ、物語の終わりを見届けよう', '…Now, let us witness the end of the story.', 'すべての頁を閉じよう。……ここが、オメガだ', 'Let every page close. …This is the Omega.'],
   S02: ['十二時の鐘が鳴ったわ。……さあ、一曲踊ってくださる？', 'The bell has struck twelve. …Will you dance with me?', '最後のワルツよ。……夜明けまで、離してあげない', 'The last waltz. …I won’t let you go until dawn.'],
   S03: ['君が見ないふりをした君も、全部ここにいる', 'Every part of you that you looked away from is right here.', 'ほら、これが本当の君だよ。……EGO GENESIS', 'Look — this is the real you. …EGO GENESIS.'],
+  X01: ['跪け。……黒き陽の光は、等しくすべてを裁く', 'Kneel. …The black sun’s light judges all alike.', '見るがいい。これが、光が最後に辿り着く色だ', 'Behold. This is the colour all light comes to in the end.'],
 };

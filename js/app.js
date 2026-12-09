@@ -276,7 +276,7 @@ async function summonSequence() {
     FX.burst(cx, cy, 8 + s * 8, { speed: 260 + s * 100, colors: s >= 3 ? PRISM : [RRGB[s], '255,255,255'], size: 2, life: 1.1, kind: 'star' });
     if (s) { FX.ring(cx, cy, { speed: 700 + s * 300, w: 3 + s * 2, c: RRGB[s], prism: s >= 3 }); FX.shake(3 + s * 4); FX.flash(0.15 + s * 0.12, s >= 3 ? '255,230,255' : RRGB[s]); }
     if (typeof SPR !== 'undefined') SPR.play('star', cx, cy, { size: 150 + s * 50, dur: 0.75, a: 0.9 });
-    FX.setTint(s === 4 ? '#7a3cff' : s >= 3 ? '#ff9bf0' : ['#3f7fff', '#9b5cff', '#ffb347'][s]);
+    FX.setTint(s === 5 ? '#e8a838' : s === 4 ? '#7a3cff' : s >= 3 ? '#ff9bf0' : ['#3f7fff', '#9b5cff', '#ffb347'][s]);
     await wait(skipFlag ? 120 : (s < top ? 640 : 380));
   }
   // confirmed-rarity cut-in for LEGEND / GENESIS
@@ -382,7 +382,7 @@ function bindTilt(el, onTap) {
 
 // ---------- DEX ----------
 function renderDex() {
-  $('#dexcount').textContent = `${owned.size} / ${TOTAL_CHARS}`;
+  $('#dexcount').textContent = `${ownedMain()} / ${TOTAL_CHARS}`;
   let h = '';
   for (let i = 1; i <= TOTAL_CHARS; i++) { const id = String(i).padStart(3, '0'), ch = CHARS.find(c => c.id === id);
     if (ch && owned.has(id)) h += `<button class="dx own" data-id="${id}" aria-label="${esc(L(ch.name))}">${cardHTML(ch, true)}</button>`;

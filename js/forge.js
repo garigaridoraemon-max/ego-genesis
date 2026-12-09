@@ -9,7 +9,7 @@
 // ============================================================================
 const FORGE = (() => {
   const CAPS = [20, 30, 40, 50];                       // level cap after 0, 1, 2, 3 limit breaks
-  const GROW = { RARE: 0.102, EPIC: 0.0653, LEGEND: 0.0449, GENESIS: 0.0367, SECRET: 0.034 };
+  const GROW = { RARE: 0.102, EPIC: 0.0653, LEGEND: 0.0449, GENESIS: 0.0367, SECRET: 0.034, ORIGIN: 0.032 };
   const EL = ['fire', 'water', 'wind', 'earth', 'light', 'dark'];
   const J = () => lang === 'ja';
   col.lv = col.lv || {}; col.lb = col.lb || {}; col.it = Object.assign({ soul: 0, fire: 0, water: 0, wind: 0, earth: 0, light: 0, dark: 0, any: 0 }, col.it || {});

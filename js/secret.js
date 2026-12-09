@@ -29,7 +29,7 @@ const SECRETS = [
         en:'When every story gathers into one book, someone beyond the page will look back at you.'},
   call:{ja:['頁の外から','すべての物語が一冊の書に集ったとき――頁の向こうから、誰かがこちらを見ていることに気づいた。','頁をめくる'],
         en:['Beyond the Page','As every story gathered into one book, you realized that someone beyond the page was looking back at you.','Turn the page']},
-  ready:() => owned.size >= TOTAL_CHARS,
+  ready:() => ownedMain() >= TOTAL_CHARS,
  },
  {
   id:'S02', secret:true, rarity:'SECRET', element:{ja:'夜 × 冥火',en:'Night × Ghostfire'}, race:{ja:'不明',en:'Unknown'},

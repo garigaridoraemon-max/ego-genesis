@@ -119,7 +119,7 @@ function helpers(n) { // guest allies for players with fewer than three spirits
   const l = CHARS.filter(c => c.rarity === 'RARE' && !owned.has(c.id)).sort((a, b) => a.id.localeCompare(b.id));
   return l.slice(0, n);
 }
-const floorBgm = f => typeof APEX !== 'undefined' && APEX.isMaster(f) ? 'boss3' : f % 10 === 0 ? 'boss2' : BT.isBoss(f) ? 'boss' : 'battle';
+const floorBgm = f => typeof NEM !== 'undefined' && NEM.is(f) ? 'boss3' : typeof APEX !== 'undefined' && APEX.isMaster(f) ? 'boss3' : f % 10 === 0 ? 'boss2' : BT.isBoss(f) ? 'boss' : 'battle';
 function renderPrep() {
   if (SFX.prefetch) SFX.prefetch(floorBgm(TW.floor));   // fetch this floor's music while the party is being chosen
   TW.B = null; TW.busy = false; paintAuto(); SFX.bgm('battle'); if (typeof SCENE !== 'undefined' && cur === 's-battle') SCENE.refresh();
@@ -298,13 +298,16 @@ async function foePhase() {
   $('#tw-phase').textContent = t('twFoeTurn'); $('#tw-phase').className = 'tw-phase foe'; paint();
   await events(BT.startPhase(B, 'e')); if (TW.B !== B) return; if (B.over) return finish();
   await bw(350);
-  for (const u of B.e) { if (u.dead || B.over || TW.B !== B) continue; if (!BT.alive(B.p).length) break;
-    if (u.stun) { u.stun--; if (!u.stun) u.sleep = 0; log(T[lang].twStunned(unitName(u))); paint(); await bw(700); continue; }
+  // a foe may act more than once a turn (the Black Sun Sanctum's knight from 60% HP); a stunned turn is lost whole
+  const order = B.e.flatMap(u => Array(typeof NEM !== 'undefined' ? NEM.acts(u) : 1).fill(u)), lost = new Set();
+  for (const u of order) { if (u.dead || B.over || TW.B !== B || lost.has(u)) continue; if (!BT.alive(B.p).length) break;
+    if (u.stun) { lost.add(u); u.stun--; if (!u.stun) u.sleep = 0; log(T[lang].twStunned(unitName(u))); paint(); await bw(700); continue; }
     TW.actor = u; paint(); await bw(320);
     const d = BT.resolve(B, u);
     const big = (u.tag === 'boss' && d.a !== 'atk') || d.a === 'ult2';
     if (big) { BFX.vignette('170,0,30', 0.7, 1.4); }
-    if (big && !(TW.auto && TW.full)) { log(`${unitName(u)}${lang === 'ja' ? 'が力を溜めている…！' : ' gathers power…!'}`); await bw(500);
+    if (d.judge) { log(lang === 'ja' ? '黒陽の審判が下る…！' : 'The Judgement of the Black Sun falls…!'); await bw(700); }
+    else if (big && !(TW.auto && TW.full)) { log(`${unitName(u)}${lang === 'ja' ? 'が力を溜めている…！' : ' gathers power…!'}`); await bw(500);
       const ok = await QUIZ.ask('boss'); if (TW.B !== B) return;
       if (ok) { if (d.a === 'ult' || d.a === 'ult2') u.ug = 45; else u.sk[d.a].cd = (BT.CD[u.sk[d.a].k] || 3) + 1; TW.gauge = Math.min(3, (TW.gauge || 0) + 1); log(t('qzParry')); const el = elOf(u); if (el) { const [x, y] = center(el); FX.ring(x, y, { c: '160,220,255', prism: true, speed: 700 }); } SFX.stamp(); paint(); await bw(800); continue; }
       TW.gauge = 0; }
@@ -463,6 +466,7 @@ async function events(list, fast) {
   for (const e of list) { const el = elOf(e.u); if (!el) continue; const [x, y] = center(el), W = { ...T[lang].twEv, weakHit: t('twWeakEv'), resHit: t('twResEv') }, C = TW.fx;
     if (e.t === 'dmg' && TW.st) { if (e.by === 'p' && C && C.u && C.u.side === 'p') TW.st.dmg.set(C.u, (TW.st.dmg.get(C.u) || 0) + e.v); if (e.by === 'p' && e.crit) TW.st.crit++; if (e.u.side === 'e' && e.u.hp <= 0) TW.st.last = e.u; }
     if (e.t === 'react' && e.by === 'p' && TW.st) TW.st.rx++;
+    if (e.t === 'nemb') { banner('warn', e.main, e.sub); SFX.cutin(true); FX.flash(0.45, '255,190,90'); FX.shake(12); BFX.vignette('40,20,0', 0.8, 1.6); BFX.burstRing(x, y, 'gold', 240); big = true; await bw(fast ? 700 : 1300); continue; }
     if (e.t === 'phase') { const J = lang === 'ja'; banner('warn', J ? '覚醒' : 'AWAKENED', J ? `${L(e.u.ch.name)}が真の力を解放した` : `${L(e.u.ch.name)} unleashes true power`);
       SFX.cutin(true); SFX.awaken && SFX.awaken(); FX.flash(0.5, '255,40,70'); FX.shake(18); BFX.vignette('80,0,20', 0.8, 1.8); BFX.burstRing(x, y, 'dark', 260); el.classList.add('awake'); rgbSplit(); await bw(fast ? 500 : 1200); continue; }
     if (e.t === 'dmg') { el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); if (e.by === 'p' && e.hits) hitCount(e.hits);
@@ -548,6 +552,7 @@ async function killCam(f) {
 function finish() {
   const B = TW.B; if (!B || B.over === 'quit') return; paint(); paintAuto(); $('#tw-acts').innerHTML = '';
   const f = TW.floor, win = B.over === 'win';
+  if (win && typeof NEM !== 'undefined' && NEM.is(f)) { NEM.win(); return; }
   if (win) { killCam(f); return; }
   if (false) {
     const fs = document.createElement('div'); fs.className = 'brkstamp finish'; fs.innerHTML = `<b>${esc(t('twFinish'))}</b>`; $('#s-battle').appendChild(fs); setTimeout(() => fs.remove(), 1300);

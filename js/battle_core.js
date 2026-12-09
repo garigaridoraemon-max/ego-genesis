@@ -335,7 +335,7 @@ const BT = (() => {
     let v = (o.fixed || eatk(src) * mul * (0.9 + Math.random() * 0.2)) * (crit ? (cb ? 1.75 : 1.5) : 1);
     if (!o.fixed && src) v *= 1 + Math.min(0.45, (B.hits[src.side] || 0) * 0.015);
     if (tg.gupT) v *= 0.7;
-    if (!o.fixed) { v *= af; if (tg.broken) v *= 1.6; if (tg.mark) v *= 1.35; if (tg.halve) v *= 0.5; if (tg.guard) v *= 0.5; if (tg.pas.armor && !o.pierce) v *= 1 - tg.pas.armor;
+    if (!o.fixed) { v *= af; if (tg.broken) v *= 1.6; if (tg.mark) v *= 1.35; if (tg.halve) v *= 0.5; if (tg.guard) v *= 0.5; if (tg.dr) v *= 1 - tg.dr; if (tg.pas.armor && !o.pierce) v *= 1 - tg.pas.armor;
       if (!tg.broken && src) { let g = (o.brk || 13) * Math.max(0.6, Math.min(2.2, mul)) * (af > 1 ? 1.8 : af < 1 ? 0.6 : 1) * (crit ? 1.3 : 1);
         if (tg.tag === 'boss') g *= 0.45; if (tg.guard) g *= 0.4; if (tg.side === 'p') g *= 0.7;
         tg.brk = Math.min(100, tg.brk + g);
@@ -344,7 +344,7 @@ const BT = (() => {
     if (!o.fixed && !o.dot && src && src.side !== tg.side) { const el = o.el || src.attr;
       if (tg.aura && tg.aura !== el) { rx = REACT(tg.aura, el); tg.aura = 0; tg.auraT = 0; if (rx) v *= rx.m; } else { tg.aura = el; tg.auraT = 2; } }
     v = Math.max(1, Math.round(v));
-    let absorbed = 0; if (tg.sh > 0 && !o.pierce && !o.fixed) { absorbed = Math.min(tg.sh, v); tg.sh -= absorbed; v -= absorbed; }
+    let absorbed = 0; if (tg.sh > 0 && !o.pierce && (!o.fixed || o.sh)) { absorbed = Math.min(tg.sh, v); tg.sh -= absorbed; v -= absorbed; }
     const hp0 = tg.hp; tg.hp = Math.max(0, tg.hp - v);
     if (!o.fixed && src) B.hits[src.side] = (B.hits[src.side] || 0) + 1;
     ev.push({ t: 'dmg', u: tg, v, crit, absorbed, dot: !!o.dot, af, over: tg.hp <= 0 ? v - hp0 : 0, rx: rx ? rx.k : '', hits: src && !o.fixed ? B.hits[src.side] : 0, by: src ? src.side : '' });
@@ -638,8 +638,12 @@ const BT = (() => {
       if (u.broken) { if (!--u.broken) u.brk = 0; } else if (u.brk) u.brk = Math.max(0, u.brk - 12); });
     check(B);
   }
+  // a sure blow of fixed size that guard, halving, guard-up, shields and invincibility still soften (the super boss's telegraphed judgement)
+  function strike(BB, src, tg, v0, ev) { B = BB; if (!tg || tg.dead) return 0; if (tg.inv > 0) { tg.inv--; ev.push({ t: 'block', u: tg }); return 0; }
+    let v = v0; if (tg.gupT) v *= 0.7; if (tg.halve) v *= 0.5; if (tg.guard) v *= 0.5; return hurt(src, tg, 0, ev, { fixed: Math.max(1, Math.round(v)), noThorns: true, sh: true }); }
+  const curse = (BB, m, ev) => { B = BB; curseU(m, ev); };
   function check(BB) { const b = BB || B; if (!alive(b.e).length && !b.e.some(u => u.reborn)) b.over = 'win'; else if (!alive(b.p).length && !b.p.some(u => u.reborn)) b.over = 'lose'; return b.over; }
 
-  return { bondOf, bondName, kindOf, costOf, SP_MAX, ultDesc, RMUL, SIG, CD, MAX_FLOOR, ATTRS, ATTR_L, BEATS, attrOf, aff, plan, resolve, unit, foesOf, isBoss, scaleOf, battle, act, think, alive, startPhase, endPhase, check, descOf, labelOf };
+  return { strike, curse, mend: (BB, tg, v, ev) => { B = BB; return mend(tg, v, ev); }, bondOf, bondName, kindOf, costOf, SP_MAX, ultDesc, RMUL, SIG, CD, MAX_FLOOR, ATTRS, ATTR_L, BEATS, attrOf, aff, plan, resolve, unit, foesOf, isBoss, scaleOf, battle, act, think, alive, startPhase, endPhase, check, descOf, labelOf };
 })();
 if (typeof module !== 'undefined') module.exports = BT;

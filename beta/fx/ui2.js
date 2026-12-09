@@ -26,11 +26,11 @@
       if (el) { const [x, y] = mid(el); P2FX.reward(x, y, 'gold'); }
       if (!SND2.play('heal', 0.28, { rate: 1 + Math.min(4, i || 0) * 0.06, cut: 0.6 })) return RAW_COIN.apply(this, arguments); };
     // ---- summoning: the reveal ----
-    const RAW_FAN = SFX.fanfare, RCOL = { RARE: 'water', EPIC: 'soul', LEGEND: 'gold', GENESIS: 'light', SECRET: 'dark' };
+    const RAW_FAN = SFX.fanfare, RCOL = { RARE: 'water', EPIC: 'soul', LEGEND: 'gold', GENESIS: 'light', SECRET: 'dark', ORIGIN: 'gold' };
     SFX.fanfare = function (r) { const out = RAW_FAN.apply(this, arguments); if (!on()) return out;
       const x = innerWidth / 2, y = innerHeight * 0.42, el = RCOL[r] || 'light', big = r !== 'RARE';
       P2FX.ring(x, y, el, { r: big ? 200 : 130, w: 4, fill: 1, dur: 0.8 }); P2FX.burst(x, y + 40, el, { n: big ? 28 : 14, t: 'core', dir: -Math.PI / 2, spread: 0.9, speed: 160, ay: -60, drag: 1.2, life: 1.4, s: 2.2, stagger: 0.4 });
-      if (r === 'GENESIS' || r === 'SECRET') setTimeout(() => P2FX.ring(x, y, el, { r: 260, w: 3, dur: 1 }), 2300);
+      if (r === 'GENESIS' || r === 'SECRET' || r === 'ORIGIN') setTimeout(() => P2FX.ring(x, y, el, { r: 260, w: 3, dur: 1 }), 2300);
       return out; };
     // ---- battle start (boss), victory, defeat ----
     const RAW_BS = SFX.battleStart;

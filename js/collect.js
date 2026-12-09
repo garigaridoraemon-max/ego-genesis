@@ -179,7 +179,7 @@ function afterSummon(ch, wasNew, extra) {
   if ($('#sm-again')) $('#sm-again').onclick = () => { SFX.select(2); sumModal = false; closeModal(); useKey(); };
   $('#sm-hall').onclick = () => { SFX.tap(); leave(); openHall(); };
   $('#sm-dex').onclick = () => { SFX.tap(); leave(); dexFilter = 'all'; renderDex(); show('s-dex'); };
-  if (owned.size >= TOTAL_CHARS && !col.ended) { const fin = () => { sumModal = false; showEnding(); }; ['#sm-hall', '#sm-dex'].forEach(id => { const b = $(id), f = b.onclick; b.onclick = () => { f(); setTimeout(fin, 400); }; }); }
+  if (ownedMain() >= TOTAL_CHARS && !col.ended) { const fin = () => { sumModal = false; showEnding(); }; ['#sm-hall', '#sm-dex'].forEach(id => { const b = $(id), f = b.onclick; b.onclick = () => { f(); setTimeout(fin, 400); }; }); }
 }
 // --- the "dopamine" sequence on the summon result: stamp → count-up → rewards one by one ---
 function celebrate(ch, wasNew, sh0, nRewards) {
@@ -224,10 +224,10 @@ function ritualDone() {
 
 // ---------- rewards ----------
 const pendingRewards = [];
-const titleNow = () => { const owned_n = owned.size; let m = MILES[0]; MILES.forEach(x => { if (owned_n >= x.n) m = x; }); return owned_n ? m[lang] : (lang === 'ja' ? '―' : '—'); };
+const titleNow = () => { const owned_n = ownedMain(); let m = MILES[0]; MILES.forEach(x => { if (owned_n >= x.n) m = x; }); return owned_n ? m[lang] : (lang === 'ja' ? '―' : '—'); };
 function checkRewards() {
   const out = pendingRewards.splice(0);
-  MILES.forEach(m => { if (owned.size >= m.n && !col.miles.includes(m.n)) { col.miles.push(m.n); col.keys += m.k; if (m.n > 1) out.push(T[lang].rMile(m[lang], m.k)); } });
+  MILES.forEach(m => { if (ownedMain() >= m.n && !col.miles.includes(m.n)) { col.miles.push(m.n); col.keys += m.k; if (m.n > 1) out.push(T[lang].rMile(m[lang], m.k)); } });
   for (const k in FAC) { if (!col.facs.includes(k) && FAC[k].ids.every(n => owned.has(String(n).padStart(3, '0')))) { col.facs.push(k); col.keys += 2; out.push(T[lang].rFac(FAC_NAME(k), lang === 'ja' ? FAC[k].tj : FAC[k].te)); } }
   const bonds = LINKS.pairs.filter(([a, b]) => owned.has(a) && owned.has(b)).length, tier = Math.floor(bonds / 10);
   if (tier > col.bondTier) { for (let i = col.bondTier + 1; i <= tier; i++) { col.shards += 10; out.push(T[lang].rBond(i * 10)); } col.bondTier = tier; }
@@ -235,7 +235,7 @@ function checkRewards() {
 }
 const rewardsHTML = list => list.length ? `<div class="rw"><p class="rw-h">${esc(t('rTitle'))}</p>${list.map(x => `<p class="rw-i">✦ ${esc(x)}</p>`).join('')}</div>` : '';
 function showRewardsIfAny() { const r = checkRewards(); if (r.length) { openModal(`${rewardsHTML(r)}<button class="btn-ghost" id="mclose">${esc(t('ok'))}</button>`); SFX.reveal();
-  if (owned.size >= TOTAL_CHARS && !col.ended) $('#mclose').onclick = () => { closeModal(); setTimeout(showEnding, 250); }; } return r.length; }
+  if (ownedMain() >= TOTAL_CHARS && !col.ended) $('#mclose').onclick = () => { closeModal(); setTimeout(showEnding, 250); }; } return r.length; }
 function showEnding() {
   col.ended = true; saveCol(); SFX.reveal(); FX.flash(1); FX.burst(FX.W / 2, FX.H / 2, 360, { speed: 1000, colors: ['255,180,240', '170,240,255', '255,246,200', '200,176,255', '255,255,255'], size: 2.8, life: 2, drag: 1.2 });
   openModal(`<div class="ending"><p class="kick">ALL ${TOTAL_CHARS} SPIRITS</p><p class="gild end-h">${esc(t('endTitle'))}</p><p class="end-t">${esc(t('endText'))}</p><p class="end-b">${esc(t('endBadge'))}</p></div><button class="btn-ghost" id="mclose">${esc(t('ok'))}</button>`);
@@ -258,7 +258,7 @@ function updateTitle() {
   $('#btn-read2').style.display = result ? '' : 'none';
   const n = (dailyReady() ? 1 : 0) + col.keys + Math.floor(col.shards / 10);
   const b = $('#hall-badge'); b.textContent = n; b.style.display = result && n ? '' : 'none';
-  $('#title-rank').innerHTML = result && owned.size ? `<span>${esc(titleNow())}</span><b>${owned.size} / ${TOTAL_CHARS}</b>` : '';
+  $('#title-rank').innerHTML = result && owned.size ? `<span>${esc(titleNow())}</span><b>${ownedMain()} / ${TOTAL_CHARS}</b>` : '';
   applyLang();
 }
 const _goTitle = goTitle;
@@ -277,10 +277,10 @@ function openHall() {
   FX.circle(null); renderHall(); show('s-hall'); FX.setTint('#c48bff'); FX.rain(24, { kind: 'star', size: 2.2, colors: ['255,236,190', '220,200,255'], grav: 30, life: 4 });
   if (!col.gift) { col.gift = true; col.keys += 3; saveCol(); renderHall();
     setTimeout(() => { openModal(`<p class="gild" style="font-size:22px;font-weight:800">${esc(t('giftTitle'))}</p><p>${esc(t('giftText'))}</p><p class="keyicons">🗝 🗝 🗝</p><button class="btn-ghost" id="mclose">${esc(t('ok'))}</button>`); SFX.reveal(); }, 350); }
-  else setTimeout(() => { if (showRewardsIfAny()) renderHall(); else if (owned.size >= TOTAL_CHARS && !col.ended) showEnding(); }, 350);
+  else setTimeout(() => { if (showRewardsIfAny()) renderHall(); else if (ownedMain() >= TOTAL_CHARS && !col.ended) showEnding(); }, 350);
 }
 function renderHall() {
-  const n = owned.size, cnt = r => [CHARS.filter(c => c.rarity === r && owned.has(c.id)).length, CHARS.filter(c => c.rarity === r).length];
+  const n = ownedMain(), cnt = r => [CHARS.filter(c => c.rarity === r && owned.has(c.id)).length, CHARS.filter(c => c.rarity === r).length];
   const next = MILES.find(m => m.n > n);
   const mid = new Date(); mid.setHours(24, 0, 0, 0); const left = Math.max(0, mid - Date.now()), hh = Math.floor(left / 3600000), mm = Math.floor(left / 60000) % 60;
   $('#hall').innerHTML = `
@@ -333,11 +333,11 @@ const lockBig = c => { const bonds = (LINKS.by[c.id] || []).filter(id => owned.h
     <p class="dim">${esc(t('dexHint'))}</p><p class="gild" style="font-size:20px;font-weight:800;margin:2px 0 8px">「${esc(L(c.title))}」</p>
     ${bonds ? `<p>${esc(T[lang].dexBondHint(bonds))}</p>` : ''}<p class="dim small">${esc(t('dexSilNote'))}</p>`; };
 renderDex = function () {
-  $('#dexcount').textContent = `${owned.size} / ${TOTAL_CHARS}`;
+  $('#dexcount').textContent = `${ownedMain()} / ${TOTAL_CHARS}`;
   const bondsDone = LINKS.pairs.filter(([a, b]) => owned.has(a) && owned.has(b)).length;
   let info = $('#dexinfo'); if (!info) { info = document.createElement('div'); info.id = 'dexinfo'; info.className = 'dexinfo'; $('#dexgrid').before(info); }
   let foot = $('#dexfoot'); if (!foot) { foot = document.createElement('div'); foot.id = 'dexfoot'; foot.className = 'dexfoot'; $('#dexgrid').after(foot); }
-  info.innerHTML = `<div class="hall-bar"><div style="width:${owned.size / TOTAL_CHARS * 100}%"></div></div>
+  info.innerHTML = `<div class="hall-bar"><div style="width:${ownedMain() / TOTAL_CHARS * 100}%"></div></div>
     <p class="dex-sub"><span>${esc(titleNow())}</span><span>${esc(T[lang].dexBonds(`${bondsDone} / ${LINKS.pairs.length}`))}</span></p>
     <div class="dex-tabs"><button data-f="all" class="${dexFilter === 'all' ? 'on' : ''}">${esc(t('dexAll'))}</button>${Object.keys(FAC).map(k => { const ids = FAC[k].ids.map(n => String(n).padStart(3, '0')), got = ids.filter(id => owned.has(id)).length;
       return `<button data-f="${k}" class="${dexFilter === k ? 'on' : ''} ${got === ids.length ? 'done' : ''}" style="--fc:${FAC[k].c}">${esc(FAC_NAME(k))}<b>${got}/${ids.length}</b></button>`; }).join('')}</div>`;
@@ -351,15 +351,15 @@ renderDex = function () {
   $('#dexgrid').querySelectorAll('.dx.lock').forEach(b => b.onclick = () => { SFX.tap(); openModal(`${lockBig(CHARS.find(c => c.id === b.dataset.id))}<button class="btn-ghost" id="mclose">${esc(t('close'))}</button>`); });
   foot.innerHTML = `<button class="btn-ghost" id="bk-open">${esc(t('bkTitle'))}</button>`;
   $('#bk-open').onclick = () => { SFX.tap(); openBackup(); };
-  document.body.classList.toggle('complete', owned.size >= TOTAL_CHARS);
-  setTimeout(() => { if (cur === 's-dex' && !$('#modal').classList.contains('on')) { if (!showRewardsIfAny() && owned.size >= TOTAL_CHARS && !col.ended) showEnding(); } }, 400);
+  document.body.classList.toggle('complete', ownedMain() >= TOTAL_CHARS);
+  setTimeout(() => { if (cur === 's-dex' && !$('#modal').classList.contains('on')) { if (!showRewardsIfAny() && ownedMain() >= TOTAL_CHARS && !col.ended) showEnding(); } }, 400);
 };
 $('#btn-dex-back').onclick = () => { SFX.tap(); goTitle(); };
 
 // ---------- backup code (owned bitmap + shards + keys + pity) ----------
 const BK_A = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 // v1 (25 chars): ids 001–100, shards, keys, pity.  v2 (35 chars): + ids 101–140 and secret spirits S01–S08.
-const BK_SEC = ['S01', 'S02', 'S03', 'S04', 'S05', 'S06', 'S07', 'S08'];
+const BK_SEC = ['S01', 'S02', 'S03', 'S04', 'S05', 'S06', 'S07', 'X01'];   // the last slot holds the ORIGIN spirit X01
 function bkPack(bits) { const idx = []; for (let i = 0; i < bits.length; i += 5) idx.push(parseInt(bits.slice(i, i + 5), 2));
   idx.push(idx.reduce((s, v, i) => s + v * (i + 5), 11) % 32); return idx.map(i => BK_A[i]).join('').match(/.{5}/g).join('-'); }
 function backupCode() {
