@@ -18,9 +18,9 @@ const NEM = (() => {
   const J = () => lang === 'ja';
   const a = (k, ...v) => ({ k, v }), p = (k, x = 1) => ({ k, x, p: true });
   const beta = () => !!(window.BETA && BETA.ok);
-  // anyone who has reached the tower may knock on its door (beta only until the user approves it for the main game);
+  // anyone who has reached the tower may knock on its door (approved for the main game in .55);
   // it is meant to crush the unprepared, so a fresh party learns at once how far there is to climb
-  const open = () => beta();
+  const open = () => true;
 
   // ---------- ORIGIN rarity ----------
   BT.RMUL.ORIGIN = 1.42;
@@ -235,7 +235,7 @@ const NEM = (() => {
   // ---------- codex: an ORIGIN slot under the SECRET row ----------
   // wrapped once every script has loaded, so it sits outside secret.js's own SECRET row
   document.addEventListener('DOMContentLoaded', () => { const _dex = renderDex;
-  renderDex = function () { _dex(); const box = $('#dexsecret'); if (!box || dexFilter !== 'all' || (!beta() && !owned.has(ID))) return;
+  renderDex = function () { _dex(); const box = $('#dexsecret'); if (!box || dexFilter !== 'all') return;
     const has = owned.has(ID), d = document.createElement('div'); d.className = 'dexorigin';
     d.innerHTML = `<p class="sec-h org-h"><b>ORIGIN</b><span>${esc(J() ? '黒い太陽の下に記された英霊' : 'A spirit written beneath a black sun')}</span></p><div class="dexgrid">${has ? `<button class="dx own" data-id="${ID}" aria-label="${esc(L(X.name))}">${cardHTML(X, true)}</button>` : `<button class="dx lock sec org" aria-label="ORIGIN"><em>?</em><i class="lr">ORIGIN</i><span>No.X1</span></button>`}</div>`;
     box.appendChild(d); hydrate(d);
