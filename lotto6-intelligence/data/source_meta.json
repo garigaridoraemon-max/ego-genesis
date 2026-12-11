@@ -1,0 +1,57 @@
+{
+  "updated_at": "2026-12-11T17:14:52+00:00",
+  "sources": [
+    {
+      "id": "official_mizuho",
+      "kind": "official",
+      "url": "https://www.mizuhobank.co.jp/takarakuji/check/loto/loto6/index.html",
+      "fetched_at": "2026-12-11T17:14:52+00:00",
+      "http_status": 403,
+      "status": "failed",
+      "error": "DataError: HTTP 403"
+    },
+    {
+      "id": "mirror_ciaotaku",
+      "kind": "unofficial_mirror",
+      "url": "https://raw.githubusercontent.com/ciaotaku-lgtm/loto6/main/loto6_history.json",
+      "fetched_at": "2026-12-11T17:14:53+00:00",
+      "http_status": 200,
+      "sha256": "c14c470ffa3fb21b7b199e33d16d53714935cb051dca1b721e7d4489b5cc4afb",
+      "status": "ok",
+      "rows": 2162,
+      "last_draw": 2162,
+      "validation": []
+    },
+    {
+      "id": "mirror_numbersportslab",
+      "kind": "unofficial_mirror_crosscheck",
+      "url": "https://raw.githubusercontent.com/numbersportslab/loto6-dashboard/main/loto6-data.js",
+      "fetched_at": "2026-12-11T17:14:55+00:00",
+      "http_status": 200,
+      "sha256": "bbf587c8a1ada30a0c8e6a0e96a9b2203262b4c264a338d60ebe50bb39e35535",
+      "status": "ok",
+      "rows": 2157,
+      "last_draw": 2157,
+      "validation": []
+    }
+  ],
+  "primary": "mirror_ciaotaku",
+  "primary_is_official": false,
+  "cross_checks": {
+    "mirror_numbersportslab": {
+      "compared": 2157,
+      "mismatches": []
+    }
+  },
+  "missing_fields": {
+    "win2": 2162,
+    "win3": 2162,
+    "win4": 2162,
+    "win5": 2162,
+    "amt2": 2162,
+    "amt3": 2162,
+    "amt4": 2162,
+    "amt5": 2162,
+    "sales": 2162
+  }
+}
