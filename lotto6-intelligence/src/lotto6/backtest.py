@@ -9,8 +9,8 @@
 検定（H0: 抽せんはモデル重みと独立な一様非復元抽出）:
   1) 対数スコア s_t = Σ_{n∈当せん} log(43·w_t,n)。H0 下の平均・分散は厳密に計算できるので z 検定。
   2) チケット一致数: 全シードの平均 S̄ = Σ_n c̄_n X_n（線形）なので厳密な平均・分散で z 検定。
-  Holm 法で多重比較補正。回収率は実データ（1等実額、5等固定1,000円）による仮想計算で、
-  2〜4等の金額はデータ欠損のため含められない（口数のみ集計）。
+  Holm 法で多重比較補正。回収率は各回の実際の等級別金額による仮想計算（自分の購入による配当の
+  変化は反映しない）。金額が欠損している等級は0円として扱う。
 """
 from __future__ import annotations
 
@@ -104,7 +104,7 @@ def run(df: pd.DataFrame, cfg: dict, include_ml: bool = True) -> dict:
         best.pop("ml_logistic", None)
         best["ensemble"] = {"members": {k: best[k] for k in ("frequency", "ewma")}}
     bonus = df["bonus"].to_numpy()[split:]
-    amt1 = df["amt1"].to_numpy(dtype=float)[split:]
+    amts = {k: df[f"amt{k}"].to_numpy(dtype=float)[split:] for k in range(1, 6)}
     fixed5 = cfg["prizes"]["fixed_tier5"]
     n_hold = n - split
     seeds = bt["seeds"]
@@ -130,7 +130,10 @@ def run(df: pd.DataFrame, cfg: dict, include_ml: bool = True) -> dict:
             tier_tot += tc / len(seeds)
             for g in ge:
                 ge[g].append(float((ev["matches"] >= g).mean()))
-            pay = (tr == 5).sum() * fixed5 + np.nansum(np.where((tr == 1).any(axis=1), amt1, 0.0))
+            pay = 0.0
+            for k in range(1, 6):
+                a_k = np.full(n_hold, float(fixed5)) if k == 5 else np.nan_to_num(amts[k])
+                pay += float(((tr == k).sum(axis=1) * a_k).sum())
             payouts.append(float(pay))
             per_seed.append(float(ev["matches"].mean()))
         S = float((cbar * Mh).sum())
@@ -165,3 +168,77 @@ def run(df: pd.DataFrame, cfg: dict, include_ml: bool = True) -> dict:
         "tier_theory_per_ticket": {"5等": 155400 / 6096454, "4等": 9990 / 6096454,
                                    "3等": 216 / 6096454, "2等": 6 / 6096454, "1等": 1 / 6096454},
     }
+
+
+def popularity_strategy_backtest(df: pd.DataFrame, cfg: dict, n_seeds: int = 40) -> dict:
+    """人気下位限定戦略 vs 完全ランダムを、実際の等級別金額で比較（ウォークフォワード）。
+
+    人気モデルはホールドアウト開始前のデータのみで学習。4等・3等の金額はその回の当せん番号の
+    人気で実際に変動するため、「人気の低い組が当たった時ほど配当が高い」効果を実データで検証できる。
+    （自分の1口が加わることによる配当の変化は無視できるほど小さい。）
+    """
+    from .popularity import combo_log_popularity, fit_popularity
+    from .probability import all_combos, all_draw_masks
+
+    pcfg = cfg["selection"]["popularity_model"]
+    n = len(df)
+    split = int(n * cfg["backtest"]["tune_end_fraction"])
+    train = df.iloc[:split]
+    hold = df.iloc[split:].reset_index(drop=True)
+    model = fit_popularity(train, pcfg["l2"])
+    lp = combo_log_popularity(model, all_combos())
+    allowed = np.flatnonzero(lp <= np.quantile(lp, pcfg["quantile"]))
+    masks = all_draw_masks()
+    dmask = np.array([sum(1 << (int(x) - 1) for x in r) for r in hold[["n1", "n2", "n3", "n4", "n5", "n6"]].to_numpy()],
+                     dtype=np.uint64)
+    bmask = np.array([1 << (int(b) - 1) for b in hold["bonus"]], dtype=np.uint64)
+    amt = {k: np.nan_to_num(hold[f"amt{k}"].to_numpy(dtype=float)) for k in range(1, 6)}
+    amt[5] = np.full(len(hold), float(cfg["prizes"]["fixed_tier5"]))
+    out = {}
+    for name, pool in (("完全ランダム", None), (f"人気下位{pcfg['quantile']:.0%}", allowed)):
+        rec = {"payout": [], "amt4_per_hit": [], "amt3_per_hit": [], "hits": np.zeros(6), "draw4": []}
+        for sd in range(n_seeds):
+            rng = np.random.default_rng(10_000 + sd)
+            size = (len(hold), 5)
+            idx = rng.integers(0, len(masks), size) if pool is None else pool[rng.integers(0, len(pool), size)]
+            tm = masks[idx]
+            m = np.bitwise_count(tm & dmask[:, None])
+            bh = (tm & bmask[:, None]) != 0
+            tr = tiers(m, bh)
+            pay = sum(((tr == k) * amt[k][:, None]).sum() for k in range(1, 6))
+            rec["payout"].append(float(pay))
+            rec["amt4_per_hit"] += (np.broadcast_to(amt[4][:, None], tr.shape)[tr == 4]).tolist()
+            rec["draw4"] += np.nonzero(tr == 4)[0].tolist()
+            rec["amt3_per_hit"] += (np.broadcast_to(amt[3][:, None], tr.shape)[tr == 3]).tolist()
+            rec["hits"] += np.array([(tr == k).sum() for k in range(6)])
+        cost = len(hold) * cfg["game"]["budget_per_draw"]
+        a4 = np.array(rec["amt4_per_hit"])
+        a3 = np.array(rec["amt3_per_hit"])
+        out[name] = {
+            "seeds": n_seeds, "cost_per_seed": cost,
+            "recovery_mean": float(np.mean(rec["payout"]) / cost),
+            "recovery_sd": float(np.std(rec["payout"], ddof=1) / cost),
+            "recovery_median": float(np.median(rec["payout"]) / cost),
+            "tier1_hits_total": int(rec["hits"][1]), "tier2_hits_total": int(rec["hits"][2]),
+            "tier4_hits": int(len(a4)), "amt4_mean": float(a4.mean()) if len(a4) else None,
+            "tier3_hits": int(len(a3)), "amt3_mean": float(a3.mean()) if len(a3) else None,
+            "_a4": a4, "_d4": np.array(rec["draw4"]),
+        }
+    names = list(out)
+    a, b = out[names[0]].pop("_a4"), out[names[1]].pop("_a4")
+    da, db = out[names[0]].pop("_d4"), out[names[1]].pop("_d4")
+    # 抽せん回単位のクラスター・ブートストラップ（同じ回の当せんは独立でないため）
+    rng = np.random.default_rng(cfg["analysis"]["seed"])
+    nd = len(hold)
+    ca, cb = np.bincount(da, minlength=nd), np.bincount(db, minlength=nd)
+    sa, sb = np.bincount(da, weights=a, minlength=nd), np.bincount(db, weights=b, minlength=nd)
+    ratios = []
+    for _ in range(2000):
+        w = np.bincount(rng.integers(0, nd, nd), minlength=nd)
+        ratios.append(((w * sb).sum() / max((w * cb).sum(), 1)) / ((w * sa).sum() / max((w * ca).sum(), 1)))
+    ratios = np.array(ratios)
+    return {"holdout_from": int(hold["draw"].iloc[0]), "holdout_to": int(hold["draw"].iloc[-1]),
+            "model_trained_on": model["draw_range"], "results": out,
+            "amt4_ratio": float(b.mean() / a.mean()),
+            "amt4_ratio_ci95": [float(np.percentile(ratios, 2.5)), float(np.percentile(ratios, 97.5))],
+            "amt4_ratio_p_le1": float((ratios <= 1).mean())}

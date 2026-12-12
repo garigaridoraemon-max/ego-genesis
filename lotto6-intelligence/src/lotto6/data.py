@@ -52,6 +52,25 @@ def parse_ciaotaku_json(text: str) -> pd.DataFrame:
     return normalize(pd.DataFrame(rows))
 
 
+def parse_mkmode_csv(text: str) -> pd.DataFrame:
+    """mk-mode.com の LOTO6_ALL.csv（全等級の口数・金額、キャリーオーバー、販売実績）。
+
+    販売実績 0 は「未掲載」とみなし欠損扱い（初期の回）。
+    """
+    import io
+    raw = pd.read_csv(io.StringIO(text), header=0, dtype=str)
+    if raw.shape[1] != 21:
+        raise DataError(f"mk-mode CSV の列数が想定外: {raw.shape[1]}")
+    raw.columns = ["draw", "date", *NUM_COLS, "bonus", "win1", "win2", "win3", "win4", "win5",
+                   "amt1", "amt2", "amt3", "amt4", "amt5", "carryover", "sales"]
+    df = raw.copy()
+    for c in df.columns:
+        if c != "date":
+            df[c] = pd.to_numeric(df[c].str.strip(), errors="coerce")
+    df.loc[df["sales"] <= 0, "sales"] = np.nan
+    return normalize(df)
+
+
 def parse_numbersportslab_js(text: str) -> pd.DataFrame:
     body = text[text.index("{"): text.rindex("}") + 1]
     rows = []
@@ -87,6 +106,7 @@ def normalize(df: pd.DataFrame) -> pd.DataFrame:
 
 
 PARSERS = {
+    "mirror_mkmode": parse_mkmode_csv,
     "mirror_ciaotaku": parse_ciaotaku_json,
     "mirror_numbersportslab": parse_numbersportslab_js,
 }
@@ -121,6 +141,35 @@ def validate(df: pd.DataFrame, max_number: int = 43) -> list[str]:
     if dates.duplicated().any():
         issues.append("同一日付の抽せんが複数あります")
     return issues
+
+
+def validate_tiers(df: pd.DataFrame) -> list[str]:
+    """等級データの整合性検査（データがある列のみ）。"""
+    issues: list[str] = []
+    if df["amt5"].notna().any() and (df["amt5"].dropna() != 1000).any():
+        issues.append("5等金額が1,000円でない回があります")
+    for k in (3, 4, 5):
+        w = df[f"win{k}"].dropna()
+        if len(w) and (w <= 0).any():
+            issues.append(f"{k}等口数が0以下の回があります")
+    s = df.dropna(subset=["sales", "win5"])
+    if len(s):
+        ratio = s["win5"] / (s["sales"] / 200 * 155400 / 6096454)
+        bad = s.loc[(ratio < 0.3) | (ratio > 3), "draw"].tolist()
+        if bad:
+            issues.append(f"5等口数と販売実績が理論比から大きく乖離: {bad[:10]}")
+    return issues
+
+
+def tier_warnings(df: pd.DataFrame) -> list[str]:
+    """異常だが実在しうる現象（パリミュチュエル方式のため当せん者集中で上位等級が下位を下回る等）。"""
+    out = []
+    for a, b in ((2, 3), (3, 4), (4, 5)):
+        m = df[[f"amt{a}", f"amt{b}", f"win{a}", "draw"]].dropna()
+        m = m[(m[f"win{a}"] > 0) & (m[f"amt{a}"] < m[f"amt{b}"])]
+        if len(m):
+            out.append(f"{a}等金額<{b}等金額: 第{m['draw'].astype(int).tolist()}回（当せん口数集中による実在の現象の可能性）")
+    return out
 
 
 def missing_fields(df: pd.DataFrame) -> dict:
@@ -165,10 +214,12 @@ def update(cfg: dict | None = None, offline_files: dict | None = None) -> dict:
                 rec["note"] = "公式ページの構造が未検証のため自動解析しない。import-csv を使用。"
             else:
                 df = PARSERS[src["id"]](text)
+                # 生データはローカル保存のみ（.gitignore 対象。転載を避ける）
                 (RAW_DIR / f"{src['id']}.txt").write_text(text, encoding="utf-8")
                 frames[src["id"]] = df
                 rec.update(status="ok", rows=len(df), last_draw=int(df["draw"].max()),
-                           validation=validate(df, cfg["game"]["max_number"]))
+                           validation=validate(df, cfg["game"]["max_number"]) + validate_tiers(df),
+                           warnings=tier_warnings(df), filled_fields=int(df.notna().sum().sum()))
         except Exception as e:  # noqa: BLE001 - 記録して継続
             rec.update(status="failed", error=f"{type(e).__name__}: {e}")
         meta["sources"].append(rec)
@@ -178,12 +229,25 @@ def update(cfg: dict | None = None, offline_files: dict | None = None) -> dict:
     if not usable:
         raise DataError("利用可能かつ検査に合格したデータソースがありません: "
                         + json.dumps(meta["sources"], ensure_ascii=False))
-    usable.sort(key=lambda s: (s["kind"] != "official", -s["last_draw"]))
+    # 公式 > 最新回 > 項目の充足度 の順に優先
+    usable.sort(key=lambda s: (s["kind"] != "official", -s["last_draw"], -s["filled_fields"]))
     primary = usable[0]["id"]
     df = frames[primary]
     meta["primary"] = primary
     meta["primary_is_official"] = usable[0]["kind"] == "official"
     meta["cross_checks"] = {k: cross_check(df, v) for k, v in frames.items() if k != primary}
+    # 1等口数・金額・キャリーオーバーも他ソースと照合
+    for k, v in frames.items():
+        if k == primary:
+            continue
+        mm = df.merge(v, on="draw", suffixes=("", "_o"))
+        for col in ("win1", "amt1", "carryover"):
+            if mm[col].notna().any() and mm[f"{col}_o"].notna().any():
+                both = mm.dropna(subset=[col, f"{col}_o"])
+                diff = both.loc[both[col].astype(float) != both[f"{col}_o"].astype(float), "draw"].tolist()
+                meta["cross_checks"][k][f"{col}_mismatches"] = diff[:20]
+                if diff:
+                    raise DataError(f"{k} と {col} が不一致: {diff[:20]}")
     meta["missing_fields"] = missing_fields(df)
     for chk in meta["cross_checks"].values():
         if chk["mismatches"]:
@@ -203,6 +267,7 @@ def import_csv(path: Path, cfg: dict | None = None) -> dict:
     cfg = cfg or load_config()
     df = parse_generic_csv(Path(path))
     issues = validate(df, cfg["game"]["max_number"])
+    issues += validate_tiers(df)
     if issues:
         raise DataError(f"検査不合格: {issues}")
     if DRAWS_CSV.exists():

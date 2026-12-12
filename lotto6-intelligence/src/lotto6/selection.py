@@ -11,7 +11,8 @@ import secrets
 
 import numpy as np
 
-from .popularity import pattern_flags
+from .popularity import FAMOUS_SEQUENCES, pattern_flags
+from .probability import all_combos
 
 
 def draw_uniform_combo(rng: secrets.SystemRandom, n: int = 43, k: int = 6) -> tuple[int, ...]:
@@ -19,8 +20,13 @@ def draw_uniform_combo(rng: secrets.SystemRandom, n: int = 43, k: int = 6) -> tu
 
 
 def select_tickets(past_winners: set[tuple], sel_cfg: dict, n_tickets: int = 5,
-                   rng: secrets.SystemRandom | None = None, max_tries: int = 1_000_000) -> tuple[list[list[int]], dict]:
+                   rng: secrets.SystemRandom | None = None, max_tries: int = 1_000_000,
+                   allowed_idx: np.ndarray | None = None) -> tuple[list[list[int]], dict]:
+    """allowed_idx: all_combos() の行番号のうち選んでよい組（人気下位など）。None なら全組。
+    候補はその中から一様に選ばれる。"""
     rng = rng or secrets.SystemRandom()
+    combos = all_combos() if allowed_idx is not None else None
+    past_winners = set(past_winners) | set(FAMOUS_SEQUENCES)
     max_ov = sel_cfg.get("max_pairwise_overlap", 6)
     fcfg = sel_cfg.get("popularity_filter", {})
     chosen: list[tuple[int, ...]] = []
@@ -28,7 +34,10 @@ def select_tickets(past_winners: set[tuple], sel_cfg: dict, n_tickets: int = 5,
     for _ in range(max_tries):
         if len(chosen) == n_tickets:
             break
-        t = draw_uniform_combo(rng)
+        if allowed_idx is None:
+            t = draw_uniform_combo(rng)
+        else:
+            t = tuple(int(x) for x in combos[allowed_idx[rng.randrange(len(allowed_idx))]])
         log["candidates_drawn"] += 1
         fl = pattern_flags(np.array([t]), past_winners if fcfg.get("reject_exact_past_winner", True) else None, fcfg)
         if not fcfg.get("reject_all_le_31", True):

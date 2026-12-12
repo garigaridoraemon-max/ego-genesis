@@ -92,6 +92,9 @@ def reconcile(df: pd.DataFrame, fixed5: int = 1000, pred_path: Path = PREDICTION
         cost = p.get("cost", 1000)
         rec = {"target_draw": d, "draw_date": row["date"], "winning": sorted(main), "bonus": bonus,
                "lines": lines, "cost": cost, "payout": total, "payout_has_unknown_amount": unknown}
+        if p.get("forecasts"):
+            from .forward import evaluate_forecasts
+            rec["forecast_eval"] = evaluate_forecasts(p["forecasts"], sorted(main))
         new.append(append(res_path, rec))
     return new
 

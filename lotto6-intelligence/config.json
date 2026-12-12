@@ -1,17 +1,30 @@
 {
-  "version": "1.0.0",
-  "game": {"name": "LOTO6", "max_number": 43, "pick": 6, "tickets_per_draw": 5, "price_per_ticket": 200, "budget_per_draw": 1000},
+  "version": "1.1.0",
+  "game": {
+    "name": "LOTO6",
+    "max_number": 43,
+    "pick": 6,
+    "tickets_per_draw": 5,
+    "price_per_ticket": 200,
+    "budget_per_draw": 1000
+  },
   "data": {
     "sources": [
       {
         "id": "official_mizuho",
         "kind": "official",
         "url": "https://www.mizuhobank.co.jp/takarakuji/check/loto/loto6/index.html",
-        "note": "公式。2026-12-11時点でクラウド環境からはAkamaiにより403。手動取得CSVは import-csv で取り込む。"
+        "note": "公式。2026-12-11時点でクラウド環境からはAkamaiにより403。宝くじ公式サイト(takarakuji-official.jp)は購入サイトで結果が動的表示のため自動取得対象外。公式CSVは import-csv で取り込む。"
+      },
+      {
+        "id": "mirror_mkmode",
+        "kind": "unofficial_mirror",
+        "url": "https://www.mk-mode.com/rails/loto/LOTO6_ALL.csv",
+        "note": "非公式（個人サイト）。全等級の口数・金額、キャリーオーバー、販売実績(第189回以降)。サイトは無断転載禁止のため生データはリポジトリに保存しない。"
       },
       {
         "id": "mirror_ciaotaku",
-        "kind": "unofficial_mirror",
+        "kind": "unofficial_mirror_crosscheck",
         "url": "https://raw.githubusercontent.com/ciaotaku-lgtm/loto6/main/loto6_history.json",
         "note": "非公式。GitHub上の公開データ（上流: mk-mode.com のCSV）。本数字・ボーナス・1等口数・1等金額・キャリーオーバーのみ。"
       },
@@ -25,10 +38,37 @@
     "request_interval_sec": 2.0,
     "timeout_sec": 30
   },
-  "analysis": {"windows": [0, 500, 200, 100, 50, 20], "mc_iterations": 20000, "seed": 20261211, "alpha": 0.05},
-  "backtest": {"tune_end_fraction": 0.6, "seeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "min_history": 100},
+  "analysis": {
+    "windows": [
+      0,
+      500,
+      200,
+      100,
+      50,
+      20
+    ],
+    "mc_iterations": 20000,
+    "seed": 20261211,
+    "alpha": 0.05
+  },
+  "backtest": {
+    "tune_end_fraction": 0.6,
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "min_history": 100
+  },
   "selection": {
-    "strategy": "uniform_random_with_popularity_filter",
+    "strategy": "uniform_random_low_popularity",
     "max_pairwise_overlap": 1,
     "popularity_filter": {
       "reject_all_le_31": true,
@@ -36,8 +76,20 @@
       "reject_consecutive_run_len": 4,
       "reject_same_last_digit_count": 4,
       "reject_exact_past_winner": true,
-      "reject_all_multiples_of": [5, 7]
+      "reject_all_multiples_of": [
+        5,
+        7
+      ]
+    },
+    "popularity_model": {
+      "enabled": true,
+      "quantile": 0.1,
+      "l2": 10.0,
+      "validation_split_draw": 1600,
+      "min_test_draws": 300
     }
   },
-  "prizes": {"fixed_tier5": 1000}
+  "prizes": {
+    "fixed_tier5": 1000
+  }
 }

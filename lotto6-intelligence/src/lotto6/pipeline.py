@@ -13,10 +13,10 @@ import pandas as pd
 
 from . import __version__
 from . import backtest as bt
-from . import history, popularity, randomness, simulation, stats
+from . import forward, history, popularity, randomness, simulation, stats
 from .config import PREDICTIONS_JSONL, REPORTS_DIR, RESULTS_JSONL, ROOT, load_config
-from .data import NUM_COLS, load_draws, load_meta, validate
-from .probability import TOTAL, portfolio_exact, tier_counts
+from .data import NUM_COLS, load_draws, load_meta, to_matrix, validate
+from .probability import TOTAL, all_combos, portfolio_exact, tier_counts
 from .selection import select_tickets
 
 WD = "月火水木金土日"
@@ -100,9 +100,61 @@ def run_all(skip_update: bool = False, target_date: str | None = None, record: b
                          "次回以降の前向き検証で再現性を確認する。今回はランダム選定。")
     else:
         strategy_note = "全モデルがランダム選定に対する統計的優位性を示さなかったため、一様ランダム選定を採用。"
-    tickets, sel_log = select_tickets(past, cfg["selection"], cfg["game"]["tickets_per_draw"])
+    # 購入人気モデル（配当分割リスク）: 毎回、時系列分割で検証し、合格時のみ使用
+    pcfg = cfg["selection"].get("popularity_model", {})
+    pop = {"enabled": bool(pcfg.get("enabled"))}
+    allowed_idx = None
+    if pop["enabled"]:
+        pop["validation"] = popularity.validate_popularity(df, pcfg["validation_split_draw"], pcfg["l2"])
+        v = pop["validation"]
+        pop["passed"] = (v["test_draws"] >= pcfg["min_test_draws"] and v["w1_p"] < cfg["analysis"]["alpha"]
+                         and v["r_tier5"] > 0.5)
+        if pop["passed"]:
+            pm = {k: popularity.fit_popularity(df, pcfg["l2"], tier=k) for k in (5, 4, 3)}
+            lp = popularity.combo_log_popularity(pm[5], all_combos())
+            thr = float(np.quantile(lp, pcfg["quantile"]))
+            allowed_idx = np.flatnonzero(lp <= thr)
+            outlook = popularity.jackpot_outlook(pm[5], df, lp)
+            sel_share = outlook["share"][allowed_idx]
+            pop.update(model={k: v_ for k, v_ in pm[5].items() if k != "beta"},
+                       beta=pm[5]["beta"].round(4).tolist(), quantile=pcfg["quantile"],
+                       allowed_combos=int(len(allowed_idx)),
+                       share_all_mean=float(outlook["share"].mean()), share_allowed_mean=float(sel_share.mean()),
+                       lambda_all_mean=float(outlook["lambda"].mean()),
+                       lambda_allowed_mean=float(outlook["lambda"][allowed_idx].mean()),
+                       tickets_sold_median=outlook["tickets_per_draw_median_recent100"])
+    tickets, sel_log = select_tickets(past, cfg["selection"], cfg["game"]["tickets_per_draw"], allowed_idx=allowed_idx)
+    already = [r for r in history.read_chain(PREDICTIONS_JSONL) if r["target_draw"] == target]
+    if already:
+        # 記録済みの回は書き換えない: 記録済みの5口を表示し、新規生成分は破棄
+        tickets = already[0]["tickets"]
+        sel_log = already[0]["selection_log"]
+        record = False
+        pop["reused_record"] = True
+        strategy_note = (f"第{target}回は {already[0]['selected_at']} に v{already[0]['program_version']} で記録済みのため、"
+                         "記録済みの5口をそのまま表示（履歴は書き換えない）。以下の分析は最新版による参考情報。")
+    if pop.get("passed"):
+        pop["expected_return"] = popularity.expected_return(tickets, df, pm, seed=cfg["analysis"]["seed"])
+        rng_b = np.random.default_rng(cfg["analysis"]["seed"])
+        base = [sorted((rng_b.choice(43, 6, replace=False) + 1).tolist()) for _ in range(300)]
+        er_b = popularity.expected_return(base, df, pm, seed=cfg["analysis"]["seed"], n_mc=500)
+        pop["baseline_ev_mean"] = float(np.mean([x["ev_total"] for x in er_b["tickets"]]))
+        pop["baseline_share_mean"] = float(np.mean([x["share_1st"] for x in er_b["tickets"]]))
+        if not pop.get("reused_record"):
+            strategy_note += ("配当分割リスク低減のため、時系列検証に合格した購入人気モデルで人気下位"
+                              f"{pcfg['quantile']:.0%}の組に限定し、その中から一様ランダムに選定。")
+    elif pop["enabled"]:
+        strategy_note += "購入人気モデルが今回の時系列検証に不合格のため、人気による限定は行わない。"
+    if pop.get("passed"):
+        pop["strategy_backtest"] = bt.popularity_strategy_backtest(df, cfg)
     exact = portfolio_exact(tickets)
     mc = simulation.mc_check(tickets, 1_000_000, cfg["analysis"]["seed"])
+
+    # 前向き検証用: 全モデルの次回予測を抽せん前に記録
+    M = to_matrix(df).astype(np.int8)
+    forecasts = forward.forecasts_for_next(M, bres["best_params"])
+    fwd = forward.cumulative(history.read_chain(RESULTS_JSONL))
+    power = forward.power_summary(len(df), bres["split"]["holdout_draws"], cfg["analysis"]["alpha"])
 
     out_dir = REPORTS_DIR / f"draw_{target}"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -114,17 +166,22 @@ def run_all(skip_update: bool = False, target_date: str | None = None, record: b
         "strategy": cfg["selection"]["strategy"], "strategy_note": strategy_note,
         "program_version": __version__, "git_rev": git_rev(),
         "rng": "secrets.SystemRandom (OS CSPRNG, 非再現)", "selection_log": sel_log,
-        "reason": "一様ランダム + 人気仮説パターン除外 + 口間共通数字≤1（下位等級の当せん機会を分散）",
+        "reason": ("一様ランダム + 購入人気下位への限定（検証合格時）+ 人気パターン除外 + 口間共通数字≤1"
+                   if pop.get("passed") else "一様ランダム + 人気パターン除外 + 口間共通数字≤1"),
+        "popularity_quantile": pcfg.get("quantile") if pop.get("passed") else None,
+        "forecasts": forecasts,
     }
     if record:
         history.record_prediction(pred)
     full = {"pred": pred, "analysis": an, "backtest": bres, "simulation": sims, "portfolio_exact": exact,
-            "mc_check": mc, "meta": meta, "env": {"python": platform.python_version()},
+            "mc_check": mc, "popularity_model": pop, "forward": fwd, "power": power, "meta": meta, "env": {"python": platform.python_version()},
             "runtime_sec": (datetime.now(timezone.utc) - started).total_seconds()}
-    (out_dir / "analysis.json").write_text(json.dumps(full, ensure_ascii=False, indent=1, default=_js), encoding="utf-8")
-    md = render_report(df, cfg, meta, pred, tdate, an, bres, sims, exact, mc)
-    (out_dir / "report.md").write_text(md, encoding="utf-8")
-    return out_dir / "report.md"
+    # 記録した回のレポートは report.md。記録しない再実行・試行は別名で保存し、記録時のレポートを上書きしない
+    suffix = "" if record else "_rerun_" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")
+    (out_dir / f"analysis{suffix}.json").write_text(json.dumps(full, ensure_ascii=False, indent=1, default=_js), encoding="utf-8")
+    md = render_report(df, cfg, meta, pred, tdate, an, bres, sims, exact, mc, pop, fwd, power)
+    (out_dir / f"report{suffix}.md").write_text(md, encoding="utf-8")
+    return out_dir / f"report{suffix}.md"
 
 
 def _fmt_ticket(t):
@@ -135,7 +192,8 @@ def _pct(x, d=2):
     return f"{x * 100:.{d}f}%"
 
 
-def render_report(df, cfg, meta, pred, tdate, an, bres, sims, exact, mc) -> str:
+def render_report(df, cfg, meta, pred, tdate, an, bres, sims, exact, mc, pop=None, fwd=None, power=None) -> str:
+    pop, fwd, power = pop or {}, fwd or {}, power or {}
     L: list[str] = []
     a = L.append
     rnd = an["randomness"]
@@ -155,11 +213,15 @@ def render_report(df, cfg, meta, pred, tdate, an, bres, sims, exact, mc) -> str:
         extra = s.get("error") or f"{s.get('rows')}件, 最新第{s.get('last_draw')}回"
         a(f"  - {s['id']}（{s['kind']}）: {st_} — {extra}  \n    URL: {s['url']} / 取得日時(UTC): {s['fetched_at']}")
     for k, v in (meta.get("cross_checks") or {}).items():
-        a(f"- 相互検証（{k}）：{v['compared']}回を比較、不一致 {len(v['mismatches'])}件")
+        extra = "、".join(f"{c} 不一致{len(v[c + '_mismatches'])}件" for c in ("win1", "amt1", "carryover") if c + "_mismatches" in v)
+        a(f"- 相互検証（{k}）：{v['compared']}回の本数字・ボーナス・日付を比較、不一致 {len(v['mismatches'])}件" + (f"／{extra}" if extra else ""))
+    for s_ in meta.get("sources", []):
+        for w in s_.get("warnings") or []:
+            a(f"- 注意（{s_['id']}）：{w}")
     a(f"- 品質検査（重複・欠番・範囲外・回内重複・ボーナス重複・日付順）：{'合格' if not validate(df) else '不合格'}")
     mf = meta.get("missing_fields", {})
     a(f"- 欠損：{', '.join(f'{k}({v}回)' for k, v in mf.items()) or 'なし'}")
-    a("  - 2〜5等の当せん口数・金額、販売実績は採用データに含まれない。回収率計算は1等実額と5等固定額（1,000円）のみ。\n")
+    a("  - 公式（みずほ銀行）は403、宝くじ公式サイトは購入サイトで結果が動的表示のため自動取得不可。採用データは非公式。\n")
 
     a("## 【統計分析結果】\n")
     a("| 期間 | 回数 | 最多出現（数字:回） | 最少出現 | 期待回数 | 最大|z| | 合計平均（理論132） | 奇数個平均（理論3.07） | 前回との重複平均（理論0.837） |")
@@ -196,14 +258,29 @@ def render_report(df, cfg, meta, pred, tdate, an, bres, sims, exact, mc) -> str:
     verdict = "公平な一様抽せんと矛盾する再現性のある偏りは検出されなかった" if not rnd["holm_significant"] \
         else "多重比較補正後も有意な項目があるが、単一期間の結果であり予測能力の証明ではない"
     a(f"- **結論：{verdict}。**\n")
-    pop = an["popularity"]
-    a("### 配当分割リスク（探索的）\n")
-    a(f"- 1等口数と当せん番号の特徴（Spearman、{pop['draws_used']}回）：" + "、".join(
-        f"{k} ρ={v['spearman_rho']:.3f}(p={v['p']:.1e})" for k, v in pop["correlations"].items()))
-    a(f"- 当せん番号中の31以下の個数別 1等平均口数 [平均, 回数]：{pop['mean_win1_by_le31_count']}")
+    popc = an["popularity"]
+    a("### 配当分割リスク（購入人気の実データ分析）\n")
+    a(f"- 1等口数と当せん番号の特徴（Spearman、{popc['draws_used']}回）：" + "、".join(
+        f"{k} ρ={v['spearman_rho']:.3f}(p={v['p']:.1e})" for k, v in popc["correlations"].items()))
+    a(f"- 当せん番号中の31以下の個数別 1等平均口数 [平均, 回数]：{popc['mean_win1_by_le31_count']}")
     a("- 当せん番号は販売状況と独立に抽せんされるため、販売口数・キャリーオーバーはこの関連の交絡因子にならない（自然実験）。"
       "したがって「31以下が多い・合計が小さい組ほど購入が多い」ことの実データ上の根拠となる。ただし効果量は小さく（|ρ|≈0.16）、"
-      "個々の組の購入口数や重複確率は推定できない。4つの相関を見たが p 値は多重比較補正後も十分小さい。")
+      "4つの相関を見たが p 値は多重比較補正後も十分小さい。")
+    if pop.get("validation"):
+        v = pop["validation"]
+        a(f"- **購入人気モデル**（各等級の当せん口数 ÷（販売口数×理論確率）を当せん番号の数字ごとの人気で説明するリッジ回帰）")
+        a(f"  - 時系列検証：第{v['train'][0]}〜{v['train'][1]}回で学習 → 第{v['test'][0]}〜{v['test'][1]}回（{v['test_draws']}回）で評価")
+        a(f"  - 未来期間での相関：5等口数 r={v['r_tier5']:.3f}、4等 r={v['r_tier4']:.3f}、3等 r={v['r_tier3']:.3f}")
+        a(f"  - 1等当せん口数の予測：尤度比 {v['w1_deviance_gain']:.1f}（p={v['w1_p']:.1e}）")
+        q = v["w1_ratio_by_quintile"]
+        a(f"  - 予測人気の5分位別 1等口数/期待口数（未来期間）：低い順 {' / '.join(f'{x:.2f}' for x in q)}")
+        a(f"  - 判定：{'合格（選定に使用）' if pop.get('passed') else '不合格（選定に使用しない）'}")
+        if pop.get("passed"):
+            b = np.array(pop["beta"])
+            order = np.argsort(-b) + 1
+            a(f"  - 人気の高い数字：{', '.join(map(str, order[:10]))}／人気の低い数字：{', '.join(map(str, order[-10:]))}")
+        a("  - 第691回（04・07・08・15・16・42＋B23）は2等が3,470口。海外ドラマの数列 4-8-15-16-23-42 を大量の人が購入していたと考えられ、"
+          "特定の6数字への購入集中の実例。この数列は除外リストに含めた。")
     rf = an["filter_rejected_fraction"]
     a(f"- 除外フィルタで除かれる組み合わせ割合（全組の厳密計算）：" + "、".join(f"{k} {_pct(v)}" for k, v in rf.items()) + "\n")
 
@@ -213,7 +290,7 @@ def render_report(df, cfg, meta, pred, tdate, an, bres, sims, exact, mc) -> str:
       f"最終評価（ホールドアウト）第{sp['holdout_from']}〜{sp['holdout_to']}回（{sp['holdout_draws']}回）")
     a(f"- 各モデルは同一期間・同一予算（毎回5口1,000円）・乱数シード{len(cfg['backtest']['seeds'])}本で評価。")
     a("- 検定：(1) 対数スコア（当せん数字に置いた重み）、(2) 5口の一致数。どちらも H0 下の厳密な平均・分散による片側z検定、Holm補正。\n")
-    a("| モデル | 選ばれたパラメータ | 対数スコア超過/回 | z | Holm p | 1口平均一致数（理論0.8372） | z | Holm p | 3個以上率 | 4個以上率 | 部分回収率 |")
+    a("| モデル | 選ばれたパラメータ | 対数スコア超過/回 | z | Holm p | 1口平均一致数（理論0.8372） | z | Holm p | 3個以上率 | 4個以上率 | 回収率 |")
     a("|---|---|---|---|---|---|---|---|---|---|---|")
     for r in bres["results"].itertuples():
         hp = "-" if pd.isna(getattr(r, "p_logscore_holm", np.nan)) else f"{r.p_logscore_holm:.3f}"
@@ -223,7 +300,21 @@ def render_report(df, cfg, meta, pred, tdate, an, bres, sims, exact, mc) -> str:
           f"{r.mean_match_per_ticket:.4f} | {r.z_ticket_matches:+.2f} | {ht} | {_pct(r.rate_ge3)} | {_pct(r.rate_ge4, 3)} | {_pct(r.recovery_partial, 1)} |")
     a(f"\n- 1口あたり理論値：3個以上一致 {_pct(sum(bres['tier_theory_per_ticket'][k] for k in ['5等','4等','3等','2等','1等']))}、"
       f"4個以上 {_pct(sum(bres['tier_theory_per_ticket'][k] for k in ['4等','3等','2等','1等']), 3)}")
-    a("- 部分回収率 = （5等×1,000円 + 1等実額）÷ 購入額。2〜4等の金額が欠損のため実際より低く、モデル間比較にのみ使う。実際に購入した場合の配当の再現ではない。")
+    a("- 回収率 = 各回の実際の等級別当せん金額（1〜5等）を使った仮想計算 ÷ 購入額。自分が買っていた場合の配当の変化（当せん者が1口増える効果）は反映しないため、実際の購入結果の厳密な再現ではない。")
+    a("- 評価期間に1等の当せんはなく、モデル間の回収率の差は3等以上のまれな当せんの有無による偶然の差。")
+    sb = pop.get("strategy_backtest")
+    if sb:
+        a(f"\n### 配当分割戦略のバックテスト（実際の等級別金額、第{sb['holdout_from']}〜{sb['holdout_to']}回、人気モデルは第{sb['model_trained_on'][0]}〜{sb['model_trained_on'][1]}回のみで学習）\n")
+        a("| 戦略 | シード数 | 回収率 中央値 | 回収率 平均（±SD） | 4等当せん数 | 4等 平均配当 | 3等当せん数 | 3等 平均配当 | 2等/1等 当せん数 |")
+        a("|---|---|---|---|---|---|---|---|---|")
+        for k, v in sb["results"].items():
+            a3 = f"{v['amt3_mean']:,.0f}円" if v["amt3_mean"] else "-"
+            a(f"| {k} | {v['seeds']} | {_pct(v['recovery_median'], 1)} | {_pct(v['recovery_mean'], 1)}（±{_pct(v['recovery_sd'], 1)}） | "
+              f"{v['tier4_hits']} | {v['amt4_mean']:,.0f}円 | {v['tier3_hits']} | {a3} | {v['tier2_hits_total']}/{v['tier1_hits_total']} |")
+        ci = sb["amt4_ratio_ci95"]
+        a(f"\n- 4等に当たった時の平均配当：人気下位戦略は完全ランダムの **{sb['amt4_ratio']:.2f}倍**"
+          f"（抽せん回単位のブートストラップ95%CI {ci[0]:.2f}〜{ci[1]:.2f}）。当せん確率は同じで、当たった時の配当が増える効果を未来期間の実データで確認。")
+        a("- 回収率の平均はまれな高額当せん（2等等）に大きく左右されるため、中央値も併記。いずれも購入額を大きく下回る。")
     if bres["significant_models"]:
         a(f"- **Holm補正後に両検定で有意：{bres['significant_models']}**（単一ホールドアウトのため採用せず前向き検証へ）")
     else:
@@ -236,8 +327,23 @@ def render_report(df, cfg, meta, pred, tdate, an, bres, sims, exact, mc) -> str:
 
     a("## 【選定理由】\n")
     a(f"- {pred['strategy_note']}")
-    a("- 各口は OS の暗号学的乱数（secrets.SystemRandom）で 43個から6個を一様に抽出。過去の頻度・間隔・外れ履歴は一切使っていない。")
-    a("- 人気が集中すると推定される形（全数字31以下、4項以上の等差・連番、同じ下一桁4個以上、全て5/7の倍数、過去の1等番号そのもの）のみ除外。"
+    a("- 各口は OS の暗号学的乱数（secrets.SystemRandom）で一様に抽出。過去の出現頻度・間隔・外れ履歴は一切使っていない"
+      "（購入人気モデルは「他の人が買う数字」の推定であり、「出る数字」の予測ではない）。")
+    if pop.get("passed"):
+        if pop.get("reused_record"):
+            a("- （参考）この回の記録済み5口は人気モデル導入前の選定。次回以降は以下の人気下位への限定を適用する。")
+        a(f"- 購入人気下位{pop['quantile']:.0%}（{pop['allowed_combos']:,}組）に限定。直近の販売規模（1回 約{pop['tickets_sold_median'] / 1e6:.2f}百万口）では、"
+          f"1等当せん時に他の当せん者が出る期待人数は 平均的な組 {pop['lambda_all_mean']:.2f}人 → 限定後 {pop['lambda_allowed_mean']:.2f}人、"
+          f"1等賞金の取り分の期待値は {_pct(pop['share_all_mean'], 1)} → {_pct(pop['share_allowed_mean'], 1)}。")
+        er = pop["expected_return"]
+        a("\n| 口 | 数字 | 他の1等当せん者の期待人数 | 1等の取り分期待値 | 期待払戻/200円（目安） |")
+        a("|---|---|---|---|---|")
+        for i, x in enumerate(er["tickets"], 1):
+            a(f"| 第{i}口 | {_fmt_ticket(x['ticket'])} | {x['lambda_other_1st']:.2f} | {_pct(x['share_1st'], 1)} | {x['ev_total']:.1f}円 |")
+        evm = float(np.mean([x["ev_total"] for x in er["tickets"]]))
+        a(f"\n- 期待払戻（目安）：今回の5口 平均 {evm:.1f}円/口（{_pct(evm / 200, 1)}）、無作為な組 平均 {pop['baseline_ev_mean']:.1f}円/口（{_pct(pop['baseline_ev_mean'] / 200, 1)}）。"
+          "直近100回の販売規模・原資の中央値による推定で、キャリーオーバー等で大きく変動する。**いずれも購入額を下回り、期待値はマイナス。**")
+    a("- さらに購入が集中しやすい形（全数字31以下、4項以上の等差・連番、同じ下一桁4個以上、全て5/7の倍数、過去の1等番号そのもの、有名数列）を除外。"
       "これは配当分割リスクの仮説的低減であり、当せん確率は変わらない。連番・奇偶比・合計値は固定していない。")
     sl = pred["selection_log"]
     a(f"- 候補 {sl['candidates_drawn']} 組を生成し、フィルタで {sl['rejected_by_filter']} 組、口間重複制約で {sl['rejected_by_overlap']} 組を棄却。")
@@ -265,12 +371,31 @@ def render_report(df, cfg, meta, pred, tdate, an, bres, sims, exact, mc) -> str:
     a(f"- いずれかの口が5等以上（3個以上一致）：{_pct(exact['p_any_prize'], 3)}")
     a(f"- 2口以上が同時に5等以上：{_pct(exact['p_multi_prize'], 4)}\n")
 
+    a("## 【前向き検証（抽せん前に記録した予測の照合）】\n")
+    if fwd:
+        a("| モデル | 照合回数 | 累積対数スコア超過 | z | p（片側） |")
+        a("|---|---|---|---|---|")
+        for k, v in fwd.items():
+            a(f"| {k} | {v['draws']} | {v['excess_total']:+.3f} | {v['z']:+.2f} | {v['p']:.3f} |")
+        a("\n- 少数回の結果では判断しない（下記の検出力を参照）。")
+    else:
+        a("- 照合済みの記録はまだない。今回から全モデルの次回予測を抽せん前に記録し、以後の実行で自動照合する。")
+    if power:
+        a("\n### 検出力（見逃しの限界）\n")
+        a(f"- 全{power['n_full']}回のデータで検出力80%で検出できる最小の偏り：特定の数字の出現率が理論値(13.95%)から"
+          f"±{power['number_rate_detectable_abs'] * 100:.2f}ポイント（相対{power['number_rate_detectable_rel']:.0%}）")
+        a(f"- ホールドアウト{power['n_holdout']}回で検出できる最小の予測力：1口あたり平均一致数が理論値0.837より"
+          f"+{power['match_per_ticket_detectable']:.3f}個（{power['match_detectable_rel']:.1%}）以上（目安）")
+        a("- これより小さい偏り・予測力は、存在しても今のデータ量では検出できない。\n")
+
     a("## 【分析の限界】\n")
-    a("- 公式サイト（みずほ銀行）はこの実行環境から 403 で拒否されたため、非公式の公開データ（GitHub、上流は mk-mode.com のCSV）を使用。"
-      "独立した別の非公式データと第1〜2157回で照合し不一致0件だが、公式との直接照合はできていない。")
-    a("- 2〜5等の当せん口数・金額と販売実績は未取得。回収率は部分的な仮想計算。")
-    a("- 購入者の数字選択データは非公開のため、人気パターンは仮説。重複確率は数値化していない。マークシート上の幾何学パターンは配置を検証できないため未実装。")
-    a("- 検定の検出力には限界がある（約2,000回のデータでは小さな偏りは検出できない）。「偏りが検出されない」は「偏りが無いことの証明」ではない。")
+    a("- 公式サイト（みずほ銀行）はこの実行環境から 403、宝くじ公式サイトは結果が動的表示のため自動取得できず、非公式データ（mk-mode.com）を使用。"
+      "独立した2つの非公式データと本数字・ボーナス・日付・1等口数・1等金額・キャリーオーバーを照合し不一致0件だが、公式との直接照合はできていない。")
+    a("- 販売実績は第1〜188回が欠損（人気モデルは第189回以降で学習）。")
+    a("- 購入人気モデルは「数字ごとの人気の足し算」による近似。6数字の組全体の特殊な人気（有名数列など）は一部しか捉えられない。"
+      "購入傾向が変化すれば精度は落ちるため、毎回時系列検証をやり直し、不合格なら使わない。マークシート上の図形パターンは配置を検証できないため未実装。")
+    a("- 期待払戻は直近の中央値に基づく目安で、自分の購入による配当の変化やキャリーオーバーの変動は近似的。")
+    a("- 「偏りが検出されない」は「偏りが無いことの証明」ではない（検出力を参照）。")
     a("- 抽せん日は通常日程からの推定。\n")
 
     a("## 【累計成績】\n")

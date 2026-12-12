@@ -1,3 +1,7 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+# 取得データはローカルのみ（転載を避ける。実行時に毎回取得）
+data/raw/
+data/draws.csv
+reports/*/*_rerun_*
