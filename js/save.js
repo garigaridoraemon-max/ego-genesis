@@ -169,8 +169,10 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.09.56';
+const GAME_VER = '2026.12.09.57';
 const NEWS = [
+  { v: '2026.12.09.57', ja: ['診断結果と相性診断の共有画像に「画像を共有する」「Xでポスト」「LINEで送る」ボタンを付けました。LINEやXにゲームのURLを貼ったときにも、タイトル画像が表示されるようになりました。', '試練の塔の「戦い方」「英霊強化」「黒陽の間へ」ボタンの文字が途中で折り返していたのを直しました。また、小さい「っ」や「ー」が行の頭に来ないように、日本語の改行を整えました。', '検証版（β）で、新しい演出の仕組みを試し始めました。剣の通常攻撃・炎の魔法・レオン・アークライトの奥義の3つで、斬撃や爆発に合わせてダメージ数字が数回に分かれて表示され、当たった瞬間に一瞬止まります（ダメージの合計は今までと同じです）。'],
+    en: ['The share images for your reading and for compatibility now have “Share image”, “Post on X” and “Send on LINE” buttons, and the game’s link now shows a title picture when pasted into LINE or X.', 'Fixed the tower buttons (How to fight, Forge, To the Black Sun Hall) breaking their words onto two lines, and tidied Japanese line breaks.', 'The beta is trying a new effect system on three actions — a sword’s normal attack, a fire spell and Leon Arklight’s Ultimate: the damage appears in several hits in time with the cuts and blasts, with a short freeze on impact (the total damage is unchanged).'] },
   { v: '2026.12.09.56', ja: ['検証版（β）で、奥義のカットインをスマホのGPUで描く試作を始めました。光のにじみ・背後の光の筋・衝撃の波紋・舞い上がる光の粒が加わり、英霊の髪や衣が風に揺れます（顔は動かしません）。βのメニューから、今の演出と見比べられます。'],
     en: ['The beta is trying a GPU-drawn Ultimate cut-in: glowing light, rays behind the spirit, a shockwave ripple, rising sparks, and hair and cloth that sway in the wind (the face stays still). Compare it with the current one from the beta menu.'] },
   { v: '2026.12.09.55', ja: ['裏ボス「黒陽の熾天騎士 ソル＝ネメシス」が本編に登場しました。試練の塔の編成画面の「☀ 黒陽の間へ」から、いつでも挑めます。今の英霊たちでは倒せないかもしれないほど強いので、属性・ブレイク・防御を総動員して挑んでください。初めて倒すと、新レア度「ORIGIN」の英霊として仲間になります。'],

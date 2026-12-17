@@ -279,6 +279,7 @@ async function makeCompatShare() {
   g.font = `500 22px ${F}`; g.fillStyle = 'rgba(232,220,194,.6)'; g.fillText(t('cpShared'), 540, 1720);
   g.font = `500 22px ${F}`; g.fillStyle = 'rgba(232,220,194,.55)'; g.fillText(lang === 'ja' ? '#エゴジェネシス  ※創作エンターテインメントです' : '#EGOGENESIS  · entertainment fiction', 540, 1892);
   let url; try { url = cv.toDataURL('image/png'); } catch (e) { url = null; }
-  openModal(url ? `<p class="gild" style="font-size:18px;font-weight:800;letter-spacing:.2em">${esc(t('shareTitle'))}</p><img src="${url}" alt="${esc(t('shareTitle'))}"><p>${esc(t('shareHow'))}</p><button class="btn-ghost" id="mclose">${esc(t('close'))}</button>`
+  openModal(url ? `<p class="gild" style="font-size:18px;font-weight:800;letter-spacing:.2em">${esc(t('shareTitle'))}</p><img src="${url}" alt="${esc(t('shareTitle'))}"><p>${esc(t('shareHow'))}</p>${typeof SHARE !== 'undefined' ? SHARE.html() : ''}<button class="btn-ghost" id="mclose">${esc(t('close'))}</button>`
                   : `<p>Error</p><button class="btn-ghost" id="mclose">${esc(t('close'))}</button>`);
+  if (url && typeof SHARE !== 'undefined') SHARE.wire(cv, SHARE.compatText(me, them, Array.isArray(ty) ? ty[0] : ty));
 }

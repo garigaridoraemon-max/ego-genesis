@@ -1,8 +1,112 @@
 {
-  "_note": "検証版 sound bank. id -> files (variations), vol, bus (se|ui), pri (1 low .. 3 high), cool (ms), wet (reverb send). The test_* entries are CC0 placeholders from lab/sfx (see lab/sfx/SOURCES.txt) used only by the beta menu tests.",
-  "test_hit":   { "files": ["lab/sfx/phys/phys_129.mp3", "lab/sfx/phys/phys_130.mp3", "lab/sfx/phys/phys_131.mp3"], "vol": 0.7, "pri": 1, "cool": 30, "wet": 0.1 },
-  "test_magic": { "files": ["lab/sfx/magic/magic_006.mp3"], "vol": 0.6, "pri": 2, "cool": 60, "wet": 0.25 },
-  "test_boom":  { "files": ["lab/sfx/big/big_002.mp3"], "vol": 0.7, "pri": 3, "cool": 200, "wet": 0.3 },
-  "test_long":  { "files": ["lab/sfx/big/big_002.mp3"], "vol": 0.25, "pri": 1, "cool": 0 },
-  "test_aac":   { "files": ["beta/se/test_aac.m4a"], "vol": 0.7, "pri": 1, "cool": 30 }
+ "_note": "検証版 sound bank. id -> files (variations), vol, bus (se|ui), pri (1 low .. 3 high), cool (ms), wet (reverb send). The test_* entries are CC0 placeholders from lab/sfx (see lab/sfx/SOURCES.txt) used only by the beta menu tests.",
+ "test_hit": {
+  "files": [
+   "lab/sfx/phys/phys_129.mp3",
+   "lab/sfx/phys/phys_130.mp3",
+   "lab/sfx/phys/phys_131.mp3"
+  ],
+  "vol": 0.7,
+  "pri": 1,
+  "cool": 30,
+  "wet": 0.1
+ },
+ "test_magic": {
+  "files": [
+   "lab/sfx/magic/magic_006.mp3"
+  ],
+  "vol": 0.6,
+  "pri": 2,
+  "cool": 60,
+  "wet": 0.25
+ },
+ "test_boom": {
+  "files": [
+   "lab/sfx/big/big_002.mp3"
+  ],
+  "vol": 0.7,
+  "pri": 3,
+  "cool": 200,
+  "wet": 0.3
+ },
+ "test_long": {
+  "files": [
+   "lab/sfx/big/big_002.mp3"
+  ],
+  "vol": 0.25,
+  "pri": 1,
+  "cool": 0
+ },
+ "test_aac": {
+  "files": [
+   "beta/se/test_aac.m4a"
+  ],
+  "vol": 0.7,
+  "pri": 1,
+  "cool": 30
+ },
+ "_note2": "Stage 2 baseline ids (ElevenLabs, not delivered yet: files empty). Until a file exists the cue falls back to the game's current sound.",
+ "slash_swing": {
+  "files": [],
+  "vol": 0.7,
+  "pri": 1,
+  "cool": 40,
+  "wet": 0.05
+ },
+ "slash_hit": {
+  "files": [],
+  "vol": 0.75,
+  "pri": 2,
+  "cool": 30,
+  "wet": 0.1
+ },
+ "hit_heavy": {
+  "files": [],
+  "vol": 0.8,
+  "pri": 2,
+  "cool": 60,
+  "wet": 0.15
+ },
+ "magic_charge": {
+  "files": [],
+  "vol": 0.6,
+  "pri": 2,
+  "cool": 120,
+  "wet": 0.25
+ },
+ "el_fire_cast": {
+  "files": [],
+  "vol": 0.6,
+  "pri": 2,
+  "cool": 120,
+  "wet": 0.25
+ },
+ "el_fire_hit": {
+  "files": [],
+  "vol": 0.75,
+  "pri": 2,
+  "cool": 40,
+  "wet": 0.15
+ },
+ "ult_riser": {
+  "files": [],
+  "vol": 0.7,
+  "pri": 3,
+  "cool": 300,
+  "wet": 0.3
+ },
+ "cutin_impact": {
+  "files": [],
+  "vol": 0.8,
+  "pri": 3,
+  "cool": 200,
+  "wet": 0.25
+ },
+ "ult_finish": {
+  "files": [],
+  "vol": 0.85,
+  "pri": 3,
+  "cool": 300,
+  "wet": 0.35
+ }
 }

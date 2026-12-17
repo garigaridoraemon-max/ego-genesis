@@ -27,6 +27,8 @@ const BHOOK = (() => {
     // ---- who is acting, and at whom ----
     const RAW_PLAY = window.play;
     window.play = async function (u, ev, awake) {
+      // stage 2: an action that has a Director cue (beta/fx/cues.js) draws only the cue — no recipe on top of it
+      if (typeof CUES !== 'undefined' && CUES.claim(u, ev)) { CUR = null; return RAW_PLAY.apply(this, arguments); }
       const use = ev && ev[0]; CUR = ON && use ? { u, use, ev, awake, t: [] } : null;
       if (CUR) { (ev || []).slice(1).forEach(e => { if (e && e.t === 'dmg' && e.u && e.u.side !== u.side) { const p = posOf(e.u); if (p) CUR.t.push(p); } });
         const s = posOf(u);

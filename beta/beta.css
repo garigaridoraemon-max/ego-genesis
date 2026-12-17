@@ -22,3 +22,5 @@
 #perf-hud b{font-size:14px;color:#fff}
 /* the menu grew: keep it inside the screen and let it scroll (iPhone SE) */
 #beta-menu{max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+/* stage 2 Director canvas: same layer as the game's battle effects (#bfx) */
+#dir-cv{position:fixed;inset:0;width:100vw;height:100vh;z-index:9;pointer-events:none}
