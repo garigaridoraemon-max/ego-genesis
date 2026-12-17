@@ -169,8 +169,10 @@ const SND_CREDITS = ['Gregor Quendel — Free Cinematic Sound Effects (CC BY 4.0
 
 // ---------- update notice ----------
 // Bump GAME_VER and add an entry to NEWS on every release: returning players see what changed once.
-const GAME_VER = '2026.12.09.57';
+const GAME_VER = '2026.12.09.58';
 const NEWS = [
+  { v: '2026.12.09.58', ja: ['召喚の間の「連続ログイン」を「通算ログイン」に変えました。1日休んでも記録は0に戻らず、通算3日目と、7日ごとに「召喚の鍵」が届きます。これまでの連続日数は、そのまま通算日数として引き継がれます。', '検証版（β）の試練の塔31階から上で、新しいルールを試し始めました。31階からは一部の敵が「属性の盾」を持ち、印と同じ属性で攻撃すると一撃で割れます（それ以外の攻撃は半分以下になり、4回当てると消えます）。41階からは敵が先に動く「先制攻撃」で戦いが始まります。そのぶん、敵の体力は少し下げています。'],
+    en: ['The Summon Hall’s login bonus now counts total days instead of days in a row. Missing a day no longer resets it: Summon Keys arrive on your 3rd day and every 7th day. Your current streak carries over as your total.', 'The beta is trying new rules from Trial Tower floor 31: some foes carry an Elemental Ward that one hit of the attribute on its badge breaks (other hits deal under half and wear it off in 4), and from floor 41 the foes strike first. Foes have a little less HP to make up for it.'] },
   { v: '2026.12.09.57', ja: ['診断結果と相性診断の共有画像に「画像を共有する」「Xでポスト」「LINEで送る」ボタンを付けました。LINEやXにゲームのURLを貼ったときにも、タイトル画像が表示されるようになりました。', '試練の塔の「戦い方」「英霊強化」「黒陽の間へ」ボタンの文字が途中で折り返していたのを直しました。また、小さい「っ」や「ー」が行の頭に来ないように、日本語の改行を整えました。', '検証版（β）で、新しい演出の仕組みを試し始めました。剣の通常攻撃・炎の魔法・レオン・アークライトの奥義の3つで、斬撃や爆発に合わせてダメージ数字が数回に分かれて表示され、当たった瞬間に一瞬止まります（ダメージの合計は今までと同じです）。'],
     en: ['The share images for your reading and for compatibility now have “Share image”, “Post on X” and “Send on LINE” buttons, and the game’s link now shows a title picture when pasted into LINE or X.', 'Fixed the tower buttons (How to fight, Forge, To the Black Sun Hall) breaking their words onto two lines, and tidied Japanese line breaks.', 'The beta is trying a new effect system on three actions — a sword’s normal attack, a fire spell and Leon Arklight’s Ultimate: the damage appears in several hits in time with the cuts and blasts, with a short freeze on impact (the total damage is unchanged).'] },
   { v: '2026.12.09.56', ja: ['検証版（β）で、奥義のカットインをスマホのGPUで描く試作を始めました。光のにじみ・背後の光の筋・衝撃の波紋・舞い上がる光の粒が加わり、英霊の髪や衣が風に揺れます（顔は動かしません）。βのメニューから、今の演出と見比べられます。'],

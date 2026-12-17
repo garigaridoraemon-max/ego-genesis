@@ -195,7 +195,7 @@ function startBattle() {
   setTimeout(() => playerPhase(), gd + 100 + (gu ? 1300 : 0));
 }
 const uOf = el => { const k = el.dataset.k; return (k[0] === 'e' ? TW.B.e : TW.B.p)[+k.slice(1)]; };
-const elOf = u => $(`#tw [data-k="${u.side}${(u.side === 'e' ? TW.B.e : TW.B.p).indexOf(u)}"]`);
+const elOf = u => TW.B && u ? $(`#tw [data-k="${u.side}${(u.side === 'e' ? TW.B.e : TW.B.p).indexOf(u)}"]`) : null;   // null once the battle is left mid-animation
 
 function paint() {
   const B = TW.B; if (!B) return;
@@ -289,7 +289,8 @@ async function playerAct(a) {
     const ok = await QUIZ.ask('chant'); if (TW.B !== B) return; TW.gauge = ok ? Math.min(3, (TW.gauge || 0) + 1) : 0; pow = ok ? 1.5 : 1; TW.qzOk = ok; }
   const evs = BT.act(B, u, a, tg, pow); if (TW.qzOk) { TW.qzOk = false; B.sp.p = Math.min(BT.SP_MAX, B.sp.p + 1); u.ug = Math.min(u.ugMax || 100, u.ug + 10); }
   await play(u, evs, pow > 1); BT.check(B);
-  TW.busy = false; $('#tw-acts').classList.remove('off');
+  TW.busy = false; if (TW.B !== B) return;   // the battle was left during the animation
+  $('#tw-acts').classList.remove('off');
   if (B.over) { TW.actor = null; return finish(); }
   nextActor();
 }

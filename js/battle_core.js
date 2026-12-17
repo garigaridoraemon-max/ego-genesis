@@ -343,11 +343,17 @@ const BT = (() => {
     let rx = null;
     if (!o.fixed && !o.dot && src && src.side !== tg.side) { const el = o.el || src.attr;
       if (tg.aura && tg.aura !== el) { rx = REACT(tg.aura, el); tg.aura = 0; tg.auraT = 0; if (rx) v *= rx.m; } else { tg.aura = el; tg.auraT = 2; } }
+    // elemental ward (beta tower floors 31+; no unit in the main game has one): only the attribute that beats the bearer breaks it at once,
+    // other hits are cut to 45% and wear it down one layer each, so a team without that attribute is slowed, never locked out
+    let wd = '';
+    if (tg.ward > 0 && !o.fixed && !o.dot && src && src.side !== tg.side) { const el = o.el || src.attr;
+      if (BEATS[el] === tg.attr) { tg.ward = 0; v *= 1.25; wd = 'weak'; } else { v *= 0.45; tg.ward--; wd = tg.ward ? 'hold' : 'wear'; } }
     v = Math.max(1, Math.round(v));
     let absorbed = 0; if (tg.sh > 0 && !o.pierce && (!o.fixed || o.sh)) { absorbed = Math.min(tg.sh, v); tg.sh -= absorbed; v -= absorbed; }
     const hp0 = tg.hp; tg.hp = Math.max(0, tg.hp - v);
     if (!o.fixed && src) B.hits[src.side] = (B.hits[src.side] || 0) + 1;
-    ev.push({ t: 'dmg', u: tg, v, crit, absorbed, dot: !!o.dot, af, over: tg.hp <= 0 ? v - hp0 : 0, rx: rx ? rx.k : '', hits: src && !o.fixed ? B.hits[src.side] : 0, by: src ? src.side : '' });
+    ev.push({ t: 'dmg', u: tg, v, crit, absorbed, dot: !!o.dot, af, over: tg.hp <= 0 ? v - hp0 : 0, rx: rx ? rx.k : '', hits: src && !o.fixed ? B.hits[src.side] : 0, by: src ? src.side : '', wd });
+    if (wd === 'weak' || wd === 'wear') ev.push({ t: 'ward', u: tg, weak: wd === 'weak' });
     // boss awakening: first time under half HP it powers up once (atk +25% for the rest of the fight, gauge +50, break reset)
     if (tg.tag === 'boss' && !tg.ph2 && tg.hp > 0 && tg.hp <= tg.max * 0.5) { tg.ph2 = 1; tg.atk *= 1.25; tg.ug = Math.min(tg.ugMax || 100, tg.ug + 50); if (!tg.broken) tg.brk = 0; ev.push({ t: 'phase', u: tg }); }
     if (rx) { ev.push({ t: 'react', u: tg, r: rx.k, by: src.side }); spAdd(src.side, 1); gain(src, 6); rx.fx && rx.fx(src, tg, ev); }

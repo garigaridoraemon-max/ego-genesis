@@ -11,7 +11,7 @@ Object.assign(T.ja, {
   hTitle: '称号', hNext: (n, ttl) => `あと${n}体で称号「${ttl}」`, hDone: '全ての英霊と契約しました',
   hDaily: '今日の占い', hDailyText: '今日だけの三つの問いに答えると、星があなたの「今日」を占い、守護英霊が一体降りてきます。守護英霊は今日中、試練の塔で力が増します。',
   hDailyBtn: '今日を占う', hDailyDone: '今日の占いは済みました。', hNextIn: (h, m) => `次の占いまで あと${h}時間${m}分`,
-  hStreak: n => `連続 ${n} 日目`, hStreakHint: '3日目・7日目に「召喚の鍵」が届きます。',
+  hStreak: n => `通算 ${n} 日目`, hStreakHint: '通算3日目と、7日ごとに「召喚の鍵」が届きます。休んでも記録は減りません。',
   hMore: '追加の召喚', hKeys: '召喚の鍵', hKeyBtn: '鍵を使って召喚', hShards: '星の欠片',
   hShardSummon: '欠片10個で召喚', hShardPick: '欠片50個で指名契約', hPity: n => `LEGEND以上 確定まで あと${n}回`,
   hRates: '出現率　GENESIS 3% ／ LEGEND 12% ／ EPIC 35% ／ RARE 50%（未契約の英霊ほど出やすい）',
@@ -22,7 +22,7 @@ Object.assign(T.ja, {
   giftTitle: '創世の祝福', giftText: 'ようこそ、召喚の間へ。はじまりの贈り物として「召喚の鍵」を3本授けます。',
   rTitle: '報酬', rMile: (ttl, k) => `${ttl}の称号を得た！${k ? `　召喚の鍵 +${k}` : ''}`,
   rFac: (f, ttl) => `${f}の英霊をすべて集めた！　称号「${ttl}」・召喚の鍵 +2`,
-  rStreak: (n, k) => `連続 ${n} 日の召喚！　召喚の鍵 +${k}`,
+  rStreak: (n, k) => `通算 ${n} 日目の召喚！　召喚の鍵 +${k}`,
   rBond: (n) => `伝承の縁を${n}組そろえた！　星の欠片 +10`,
   pickTitle: '指名契約', pickText: '星の欠片50個で、まだ契約していない英霊を一体選んで召喚できます（GENESIS・SECRETは指名できません）。', pickConfirm: n => `${n}を召喚する`,
   dexAll: 'すべて', dexBonds: n => `伝承の縁 ${n}`, dexBondList: '伝承の縁', dexHidden: '？？？', dexHint: '伝承によれば、この英霊の肩書きは――',
@@ -40,7 +40,7 @@ Object.assign(T.en, {
   hTitle: 'Title', hNext: (n, ttl) => `${n} more to earn “${ttl}”`, hDone: 'You have bound every Spirit',
   hDaily: 'Today’s Fortune', hDailyText: 'Answer three questions about today. The stars read your day and a Guardian Spirit descends — stronger in the Tower until midnight.',
   hDailyBtn: 'Read my day', hDailyDone: 'Today’s fortune has been read.', hNextIn: (h, m) => `Next fortune in ${h}h ${m}m`,
-  hStreak: n => `Day ${n} in a row`, hStreakHint: 'On day 3 and day 7, Summon Keys arrive.',
+  hStreak: n => `Day ${n} in total`, hStreakHint: 'Summon Keys arrive on your 3rd day and every 7th day. Missing a day never resets it.',
   hMore: 'Extra Summons', hKeys: 'Summon Keys', hKeyBtn: 'Use a key to summon', hShards: 'Star Shards',
   hShardSummon: 'Summon for 10 shards', hShardPick: 'Choose a Spirit for 50', hPity: n => `LEGEND or higher guaranteed in ${n}`,
   hRates: 'Rates  GENESIS 3% / LEGEND 12% / EPIC 35% / RARE 50% (unbound Spirits appear more often)',
@@ -51,7 +51,7 @@ Object.assign(T.en, {
   giftTitle: 'Blessing of Genesis', giftText: 'Welcome to the Summoning Hall. As a first gift, you receive three Summon Keys.',
   rTitle: 'Rewards', rMile: (ttl, k) => `You earned the title “${ttl}”!${k ? `  Summon Keys +${k}` : ''}`,
   rFac: (f, ttl) => `Every Spirit of ${f} collected! Title “${ttl}” · Summon Keys +2`,
-  rStreak: (n, k) => `${n} days in a row! Summon Keys +${k}`,
+  rStreak: (n, k) => `Summon day ${n} in total! Summon Keys +${k}`,
   rBond: (n) => `${n} legend bonds complete! Star Shards +10`,
   pickTitle: 'Chosen Pact', pickText: 'Spend 50 Star Shards to summon any one Spirit you have not yet bound (GENESIS and SECRET spirits cannot be chosen).', pickConfirm: n => `Summon ${n}`,
   dexAll: 'All', dexBonds: n => `Legend bonds ${n}`, dexBondList: 'Bonds in Legend', dexHidden: '???', dexHint: 'Legend names this Spirit —',
@@ -112,7 +112,9 @@ const saveCol = () => store.set('eg_col', col);
 const saveOwned = () => store.set('eg_owned', [...owned]);
 const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const dailyReady = () => col.last !== dayKey();
-const streakAlive = () => { const y = new Date(); y.setDate(y.getDate() - 1); return col.streak > 0 && (col.last === dayKey() || col.last === dayKey(y)); };
+// .58: login days are cumulative (never reset by a missed day). Old saves start from their current streak, so no key is granted twice.
+if (col.days == null) col.days = col.streak || 0;
+const streakAlive = () => col.days > 0;
 
 // ---------- rotating question pool ----------
 const qSeen = store.get('eg_qseen', Q_BASE.map(() => [0, 0]));
@@ -213,9 +215,11 @@ function ritualDone() {
   AXES.forEach(a => mood[a.k] = Math.max(0, Math.min(100, 50 + (base[a.k] - 50) * 0.3 + push[a.k] * 13 + (a === star ? 14 : 0))));
   const top = AXES.slice().sort((a, b) => push[b.k] - push[a.k])[0];
   const today = dayKey(), y = new Date(); y.setDate(y.getDate() - 1);
-  col.streak = col.last === dayKey(y) ? col.streak + 1 : 1; col.last = today;
-  const k = col.streak === 3 ? 1 : (col.streak % 7 === 0 ? 2 : 0);
-  if (k) { col.keys += k; pendingRewards.push(T[lang].rStreak(col.streak, k)); }
+  const fresh = col.last !== today;
+  col.streak = col.last === dayKey(y) ? col.streak + 1 : (fresh ? 1 : col.streak); col.last = today;
+  if (fresh) { col.days = (col.days || 0) + 1;
+    const k = col.days === 3 ? 1 : (col.days % 7 === 0 ? 2 : 0);
+    if (k) { col.keys += k; pendingRewards.push(T[lang].rStreak(col.days, k)); } }
   saveCol(); newQuiz(); qi = 0;
   const id = rollSpirit(mood, null, { daily: true }); col.recent = [id, ...(col.recent || [])].slice(0, 6);
   col.fort = { d: today, id, ax: top.k, star: star.k, usual: result ? result.order[0] : top.k }; saveCol();
@@ -292,7 +296,7 @@ function renderHall() {
     <section class="panel hall-daily ${dailyReady() ? 'ready' : ''}"><h3>${esc(t('hDaily'))}</h3>
       ${dailyReady() ? `<p>${esc(t('hDailyText'))}</p><div class="res-actions" style="margin-top:16px"><button class="btn-main" id="h-daily"><span>${esc(t('hDailyBtn'))}</span></button></div>`
         : `<p>${esc(t('hDailyDone'))}<br><span class="dim">${esc(T[lang].hNextIn(hh, mm))}</span></p>${guardId() ? `<p class="ft-mini">⚔ ${esc(lang === 'ja' ? '今日の守護英霊' : 'Today’s Guardian')}：<b>${esc(L(CHARS.find(c => c.id === guardId()).name))}</b></p><div class="res-actions" style="margin-top:10px"><button class="btn-ghost" id="h-fort">${esc(lang === 'ja' ? '今日の占いを見る' : 'See today’s fortune')}</button></div>` : ''}`}
-      <p class="hall-streak">${streakAlive() ? `${esc(T[lang].hStreak(col.streak))}　` : ''}<span class="dim">${esc(t('hStreakHint'))}</span></p></section>
+      <p class="hall-streak">${streakAlive() ? `${esc(T[lang].hStreak(col.days))}　` : ''}<span class="dim">${esc(t('hStreakHint'))}</span></p></section>
     <section class="panel"><h3>${esc(t('hMore'))}</h3>
       <div class="hall-res"><div><span>${esc(t('hKeys'))}</span><b>🗝 ${col.keys}</b></div><div><span>${esc(t('hShards'))}</span><b>✦ ${col.shards}</b></div></div>
       <div class="hall-btns"><button class="btn-ghost" id="h-key" ${col.keys ? '' : 'disabled'}>${esc(t('hKeyBtn'))}</button>

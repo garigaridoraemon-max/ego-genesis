@@ -24,3 +24,7 @@
 #beta-menu{max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 /* stage 2 Director canvas: same layer as the game's battle effects (#bfx) */
 #dir-cv{position:fixed;inset:0;width:100vw;height:100vh;z-index:9;pointer-events:none}
+/* .58 tower 31+: elemental ward badge */
+#tw .bu.warded{box-shadow:0 0 0 2px rgba(150,210,255,.75),0 0 14px rgba(120,190,255,.45)}
+#tw .tw-ward{position:absolute;left:50%;top:-9px;transform:translateX(-50%);display:flex;align-items:center;gap:3px;padding:1px 6px;border-radius:9px;background:rgba(10,24,44,.9);border:1px solid rgba(150,210,255,.8);font-size:10px;line-height:14px;color:#cfe8ff;white-space:nowrap;z-index:3;pointer-events:none}
+#tw .tw-ward i{font-style:normal;letter-spacing:-.5px}
