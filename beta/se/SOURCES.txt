@@ -1,0 +1,19 @@
+Beta stage-2 sound files (beta/se/sfx/*). All made from the CC0 1.0 library in lab/sfx (sources and pages: lab/sfx/SOURCES.txt).
+Edits: lead-in trimmed so the loudest moment is 80 ms in, length capped, fade-out, mono 44.1 kHz, about -18 LUFS, MP3. ult_finish mixes two files.
+
+slash_swing: phys_203 swish-7 (swishes-sound-pack, artisticdude, CC0); phys_205 swish-9 (swishes-sound-pack, artisticdude, CC0); phys_193 swish-1 (swishes-sound-pack, artisticdude, CC0)
+slash_hit: phys_368 blade_01 (80-cc0-rpg-sfx, rubberduck, CC0); phys_370 blade_03 (80-cc0-rpg-sfx, rubberduck, CC0); phys_276 knife_slice (150-combat-sound-effects, untamedpixels, CC0)
+hit_heavy: phys_265 impact_punch_heavy_000 (150-combat-sound-effects, untamedpixels, CC0); phys_267 impact_punch_heavy_002 (150-combat-sound-effects, untamedpixels, CC0); phys_269 impact_punch_heavy_004 (150-combat-sound-effects, untamedpixels, CC0)
+magic_charge: magic_427 spell_01 (80-cc0-rpg-sfx, rubberduck, CC0)
+el_fire_cast: magic_429 spell_fire_01 (80-cc0-rpg-sfx, rubberduck, CC0)
+el_fire_hit: magic_292 Fire Spell Impact 4 (150-combat-sound-effects, untamedpixels, CC0); magic_293 Fire Spell Impact 5 (150-combat-sound-effects, untamedpixels, CC0)
+ult_riser: magic_353 Wind Spell Impact 2 (150-combat-sound-effects, untamedpixels, CC0)
+cutin_impact: big_233 BlastImpact_01 (150-combat-sound-effects, untamedpixels, CC0)
+ult_finish: big_249 explosion_crunch_000 (150-combat-sound-effects, untamedpixels, CC0); big_255 low_frequency_explosion_001 (150-combat-sound-effects, untamedpixels, CC0)
+whoosh: phys_184 tin-whistle-whoosh-01 (fantasy-sound-effects-tinysized-sfx, vehicle, CC0); phys_185 tin-whistle-whoosh-02 (fantasy-sound-effects-tinysized-sfx, vehicle, CC0)
+shot: phys_185 tin-whistle-whoosh-02 (fantasy-sound-effects-tinysized-sfx, vehicle, CC0); phys_184 tin-whistle-whoosh-01 (fantasy-sound-effects-tinysized-sfx, vehicle, CC0)
+el_water_hit: magic_350 Water Spell Impact 4 (150-combat-sound-effects, untamedpixels, CC0); magic_347 Water Spell Impact 1 (150-combat-sound-effects, untamedpixels, CC0)
+el_wind_hit: magic_356 Wind Spell Impact 5 (150-combat-sound-effects, untamedpixels, CC0); magic_352 Wind Spell Impact 1 (150-combat-sound-effects, untamedpixels, CC0)
+el_earth_hit: magic_285 Earth Spell Impact 4 (150-combat-sound-effects, untamedpixels, CC0); magic_283 Earth Spell Impact 2 (150-combat-sound-effects, untamedpixels, CC0)
+el_light_hit: big_234 BlastImpact_02 (150-combat-sound-effects, untamedpixels, CC0); big_235 BlastImpact_03 (150-combat-sound-effects, untamedpixels, CC0)
+el_dark_hit: big_242 GravityBomb_01 (150-combat-sound-effects, untamedpixels, CC0); big_244 GravityBomb_03 (150-combat-sound-effects, untamedpixels, CC0)

@@ -47,66 +47,225 @@
  },
  "_note2": "Stage 2 baseline ids (ElevenLabs, not delivered yet: files empty). Until a file exists the cue falls back to the game's current sound.",
  "slash_swing": {
-  "files": [],
+  "files": [
+   "beta/se/sfx/slash_swing_1.mp3",
+   "beta/se/sfx/slash_swing_2.mp3",
+   "beta/se/sfx/slash_swing_3.mp3"
+  ],
   "vol": 0.7,
   "pri": 1,
   "cool": 40,
-  "wet": 0.05
+  "wet": 0.05,
+  "src": [
+   "phys_203 swish-7 (swishes-sound-pack, artisticdude, CC0)",
+   "phys_205 swish-9 (swishes-sound-pack, artisticdude, CC0)",
+   "phys_193 swish-1 (swishes-sound-pack, artisticdude, CC0)"
+  ]
  },
  "slash_hit": {
-  "files": [],
+  "files": [
+   "beta/se/sfx/slash_hit_1.mp3",
+   "beta/se/sfx/slash_hit_2.mp3",
+   "beta/se/sfx/slash_hit_3.mp3"
+  ],
   "vol": 0.75,
   "pri": 2,
   "cool": 30,
-  "wet": 0.1
+  "wet": 0.1,
+  "src": [
+   "phys_368 blade_01 (80-cc0-rpg-sfx, rubberduck, CC0)",
+   "phys_370 blade_03 (80-cc0-rpg-sfx, rubberduck, CC0)",
+   "phys_276 knife_slice (150-combat-sound-effects, untamedpixels, CC0)"
+  ]
  },
  "hit_heavy": {
-  "files": [],
+  "files": [
+   "beta/se/sfx/hit_heavy_1.mp3",
+   "beta/se/sfx/hit_heavy_2.mp3",
+   "beta/se/sfx/hit_heavy_3.mp3"
+  ],
   "vol": 0.8,
   "pri": 2,
   "cool": 60,
-  "wet": 0.15
+  "wet": 0.15,
+  "src": [
+   "phys_265 impact_punch_heavy_000 (150-combat-sound-effects, untamedpixels, CC0)",
+   "phys_267 impact_punch_heavy_002 (150-combat-sound-effects, untamedpixels, CC0)",
+   "phys_269 impact_punch_heavy_004 (150-combat-sound-effects, untamedpixels, CC0)"
+  ]
  },
  "magic_charge": {
-  "files": [],
+  "files": [
+   "beta/se/sfx/magic_charge_1.mp3"
+  ],
   "vol": 0.6,
   "pri": 2,
   "cool": 120,
-  "wet": 0.25
+  "wet": 0.25,
+  "src": [
+   "magic_427 spell_01 (80-cc0-rpg-sfx, rubberduck, CC0)"
+  ]
  },
  "el_fire_cast": {
-  "files": [],
+  "files": [
+   "beta/se/sfx/el_fire_cast_1.mp3"
+  ],
   "vol": 0.6,
   "pri": 2,
   "cool": 120,
-  "wet": 0.25
+  "wet": 0.25,
+  "src": [
+   "magic_429 spell_fire_01 (80-cc0-rpg-sfx, rubberduck, CC0)"
+  ]
  },
  "el_fire_hit": {
-  "files": [],
+  "files": [
+   "beta/se/sfx/el_fire_hit_1.mp3",
+   "beta/se/sfx/el_fire_hit_2.mp3"
+  ],
   "vol": 0.75,
   "pri": 2,
   "cool": 40,
-  "wet": 0.15
+  "wet": 0.15,
+  "src": [
+   "magic_292 Fire Spell Impact 4 (150-combat-sound-effects, untamedpixels, CC0)",
+   "magic_293 Fire Spell Impact 5 (150-combat-sound-effects, untamedpixels, CC0)"
+  ]
  },
  "ult_riser": {
-  "files": [],
+  "files": [
+   "beta/se/sfx/ult_riser_1.mp3"
+  ],
   "vol": 0.7,
   "pri": 3,
   "cool": 300,
-  "wet": 0.3
+  "wet": 0.3,
+  "src": [
+   "magic_353 Wind Spell Impact 2 (150-combat-sound-effects, untamedpixels, CC0)"
+  ]
  },
  "cutin_impact": {
-  "files": [],
+  "files": [
+   "beta/se/sfx/cutin_impact_1.mp3"
+  ],
   "vol": 0.8,
   "pri": 3,
   "cool": 200,
-  "wet": 0.25
+  "wet": 0.25,
+  "src": [
+   "big_233 BlastImpact_01 (150-combat-sound-effects, untamedpixels, CC0)"
+  ]
  },
  "ult_finish": {
-  "files": [],
+  "files": [
+   "beta/se/sfx/ult_finish_1.mp3"
+  ],
   "vol": 0.85,
   "pri": 3,
   "cool": 300,
-  "wet": 0.35
- }
+  "wet": 0.35,
+  "src": [
+   "big_249 explosion_crunch_000 (150-combat-sound-effects, untamedpixels, CC0)",
+   "big_255 low_frequency_explosion_001 (150-combat-sound-effects, untamedpixels, CC0)"
+  ]
+ },
+ "whoosh": {
+  "vol": 0.6,
+  "pri": 1,
+  "cool": 40,
+  "wet": 0.05,
+  "files": [
+   "beta/se/sfx/whoosh_1.mp3",
+   "beta/se/sfx/whoosh_2.mp3"
+  ],
+  "src": [
+   "phys_184 tin-whistle-whoosh-01 (fantasy-sound-effects-tinysized-sfx, vehicle, CC0)",
+   "phys_185 tin-whistle-whoosh-02 (fantasy-sound-effects-tinysized-sfx, vehicle, CC0)"
+  ]
+ },
+ "shot": {
+  "vol": 0.6,
+  "pri": 1,
+  "cool": 40,
+  "wet": 0.05,
+  "files": [
+   "beta/se/sfx/shot_1.mp3",
+   "beta/se/sfx/shot_2.mp3"
+  ],
+  "src": [
+   "phys_185 tin-whistle-whoosh-02 (fantasy-sound-effects-tinysized-sfx, vehicle, CC0)",
+   "phys_184 tin-whistle-whoosh-01 (fantasy-sound-effects-tinysized-sfx, vehicle, CC0)"
+  ]
+ },
+ "el_water_hit": {
+  "vol": 0.65,
+  "pri": 2,
+  "cool": 60,
+  "wet": 0.2,
+  "files": [
+   "beta/se/sfx/el_water_hit_1.mp3",
+   "beta/se/sfx/el_water_hit_2.mp3"
+  ],
+  "src": [
+   "magic_350 Water Spell Impact 4 (150-combat-sound-effects, untamedpixels, CC0)",
+   "magic_347 Water Spell Impact 1 (150-combat-sound-effects, untamedpixels, CC0)"
+  ]
+ },
+ "el_wind_hit": {
+  "vol": 0.65,
+  "pri": 2,
+  "cool": 60,
+  "wet": 0.2,
+  "files": [
+   "beta/se/sfx/el_wind_hit_1.mp3",
+   "beta/se/sfx/el_wind_hit_2.mp3"
+  ],
+  "src": [
+   "magic_356 Wind Spell Impact 5 (150-combat-sound-effects, untamedpixels, CC0)",
+   "magic_352 Wind Spell Impact 1 (150-combat-sound-effects, untamedpixels, CC0)"
+  ]
+ },
+ "el_earth_hit": {
+  "vol": 0.7,
+  "pri": 2,
+  "cool": 60,
+  "wet": 0.2,
+  "files": [
+   "beta/se/sfx/el_earth_hit_1.mp3",
+   "beta/se/sfx/el_earth_hit_2.mp3"
+  ],
+  "src": [
+   "magic_285 Earth Spell Impact 4 (150-combat-sound-effects, untamedpixels, CC0)",
+   "magic_283 Earth Spell Impact 2 (150-combat-sound-effects, untamedpixels, CC0)"
+  ]
+ },
+ "el_light_hit": {
+  "vol": 0.6,
+  "pri": 2,
+  "cool": 60,
+  "wet": 0.25,
+  "files": [
+   "beta/se/sfx/el_light_hit_1.mp3",
+   "beta/se/sfx/el_light_hit_2.mp3"
+  ],
+  "src": [
+   "big_234 BlastImpact_02 (150-combat-sound-effects, untamedpixels, CC0)",
+   "big_235 BlastImpact_03 (150-combat-sound-effects, untamedpixels, CC0)"
+  ]
+ },
+ "el_dark_hit": {
+  "vol": 0.65,
+  "pri": 2,
+  "cool": 60,
+  "wet": 0.25,
+  "files": [
+   "beta/se/sfx/el_dark_hit_1.mp3",
+   "beta/se/sfx/el_dark_hit_2.mp3"
+  ],
+  "src": [
+   "big_242 GravityBomb_01 (150-combat-sound-effects, untamedpixels, CC0)",
+   "big_244 GravityBomb_03 (150-combat-sound-effects, untamedpixels, CC0)"
+  ]
+ },
+ "_note3": ".59: stage-2 ids filled from the CC0 library (lab/sfx, see lab/sfx/SOURCES.txt); trimmed so the loudest moment lands 80 ms after the start, mono 44.1 kHz, about -18 LUFS. Chosen by measurement (length, attack, brightness, tonality); tonal chime-like sounds excluded. Not listened to by a person yet."
 }
