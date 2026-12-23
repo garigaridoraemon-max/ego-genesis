@@ -76,7 +76,7 @@
       if (x.e === 'load') L2.push(at + (j ? `読み込み完了 ${(x.ms / 1000).toFixed(1)}秒` : `loaded in ${(x.ms / 1000).toFixed(1)}s`));
       else if (x.e === 'scr') L2.push(at + (j ? `画面: ${sc(x.id)}` : `screen: ${sc(x.id)}`) + (x.prev && x.stay ? (j ? `（${sc(x.prev)}に${x.stay}秒）` : ` (${x.stay}s on ${sc(x.prev)})`) : ''));
       else if (x.e === 'quiz') L2.push(at + (j ? `診断 ${x.n}問を${x.sec}秒で回答` : `answered ${x.n} questions in ${x.sec}s`));
-      else if (x.e === 'bat') L2.push(at + (j ? `${x.f}階 ${x.win ? '勝利' : '敗北'}（${x.auto ? 'オート' : '手動'}・${x.turn}ターン・BURST ${x.bursts}回・最大CHAIN ${x.best}）` : `floor ${x.f} ${x.win ? 'won' : 'lost'} (${x.auto ? 'auto' : 'manual'}, ${x.turn} turns, ${x.bursts} BURST, best CHAIN ${x.best})`));
+      else if (x.e === 'bat') L2.push(at + (j ? `${x.f > 2000 ? `試練${x.f - 2000}` : `${x.f}階`} ${x.win ? '勝利' : '敗北'}（${x.auto ? 'オート' : '手動'}・${x.turn}ターン・BURST ${x.bursts}回・最大CHAIN ${x.best}）` : `${x.f > 2000 ? `trial ${x.f - 2000}` : `floor ${x.f}`} ${x.win ? 'won' : 'lost'} (${x.auto ? 'auto' : 'manual'}, ${x.turn} turns, ${x.bursts} BURST, best CHAIN ${x.best})`));
       else if (x.e === 'hide') L2.push(at + (j ? 'アプリを離れた' : 'left the app'));
       else if (x.e === 'back') L2.push(at + (j ? 'アプリに戻った' : 'came back'));
       else if (x.e === 'err') L2.push(at + (j ? 'エラー: ' : 'error: ') + x.m + ' @' + x.at);

@@ -34,6 +34,13 @@
   .ch-pop small{display:block;white-space:normal;max-width:86vw;margin:2px auto 0;font:700 12px var(--jp,sans-serif);letter-spacing:.12em;color:#ffe2a8}
   .ch-pop.brk{font-size:34px;color:#fff;text-shadow:0 0 18px #ff9a5a,0 0 34px #ffd27a,0 2px 6px #000}
   .ch-pop.burst{top:40%;font-size:30px;color:#fff;text-shadow:0 0 16px #c07aff,0 0 30px #ffd27a,0 2px 6px #000;animation-duration:1.5s}
+  .ch-burst{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:12;min-height:44px;max-width:calc(50% - 66px);padding:4px 6px 5px;border-radius:12px;border:1px solid #ffd27a;background:linear-gradient(135deg,#5b2a8c,#a4551e);color:#fff6da;text-align:center;line-height:1.2;box-shadow:0 0 14px rgba(255,190,90,.55);animation:chBu 1.1s ease-in-out infinite alternate}
+  .ch-burst b{display:block;font:800 12.5px var(--disp,serif);letter-spacing:.04em;white-space:nowrap}
+  .ch-burst small{display:block;font:700 10.5px var(--jp,sans-serif);color:#ffe9bd}
+  .ch-burst.cut{background:linear-gradient(135deg,#a01a3a,#e07a1e);border-color:#fff0c0;box-shadow:0 0 20px rgba(255,90,70,.8)}
+  @keyframes chBu{to{box-shadow:0 0 24px rgba(255,210,130,.95)}}
+  body.calm .ch-burst{animation:none}
+  .ch-links em{font:800 9.5px var(--jp,sans-serif);color:#ffd9a0;margin-left:3px}
   @keyframes chPop{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(1)}}
   .ch-flash{position:fixed;inset:0;z-index:59;pointer-events:none;background:radial-gradient(circle at 50% 46%,rgba(255,236,190,.55),rgba(150,90,220,.25) 45%,transparent 75%);animation:chFl .9s ease-out forwards}
   @keyframes chFl{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
@@ -65,22 +72,39 @@
     if (cutOn() && tries < 40) { setTimeout(() => pop(html, cls, ms, tries + 1), 100); return; }
     const d = document.createElement('div'); d.className = 'ch-pop ' + (cls || ''); d.innerHTML = html; document.body.appendChild(d); setTimeout(() => d.remove(), ms || 1100); }
   function announce(r) {
-    if (r.burst) {
-      const burst = (tries = 0) => { if (cutOn() && tries < 40) { setTimeout(() => burst(tries + 1), 100); return; } const f = document.createElement('div'); f.className = 'ch-flash'; document.body.appendChild(f); setTimeout(() => f.remove(), 950);
-        pop(`EGO BURST<small>${J() ? 'SP +2 ／ 敵全体のブレイク値 +35 ／ 味方の奥義 +20%' : 'SP +2 / all foes Break +35 / allies Ultimate +20%'}</small>`, 'burst', 1600); cue('burst', 12); }; setTimeout(burst, r.broke ? 900 : 650);
-    }
     if (r.broke) { pop(`BREAK!<small>${J() ? '鎖をすべて砕いた — 次の行動を封じる' : 'Chain shattered — its next action is lost'}</small>`, 'brk'); tick(10); }
     else if (r.hit) { const n = r.tg.ci, L = r.tg.chain.length;
       pop(`${r.run >= 2 ? 'CHAIN ' + r.run : (J() ? '鎖砕き' : 'LINK BREAK')}<small>${J() ? '鎖' : 'link'} ${n}/${L}　${J() ? '威力' : 'power'} ×${r.mul}</small>`); cue('link', 5 + Math.min(3, r.run), r.run); }
     deco();
   }
+  // EGO BURST: the player's own button. It takes no action, so it can be fired before any spirit moves.
+  function fire() {
+    const B = TW.B; if (!manual() || TW.busy || !TW.actor || !CHAIN.ready(B)) return;
+    const was = BT.alive(B.e).filter(f => f.broken), cut = CHAIN.burst(B); if (!cut) return;
+    const f = document.createElement('div'); f.className = 'ch-flash'; document.body.appendChild(f); setTimeout(() => f.remove(), 950);
+    if (typeof FX !== 'undefined' && FX.shake) FX.shake(cut.length ? 14 : 8);
+    if (cut.length) pop(`${J() ? '構え崩し' : 'INTERRUPT'}<small>${J() ? `EGO BURST ― ${cut.map(x => esc(unitName(x))).join('・')} の大技を止めた！` : `EGO BURST — ${cut.map(x => esc(unitName(x))).join(', ')}: big move stopped!`}</small>`, 'burst', 1700);
+    else pop(`EGO BURST<small>${J() ? 'SP +2 ／ 敵全体のブレイク値 +35 ／ 味方の奥義 +20%' : 'SP +2 / all foes Break +35 / allies Ultimate +20%'}</small>`, 'burst', 1600);
+    cue('burst', 12);
+    if (BT.alive(B.e).some(x => x.broken && !was.includes(x))) setTimeout(() => { pop(`BREAK!<small>${J() ? '次の行動を封じる' : 'Its next action is lost'}</small>`, 'brk'); tick(10); }, 1250);
+    paint(); renderActs(TW.actor);
+  }
+  function burstBtn(B, mid) {
+    let b = mid.querySelector('.ch-burst'); const on = CHAIN.ready(B) && !!TW.actor;
+    if (!on) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement('button'); b.className = 'ch-burst'; b.type = 'button'; b.onclick = e => { e.stopPropagation(); fire(); }; mid.appendChild(b); }
+    const cut = CHAIN.charging(B).length > 0, n = Math.floor(B.cs.ego / CHAIN.CFG.ego);
+    b.classList.toggle('cut', cut);
+    b.innerHTML = `<b>EGO BURST${n > 1 ? ` ×${n}` : ''}</b><small>${cut ? (J() ? '大技を止める！' : 'Interrupt!') : (J() ? 'タップで発動' : 'Tap to fire')}</small>`;
+  }
   function hud(B) {
     const mid = document.querySelector('#s-battle .tw-mid'); if (!mid) return;
     let h = mid.querySelector('.ch-hud');
-    if (!manual() || B.over) { if (h) h.remove(); return; }
+    if (!manual() || B.over) { if (h) h.remove(); const b = mid.querySelector('.ch-burst'); if (b) b.remove(); return; }
+    burstBtn(B, mid);
     if (!h) { h = document.createElement('div'); h.className = 'ch-hud'; mid.appendChild(h); }
     const s = B.cs, n = CHAIN.CFG.ego;
-    h.innerHTML = `<span class="ch-ego">ⓘ EGO ${Array.from({ length: n }, (_, i) => `<i class="${i < s.ego ? 'on' : ''}"></i>`).join('')}</span>`
+    h.innerHTML = `<span class="ch-ego">ⓘ EGO ${Array.from({ length: n }, (_, i) => `<i class="${i < (s.ego >= n && s.ego % n === 0 ? n : s.ego % n) ? 'on' : ''}"></i>`).join('')}</span>`
       + `<span class="ch-run ${s.run >= 1 ? 'on' : ''}">⛓${s.run}</span>`;
   }
   function deco() {
@@ -93,7 +117,7 @@
     const actor = TW.actor, elP = u => document.querySelector(`#tw-p .bu[data-k="p${B.p.indexOf(u)}"]`), elE = f => document.querySelector(`#tw-e .bu[data-k="e${B.e.indexOf(f)}"]`);
     B.e.forEach(f => { const el = elE(f); if (!el || f.dead || !f.chain) return;
       const box = document.createElement('div'); box.className = 'ch-links';
-      box.innerHTML = f.chain.map((x, j) => `<b class="${j < f.ci ? 'done' : j === f.ci ? 'nx' : ''}">${icon(x)}</b>`).join('<i>›</i>');
+      box.innerHTML = f.chain.map((x, j) => `<b class="${j < f.ci ? 'done' : j === f.ci ? 'nx' : ''}">${icon(x)}</b>`).join('<i>›</i>') + (f.chainKind ? `<em>${f.chainKind === 'shift' ? (J() ? '揺' : 'SHIFT') : (J() ? '厚' : 'THICK')}</em>` : '');
       (el.querySelector('.bu-art') || el).appendChild(box);
       if (actor && CHAIN.matches(actor, f)) el.classList.add('ch-aim'); });
     // waiting spirits that could break a link get a soft glow; the single best pair gets ★
@@ -121,15 +145,15 @@
   // after a battle fought by hand: a short summary
   const RAW_FINISH = window.finish; window.finish = function () {
     try { const B = TW.B, s = B && B.cs; if (s && (s.shatter || s.bursts) && B.over !== 'quit') { const d = document.createElement('div'); d.className = 'ch-sum';
-      d.innerHTML = `<b>EGO CHAIN</b>${J() ? `鎖砕き ${s.shatter}　BREAK ${s.breaks}　EGO BURST ${s.bursts}　最大CHAIN ${s.best || 0}` : `Links ${s.shatter} · BREAK ${s.breaks} · EGO BURST ${s.bursts} · Best CHAIN ${s.best || 0}`}`;
+      d.innerHTML = `<b>EGO CHAIN</b>${J() ? `鎖砕き ${s.shatter}　BREAK ${s.breaks}　EGO BURST ${s.bursts}${s.cuts ? `　構え崩し ${s.cuts}` : ''}　最大CHAIN ${s.best || 0}` : `Links ${s.shatter} · BREAK ${s.breaks} · EGO BURST ${s.bursts}${s.cuts ? ` · Interrupts ${s.cuts}` : ''} · Best CHAIN ${s.best || 0}`}`;
       document.body.appendChild(d); setTimeout(() => d.remove(), 2700); } } catch (e) {}
     return RAW_FINISH.apply(this, arguments); };
   // the rules: shown once, the first time the player commands by hand; tap the EGO display to read them again
   const P = [
-    { ja: ['EGO CHAIN「鎖砕き」', '手動で戦うと、敵は <b>属性の鎖</b> で縛られます（カード下のマーク）。<br><br>① 光っているマークと<b>同じ属性の英霊</b>で攻撃すると、鎖が1つ砕けます。<br>② 鎖を全部砕くと <b>BREAK</b>：その敵は次の行動ができず、受けるダメージも増えます。<br>③ 1ターンの中で続けて砕くと <b>CHAIN</b>：威力 ×1.3 → ×1.6 → ×2。<br>④ 砕くたびに <b>EGO</b> が貯まり、3つで <b>EGO BURST</b>（SP+2・敵全体のブレイク値UP・奥義ゲージUP）。'],
-      en: ['EGO CHAIN "Shatter"', 'When you command by hand, every foe is bound by an <b>element chain</b> (the marks on its card).<br><br>① Hit it with a spirit of the <b>glowing mark\'s element</b> to shatter one link.<br>② Shatter them all for a <b>BREAK</b>: the foe loses its next action and takes more damage.<br>③ Shatter several in one turn for a <b>CHAIN</b>: power ×1.3 → ×1.6 → ×2.<br>④ Each shatter fills <b>EGO</b>; at 3 comes an <b>EGO BURST</b> (SP +2, all foes\' Break up, Ultimates up).'] },
-    { ja: ['戦い方', '・<b>自分の英霊をタップ</b>すると、その子が次に動きます。<br>・<b>敵をタップ</b>すると、狙いを変えられます。<br>・ボタンの <b>⛓×1.3</b> は「この攻撃で鎖が砕ける」、<b>CHAIN終</b> は「連続が途切れる」の印です。<br>・<b>★おすすめ</b> は迷ったときの目安。従わなくてもOK。<br><br>「誰が、どの敵を、どの順番で叩くか」を考えるのがこのルールです。いろいろな属性の英霊がいると鎖を砕きやすくなります。<br><br>オートでは鎖は使われません（今までどおり）。<br>左上の <b>ⓘ EGO</b> をタップすると、この説明をもう一度見られます。'],
-      en: ['How to play', '• <b>Tap one of your spirits</b> to make it act next.<br>• <b>Tap a foe</b> to aim at it.<br>• <b>⛓×1.3</b> on a button means it will shatter a link; <b>ends</b> means it breaks your CHAIN.<br>• <b>★ best</b> is just a hint — you don\'t have to follow it.<br><br>The question is "who hits whom, and in what order". A party with varied elements breaks chains more easily.<br><br>Auto doesn\'t use chains (plays as before).<br>Tap <b>ⓘ EGO</b> at the top left to read this again.'] },
+    { ja: ['EGO CHAIN「鎖砕き」', '手動で戦うと、敵は <b>属性の鎖</b> で縛られます（カード下のマーク）。<br><br>① 光っているマークと<b>同じ属性の英霊</b>で攻撃すると、鎖が1つ砕けます。<br>② 鎖を全部砕くと <b>BREAK</b>：その敵は次の行動ができず、受けるダメージも増えます。<br>③ 1ターンの中で続けて砕くと <b>CHAIN</b>：威力 ×1.3 → ×1.6 → ×2。<br>④ 砕くたびに <b>EGO</b> が貯まり、3つで <b>EGO BURST</b> のボタンが出ます。好きな時にタップで発動（SP+2・敵全体のブレイク値UP・奥義ゲージUP。行動は消費しません）。'],
+      en: ['EGO CHAIN "Shatter"', 'When you command by hand, every foe is bound by an <b>element chain</b> (the marks on its card).<br><br>① Hit it with a spirit of the <b>glowing mark\'s element</b> to shatter one link.<br>② Shatter them all for a <b>BREAK</b>: the foe loses its next action and takes more damage.<br>③ Shatter several in one turn for a <b>CHAIN</b>: power ×1.3 → ×1.6 → ×2.<br>④ Each shatter fills <b>EGO</b>; at 3 an <b>EGO BURST</b> button appears. Tap it whenever you like (SP +2, all foes\' Break up, Ultimates up; it takes no action).'] },
+    { ja: ['戦い方', '・敵の頭上に <b>⚠奥義</b> が出ているターンに <b>EGO BURST</b> を撃つと、<b>構え崩し</b>：大技を止められます。今撃つか、取っておくか（2回分まで貯まります）。<br>・15階からのボスは鎖が特別です。<b>揺</b>：次の鎖が毎ターン変わる。<b>厚</b>：鎖が4つある。どちらも砕くとEGOが1つ多く貯まります。<br>・<b>自分の英霊をタップ</b>すると、その子が次に動きます。<br>・<b>敵をタップ</b>すると、狙いを変えられます。<br>・ボタンの <b>⛓×1.3</b> は「この攻撃で鎖が砕ける」、<b>CHAIN終</b> は「連続が途切れる」の印です。<br>・<b>★おすすめ</b> は迷ったときの目安。従わなくてもOK。<br><br>「誰が、どの敵を、どの順番で叩くか」を考えるのがこのルールです。いろいろな属性の英霊がいると鎖を砕きやすくなります。<br><br>オートでは鎖は使われません（今までどおり）。<br>左上の <b>ⓘ EGO</b> をタップすると、この説明をもう一度見られます。'],
+      en: ['How to play', '• Fire <b>EGO BURST</b> on a turn when a foe shows <b>⚠ its Ultimate</b> and you <b>interrupt</b> the big move. Fire now, or save it? (Up to two can be stored.)<br>• From floor 15, boss chains differ: <b>SHIFT</b> — the next link changes every turn; <b>THICK</b> — four links. Breaking either gives +1 EGO.<br>• <b>Tap one of your spirits</b> to make it act next.<br>• <b>Tap a foe</b> to aim at it.<br>• <b>⛓×1.3</b> on a button means it will shatter a link; <b>ends</b> means it breaks your CHAIN.<br>• <b>★ best</b> is just a hint — you don\'t have to follow it.<br><br>The question is "who hits whom, and in what order". A party with varied elements breaks chains more easily.<br><br>Auto doesn\'t use chains (plays as before).<br>Tap <b>ⓘ EGO</b> at the top left to read this again.'] },
   ];
   function rules(i = 0) {
     const p = P[i][J() ? 'ja' : 'en'];

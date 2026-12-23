@@ -1,0 +1,40 @@
+/* Resonance Records (js/record.js) and the Abyss Trials (js/trial.js) */
+.rc-met{margin:0 0 8px;font-size:12.5px;opacity:.75}
+.rc-rank{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:2px 0 6px}
+.rc-rank b{font-size:15px}.rc-rank small{font-size:12px;opacity:.7}.rc-rank em{font-style:normal;font-size:20px;font-weight:800;margin-left:4px}.rc-rank span{font-size:12px;opacity:.8}
+.rc-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.rc-st p{margin:0;padding:7px 4px;text-align:center;border-radius:8px;background:rgba(255,255,255,.045)}
+.rc-st span{display:block;font-size:11px;opacity:.72;line-height:1.35}.rc-st b{font-size:15px}
+.rc-lines p{margin:0 0 8px;padding:8px 11px;text-align:left;border-left:2px solid rgba(255,255,255,.14)}
+.rc-lines p.on{border-left-color:#d9b26a;background:rgba(217,178,106,.07)}
+.rc-lines small{display:block;font-size:11px;opacity:.7;margin-bottom:2px}
+.rc-lines q{quotes:none;font-size:14px;line-height:1.7}.rc-lines i{font-style:normal;font-size:13px;opacity:.45}
+.rc-mate[disabled]{opacity:.8;color:#ffe2a6}
+.rc-mateP{display:flex;gap:13px;align-items:center;text-align:left}
+.rc-mateP>div{flex:1;min-width:0}.rc-mateP small{font-size:11px;letter-spacing:.1em;opacity:.7;margin-right:8px}
+.rc-mateP b{font-size:15px}.rc-mateP p{text-wrap:pretty;margin:4px 0;font-size:14px;line-height:1.65}.rc-mateP i{font-style:normal;font-size:11.5px;opacity:.65}
+.rc-face{flex:none;width:72px;height:88px;padding:0;border-radius:10px;overflow:hidden;border:1px solid rgba(217,178,106,.6);background:#0b0714}
+.rc-face img{width:100%;height:100%;object-fit:cover;display:block}
+.rc-say{display:flex;gap:11px;align-items:flex-start;text-align:left;margin:12px 0;padding:10px;border-radius:10px;border:1px solid rgba(217,178,106,.5);background:rgba(217,178,106,.08)}
+.rc-say img{flex:none;width:54px;height:66px;border-radius:8px;object-fit:cover}
+.rc-say div{flex:1;min-width:0}.rc-say small{display:block;font-size:11px;color:#e6c88b}.rc-say b{font-size:13px}.rc-say p{margin:3px 0 0;font-size:14px;line-height:1.65}
+.rc-say em{font-style:normal;font-size:12px;color:#ffe2a6}
+.tr-go{border-color:rgba(170,130,255,.75)!important;color:#dccbff!important}
+.tr-back{margin:2px 0 10px}
+.tr-weeks{display:flex;gap:7px;margin-bottom:10px}
+.tr-weeks button{flex:1;min-width:0;min-height:48px;padding:6px 2px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(14,9,26,.72);color:inherit}
+.tr-weeks b{display:block;font-size:12.5px}.tr-weeks small{font-size:10.5px;opacity:.75}
+.tr-weeks .on{border-color:#d9b26a;background:rgba(217,178,106,.14)}
+.tr-rule{margin:0 0 12px;text-align:center}.tr-rule small{display:block;font-size:11px;letter-spacing:.08em;opacity:.7}
+.tr-rule b{font-size:18px}.tr-rule span{text-wrap:balance;display:block;font-size:13px;line-height:1.6;opacity:.88}
+.tr-deps{margin-top:16px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tr-deps button{min-height:58px;padding:5px 0;border-radius:10px;border:1px solid rgba(170,130,255,.4);background:linear-gradient(180deg,rgba(60,34,110,.45),rgba(12,8,24,.8));color:inherit}
+.tr-deps button.on{border-color:#ffe0a0;box-shadow:0 0 12px rgba(255,210,130,.4)}.tr-deps button:disabled{opacity:.35}
+.tr-deps b{display:block;font-size:18px;line-height:1.3}
+.tr-deps i,.tr-st3 i{font-style:normal;color:rgba(255,255,255,.2)}.tr-deps i{font-size:11px}.tr-deps i.on,.tr-st3 .on i{color:#ffd27a;text-shadow:0 0 6px rgba(255,200,100,.7)}
+.tr-cond{margin:10px 0 0;text-align:center;text-wrap:balance}
+.tr-sum{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;align-items:baseline}.tr-sum b{font-size:16px}.tr-sum span{font-size:13px;opacity:.85}.tr-sum em{font-style:normal;color:#ffd27a}
+.tr-st3{display:flex;justify-content:center;gap:8px;margin:10px 0}
+.tr-st3 p{flex:1;margin:0;padding:6px 2px;border-radius:9px;background:rgba(255,255,255,.04)}.tr-st3 i{display:block;font-size:26px;line-height:1.2}.tr-st3 span{font-size:11.5px;opacity:.9}
+.tr-st3 em{display:block;font-style:normal;font-size:10px;font-weight:800;color:#ffd27a}
+.tr-title{margin:10px 0;font-size:12px}.tr-title b{display:block;font-size:19px}

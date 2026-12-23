@@ -306,6 +306,7 @@ async function summonSequence() {
       FX.ring(cx, cy, { speed: 1800, w: 9, c: big ? '220,190,255' : '255,214,140', prism: big }); if (big) FX.ring(cx, cy, { speed: 1100, w: 5, prism: true, life: 1.4 }); }, 420);
       if (big) { setTimeout(() => { FX.rain(200, { colors: PRISM, kind: 'conf', size: 7 }); FX.rain(40, { colors: PRISM, kind: 'star', size: 2.6 }); FX.ring(cx, cy, { speed: 2200, w: 12, prism: true, life: 1.2 }); FX.flash(0.5, '230,240,255'); }, 2300); } }
     const wasNew = !owned.has(ch.id); owned.add(ch.id); store.set('eg_owned', [...owned]);
+    if (wasNew && !summonAfter && typeof REC !== 'undefined') REC.meet(ch.id, 'q');
     if (summonAfter) { await wait(top >= 3 ? 3400 : top === 2 ? 2600 : 2200); FX.orbit(null); const f = summonAfter; summonAfter = null; summonId = null; f(ch, wasNew); return; }
     await wait(top >= 3 ? 3800 : 2800); FX.orbit(null); FX.circle(null); renderResult(); show('s-result'); SFX.padStart(); };
   drop.addEventListener('click', flip);

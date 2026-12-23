@@ -223,7 +223,7 @@ const NEM = (() => {
     const fe = $('#tw-e'); if (fe) { const r = fe.getBoundingClientRect(); BFX.burstRing(r.left + r.width / 2, r.top + r.height / 2, 'gold', 280); BFX.light(r.left + r.width / 2, r.top + r.height / 2, true); }
     setTimeout(() => {
       openModal(`<div class="nem-win"><img class="ap-art" src="${esc(X.art)}" alt=""><p class="kick">${esc(tx('hall'))}</p><p class="gild end-h">${esc(tx('win'))}</p><p class="end-t">${esc(tx('winT'))}</p>
-        <p class="dim small">${esc(tx('rec')(col.nem.n, col.nem.best))}</p>${sh ? `<p class="tw-rw">${esc(tx('rep')(sh))}</p>` : ''}</div>
+        <p class="dim small">${esc(tx('rec')(col.nem.n, col.nem.best))}</p>${sh ? `<p class="tw-rw">${esc(tx('rep')(sh))}</p>` : ''}${typeof REC !== 'undefined' ? REC.lineHTML() : ''}</div>
         ${first ? `<button class="btn-main" id="nm-take"><span>${esc(tx('take'))}</span></button>` : `<button class="btn-main" id="nm-again"><span>${esc(tx('again'))}</span></button><button class="btn-ghost" id="nm-tw"><span>${esc(tx('toTower'))}</span></button>`}`);
       SFX.reveal();
       if ($('#nm-take')) $('#nm-take').onclick = () => { SFX.select(3); closeModal(); TW.floor = Math.min(BT.MAX_FLOOR, (col.tower || 0) + 1); doSummon(ID); };

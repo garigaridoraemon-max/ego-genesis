@@ -163,6 +163,7 @@ function doSummon(id, extra) {
   FX.circle(null); startSummon();
 }
 function afterSummon(ch, wasNew, extra) {
+  if (wasNew && typeof REC !== 'undefined') REC.meet(ch.id, extra.fort ? 'd' : 's');
   let gain = 0; const sh0 = col.shards; if (!wasNew) { gain = SHARD[ch.rarity] || 2; col.shards += gain; }
   saveCol();
   const rewards = checkRewards();
@@ -405,7 +406,7 @@ function openBackup() {
 const _revealPair = revealPair;
 revealPair = async function (p) {
   const them = CHARS.find(c => c.id === p.id), had = owned.has(them.id);
-  owned.add(them.id); saveOwned();
+  owned.add(them.id); saveOwned(); if (!had && typeof REC !== 'undefined') REC.meet(them.id, 'c');
   const run = _revealPair(p);
   const box = $('#cp'), panel = document.createElement('section'); panel.className = 'panel cp-gain';
   panel.innerHTML = `<h3>${esc(t('bondGet'))}</h3><p>${esc(had ? T[lang].bondHave(L(them.name)) : T[lang].bondNew(L(them.name)))}</p>`;

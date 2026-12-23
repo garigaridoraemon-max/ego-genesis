@@ -119,7 +119,7 @@ function helpers(n) { // guest allies for players with fewer than three spirits
   const l = CHARS.filter(c => c.rarity === 'RARE' && !owned.has(c.id)).sort((a, b) => a.id.localeCompare(b.id));
   return l.slice(0, n);
 }
-const floorBgm = f => typeof NEM !== 'undefined' && NEM.is(f) ? 'nemesis' : typeof APEX !== 'undefined' && APEX.isMaster(f) ? 'boss3' : f % 10 === 0 ? 'boss2' : BT.isBoss(f) ? 'boss' : 'battle';
+const floorBgm = f => typeof TRIAL !== 'undefined' && TRIAL.is(f) ? (TRIAL.depth(f) === 5 ? 'boss2' : TRIAL.depth(f) === 3 ? 'boss' : 'battle') : typeof NEM !== 'undefined' && NEM.is(f) ? 'nemesis' : typeof APEX !== 'undefined' && APEX.isMaster(f) ? 'boss3' : f % 10 === 0 ? 'boss2' : BT.isBoss(f) ? 'boss' : 'battle';
 function renderPrep() {
   if (SFX.prefetch) SFX.prefetch(floorBgm(TW.floor));   // fetch this floor's music while the party is being chosen
   TW.B = null; TW.busy = false; paintAuto(); SFX.bgm('battle'); if (typeof SCENE !== 'undefined' && cur === 's-battle') SCENE.refresh();
@@ -163,7 +163,7 @@ function renderPrep() {
 function unitHTML(u, still, slot) {
   const foe = u.side === 'e', known = !foe || owned.has(u.ch.id) || u.ch.apex, pct = Math.round(u.hp / u.max * 100);
   return `<div class="bu ${foe ? 'foe' : 'ally'} ${known ? '' : 'unk'} ${u.tag}" data-cid="${u.ch.id}" style="--rc:${RAR_C[u.ch.rarity]}" ${still ? '' : `data-k="${u.side}${(foe ? TW.B.e : TW.B.p).indexOf(u)}"`}>
-    ${foe && !still ? '<p class="bu-int"></p>' : ''}<div class="bu-art"><span class="bu-at at-${u.attr}">${aIco(u.attr)}</span><span class="bu-aim"></span>${u.side === 'p' && u.tag !== 'helper' && typeof FORGE !== 'undefined' ? `<span class="bu-lv">Lv${FORGE.lv(u.ch.id)}</span>` : ''}${u.ch.apex && !u.ch.thumb ? `<span class="bu-sigil ${u.tag === 'boss' ? 'king' : ''}">${u.ch.sigil || '♛'}</span>` : ''}${u.ch.thumb ? `<img src="${esc(u.ch.thumb)}" alt="" style="object-position:${esc(u.ch.artPos || '50% 10%')}">` : ''}${u.side === 'p' && guardId() === u.ch.id && u.tag !== 'helper' ? `<span class="bu-guard">${lang === 'ja' ? '守護' : 'GUARD'}</span>` : ''}${u.tag === 'boss' ? `<span class="bu-tag boss">${esc(t('twBoss'))}</span>` : u.tag === 'helper' ? `<span class="bu-tag">${esc(t('twHelper'))}</span>` : ''}<div class="bu-st"></div></div>
+    ${foe && !still ? '<p class="bu-int"></p>' : ''}<div class="bu-art"><span class="bu-at at-${u.attr}">${aIco(u.attr)}</span><span class="bu-aim"></span>${u.side === 'p' && u.tag !== 'helper' && typeof FORGE !== 'undefined' ? `<span class="bu-lv">Lv${(u.slv || FORGE.lv(u.ch.id))}</span>` : ''}${u.ch.apex && !u.ch.thumb ? `<span class="bu-sigil ${u.tag === 'boss' ? 'king' : ''}">${u.ch.sigil || '♛'}</span>` : ''}${u.ch.thumb ? `<img src="${esc(u.ch.thumb)}" alt="" style="object-position:${esc(u.ch.artPos || '50% 10%')}">` : ''}${u.side === 'p' && guardId() === u.ch.id && u.tag !== 'helper' ? `<span class="bu-guard">${lang === 'ja' ? '守護' : 'GUARD'}</span>` : ''}${u.tag === 'boss' ? `<span class="bu-tag boss">${esc(t('twBoss'))}</span>` : u.tag === 'helper' ? `<span class="bu-tag">${esc(t('twHelper'))}</span>` : ''}<div class="bu-st"></div></div>
     <p class="bu-name">${esc(unitName(u))}</p>
     <div class="bu-hp"><i style="width:${pct}%"></i><b style="width:0"></b></div><div class="bu-brk"><i style="width:0"></i></div><div class="bu-ug"><i style="width:${Math.round(u.ug)}%"></i></div><p class="bu-hpn">${u.hp}<small>/${u.max}</small></p></div>`;
 }
@@ -173,9 +173,10 @@ function unitHTML(u, still, slot) {
 function bless(list) { const g = guardId(); list.forEach(u => { if (g && u.ch.id === g && u.tag !== 'helper') {
   u.blessed = true; u.max = Math.round(u.max * 1.2); u.hp = u.max; u.atk *= 1.2; u.ug = Math.min(u.ugMax || 100, u.ug + 30); } }); return list; }
 function startBattle() {
-  const team = TW.team.map(id => CHARS.find(c => c.id === id)).map(c => { const u = BT.unit(c, 'p', pMul(c)); return typeof LIMIT !== 'undefined' ? LIMIT.equip(u) : u; });
-  if (owned.size < 3) helpers(3 - team.length).forEach(c => team.push(BT.unit(c, 'p', 1, 'helper')));
-  TW.B = BT.battle(team, BT.foesOf(TW.floor, CHARS)); bless(TW.B.p); preArt([...TW.B.p, ...TW.B.e]); TW.target = null; TW.gauge = 0; TW.st = { dmg: new Map(), hits: 0, rx: 0, crit: 0, ult: 0, last: null };
+  const tr = typeof TRIAL !== 'undefined' && TRIAL.is(TW.floor);   // the Abyss Trials: levels raised to your main party's, guests fill empty places
+  const team = tr ? TRIAL.units() : TW.team.map(id => CHARS.find(c => c.id === id)).map(c => { const u = BT.unit(c, 'p', pMul(c)); return typeof LIMIT !== 'undefined' ? LIMIT.equip(u) : u; });
+  if (!tr && owned.size < 3) helpers(3 - team.length).forEach(c => team.push(BT.unit(c, 'p', 1, 'helper')));
+  TW.B = BT.battle(team, BT.foesOf(TW.floor, CHARS)); bless(TW.B.p); if (tr) TRIAL.begin(TW.B); preArt([...TW.B.p, ...TW.B.e]); TW.target = null; TW.gauge = 0; TW.st = { dmg: new Map(), hits: 0, rx: 0, crit: 0, ult: 0, last: null };
   SFX.bgm(floorBgm(TW.floor));
   $('#tw-h').innerHTML = esc(T[lang].twFloor(TW.floor)) + (BT.isBoss(TW.floor) ? ` <small class="tw-hb">${esc(t('twBoss'))}</small>` : ''); paintAuto();
   $('#tw').innerHTML = `<div class="tw-field">
@@ -539,6 +540,7 @@ async function killCam(f) {
         <div class="rs-mvpt"><small>MVP</small><b>${esc(L(mu.ch.name))}</b><em>${esc(mvp ? mvp[1].toLocaleString() : '—')} DMG</em></div><div class="rs-rank r-${rank}"><b>${rank}</b><small>RANK</small></div></div>
       <div class="rs-st">${rows.map(([n, v], i) => `<p style="animation-delay:${0.35 + i * 0.12}s"><span>${esc(n)}</span><b data-v="${v}">0</b></p>`).join('')}</div>
       <p class="rw-h">${esc(t(first ? 'twFirst' : 'twRepeat'))}</p><p class="tw-rw">${esc(T[lang].twReward(s, k))}${fr ? `<br><span class="fg-rw"><i class="ai ai-soul" aria-hidden="true"></i> ${FORGE.rewardText(fr)}</span>` : ''}${sp.length ? `<span class="ap-sp"><small>✦ ${J ? '特別報酬' : 'SPECIAL REWARD'} ✦</small>${sp.map(x => `<b>${esc(x)}</b>`).join('')}</span>` : ''}${rank === 'S' ? `<br><small class="rs-bonus">${J ? 'Sランクボーナス 星の欠片+1' : 'S-rank bonus: +1 Star Shard'}</small>` : ''}</p>${top && first ? `<p>${esc(t('twTop'))}</p>` : ''}
+      ${typeof REC !== 'undefined' ? REC.lineHTML() : ''}
       ${!top ? `<button class="btn-main" id="tw-n"><span>${esc(t('twNext'))}</span></button>` : ''}<button class="btn-ghost" id="tw-t">${esc(t('twToTeam'))}</button><button class="btn-ghost" id="tw-x">${esc(t('twExit'))}</button></div>`);
     SFX.reveal();
     $('#modal-box').querySelectorAll('.rs-st b').forEach((b, i) => { const v = +b.dataset.v; setTimeout(() => { const t0 = performance.now(); let tk = 0;
@@ -553,6 +555,8 @@ async function killCam(f) {
 function finish() {
   const B = TW.B; if (!B || B.over === 'quit') return; paint(); paintAuto(); $('#tw-acts').innerHTML = '';
   const f = TW.floor, win = B.over === 'win';
+  if (typeof REC !== 'undefined') REC.battle(B, f, win);
+  if (win && typeof TRIAL !== 'undefined' && TRIAL.is(f)) { TRIAL.win(); return; }
   if (win && typeof NEM !== 'undefined' && NEM.is(f)) { NEM.win(); return; }
   if (win) { killCam(f); return; }
   if (false) {
