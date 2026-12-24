@@ -28,16 +28,18 @@ const P2FX = (() => {
   const sprites = new Map();
   function glow(c) { let s = sprites.get(c); if (s) return s; s = document.createElement('canvas'); s.width = s.height = 64; const x = s.getContext('2d'), r = x.createRadialGradient(32, 32, 0, 32, 32, 32);
     r.addColorStop(0, `rgba(${c},1)`); r.addColorStop(0.35, `rgba(${c},.45)`); r.addColorStop(1, `rgba(${c},0)`); x.fillStyle = r; x.fillRect(0, 0, 64, 64); sprites.set(c, s); return s; }
-  function resize() { D = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; cv.style.width = W + 'px'; cv.style.height = H + 'px'; }
+  function resize() { D = Math.min(window.EG_LITE ? 1.25 : 2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; cv.style.width = W + 'px'; cv.style.height = H + 'px'; }
   function init() { if (cv) return; cv = document.createElement('canvas'); cv.id = 'p2fx'; cv.setAttribute('aria-hidden', 'true');
-    cv.style.cssText = 'position:fixed;inset:0;z-index:31;pointer-events:none'; document.body.appendChild(cv); g = cv.getContext('2d'); resize(); addEventListener('resize', resize); }
-  function wake() { if (!on) { on = true; last = 0; requestAnimationFrame(frame); } }
+    cv.style.cssText = 'position:fixed;inset:0;z-index:31;pointer-events:none'; document.body.appendChild(cv); g = cv.getContext('2d'); resize(); addEventListener('resize', resize); if (!on) cv.style.display = 'none'; }
+  function wake() { if (!on) { on = true; last = 0; cv.style.display = ''; requestAnimationFrame(frame); } }
   function part(o) { if (P.length >= MAXP) return; P.push(Object.assign({ x: 0, y: 0, vx: 0, vy: 0, ay: 0, drag: 1.5, life: 0, max: 1, s: 4, c: '255,255,255', t: 'dot', a: 1, rot: R(0, 6.28), vr: R(-6, 6), delay: 0, add: true }, o)); wake(); }
   function shape(o) { const k = Object.assign({ life: 0, delay: 0, max: 1 }, o); K.push(k); wake(); return k; }
   const n = v => Math.max(1, Math.round(v * Q));
 
   // ---------------- the loop ----------------
   function frame(now) {
+    // weather alone moves slowly: half the frames are enough
+    if (WX && !P.length && !K.length && !CH.length && last && now - last < (window.EG_LITE ? 48 : 30)) { requestAnimationFrame(frame); return; }
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; last = now;
     g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H);
     if (WX) weatherStep(dt);
@@ -47,7 +49,7 @@ const P2FX = (() => {
     for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; if (p.delay > 0) { p.delay -= dt; continue; } p.life += dt; const f = p.life / p.max; if (f >= 1) { P.splice(i, 1); continue; }
       const dr = Math.exp(-p.drag * dt); p.vx *= dr; p.vy = p.vy * dr + p.ay * dt; if (p.wob) p.vx += Math.sin(p.life * p.wob[0] + p.rot) * p.wob[1] * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt; drawPart(p, f); }
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
-    if (P.length || K.length || CH.length || WX) requestAnimationFrame(frame); else { on = false; g.clearRect(0, 0, W, H); }
+    if (P.length || K.length || CH.length || WX) requestAnimationFrame(frame); else { on = false; g.clearRect(0, 0, W, H); cv.style.display = 'none'; }
   }
   function drawPart(p, f) {
     const a = p.a * (p.fade === 'in' ? Math.sin(f * Math.PI) : 1 - f * f), s = p.s * (p.grow ? 1 + f * p.grow : 1);

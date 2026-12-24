@@ -1,0 +1,9 @@
+/* Work nobody sees: animations on screens that are not shown, and codex cards that are scrolled away */
+.screen:not(.on) *,.screen:not(.on) *::before,.screen:not(.on) *::after{animation-play-state:paused!important}
+.dexgrid .dx{content-visibility:auto}
+/* Light mode (js/smooth.js) */
+body.lite #bgart i.drift,body.lite .nb-bg .img,body.lite .nb-bg .fog{animation:none!important}
+body.lite *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.lite .rar-GENESIS,body.lite .rar-SECRET,body.lite .logo .sheen{animation:none!important}
+body.lite .modal{background:rgba(3,2,8,.94)}
+#op-smooth span{white-space:nowrap}

@@ -32,7 +32,7 @@ const SCENE = (() => {
     if (typeof FX !== 'undefined') FX.bgA = o.cls === 'key' || o.cls === 'tower' ? 0.1 : 0.22;
     if (s === src) return; src = s;
     const next = layers[cur ^ 1], prev = layers[cur]; const img = new Image(); img.decoding = 'async';
-    img.onload = () => { if (src !== s) return; next.style.backgroundImage = `url("${s}")`; next.classList.remove('drift'); void next.offsetWidth; next.classList.add('show', 'drift'); prev.classList.remove('show'); cur ^= 1; };
+    img.onload = () => { if (src !== s) return; next.style.backgroundImage = `url("${s}")`; next.classList.remove('drift'); void next.offsetWidth; next.classList.add('show', 'drift'); prev.classList.remove('show'); cur ^= 1; setTimeout(() => { if (!prev.classList.contains('show')) prev.classList.remove('drift'); }, 2200); };
     img.onerror = () => { if (src !== s) return; if (/^bg\//.test(o.id)) { missing[o.id] = true; src = ''; if (o.alt) put(o.alt); } };
     img.src = s;
   }

@@ -34,12 +34,13 @@
   .ch-pop small{display:block;white-space:normal;max-width:86vw;margin:2px auto 0;font:700 12px var(--jp,sans-serif);letter-spacing:.12em;color:#ffe2a8}
   .ch-pop.brk{font-size:34px;color:#fff;text-shadow:0 0 18px #ff9a5a,0 0 34px #ffd27a,0 2px 6px #000}
   .ch-pop.burst{top:40%;font-size:30px;color:#fff;text-shadow:0 0 16px #c07aff,0 0 30px #ffd27a,0 2px 6px #000;animation-duration:1.5s}
-  .ch-burst{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:12;min-height:44px;max-width:calc(50% - 66px);padding:4px 6px 5px;border-radius:12px;border:1px solid #ffd27a;background:linear-gradient(135deg,#5b2a8c,#a4551e);color:#fff6da;text-align:center;line-height:1.2;box-shadow:0 0 14px rgba(255,190,90,.55);animation:chBu 1.1s ease-in-out infinite alternate}
+  .ch-burst{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:12;min-height:44px;max-width:calc(50% - 66px);padding:4px 6px 5px;border-radius:12px;border:1px solid #ffd27a;background:linear-gradient(135deg,#5b2a8c,#a4551e);color:#fff6da;text-align:center;line-height:1.2;box-shadow:0 0 14px rgba(255,190,90,.55);}
+  .ch-burst::after{content:"";position:absolute;inset:-1px;border-radius:12px;box-shadow:0 0 24px rgba(255,210,130,.95);opacity:0;animation:chBu 1.1s ease-in-out infinite alternate;pointer-events:none}
   .ch-burst b{display:block;font:800 12.5px var(--disp,serif);letter-spacing:.04em;white-space:nowrap}
   .ch-burst small{display:block;font:700 10.5px var(--jp,sans-serif);color:#ffe9bd}
   .ch-burst.cut{background:linear-gradient(135deg,#a01a3a,#e07a1e);border-color:#fff0c0;box-shadow:0 0 20px rgba(255,90,70,.8)}
-  @keyframes chBu{to{box-shadow:0 0 24px rgba(255,210,130,.95)}}
-  body.calm .ch-burst{animation:none}
+  @keyframes chBu{to{opacity:1}}
+  body.calm .ch-burst::after{animation:none}
   .ch-links em{font:800 9.5px var(--jp,sans-serif);color:#ffd9a0;margin-left:3px}
   @keyframes chPop{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(1)}}
   .ch-flash{position:fixed;inset:0;z-index:59;pointer-events:none;background:radial-gradient(circle at 50% 46%,rgba(255,236,190,.55),rgba(150,90,220,.25) 45%,transparent 75%);animation:chFl .9s ease-out forwards}

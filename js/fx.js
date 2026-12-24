@@ -1,7 +1,8 @@
 /* EGO GENESIS — canvas effects: nebula sky, particles, procedural magic circles */
 'use strict';
 const FX = (() => {
-  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  let DPR = 2, lastDraw = 0;
+  const mote = (() => { const c = document.createElement('canvas'); c.width = c.height = 48; const g = c.getContext('2d'), r = g.createRadialGradient(24, 24, 0, 24, 24, 24); r.addColorStop(0, 'rgba(255,232,190,1)'); r.addColorStop(1, 'rgba(255,200,120,0)'); g.fillStyle = r; g.fillRect(0, 0, 48, 48); return c; })();
   let cv, cx, W = 0, H = 0, neb = null, stars = [], motes = [], parts = [], rings = [], tint = [123, 92, 255], tintTarget = [123, 92, 255];
   let circle = null; // {x,y,r,prog,alpha,spin,color,intensity}
   let pillar = 0, flash = 0, shake = 0, gather = 0, last = 0, running = true;
@@ -38,6 +39,7 @@ const FX = (() => {
     g.putImageData(img, 0, 0); return c;
   }
   function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, window.EG_LITE ? 1.25 : 2);
     W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + 'px'; cv.style.height = H + 'px';
     cx.setTransform(DPR, 0, 0, DPR, 0, 0);
     const r = rng(42); stars = [];
@@ -118,7 +120,10 @@ const FX = (() => {
 
   function frame(now) {
     if (!running) return; requestAnimationFrame(frame);
-    const t = now / 1000, dt = Math.min(0.05, last ? t - last : 0.016); last = t;
+    // with only the slow sky on screen, half the frames are enough; every effect still runs at full speed
+    const calmSky = !parts.length && !rings.length && !circle && !orbit && !(gather > 0) && lines < 0.01 && shake <= 0 && flash < 0.005 && Math.abs(bgA - bgNow) < 0.02;
+    if (calmSky && now - lastDraw < (window.EG_LITE ? 62 : 30)) return; lastDraw = now;
+    const t = now / 1000, dt = Math.min(calmSky ? 0.1 : 0.05, last ? t - last : 0.016); last = t;
     const g = cx; g.save();
     if (shake > 0) { g.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake); shake *= Math.pow(0.02, dt); if (shake < 0.3) shake = 0; }
     // nebula (slow drift)
@@ -145,7 +150,7 @@ const FX = (() => {
       parts.push({ x: circle.x + Math.cos(a) * d, y: circle.y + Math.sin(a) * d, vx: -Math.cos(a) * d * 1.6, vy: -Math.sin(a) * d * 1.6, life: 0, max: 0.6, s: 1 + Math.random() * 1.8, c: Math.random() < 0.5 ? '255,226,160' : '180,150,255', drag: 0, g: 0, streak: true }); } }
     // motes
     for (const m of motes) { m.y += m.vy * dt; m.x += (m.vx + Math.sin(t + m.p) * 6) * dt; if (m.y < -10) Object.assign(m, newMote());
-      g.globalAlpha = m.a * (0.6 + 0.4 * Math.sin(t * 2 + m.p)); const rg = g.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.s * 3); rg.addColorStop(0, 'rgba(255,232,190,1)'); rg.addColorStop(1, 'rgba(255,200,120,0)'); g.fillStyle = rg; g.fillRect(m.x - m.s * 3, m.y - m.s * 3, m.s * 6, m.s * 6); }
+      g.globalAlpha = m.a * (0.6 + 0.4 * Math.sin(t * 2 + m.p)); g.drawImage(mote, m.x - m.s * 3, m.y - m.s * 3, m.s * 6, m.s * 6); }
     g.globalAlpha = 1;
     if (circle) drawCircle(g, circle, t);
     // light pillar

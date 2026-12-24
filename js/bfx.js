@@ -22,12 +22,12 @@ const BFX = (() => {
     r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.18, `rgba(${c},0.95)`); r.addColorStop(0.5, `rgba(${c},0.32)`); r.addColorStop(1, `rgba(${c},0)`);
     x.fillStyle = r; x.fillRect(0, 0, 64, 64); sprites.set(c, s); return s;
   }
-  function resize() { D = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; cv.style.width = W + 'px'; cv.style.height = H + 'px'; }
+  function resize() { D = Math.min(window.EG_LITE ? 1.25 : 2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; cv.style.width = W + 'px'; cv.style.height = H + 'px'; }
   function init() {
     cv = document.createElement('canvas'); cv.id = 'bfx'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv); g = cv.getContext('2d');
-    resize(); addEventListener('resize', resize);
+    resize(); addEventListener('resize', resize); if (!on) cv.style.display = 'none';
   }
-  function wake() { if (!on) { on = true; last = 0; requestAnimationFrame(frame); } }
+  function wake() { if (!on) { on = true; last = 0; cv.style.display = ''; requestAnimationFrame(frame); } }
   const R = (a, b) => a + Math.random() * (b - a), pick = l => l[Math.floor(Math.random() * l.length)];
   function part(o) { P.push(Object.assign({ vx: 0, vy: 0, life: 0, max: 1, s: 4, c: '255,255,255', t: 'dot', drag: 2, gr: 0, rot: R(0, 6.28), vr: R(-10, 10), a: 1, delay: 0 }, o)); wake(); }
   function shape(o) { const k = Object.assign({ life: 0, delay: 0 }, o); K.push(k); wake(); return k; }
@@ -61,7 +61,7 @@ const BFX = (() => {
     }
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
     if (P.length > 900) P.splice(0, P.length - 900);
-    if (P.length || K.length) requestAnimationFrame(frame); else { on = false; g.clearRect(0, 0, W, H); }
+    if (P.length || K.length) requestAnimationFrame(frame); else { on = false; g.clearRect(0, 0, W, H); cv.style.display = 'none'; }
   }
   const ease = x => 1 - Math.pow(1 - x, 3);
   function drawShape(k, f, t) {

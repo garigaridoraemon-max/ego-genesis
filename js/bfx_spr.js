@@ -22,9 +22,9 @@ const SPR = (() => {
   let cv, g, W = 0, H = 0, D = 1, on = false, loading = false;
   function load() { if (loading) return; loading = true;
     Object.keys(SPEC).forEach((k, i) => setTimeout(() => { const im = new Image(); im.decoding = 'async'; im.onload = () => { IMG[k] = im; }; im.src = 'assets/fx/' + k + '.webp'; }, i * 45)); }
-  function resize() { if (!cv) return; D = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; cv.style.width = W + 'px'; cv.style.height = H + 'px'; }
+  function resize() { if (!cv) return; D = Math.min(window.EG_LITE ? 1.25 : 2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; cv.style.width = W + 'px'; cv.style.height = H + 'px'; }
   function init() { if (cv) return; cv = document.createElement('canvas'); cv.id = 'bspr'; cv.setAttribute('aria-hidden', 'true');
-    cv.style.cssText = 'position:fixed;inset:0;z-index:9;pointer-events:none'; document.body.appendChild(cv); g = cv.getContext('2d'); resize(); addEventListener('resize', resize); }
+    cv.style.cssText = 'position:fixed;inset:0;z-index:9;pointer-events:none'; document.body.appendChild(cv); g = cv.getContext('2d'); resize(); addEventListener('resize', resize); if (!on) cv.style.display = 'none'; }
   // a sheet recoloured in one spirit's colour: multiply by the colour, keep the alpha, then lay a little of the white core back on top
   function tinted(name, c) { const key = name + '|' + c; let t = TINT.get(key); if (t) return t; const im = IMG[name]; if (!im) return null;
     t = document.createElement('canvas'); t.width = im.naturalWidth; t.height = im.naturalHeight; const x = t.getContext('2d');
@@ -35,7 +35,7 @@ const SPR = (() => {
   function play(name, x, y, o = {}) { const sp = SPEC[name]; if (!sp) return; init(); load(); if (!IMG[name]) return;
     const src = o.tint ? tinted(name, o.tint) : IMG[name]; if (!src) return;
     L.push({ src, x, y, sp, size: o.size || sp[1], dur: o.dur || 0.5, rot: o.rot || 0, flip: !!o.flip, t0: performance.now() / 1000 + (o.delay || 0), a: (o.a == null ? 1 : o.a) * GA, sy: o.sy || 1, over: !!o.over });
-    if (!on) { on = true; requestAnimationFrame(frame); } }
+    if (!on) { on = true; cv.style.display = ''; requestAnimationFrame(frame); } }
   function frame(now) { const t = now / 1000; g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H);
     for (let i = 0; i < L.length; i++) { const s = L[i], f = (t - s.t0) / s.dur; if (f < 0 || f >= 1) continue;
       const [n, c, cols] = s.sp, k = Math.min(n - 1, Math.floor(f * n));
@@ -44,7 +44,7 @@ const SPR = (() => {
       g.drawImage(s.src, (k % cols) * c, Math.floor(k / cols) * c, c, c, -s.size / 2, -s.size / 2, s.size, s.size); g.restore(); }
     for (let i = L.length - 1; i >= 0; i--) if (t - L[i].t0 >= L[i].dur) L.splice(i, 1);
     g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
-    if (L.length) requestAnimationFrame(frame); else { on = false; g.clearRect(0, 0, W, H); } }
+    if (L.length) requestAnimationFrame(frame); else { on = false; g.clearRect(0, 0, W, H); cv.style.display = 'none'; } }
   const elk = el => ELS.includes(el) ? el : el === 'gold' ? 'light' : el === 'heal' ? 'wind' : el === 'guard' ? 'water' : null;
   const R = (a, b) => a + Math.random() * (b - a);
   const hash = s => { let h = 2166136261; for (const ch of String(s)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
