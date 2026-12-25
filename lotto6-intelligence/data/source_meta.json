@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-22T01:14:05+00:00",
+  "updated_at": "2026-12-25T01:14:13+00:00",
   "sources": [
     {
       "id": "official_mizuho",
       "kind": "official",
       "url": "https://www.mizuhobank.co.jp/takarakuji/check/loto/loto6/index.html",
-      "fetched_at": "2026-12-22T01:14:05+00:00",
+      "fetched_at": "2026-12-25T01:14:13+00:00",
       "http_status": 403,
       "status": "failed",
       "error": "DataError: HTTP 403"
@@ -14,37 +14,37 @@
       "id": "mirror_mkmode",
       "kind": "unofficial_mirror",
       "url": "https://www.mk-mode.com/rails/loto/LOTO6_ALL.csv",
-      "fetched_at": "2026-12-22T01:14:05+00:00",
+      "fetched_at": "2026-12-25T01:14:14+00:00",
       "http_status": 200,
-      "sha256": "f4690dd9f66d4c9cab42e076c683c81aa4599e19296c0bbdfdc70b19b696cd35",
+      "sha256": "b6a11421cf9a110602d28ee9d0ce8ee972a9cd5efc6c288f0a34cfbfa7efde74",
       "status": "ok",
-      "rows": 2165,
-      "last_draw": 2165,
+      "rows": 2166,
+      "last_draw": 2166,
       "validation": [],
       "warnings": [
         "2等金額<3等金額: 第[691]回（当せん口数集中による実在の現象の可能性）"
       ],
-      "filled_fields": 45277
+      "filled_fields": 45298
     },
     {
       "id": "mirror_ciaotaku",
       "kind": "unofficial_mirror_crosscheck",
       "url": "https://raw.githubusercontent.com/ciaotaku-lgtm/loto6/main/loto6_history.json",
-      "fetched_at": "2026-12-22T01:14:10+00:00",
+      "fetched_at": "2026-12-25T01:14:18+00:00",
       "http_status": 200,
-      "sha256": "09a506c351cc44c440c36e8aa4420a4ba39c40174b566de29bea4df145c67eb5",
+      "sha256": "fec8b11fe3a6986fa0fef56a3411b41f1c814c3ac3d5b53f889d79aaf6370d5e",
       "status": "ok",
-      "rows": 2164,
-      "last_draw": 2164,
+      "rows": 2166,
+      "last_draw": 2166,
       "validation": [],
       "warnings": [],
-      "filled_fields": 25968
+      "filled_fields": 25992
     },
     {
       "id": "mirror_numbersportslab",
       "kind": "unofficial_mirror_crosscheck",
       "url": "https://raw.githubusercontent.com/numbersportslab/loto6-dashboard/main/loto6-data.js",
-      "fetched_at": "2026-12-22T01:14:12+00:00",
+      "fetched_at": "2026-12-25T01:14:21+00:00",
       "http_status": 200,
       "sha256": "bbf587c8a1ada30a0c8e6a0e96a9b2203262b4c264a338d60ebe50bb39e35535",
       "status": "ok",
@@ -59,7 +59,7 @@
   "primary_is_official": false,
   "cross_checks": {
     "mirror_ciaotaku": {
-      "compared": 2164,
+      "compared": 2166,
       "mismatches": [],
       "win1_mismatches": [],
       "amt1_mismatches": [],
